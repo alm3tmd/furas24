@@ -167,7 +167,7 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
 @media (max-width:900px){.bgpin{width:420px;left:50%;top:auto;bottom:-60px;transform:translateX(-50%) rotate(-8deg)}.chat{max-width:100%}}
 .ch-body{position:relative}.ch-body::before{content:"";position:absolute;left:50%;top:50%;width:190px;height:234px;transform:translate(-50%,-50%);background:url(brand/classic-A-color.svg) center/contain no-repeat;opacity:.07;pointer-events:none}.msg,.typing{position:relative;z-index:1}
 
-.ticker{padding:0;background:var(--navy-800);color:#fff;display:flex;align-items:stretch;margin-top:34px;border-block:1px solid rgba(211,177,110,.35);overflow:hidden}
+.ticker{padding:0;background:var(--navy-800);color:#fff;display:flex;align-items:stretch;margin-top:0;border-block:1px solid rgba(211,177,110,.35);overflow:hidden}
 .tk-label{flex:none;display:flex;align-items:center;gap:8px;background:var(--gold-line);color:var(--navy-900);font-weight:800;padding:0 20px;font-size:16px;white-space:nowrap}
 .tk-label .dot{width:9px;height:9px;border-radius:50%;background:#B3261E;box-shadow:0 0 0 0 rgba(179,38,30,.6);animation:live 1.4s infinite}
 @keyframes live{70%{box-shadow:0 0 0 9px rgba(179,38,30,0)}}
@@ -256,6 +256,97 @@ section{padding:52px 0}
 .phone.galaxy iframe{border-radius:20px}
 @media (max-width:900px){.devbar{justify-content:center;gap:5px;font-size:12.5px}.devbar button{padding:6px 9px;font-size:12.5px;gap:4px}.devbar button svg{width:15px;height:15px}}
 body.framed .devbar,body.framed .devov{display:none!important}
+
+/* ===== compact v3 ===== */
+.wrap{max-width:1240px}
+.nav{padding:12px 0}
+.staff{display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:700;font-size:14px;color:var(--navy-900);background:var(--gold-line);border:0;border-radius:12px;padding:9px 16px;cursor:pointer;transition:.2s}
+.staff svg{width:17px;height:17px}
+.staff:hover{background:var(--cream)}
+.hero{padding:18px 0 34px;gap:32px;grid-template-columns:1.15fr .85fr}
+.live i{font-style:normal}
+.live{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#BFEFDD;background:rgba(58,210,159,.1);border:1px solid rgba(58,210,159,.35);border-radius:99px;padding:6px 14px;margin-bottom:12px}
+.hero h1{font-size:40px;line-height:1.3;margin-bottom:10px}
+.hero p{font-size:17px;margin-bottom:18px}
+.btn{padding:11px 20px;font-size:15.5px;border-radius:13px}
+.devbar{margin-top:12px}
+.ch-body{height:200px}
+.chat{max-width:340px}
+section{padding:36px 0}
+.head{margin-bottom:18px}
+.head h2{font-size:27px}
+.head p{font-size:15px;margin-top:4px}
+#offers .grid{gap:12px}
+#offers .card{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px 16px}
+#offers .card .ic{grid-row:span 2;margin:0;width:46px;height:46px}
+#offers .card h3{font-size:17px;margin:0}
+#offers .card p{display:none}
+#offers .card a{font-size:13.5px}
+.tabs{margin-bottom:14px}
+.svc-grid{gap:12px}
+.sv{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;padding:14px 16px}
+.sv .ic{grid-row:span 2;margin:0;width:44px;height:44px}
+.sv h3{font-size:17px;margin:0}
+.sv p{font-size:14px;line-height:1.6}
+.st b{width:48px;height:48px;font-size:20px;margin-bottom:8px}
+.st h3{font-size:17px}.st p{font-size:14px}
+.st-line{margin-top:24px}
+.why .item{padding:4px}
+.hd-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hd{padding:9px 16px;border-radius:99px;font-size:15px}
+.hd span{display:none}
+.area{gap:24px}
+.faq details{padding:11px 16px;margin-bottom:8px;border-radius:12px}
+.faq summary{font-size:15.5px}
+.faq details p{font-size:14.5px}
+.mapcol .txt h2{font-size:22px;margin-bottom:4px}
+.mapcol .txt p{font-size:14.5px;margin-bottom:8px}
+.tags span{font-size:13px;padding:4px 11px}
+.mapbox{height:260px}
+#contact{padding-top:8px}
+.cta{padding:24px 28px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;text-align:right;border-radius:22px}
+.cta h2{font-size:23px;margin:0}
+.cta p{font-size:14.5px;margin:0;grid-column:1}
+.cta .btns{grid-row:1/3;grid-column:2;justify-content:flex-start}
+footer{padding:14px 0 20px}.fbox{padding:12px 20px;border-radius:16px}.fbox svg.cp{width:40px}.fbox b{font-size:15px}.fbox span{font-size:13px}
+/* login modal */
+.lg-ov{position:fixed;inset:0;z-index:120;background:rgba(10,28,46,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.lg-ov[hidden]{display:none}
+.lg{position:relative;width:100%;max-width:360px;background:#fff;border-radius:22px;padding:28px 24px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);border-top:4px solid var(--gold-line)}
+.lg-pin{width:46px;height:58px;display:block;margin:0 auto 6px}
+.lg h3{font-size:21px;font-weight:800;color:var(--navy-800)}
+.lg>p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.lg label{display:block;text-align:right;font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.lg input{display:block;width:100%;margin-top:5px;font:inherit;font-size:17px;padding:11px 14px;border:1.5px solid #E6DCC6;border-radius:12px;outline:none;text-align:right;color:var(--navy-900)}
+.lg input:focus{border-color:var(--gold-line);box-shadow:0 0 0 3px rgba(211,177,110,.2)}
+.lg-err{color:#C2463E;font-size:14px;font-weight:700;margin:4px 0 8px}
+.lg-go{width:100%;justify-content:center;background:var(--navy-800);color:#fff;margin-top:4px}
+.lg-x{position:absolute;top:10px;left:12px;background:none;border:0;font-size:26px;color:var(--muted);cursor:pointer;line-height:1}
+@media (max-width:900px){
+ .staff{padding:8px 12px;font-size:13px}
+ .hero{padding:10px 0 26px;grid-template-columns:1fr}
+ .staff{white-space:nowrap}
+ .brand b{white-space:nowrap;font-size:21px}
+ .brand small{font-size:12px}
+ .live{font-size:12.5px}
+ .live i{display:none}
+ .btns .btn{padding:10px 16px;font-size:14.5px}
+ .hero h1{font-size:30px}
+ .chat{display:none}
+ section{padding:28px 0}
+ .head h2{font-size:23px}
+ #offers .grid{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0;padding:0}
+ #offers .grid>*{flex:none}
+ #offers .card{grid-template-columns:1fr;text-align:center;padding:12px 10px}
+ #offers .card .ic{grid-row:auto;margin:0 auto 6px;width:40px;height:40px}
+ #offers .card h3{font-size:15px}
+ .svc-grid>*{flex:0 0 82%}
+ .hd-grid{display:flex;flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+ .hd-grid>*{flex:none}
+ .cta{grid-template-columns:1fr;text-align:center}
+ .cta .btns{grid-row:auto;grid-column:1;justify-content:center}
+ .mapbox{height:220px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"وش المناطق اللي تغطونها؟","acceptedAnswer":{"@type":"Answer","text":"نغطي أحياء الخرج كلها والمخططات الجديدة حولها، ونخدم عملاء الرياض اللي يدورون فرصة في الخرج."}},
@@ -263,6 +354,7 @@ body.framed .devbar,body.framed .devov{display:none!important}
 {"@type":"Question","name":"هل تساعدوني في حسبة الاستثمار؟","acceptedAnswer":{"@type":"Answer","text":"نعم، نسوي لك حسبة عائد للعمارة أو الأرض التجارية قبل ما تقرر."}}]}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pinsym" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#D3B16E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".5" stop-color="#D2AE62"/><stop offset="1" stop-color="#9C7428"/></linearGradient>
 <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D6A96"/><stop offset="1" stop-color="#062C3F"/></linearGradient>
@@ -284,10 +376,12 @@ body.framed .devbar,body.framed .devov{display:none!important}
         <li><a href="#faq">أسئلة</a></li>
         <li><a href="#contact">تواصل معنا</a></li>
       </ul>
+      <button class="staff" id="staffBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>دخول الموظفين</button>
     </nav>
 
     <div class="hero">
       <div>
+        <div class="live"><span class="dot"></span>نستقبل طلباتك الآن<i> · رد سريع خلال أوقات العمل</i></div>
         <h1>فرصتك العقارية <span>في الخرج</span><br>تبدأ من هنا</h1>
         <p>أراضي وفلل وعماير ومحلات للبيع والاستثمار في الخرج وما حولها. عروض حقيقية، وتواصل مباشر بدون وسطاء.</p>
         <div class="btns">
@@ -315,12 +409,7 @@ body.framed .devbar,body.framed .devov{display:none!important}
   </div>
 </header>
 
-<div class="wrap">
-  <div class="status">
-    <div class="pill"><span class="dot"></span>نستقبل طلباتك الآن</div>
-    <small>رد سريع خلال أوقات العمل · الخرج، المملكة العربية السعودية</small>
-  </div>
-</div>
+
 
 <main>
 
@@ -459,6 +548,18 @@ body.framed .devbar,body.framed .devov{display:none!important}
   <div class="dv-bar"><b id="dvname">آيفون</b><button data-d="iphone">آيفون</button><button data-d="galaxy">جالكسي</button><button data-d="pc" class="dv-x">رجوع للكمبيوتر ×</button></div>
   <div class="dv-stage"><div class="phone" id="phone"><iframe id="dvf" title="فرص عقارية بمقاس الجوال"></iframe></div></div>
 </div>
+<div class="lg-ov" id="lgOv" hidden>
+  <form class="lg" id="lgForm" autocomplete="off">
+    <button type="button" class="lg-x" id="lgX" aria-label="إغلاق">×</button>
+    <svg class="lg-pin" viewBox="70 -30 860 1060" aria-hidden="true"><use href="#pinsym"/></svg>
+    <h3>دخول الموظفين</h3>
+    <p>إدارة فرص عقارية</p>
+    <label>رقم المستخدم<input id="lgU" inputmode="numeric" dir="ltr" lang="en" required></label>
+    <label>الرقم السري<input id="lgP" type="password" inputmode="numeric" dir="ltr" lang="en" required></label>
+    <div class="lg-err" id="lgErr" hidden>البيانات غير صحيحة</div>
+    <button class="btn btn-gold lg-go" type="submit">دخول</button>
+  </form>
+</div>
 <button class="pinup" id="pinup" aria-label="للأعلى"><svg viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#D3B16E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g class="pn"><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></g></svg></button>
 <a class="wa" href="https://wa.me/966555101212" target="_blank" rel="noopener" aria-label="واتساب">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>
@@ -524,6 +625,25 @@ window.addEventListener('resize',fit);
 var saved=null;try{saved=localStorage.getItem('furas_dev')}catch(e){}
 if(small){mark(saved==='pc'?'pc':(/iPhone|iPad/.test(navigator.userAgent)?'iphone':'galaxy'));if(saved==='pc')choose('pc')}
 else mark('pc');
+})();
+</script>
+<script>
+(function(){
+var H='89cd6da2ebc7bda026fa675e99ab0807f0cda2588c5f135122091c10b48b60d0';
+var ADMIN='https://claude.ai/artifact/JBrM4WsVXRc8b8HF2U5x7k';
+var ov=document.getElementById('lgOv'),f=document.getElementById('lgForm'),err=document.getElementById('lgErr');
+if(!ov)return;
+function en(s){return String(s).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).trim()}
+document.getElementById('staffBtn').onclick=function(){err.hidden=true;ov.hidden=false;setTimeout(function(){document.getElementById('lgU').focus()},50)};
+document.getElementById('lgX').onclick=function(){ov.hidden=true};
+ov.addEventListener('click',function(e){if(e.target===ov)ov.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.hidden=true});
+f.onsubmit=async function(e){e.preventDefault();
+ var s='furas24|'+en(document.getElementById('lgU').value)+'|'+en(document.getElementById('lgP').value);
+ var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+ var hex=[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');
+ if(hex===H){document.getElementById('lgP').value='';location.href=ADMIN}else{err.hidden=false;document.getElementById('lgP').value=''}
+};
 })();
 </script>
 </body>
