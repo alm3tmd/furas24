@@ -7,7 +7,7 @@
 <meta name="description" content="فرص عقارية: عروض أراضي وفلل وعماير ومحلات للبيع والاستثمار في الخرج وما حولها. تواصل مباشرة عبر الواتساب 0555101212.">
 <meta name="keywords" content="عقار الخرج, أراضي للبيع في الخرج, فلل للبيع الخرج, عماير للبيع الخرج, استثمار عقاري الخرج, فرص عقارية">
 <link rel="canonical" href="https://furas24.net/">
-<meta name="theme-color" content="#0D6A96">
+<meta name="theme-color" content="#0F2A44">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="فرص عقارية | عقار الخرج">
@@ -36,10 +36,10 @@
 @font-face{font-family:'Tajawal';font-weight:800;font-display:swap;src:url(fonts/tajawal-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
 @font-face{font-family:'Tajawal';font-weight:800;font-display:swap;src:url(fonts/tajawal-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 :root{
-  --navy-900:#062C3F; --navy-800:#10364D; --navy-700:#114A6B; --blue:#0D6A96;
-  --teal:#009CAF; --gold:#8F6B1D; --gold-line:#C9A55A;
-  --cream:#FAF6EB; --cream-2:#F5EFE1; --page:#F9F9FB;
-  --green:#3AD29F; --green-ink:#126D4E; --mint:#EDFFFA; --muted:#4A626C; --soft:#F3F7FA;
+  --navy-900:#0A1C2E; --navy-800:#0F2A44; --navy-700:#16395C; --blue:#1B4A73;
+  --teal:#D3B16E; --deep:#0A1C2E; --gold-soft:#E8D3A2; --gold:#A8823A; --gold-line:#D3B16E;
+  --cream:#FBF6EA; --cream-2:#F5EFE1; --page:#F8F6F1;
+  --green:#3AD29F; --green-ink:#126D4E; --mint:#EDFFFA; --muted:#4A626C; --soft:#F4EFE3;
   --radius:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,20 +49,20 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
 /* header */
-.top{background:linear-gradient(100deg,var(--navy-800) 0%,var(--blue) 50%,#143F61 100%);color:#fff;position:relative;overflow:hidden}
+.top{background:linear-gradient(100deg,var(--navy-800) 0%,var(--blue) 50%,var(--deep) 100%);color:#fff;position:relative;overflow:hidden}
 .top::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
 .top::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:12px}
 .brand svg.pin{width:50px;height:62px;direction:ltr}
-.brand .g{color:#E9D7A8}
+.brand .g{color:var(--gold-soft)}
 .brand b{font-size:30px;font-weight:800;line-height:1.1;display:block}
 .brand small{display:block;font-size:14px;font-weight:700;margin-top:2px}
 .nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
-.nav ul a{opacity:.9}.nav ul a:hover{opacity:1;color:#E9D7A8}
+.nav ul a{opacity:.9}.nav ul a:hover{opacity:1;color:var(--gold-soft)}
 .hero{position:relative;z-index:1;padding:56px 0 88px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero h1{font-size:46px;line-height:1.35;font-weight:800;margin-bottom:14px}
-.hero h1 span{color:#E9D7A8;white-space:nowrap}
+.hero h1 span{color:var(--gold-soft);white-space:nowrap}
 .hero p{font-size:19px;opacity:.88;max-width:520px;margin-bottom:28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:16px;font-weight:700;font-size:17px;transition:transform .15s}
@@ -73,7 +73,7 @@ a{color:inherit;text-decoration:none}
 
 
 /* status pill */
-.status{margin:-34px auto 0;position:relative;z-index:2;max-width:760px;background:#fff;border:1px solid #E2ECF1;border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 14px 40px rgba(6,44,63,.08)}
+.status{margin:-34px auto 0;position:relative;z-index:2;max-width:760px;background:#fff;border:1px solid #ECE3CF;border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 14px 40px rgba(6,44,63,.08)}
 .pill{background:var(--mint);border:1px solid #BFEFDD;color:var(--green-ink);border-radius:40px;padding:10px 20px;font-weight:700;display:flex;align-items:center;gap:10px}
 .dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(58,210,159,.18)}
 .status small{color:var(--muted);font-size:15px}
@@ -85,9 +85,9 @@ section{padding:76px 0}
 .head p{color:var(--muted);max-width:620px;margin:8px auto 0}
 
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:linear-gradient(180deg,#fff, var(--cream));border:1px solid #EFE3C7;border-radius:var(--radius);padding:26px 22px;transition:transform .2s, box-shadow .2s}
+.card{background:linear-gradient(180deg,#fff, var(--cream));border:1px solid #EADBB8;border-radius:var(--radius);padding:26px 22px;transition:transform .2s, box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(6,44,63,.10)}
-.ic{width:54px;height:54px;border-radius:16px;background:var(--soft);border:1px solid #DCE8EF;display:grid;place-items:center;margin-bottom:14px}
+.ic{width:54px;height:54px;border-radius:16px;background:var(--soft);border:1px solid #E8DCC0;display:grid;place-items:center;margin-bottom:14px}
 .ic svg{width:28px;height:28px;stroke:var(--teal)}
 .card h3{font-size:21px;font-weight:800;margin-bottom:6px}
 .card p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
@@ -96,7 +96,7 @@ section{padding:76px 0}
 .why{background:#fff;border-top:1px solid #EEF2F5;border-bottom:1px solid #EEF2F5}
 .why .grid{grid-template-columns:repeat(3,1fr)}
 .why .item{display:flex;gap:14px;align-items:flex-start;padding:8px}
-.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy-800);color:#E9D7A8;display:grid;place-items:center;font-weight:800}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy-800);color:var(--gold-soft);display:grid;place-items:center;font-weight:800}
 .item h3{font-size:19px;font-weight:800}
 .item p{color:var(--muted);font-size:15.5px}
 
@@ -104,17 +104,17 @@ section{padding:76px 0}
 .area .txt h2{font-size:32px;font-weight:800;margin-bottom:10px}
 .area .txt p{color:var(--muted);margin-bottom:16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{background:var(--soft);border:1px solid #DCE8EF;color:var(--navy-700);padding:6px 14px;border-radius:30px;font-size:14.5px;font-weight:500}
-.map{border-radius:var(--radius);overflow:hidden;border:1px solid #E2ECF1;height:320px;background:var(--soft)}
+.tags span{background:var(--soft);border:1px solid #E8DCC0;color:var(--navy-700);padding:6px 14px;border-radius:30px;font-size:14.5px;font-weight:500}
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid #ECE3CF;height:320px;background:var(--soft)}
 .map iframe{width:100%;height:100%;border:0}
 
-.cta{background:linear-gradient(100deg,var(--navy-800),var(--blue) 55%,#143F61);color:#fff;border-radius:28px;padding:46px;text-align:center;position:relative;overflow:hidden}
+.cta{background:linear-gradient(100deg,var(--navy-800),var(--blue) 55%,var(--deep));color:#fff;border-radius:28px;padding:46px;text-align:center;position:relative;overflow:hidden}
 .cta::after{content:"";position:absolute;top:0;left:10%;right:10%;height:3px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
 .cta h2{font-size:32px;font-weight:800;margin-bottom:8px}
 .cta p{opacity:.88;margin-bottom:24px}
 .cta .btns{justify-content:center}
 
-footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:18px 24px;display:flex;align-items:center;gap:16px;color:#F4EFE3}.fbox svg.cp{width:62px;flex:none;direction:ltr}.fbox b{display:block;color:#E9D7A8;font-size:18px}.fbox span{font-size:15px;opacity:.85}
+footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:18px 24px;display:flex;align-items:center;gap:16px;color:#F4EFE3}.fbox svg.cp{width:62px;flex:none;direction:ltr}.fbox b{display:block;color:var(--gold-soft);font-size:18px}.fbox span{font-size:15px;opacity:.85}
 
 
 .wa{position:fixed;bottom:22px;left:22px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.22);z-index:50}
@@ -142,10 +142,10 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
 .ch-body{height:270px;padding:16px 14px;display:flex;flex-direction:column;gap:9px;background:#F5F1E7 linear-gradient(rgba(201,165,90,.06) 1px,transparent 1px) 0 0/22px 22px;overflow:hidden}
 .msg{max-width:82%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.6;opacity:0;transform:translateY(8px);animation:pop .35s forwards}
 .msg.in{align-self:flex-start;background:#fff;border-top-left-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.msg.out{align-self:flex-end;background:#DCEFFA;border-top-right-radius:4px}
+.msg.out{align-self:flex-end;background:#F3E8CF;border-top-right-radius:4px}
 .msg em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px;text-align:left}
 .msg.out em::after{content:" ✓✓";color:#3AA0D8}
-.typing{align-self:flex-end;background:#DCEFFA;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.typing{align-self:flex-end;background:#F3E8CF;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
 .typing b{width:7px;height:7px;border-radius:50%;background:#6C8FA3;animation:dot 1s infinite}
 .typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
@@ -153,16 +153,16 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
 .ch-btn{display:block;margin:12px 14px 4px;text-align:center;background:var(--navy-800);color:#fff;font-weight:700;padding:12px;border-radius:14px}
 .ch-btn:hover{background:var(--blue)}
 .ch-note{display:block;text-align:center;font-size:12px;color:var(--muted);padding:2px 0 12px}
-.mapbox{position:relative;border-radius:var(--radius);overflow:hidden;border:2px solid #E7D6AE;height:340px;box-shadow:0 16px 40px rgba(6,44,63,.10)}
+.mapbox{position:relative;border-radius:var(--radius);overflow:hidden;border:2px solid #D3B16E;height:340px;box-shadow:0 16px 40px rgba(6,44,63,.10)}
 .mapbox iframe{width:100%;height:100%;border:0;filter:saturate(.75) contrast(1.02)}
 .mapbox .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,68,.10),rgba(15,42,68,0) 40%,rgba(15,42,68,.18));pointer-events:none}
 .mapbox .mpin{position:absolute;left:50%;top:50%;width:54px;transform:translate(-50%,-92%);pointer-events:none;direction:ltr;animation:drop 1.2s cubic-bezier(.3,1.6,.5,1) both}
-.mapbox .ring{position:absolute;left:50%;top:50%;width:80px;height:26px;margin:-13px 0 0 -40px;border:2px solid #C9A24A;border-radius:50%;pointer-events:none;animation:ripple 2.2s infinite}
+.mapbox .ring{position:absolute;left:50%;top:50%;width:80px;height:26px;margin:-13px 0 0 -40px;border:2px solid #D3B16E;border-radius:50%;pointer-events:none;animation:ripple 2.2s infinite}
 .mapbox .ring.r2{animation-delay:1.1s}
 @keyframes drop{from{transform:translate(-50%,-260%);opacity:0}}
 @keyframes ripple{from{transform:scale(.3);opacity:.9}to{transform:scale(2.2);opacity:0}}
 .mapbox .badge{position:absolute;right:14px;bottom:14px;background:rgba(15,42,68,.92);color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;pointer-events:none}
-.mapbox .badge b{color:#E9D7A8}
+.mapbox .badge b{color:var(--gold-soft)}
 @media (prefers-reduced-motion:reduce){.bgpin,.mapbox .mpin,.mapbox .ring,.ch-head i{animation:none}.msg{animation:none;opacity:1;transform:none}}
 @media (max-width:900px){.bgpin{width:420px;left:50%;top:auto;bottom:-60px;transform:translateX(-50%) rotate(-8deg)}.chat{max-width:100%}}
 .ch-body{position:relative}.ch-body::before{content:"";position:absolute;left:50%;top:50%;width:190px;height:234px;transform:translate(-50%,-50%);background:url(brand/classic-A-color.svg) center/contain no-repeat;opacity:.07;pointer-events:none}.msg,.typing{position:relative;z-index:1}
@@ -176,7 +176,7 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
 </defs></svg>
 
 <header class="top">
-  <svg class="bgpin" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#C9A24A" stroke-width="10"/><path d="M430 330 500 279.6 570 330" fill="none" stroke="#C9A24A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(280.2 448.0)"><path transform="translate(0.00 0) scale(0.11200 -0.11200)" d="M342 416H250V0H79V416H17V558H79V574Q79 677 138.0 730.5Q197 784 311 784Q330 784 339 783V638Q290 641 270.0 624.0Q250 607 250 563V558H342Z"/><path transform="translate(40.32 0) scale(0.11200 -0.11200)" d="M613 558V0H442V76Q416 39 371.5 16.5Q327 -6 273 -6Q209 -6 160.0 22.5Q111 51 84.0 105.0Q57 159 57 232V558H227V255Q227 199 256.0 168.0Q285 137 334 137Q384 137 413.0 168.0Q442 199 442 255V558Z"/><path transform="translate(115.81 0) scale(0.11200 -0.11200)" d="M408 564V383H361Q297 383 265.0 355.5Q233 328 233 259V0H62V558H233V465Q263 511 308.0 537.5Q353 564 408 564Z"/><path transform="translate(163.74 0) scale(0.11200 -0.11200)" d="M274 566Q333 566 377.5 542.0Q422 518 446 479V558H617V0H446V79Q421 40 376.5 16.0Q332 -8 273 -8Q205 -8 149.0 27.5Q93 63 60.5 128.5Q28 194 28 280Q28 366 60.5 431.0Q93 496 149.0 531.0Q205 566 274 566ZM324 417Q273 417 237.5 380.5Q202 344 202 280Q202 216 237.5 178.5Q273 141 324 141Q375 141 410.5 178.0Q446 215 446 279Q446 343 410.5 380.0Q375 417 324 417Z"/><path transform="translate(239.79 0) scale(0.11200 -0.11200)" d="M32 183H201Q204 154 228.0 136.0Q252 118 287 118Q319 118 336.5 130.5Q354 143 354 163Q354 187 329.0 198.5Q304 210 248 224Q188 238 148.0 253.5Q108 269 79.0 302.5Q50 336 50 393Q50 441 76.5 480.5Q103 520 154.5 543.0Q206 566 277 566Q382 566 442.5 514.0Q503 462 512 376H354Q350 405 328.5 422.0Q307 439 272 439Q242 439 226.0 427.5Q210 416 210 396Q210 372 235.5 360.0Q261 348 315 336Q377 320 416.0 304.5Q455 289 484.5 254.5Q514 220 515 162Q515 113 487.5 74.5Q460 36 408.5 14.0Q357 -8 289 -8Q216 -8 159.0 17.0Q102 42 69.0 85.5Q36 129 32 183Z"/><path transform="translate(302.29 0) scale(0.11200 -0.11200)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(366.24 0) scale(0.11200 -0.11200)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g><rect x="440" y="492" width="120" height="10" rx="5" fill="#C9A24A"/></svg>
+  <svg class="bgpin" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="10"/><path d="M430 330 500 279.6 570 330" fill="none" stroke="#D3B16E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(280.2 448.0)"><path transform="translate(0.00 0) scale(0.11200 -0.11200)" d="M342 416H250V0H79V416H17V558H79V574Q79 677 138.0 730.5Q197 784 311 784Q330 784 339 783V638Q290 641 270.0 624.0Q250 607 250 563V558H342Z"/><path transform="translate(40.32 0) scale(0.11200 -0.11200)" d="M613 558V0H442V76Q416 39 371.5 16.5Q327 -6 273 -6Q209 -6 160.0 22.5Q111 51 84.0 105.0Q57 159 57 232V558H227V255Q227 199 256.0 168.0Q285 137 334 137Q384 137 413.0 168.0Q442 199 442 255V558Z"/><path transform="translate(115.81 0) scale(0.11200 -0.11200)" d="M408 564V383H361Q297 383 265.0 355.5Q233 328 233 259V0H62V558H233V465Q263 511 308.0 537.5Q353 564 408 564Z"/><path transform="translate(163.74 0) scale(0.11200 -0.11200)" d="M274 566Q333 566 377.5 542.0Q422 518 446 479V558H617V0H446V79Q421 40 376.5 16.0Q332 -8 273 -8Q205 -8 149.0 27.5Q93 63 60.5 128.5Q28 194 28 280Q28 366 60.5 431.0Q93 496 149.0 531.0Q205 566 274 566ZM324 417Q273 417 237.5 380.5Q202 344 202 280Q202 216 237.5 178.5Q273 141 324 141Q375 141 410.5 178.0Q446 215 446 279Q446 343 410.5 380.0Q375 417 324 417Z"/><path transform="translate(239.79 0) scale(0.11200 -0.11200)" d="M32 183H201Q204 154 228.0 136.0Q252 118 287 118Q319 118 336.5 130.5Q354 143 354 163Q354 187 329.0 198.5Q304 210 248 224Q188 238 148.0 253.5Q108 269 79.0 302.5Q50 336 50 393Q50 441 76.5 480.5Q103 520 154.5 543.0Q206 566 277 566Q382 566 442.5 514.0Q503 462 512 376H354Q350 405 328.5 422.0Q307 439 272 439Q242 439 226.0 427.5Q210 416 210 396Q210 372 235.5 360.0Q261 348 315 336Q377 320 416.0 304.5Q455 289 484.5 254.5Q514 220 515 162Q515 113 487.5 74.5Q460 36 408.5 14.0Q357 -8 289 -8Q216 -8 159.0 17.0Q102 42 69.0 85.5Q36 129 32 183Z"/><path transform="translate(302.29 0) scale(0.11200 -0.11200)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(366.24 0) scale(0.11200 -0.11200)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g><rect x="440" y="492" width="120" height="10" rx="5" fill="#D3B16E"/></svg>
   <div class="wrap">
     <nav class="nav">
       <a class="brand" href="/" aria-label="فرص عقارية">
@@ -204,7 +204,7 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
         </div>
       </div>
       <div class="chat" aria-label="مثال على طريقة تواصلنا مع العملاء">
-        <div class="ch-head"><svg class="ch-av" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#C9A24A" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#C9A24A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg><div><b>فرص عقارية</b><span><i></i>متصلين الآن</span></div></div>
+        <div class="ch-head"><svg class="ch-av" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#D3B16E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg><div><b>فرص عقارية</b><span><i></i>متصلين الآن</span></div></div>
         <div class="ch-body" id="chb"></div>
         <a class="ch-btn" href="https://wa.me/966555101212" target="_blank" rel="noopener">ابدأ محادثتك على الواتساب</a>
         <small class="ch-note">مثال توضيحي لطريقة تواصلنا</small>
@@ -283,7 +283,7 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
       <div class="mapbox">
         <iframe title="خريطة الخرج" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%D8%A7%D9%84%D8%AE%D8%B1%D8%AC&output=embed"></iframe>
         <div class="tint"></div><span class="ring"></span><span class="ring r2"></span>
-        <svg class="mpin" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#C9A24A" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#C9A24A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg>
+        <svg class="mpin" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#D3B16E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg>
         <div class="badge">نغطي <b>كل أحياء الخرج</b></div>
       </div>
     </div>
@@ -305,7 +305,7 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
 
 <footer>
   <div class="wrap fbox">
-    <svg class="cp" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#C9A24A" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#C9A24A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg>
+    <svg class="cp" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#D3B16E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg>
     <div><b>جميع الحقوق محفوظة © <span id="y">2026</span></b><span>فرص عقارية · الخرج بعيون عقارية ٢٤</span></div>
   </div>
 </footer>
