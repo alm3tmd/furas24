@@ -236,6 +236,26 @@ section{padding:52px 0}
  .hd-grid>*{flex:0 0 60%;scroll-snap-align:start}
  .pinup{right:14px;bottom:18px;width:46px;height:58px}
 }
+
+/* device chooser */
+.devbar{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap;font-size:14px;color:#C9D3DE}
+.devbar button,.dv-bar button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:14px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(211,177,110,.45);border-radius:99px;padding:7px 14px;cursor:pointer;transition:.2s}
+.devbar button svg,.dv-bar button svg{width:18px;height:18px;color:var(--gold-line)}
+.devbar button:hover,.dv-bar button:hover{background:rgba(211,177,110,.18)}
+.devbar button.on,.dv-bar button.on{background:var(--gold-line);color:var(--navy-900);border-color:var(--gold-line)}
+.devbar button.on svg{color:var(--navy-900)}
+.devov{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 30%,#16395C,#0A1C2E 70%);display:flex;flex-direction:column}
+.devov[hidden]{display:none}
+.dv-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;color:#fff}
+.dv-bar b{margin-inline-end:10px;color:var(--gold-line)}
+.dv-x{border-color:#fff!important}
+.dv-stage{flex:1;display:grid;place-items:center;overflow:hidden;padding-bottom:16px}
+.phone{background:#05101b;border-radius:46px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 2px #2a3d52,inset 0 0 0 2px #1b2b3c;transform-origin:center;position:relative}
+.phone.galaxy{border-radius:30px}
+.phone iframe{display:block;border:0;border-radius:36px;background:#fff}
+.phone.galaxy iframe{border-radius:20px}
+@media (max-width:900px){.devbar{justify-content:center;gap:5px;font-size:12.5px}.devbar button{padding:6px 9px;font-size:12.5px;gap:4px}.devbar button svg{width:15px;height:15px}}
+body.framed .devbar,body.framed .devov{display:none!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"وش المناطق اللي تغطونها؟","acceptedAnswer":{"@type":"Answer","text":"نغطي أحياء الخرج كلها والمخططات الجديدة حولها، ونخدم عملاء الرياض اللي يدورون فرصة في الخرج."}},
@@ -255,7 +275,7 @@ section{padding:52px 0}
     <nav class="nav">
       <a class="brand" href="/" aria-label="فرص عقارية">
         <svg class="pin" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#FFFFFF"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#0F2A44" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#0F2A44" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#0F2A44" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg>
-        <div><b>فرص عقارية</b><small class="g">الخرج بعيون عقارية ٢٤</small></div>
+        <div><b>فرص عقارية</b><small class="g">الخرج بعيون عقارية 24</small></div>
       </a>
       <ul>
         <li><a href="#offers">العروض</a></li>
@@ -277,6 +297,12 @@ section{padding:52px 0}
           </a>
           <a class="btn btn-ghost" href="tel:+966555101212">اتصل 0555101212</a>
           <a class="btn btn-ghost" href="https://wa.me/966555101212?text=%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D8%B6%20%D8%B9%D9%82%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">اعرض عقارك معنا</a>
+        </div>
+        <div class="devbar" id="devbar">
+          <span>هل تتصفح من:</span>
+          <button data-d="pc" aria-label="كمبيوتر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg>كمبيوتر</button>
+          <button data-d="iphone" aria-label="آيفون"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 4.6h4" stroke-width="2.4"/></svg>آيفون</button>
+          <button data-d="galaxy" aria-label="جالكسي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="1.6"/><circle cx="12" cy="4.6" r=".9" fill="currentColor" stroke="none"/></svg>جالكسي</button>
         </div>
       </div>
       <div class="chat" aria-label="مثال على طريقة تواصلنا مع العملاء">
@@ -356,17 +382,17 @@ section{padding:52px 0}
         <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-4 6 4v13"/><path d="M10 21v-5h4v5"/></svg></div><h3>إدارة أملاك</h3><p>تأجير ومتابعة عقارك الاستثماري، وأنت مرتاح.</p></div>
       </div></div>
       <div class="pane steps" id="p2"><div class="st-row">
-        <div class="st"><b>١</b><h3>قل لنا وش تبي</h3><p>نوع العقار والحي والميزانية، برسالة واتساب وحدة.</p></div>
+        <div class="st"><b>1</b><h3>قل لنا وش تبي</h3><p>نوع العقار والحي والميزانية، برسالة واتساب وحدة.</p></div>
         <div class="st-line"></div>
-        <div class="st"><b>٢</b><h3>نرسل لك الخيارات</h3><p>عروض متاحة فعلاً، بالموقع والمساحة والسعر.</p></div>
+        <div class="st"><b>2</b><h3>نرسل لك الخيارات</h3><p>عروض متاحة فعلاً، بالموقع والمساحة والسعر.</p></div>
         <div class="st-line"></div>
-        <div class="st"><b>٣</b><h3>نكمل معك للنهاية</h3><p>معاينة وتفاوض وإجراءات، لين تستلم.</p></div>
+        <div class="st"><b>3</b><h3>نكمل معك للنهاية</h3><p>معاينة وتفاوض وإجراءات، لين تستلم.</p></div>
       </div>
     </div>
       <div class="pane why" id="p3"><div class="grid">
-        <div class="item"><div class="num">١</div><div><h3>أهل الخرج</h3><p>نعرف أحياءها ومخططاتها وأسعارها من الميدان، مو من الإعلانات.</p></div></div>
-        <div class="item"><div class="num">٢</div><div><h3>عروض حقيقية</h3><p>كل عرض نرسله لك متاح فعلاً، بالموقع والمساحة والسعر.</p></div></div>
-        <div class="item"><div class="num">٣</div><div><h3>تواصل مباشر</h3><p>رسالة واتساب وحدة، ويوصلك الرد من شخص يعرف السوق.</p></div></div>
+        <div class="item"><div class="num">1</div><div><h3>أهل الخرج</h3><p>نعرف أحياءها ومخططاتها وأسعارها من الميدان، مو من الإعلانات.</p></div></div>
+        <div class="item"><div class="num">2</div><div><h3>عروض حقيقية</h3><p>كل عرض نرسله لك متاح فعلاً، بالموقع والمساحة والسعر.</p></div></div>
+        <div class="item"><div class="num">3</div><div><h3>تواصل مباشر</h3><p>رسالة واتساب وحدة، ويوصلك الرد من شخص يعرف السوق.</p></div></div>
       </div></div>
     </div>
   </section>
@@ -425,10 +451,14 @@ section{padding:52px 0}
 <footer>
   <div class="wrap fbox">
     <svg class="cp" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#D3B16E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg>
-    <div><b>جميع الحقوق محفوظة © <span id="y">2026</span></b><span>فرص عقارية · الخرج بعيون عقارية ٢٤</span></div>
+    <div><b>جميع الحقوق محفوظة © <span id="y">2026</span></b><span>فرص عقارية · الخرج بعيون عقارية 24</span></div>
   </div>
 </footer>
 
+<div class="devov" id="devov" hidden>
+  <div class="dv-bar"><b id="dvname">آيفون</b><button data-d="iphone">آيفون</button><button data-d="galaxy">جالكسي</button><button data-d="pc" class="dv-x">رجوع للكمبيوتر ×</button></div>
+  <div class="dv-stage"><div class="phone" id="phone"><iframe id="dvf" title="فرص عقارية بمقاس الجوال"></iframe></div></div>
+</div>
 <button class="pinup" id="pinup" aria-label="للأعلى"><svg viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#D3B16E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g class="pn"><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></g></svg></button>
 <a class="wa" href="https://wa.me/966555101212" target="_blank" rel="noopener" aria-label="واتساب">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7 0 1.1z"/></svg>
@@ -436,7 +466,7 @@ section{padding:52px 0}
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 <script>
 (function(){var b=document.getElementById('chb');if(!b)return;
-var S=[['in','السلام عليكم، أبي أرض سكنية في الخرج'],['out','وعليكم السلام، أبشر بعزك. كم المساحة اللي تبيها؟'],['in','حول ٦٠٠ متر، وأفضّل شمال الخرج'],['out','تم، أرسل لك الحين الخيارات المتاحة بالمواقع والأسعار'],['in','تمام، أنتظرك'],['out','حياك الله، وأي استفسار إحنا موجودين']];
+var S=[['in','السلام عليكم، أبي أرض سكنية في الخرج'],['out','وعليكم السلام، أبشر بعزك. كم المساحة اللي تبيها؟'],['in','حول 600 متر، وأفضّل شمال الخرج'],['out','تم، أرسل لك الحين الخيارات المتاحة بالمواقع والأسعار'],['in','تمام، أنتظرك'],['out','حياك الله، وأي استفسار إحنا موجودين']];
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function t(){var d=new Date();return d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}
 function add(c,x){var m=document.createElement('div');m.className='msg '+c;m.textContent=x;var e=document.createElement('em');e.textContent=t();m.appendChild(e);b.appendChild(m);while(b.scrollHeight>b.clientHeight&&b.children.length>1)b.removeChild(b.firstChild)}
@@ -469,6 +499,31 @@ document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){docum
 var p=document.getElementById('pinup');function s(){var u=window.scrollY>2;p.classList.toggle('up',u);p.setAttribute('aria-label',u?'للأعلى':'للأسفل')}
 window.addEventListener('scroll',s,{passive:true});s();
 p.onclick=function(){window.scrollTo({top:window.scrollY>2?0:document.documentElement.scrollHeight,behavior:'smooth'})};
+})();
+</script>
+<script>
+(function(){
+var framed=/[?&]frame=1/.test(location.search);if(framed){document.body.classList.add('framed');return}
+var SIZES={iphone:[390,844,'آيفون'],galaxy:[412,915,'جالكسي']};
+var ov=document.getElementById('devov'),ph=document.getElementById('phone'),fr=document.getElementById('dvf'),vp=document.querySelector('meta[name=viewport]');
+var small=matchMedia('(max-width:900px)').matches||/iPhone|Android|Mobile/.test(navigator.userAgent);
+function mark(d){document.querySelectorAll('[data-d]').forEach(function(b){b.classList.toggle('on',b.dataset.d===d)})}
+function fit(){var s=SIZES[ph.dataset.d];if(!s)return;var H=window.innerHeight-90,W=window.innerWidth-40;var k=Math.min(1,H/(s[1]+24),W/(s[0]+24));ph.style.zoom=k}
+function choose(d,save){
+ if(save){try{localStorage.setItem('furas_dev',d)}catch(e){}}
+ mark(d);
+ if(small){vp.setAttribute('content',d==='pc'?'width=1280':'width=device-width,initial-scale=1');return}
+ if(d==='pc'){ov.hidden=true;document.documentElement.style.overflow='';fr.removeAttribute('src');return}
+ var s=SIZES[d];ph.dataset.d=d;ph.className='phone '+d;fr.width=s[0];fr.height=s[1];
+ if(!fr.getAttribute('src'))fr.src=location.pathname+'?frame=1';
+ document.getElementById('dvname').textContent='تتصفح الآن بمقاس '+s[2];
+ ov.hidden=false;document.documentElement.style.overflow='hidden';fit();
+}
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){choose(b.dataset.d,true)}});
+window.addEventListener('resize',fit);
+var saved=null;try{saved=localStorage.getItem('furas_dev')}catch(e){}
+if(small){mark(saved==='pc'?'pc':(/iPhone|iPad/.test(navigator.userAgent)?'iphone':'galaxy'));if(saved==='pc')choose('pc')}
+else mark('pc');
 })();
 </script>
 </body>
