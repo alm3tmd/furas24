@@ -166,7 +166,49 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
 @media (prefers-reduced-motion:reduce){.bgpin,.mapbox .mpin,.mapbox .ring,.ch-head i{animation:none}.msg{animation:none;opacity:1;transform:none}}
 @media (max-width:900px){.bgpin{width:420px;left:50%;top:auto;bottom:-60px;transform:translateX(-50%) rotate(-8deg)}.chat{max-width:100%}}
 .ch-body{position:relative}.ch-body::before{content:"";position:absolute;left:50%;top:50%;width:190px;height:234px;transform:translate(-50%,-50%);background:url(brand/classic-A-color.svg) center/contain no-repeat;opacity:.07;pointer-events:none}.msg,.typing{position:relative;z-index:1}
+
+.ticker{padding:0;background:var(--navy-800);color:#fff;display:flex;align-items:stretch;margin-top:34px;border-block:1px solid rgba(211,177,110,.35);overflow:hidden}
+.tk-label{flex:none;display:flex;align-items:center;gap:8px;background:var(--gold-line);color:var(--navy-900);font-weight:800;padding:0 20px;font-size:16px;white-space:nowrap}
+.tk-label .dot{width:9px;height:9px;border-radius:50%;background:#B3261E;box-shadow:0 0 0 0 rgba(179,38,30,.6);animation:live 1.4s infinite}
+@keyframes live{70%{box-shadow:0 0 0 9px rgba(179,38,30,0)}}
+.tk-track{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk-move{display:flex;width:max-content;animation:tick 45s linear infinite}
+.ticker:hover .tk-move{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.tk-item{display:flex;align-items:center;gap:10px;padding:13px 26px;white-space:nowrap;font-size:15.5px;border-inline-start:1px solid rgba(255,255,255,.12)}
+.tk-item b{color:var(--gold-soft)}.tk-item a{color:var(--gold-line);font-weight:700}
+.tk-item svg{width:20px;height:24px;flex:none;direction:ltr}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv{background:#fff;border:1px solid #EADBB8;border-radius:var(--radius);padding:24px;transition:transform .2s,box-shadow .2s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,42,68,.10)}
+.sv h3{font-size:20px;font-weight:800;margin-bottom:4px}.sv p{color:var(--muted);font-size:15.5px}
+.steps{background:var(--navy-800);color:#fff}
+.steps .head h2{color:#fff}.steps .head em{color:var(--gold-line)}
+.st-row{display:flex;align-items:flex-start;gap:14px}
+.st{flex:1;text-align:center;padding:0 8px}
+.st b{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--gold-line);color:var(--gold-line);font-size:26px;font-weight:800}
+.st h3{font-size:20px;font-weight:800}.st p{opacity:.8;font-size:15.5px}
+.st-line{flex:0 0 60px;height:2px;margin-top:31px;background:repeating-linear-gradient(90deg,var(--gold-line) 0 8px,transparent 8px 14px)}
+.hd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #EADBB8;border-radius:16px;padding:14px 16px;font-weight:700;transition:all .2s}
+.hd:hover{background:var(--navy-800);color:#fff;border-color:var(--navy-800)}
+.hd span{font-size:13px;color:var(--gold);font-weight:700}.hd:hover span{color:var(--gold-line)}
+.owners{padding:0 0 76px}
+.ow{background:linear-gradient(100deg,var(--cream),#F3E8CF);border:1px solid #EADBB8;border-radius:28px;padding:38px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ow em{font-style:normal;color:var(--gold);font-weight:700}.ow h2{font-size:30px;font-weight:800;margin:4px 0}.ow p{color:var(--muted)}
+.ow .btn-gold{background:var(--navy-800);color:#fff;flex:none}
+.faq details{background:#fff;border:1px solid #EADBB8;border-radius:16px;padding:16px 20px;margin-bottom:12px;max-width:820px;margin-inline:auto}
+.faq summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--gold);font-size:22px}.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:8px}
+@media (max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}.hd-grid{grid-template-columns:1fr 1fr}.st-row{flex-direction:column}.st-line{display:none}.ow{flex-direction:column;text-align:center;padding:28px 22px}.tk-label{padding:0 12px;font-size:14px}}
+@media (max-width:520px){.svc-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tk-move{animation:none}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"وش المناطق اللي تغطونها؟","acceptedAnswer":{"@type":"Answer","text":"نغطي أحياء الخرج كلها والمخططات الجديدة حولها، ونخدم عملاء الرياض اللي يدورون فرصة في الخرج."}},
+{"@type":"Question","name":"أبي أبيع أرضي، كيف أبدأ؟","acceptedAnswer":{"@type":"Answer","text":"أرسل لنا الموقع والمساحة على الواتساب، ونرجع لك بخطة تسويق واضحة."}},
+{"@type":"Question","name":"هل تساعدوني في حسبة الاستثمار؟","acceptedAnswer":{"@type":"Answer","text":"نعم، نسوي لك حسبة عائد للعمارة أو الأرض التجارية قبل ما تقرر."}}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -185,7 +227,8 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
       </a>
       <ul>
         <li><a href="#offers">العروض</a></li>
-        <li><a href="#why">لماذا نحن</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#hoods">الأحياء</a></li>
         <li><a href="#area">الخرج</a></li>
         <li><a href="#contact">تواصل معنا</a></li>
       </ul>
@@ -221,6 +264,11 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
 </div>
 
 <main>
+
+<section class="ticker" aria-label="فرص متاحة في الخرج">
+  <div class="tk-label"><span class="dot"></span>فرص الخرج الآن</div>
+  <div class="tk-track"><div class="tk-move" id="tk"></div></div>
+</section>
   <section id="offers">
     <div class="wrap">
       <div class="head">
@@ -257,6 +305,33 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
     </div>
   </section>
 
+
+  <section id="services" class="svc">
+    <div class="wrap">
+      <div class="head"><em>خدماتنا</em><h2>كل اللي تحتاجه في عقارك</h2><p>من أول سؤال إلى توقيع العقد، نمشي معك خطوة بخطوة.</p></div>
+      <div class="svc-grid">
+        <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div><h3>بيع وشراء</h3><p>نوصلك بالعقار المناسب، ونوصل عقارك للمشتري الجاد.</p></div>
+        <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg></div><h3>استشارات استثمارية</h3><p>حسبة عائد واضحة قبل ما تشتري عمارة أو أرض تجارية.</p></div>
+        <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg></div><h3>تقدير القيمة</h3><p>نعطيك تصوّر لسعر عقارك حسب السوق في حيّه.</p></div>
+        <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><h3>تسويق احترافي</h3><p>تصوير وتصميم ونشر عرضك على منصات التواصل بهوية مرتّبة.</p></div>
+        <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>متابعة الإجراءات</h3><p>نرتّب معك الأوراق والإفراغ حتى تستلم عقارك.</p></div>
+        <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-4 6 4v13"/><path d="M10 21v-5h4v5"/></svg></div><h3>إدارة أملاك</h3><p>تأجير ومتابعة عقارك الاستثماري، وأنت مرتاح.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="wrap">
+      <div class="head"><em>كيف نشتغل</em><h2>ثلاث خطوات وتوصل لفرصتك</h2></div>
+      <div class="st-row">
+        <div class="st"><b>١</b><h3>قل لنا وش تبي</h3><p>نوع العقار والحي والميزانية، برسالة واتساب وحدة.</p></div>
+        <div class="st-line"></div>
+        <div class="st"><b>٢</b><h3>نرسل لك الخيارات</h3><p>عروض متاحة فعلاً، بالموقع والمساحة والسعر.</p></div>
+        <div class="st-line"></div>
+        <div class="st"><b>٣</b><h3>نكمل معك للنهاية</h3><p>معاينة وتفاوض وإجراءات، لين تستلم.</p></div>
+      </div>
+    </div>
+  </section>
   <section id="why" class="why">
     <div class="wrap">
       <div class="head">
@@ -271,6 +346,30 @@ footer{padding:30px 0 34px}.fbox{background:#062C3F;border-radius:22px;padding:1
     </div>
   </section>
 
+
+  <section id="hoods" class="hoods">
+    <div class="wrap">
+      <div class="head"><em>أحياء الخرج</em><h2>نغطي الخرج حيّاً حيّاً</h2><p>اختر الحي، ونرسل لك المتاح فيه الآن.</p></div>
+      <div class="hd-grid" id="hd"></div>
+    </div>
+  </section>
+
+  <section class="owners">
+    <div class="wrap ow">
+      <div><em>للملّاك</em><h2>عندك أرض أو عمارة تبي تبيعها؟</h2><p>اعرضها معنا، ونسوّقها بهوية احترافية توصلها للمشتري الجاد في الخرج والرياض.</p></div>
+      <a class="btn btn-gold" href="https://wa.me/966555101212?text=%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D8%B6%20%D8%B9%D9%82%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">اعرض عقارك معنا</a>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <div class="head"><em>أسئلة متكررة</em><h2>عندك سؤال؟</h2></div>
+      <details open><summary>وش المناطق اللي تغطونها؟</summary><p>نغطي أحياء الخرج كلها والمخططات الجديدة حولها، ونخدم عملاء الرياض اللي يدورون فرصة في الخرج.</p></details>
+      <details><summary>هل العروض متاحة فعلاً؟</summary><p>نعم، ما نرسل لك إلا عرض متاح ونقدر نرتّب لك معاينته.</p></details>
+      <details><summary>أبي أبيع أرضي، كيف أبدأ؟</summary><p>أرسل لنا الموقع والمساحة على الواتساب، ونرجع لك بخطة تسويق واضحة.</p></details>
+      <details><summary>هل تساعدوني في حسبة الاستثمار؟</summary><p>نعم، نسوي لك حسبة عائد للعمارة أو الأرض التجارية قبل ما تقرر.</p></details>
+    </div>
+  </section>
   <section id="area">
     <div class="wrap area">
       <div class="txt">
@@ -324,6 +423,24 @@ if(reduce){S.slice(0,4).forEach(function(s){add(s[0],s[1])});return}
 var i=0;function step(){if(i>=S.length){setTimeout(function(){b.innerHTML='';i=0;step()},4000);return}
 var s=S[i];if(s[0]=='out'){var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<b></b><b></b><b></b>';b.appendChild(ty);setTimeout(function(){ty.remove();add(s[0],s[1]);i++;setTimeout(step,1300)},1200)}else{add(s[0],s[1]);i++;setTimeout(step,1300)}}
 setTimeout(step,600)})();
+</script>
+<template id="tkpin"><svg class="tkp" aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#0F2A44"/><path d="M500 108a292 292 0 1 0 0.01 0Z" fill="none" stroke="#D3B16E" stroke-width="12"/><path d="M405 270 500 201.60000000000002 595 270" fill="none" stroke="#D3B16E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FFFFFF" transform="translate(344.2 500.0)"><path transform="translate(0.00 0) scale(0.25000 -0.25000)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(0.25000 -0.25000)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg></template>
+<script>
+(function(){
+var HOODS=['الخالدية','مشرف','الحزامي','اليمامة','السهباء','الصفوة','البرج','الهياثم'];
+var WA='https://wa.me/966555101212?text=';
+var hd=document.getElementById('hd');
+if(hd)HOODS.forEach(function(n){var a=document.createElement('a');a.className='hd';a.href=WA+encodeURIComponent('أبي العروض المتاحة في حي '+n+' بالخرج');a.target='_blank';a.rel='noopener';a.innerHTML='<b></b><span>اطلب العروض ←</span>';a.querySelector('b').textContent='حي '+n;hd.appendChild(a)});
+var tk=document.getElementById('tk');if(!tk)return;
+var PIN=document.getElementById('tkpin').innerHTML;
+var FALL=[['أراضي سكنية','شمال الخرج'],['فلل جاهزة','أحياء الخرج'],['عماير بدخل','وسط الخرج'],['أراضي تجارية','على الطرق الرئيسية'],['محلات ومعارض','مواقع حيوية'],['أراضي استثمارية','المخططات الجديدة'],['دبلكسات','أحياء حديثة'],['استراحات ومزارع','ضواحي الخرج']];
+function render(list){var html='';list.forEach(function(x){html+='<div class="tk-item">'+PIN+'<b></b><span></span><a target="_blank" rel="noopener">اطلب التفاصيل</a></div>'});
+ var tmp=document.createElement('div');tmp.innerHTML=html;var items=[].slice.call(tmp.children);
+ items.forEach(function(el,i){var x=list[i];el.querySelector('b').textContent=x[0];el.querySelector('span').textContent='· '+x[1];el.querySelector('a').href=WA+encodeURIComponent('أبي تفاصيل: '+x[0]+' - '+x[1])});
+ tk.innerHTML='';items.forEach(function(e){tk.appendChild(e)});items.forEach(function(e){var c=e.cloneNode(true);c.setAttribute('aria-hidden','true');tk.appendChild(c)})}
+render(FALL);
+fetch('data/listings.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(d.items&&d.items.length){render(d.items.map(function(i){return [i.title,[i.district,i.area,i.price].filter(Boolean).join(' · ')]}))}}).catch(function(){});
+})();
 </script>
 </body>
 </html>
