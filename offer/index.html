@@ -486,6 +486,37 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .okPh b{font-size:19px;color:#E8CD8E;letter-spacing:.5px}
 .okCp{all:unset;cursor:pointer;padding:5px 14px;border-radius:999px;border:1px solid #D3B16E;color:#F3E3B5;font-weight:800;font-size:13px}
 .okCp:hover{background:#D3B16E;color:#0A1C2E}
+
+/* ad render v2 */
+#adR{background:radial-gradient(900px 600px at 50% 0,#1B4470 0,transparent 70%),linear-gradient(170deg,#12304D,#0A1C2E 70%)}
+#adR .frame{position:absolute;inset:18px;border:1.5px solid rgba(211,177,110,.45);border-radius:34px;pointer-events:none}
+#adR .bgl{width:560px;left:260px;top:520px;opacity:.05}
+#adR .hd{top:46px;right:60px;left:60px}
+#adR .hd .b img{width:84px;height:84px;border-radius:20px}
+#adR .hd b{font-size:42px;color:#F3E3B5}#adR .hd small{font-size:20px;color:#C9D6E2;font-weight:600}
+#adR .ph{top:160px;right:60px;left:60px;height:470px;border-radius:30px;border:2px solid rgba(211,177,110,.55)}
+#adR .ph .tg{top:auto;bottom:22px;right:22px;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);font-size:28px;padding:8px 28px}
+#adR .mid{position:absolute;top:652px;right:60px;left:60px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+#adR .ti{position:static;font-size:46px;font-weight:800;color:#fff;white-space:normal;line-height:1.3;max-height:122px;overflow:hidden}
+#adR .pr{position:static;font-size:54px;direction:ltr;color:#E8CD8E}
+#adR .pr:empty{display:none}
+#adR .ds{position:static;font-size:25px;color:#DCE6EF;line-height:1.6;max-width:880px;max-height:80px;overflow:hidden;text-align:center;height:auto}
+#adR .ins{position:absolute;top:936px;right:60px;left:60px;height:236px;border-radius:26px;border:1.5px solid rgba(211,177,110,.6);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));padding:20px 26px;display:flex;flex-direction:column;gap:14px}
+#adR .ins .it{display:flex;align-items:center;justify-content:center;gap:12px;font-size:26px;font-weight:800;color:#E8CD8E}
+#adR .ins .it i{display:block;width:46px;height:2px;background:#D3B16E;opacity:.7}
+#adR .ins .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#adR .ins .g div{background:rgba(10,28,46,.55);border:1px solid rgba(211,177,110,.35);border-radius:18px;padding:12px 14px;text-align:center}
+#adR .ins .g span{display:block;font-size:19px;color:#B9C8D6;line-height:1.3}
+#adR .ins .g b{display:block;font-size:32px;font-weight:800;color:#fff;margin-top:4px;white-space:nowrap}
+#adR .ins .g b small{font-size:18px;color:#C9D6E2;font-weight:600}
+#adR .ins .an{font-size:21px;color:#DCE6EF;text-align:center;line-height:1.5}
+#adR .ins .sr{font-size:15px;color:#8FA3B6;text-align:center;margin-top:-6px}
+#adR .ft{height:150px;background:rgba(0,0,0,.28);border-radius:0 0 34px 34px;left:18px;right:18px;bottom:18px;padding:0 42px}
+/* shine on ad page */
+.apV{position:relative}
+.apV::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.28),transparent);transform:skewX(-18deg);animation:apsh 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes apsh{0%,50%{left:-45%}100%{left:130%}}
+@media (prefers-reduced-motion: reduce){.apV::after{display:none}}
 </style>
 </head>
 <body>
@@ -636,14 +667,14 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 </div></div>
 
 <div id="adR" aria-hidden="true">
+  <div class="frame"></div>
   <img class="bgl" src="/brand/m3tmd-nn-logo-900.png" alt="">
-  <div class="hd"><div class="b"><img src="/brand/m3tmd-nn-logo-900.png" alt=""><div><b>فرص المعتمد</b><small>furas24.net</small></div></div><div class="no"><span>رقم الإعلان</span><b id="arNo">501</b></div></div>
+  <div class="hd"><div class="b"><img src="/brand/m3tmd-nn-logo-256.png" alt=""><div><b>فرص المعتمد</b><small>شركة فرص المعتمد للعقارات · حيث تُصنع الفرص</small></div></div><div class="no"><span>رقم الإعلان</span><b id="arNo">501</b></div></div>
   <div class="ph" id="arPh"><span class="tg" id="arTag">للبيع</span></div>
-  <div class="ti" id="arTi"></div>
-  <div class="pr" id="arPr"></div>
-  <div class="sp"><div><span>المساحة</span><b id="arA">—</b></div><div><span>الواجهة</span><b id="arF">—</b></div><div><span>الشوارع</span><b id="arS">—</b></div></div>
-  <div class="ds" id="arD"></div>
+  <div class="mid"><div class="ti" id="arTi"></div><div class="pr" id="arPr"></div><div class="ds" id="arD"></div></div>
+  <div class="ins" id="arIns"></div>
   <div class="ft"><div class="c"><span>للتواصل · اذكر الكود <span style="color:#D3B16E;font-weight:800" id="arC"></span></span><b>0555101212</b></div><div class="r"><b>furas24.net/ads/m3tmd</b><br><span dir="ltr">@m3tmd300</span> · فال <span dir="ltr">1200051671</span> · إدارة أملاك <span dir="ltr">2200005361</span><br>معلن بموجب عقد وساطة مع شركة فرص المعتمد</div></div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -798,11 +829,27 @@ function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true
 $('#okWa').addEventListener('click',()=>{setTimeout(()=>{$('#sent').hidden=false;const a=$('#okWa');a.textContent='✓ تم الإرسال — أرسل مرة ثانية';a.className='send done';a.style.justifyContent='center'},600)});
 $('#saveBtn').onclick=()=>{$('#saveOpts').hidden=false};
 $('#sNo').onclick=()=>{$('#saveOpts').hidden=true};
+
+let MKT=null;async function mkt(){if(MKT)return MKT;try{MKT=await fetch('/data/market.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){MKT={cats:{}}}return MKT}
+const nz=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+function pick(obj,h){if(!obj||!h)return null;const k=Object.keys(obj).find(x=>nz(x)===nz(h));return k?obj[k]:null}
+function cell(l,v,u){return '<div><span>'+l+'</span><b>'+v+(u?' <small>'+u+'</small>':'')+'</b></div>'}
+async function buildIns(){const box=$('#arIns'),h=hs.value,M=await mkt(),C=M.cats||{},f=n=>Number(n).toLocaleString('en-US'),upd=String(M.updated||'').split('-').reverse().join('/');
+ if(st.deal==='rent'){const ap=C.apt_rent||{},fl=C.floor_rent||{};const d=pick(ap.districts,h),df=pick(fl.districts,h);const lst=(pick(ap.listed,h)||0)+(pick(fl.listed,h)||0);
+  const rank=Object.entries(ap.listed||{}).sort((a,b)=>b[1]-a[1]).map(x=>nz(x[0])).indexOf(nz(h));
+  const dv=d?d.price_med:(df?df.price_med:null);const city=ap.price_med;
+  let an='';if(dv&&city){const r=(dv-city)/city;an=Math.abs(r)<.06?'إيجارات الحي قريبة من متوسط الخرج، وعرضك بسعر منطقي يتأجّر أسرع':(r>0?'إيجارات الحي أعلى من متوسط الخرج بـ '+Math.round(r*100)+'%، والحي مطلوب':'إيجارات الحي أقل من متوسط الخرج بـ '+Math.round(-r*100)+'%، وسعره يجذب المستأجرين')}
+  else if(rank>-1&&rank<5)an='الحي من أكثر أحياء الخرج عروض إيجار، والتميّز في التصوير والسعر يفرق';
+  else an='عروض الإيجار في الحي قليلة حالياً، وهذا يعطي عرضك فرصة يبرز أكثر';
+  box.innerHTML='<div class="it"><i></i>نظرة فرص على إيجارات '+(h?'حي '+h:'الخرج')+'<i></i></div><div class="g">'+cell('متوسط إيجار الشقق في الحي',dv?f(dv):'—',dv?'ريال/سنة':'')+cell('متوسط إيجار الشقق في الخرج',city?f(city):'—',city?'ريال/سنة':'')+cell('عروض إيجار معلنة في الحي',lst?f(lst):'قليلة','')+'</div><div class="an">'+an+'</div><div class="sr">المصدر: عروض معلنة في الخرج · تحديث '+upd+'</div>'}
+ else{const cat=st.kind==='أرض'?'land':null;const L=C.land||{};const d=cat?pick(L.districts,h):null;const ar=fmt($('#area').value);
+  box.innerHTML='<div class="it"><i></i>تفاصيل العرض ونظرة فرص على '+(h?'حي '+h:'الخرج')+'<i></i></div><div class="g">'+cell('المساحة',ar||'—',ar?'م²':'')+cell(d&&d.ppm_med?'متوسط سعر المتر في الحي':'متوسط سعر المتر في الخرج',(d&&d.ppm_med)?f(d.ppm_med):(L.ppm_med?f(L.ppm_med):'—'),'ريال')+cell('رقم المخطط / القطعة',(num($('#plan').value)||num($('#lot').value))?(num($('#plan').value)||'—')+' / '+(num($('#lot').value)||'—'):'—','')+'</div><div class="an">'+(d&&d.ppm_med&&L.ppm_med?(d.ppm_med>L.ppm_med?'أسعار الأراضي في الحي أعلى من متوسط الخرج، والطلب عليه قوي':'أسعار الأراضي في الحي أقل من متوسط الخرج، وهذا يجذب المشترين'):'نسوّق عرضك بإبداع ونوصله للمشتري الجاد في الخرج')+'</div><div class="sr">المصدر: عروض معلنة في الخرج · تحديث '+upd+'</div>'}}
 async function renderAd(){$('#arNo').textContent=st.no||code||'—';$('#arC').textContent=st.no||code||'';$('#arTag').textContent=st.deal==='sale'?'للبيع':'للإيجار';
  const h=hs.value;$('#arTi').textContent=st.kind+' '+(st.deal==='sale'?'للبيع':'للإيجار')+(h?' · حي '+h:'')+' · الخرج';
  const p=fmt($('#price').value),pr=$('#arPr');pr.textContent='';if(p){pr.append(p+' ');const s=document.createElement('small');s.textContent=st.deal==='sale'?'ريال':'ريال سنوياً';pr.append(s)}
- $('#arA').textContent=fmt($('#area').value)?fmt($('#area').value)+' م²':'—';$('#arF').textContent=(st.deal==='sale'&&st.faces.join('، '))||'—';{const ws=streetData().map(s=>fmt(s.w)).filter(Boolean);$('#arS').textContent=ws.length?ws.map(w=>w+'م').join(' · '):(streetData().length+' شارع')}
  $('#arD').textContent=$('#det').value.trim();
+ await buildIns();
+
  const ph=$('#arPh');ph.querySelectorAll(':scope>img,.ph0').forEach(x=>x.remove());const u=firstImg();
  if(u){const im=document.createElement('img');im.src=u;im.alt='';ph.prepend(im);await im.decode().catch(()=>{})}else{const d=document.createElement('div');d.className='ph0';const im=document.createElement('img');im.src='/brand/m3tmd-nn-logo-900.png';im.alt='';d.appendChild(im);ph.prepend(d)}
  await document.fonts.ready;const r=$('#adR');r.style.left='0';r.style.zIndex='-1';
