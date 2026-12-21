@@ -582,6 +582,48 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 
 #adR .a1{font-size:72px}#adR .a2{font-size:176px;line-height:1.2}#adR .a3{font-size:40px;padding:12px 36px}#adR .orn i{width:200px}#adR .orn em{font-size:36px}#adR .aw{gap:18px}
 #adR .ins .g div{display:flex;flex-direction:column;justify-content:space-between;min-height:132px}
+
+/* immersive hood splash */
+#hoodFx{background:radial-gradient(circle at 50% 45%,rgba(22,57,92,.55),rgba(10,28,46,.42));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.hfSky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hfSky .sp{position:absolute;width:calc(6px*var(--s));height:calc(6px*var(--s));border-radius:50%;background:radial-gradient(circle,#FFF4D6,#D2AE62 55%,transparent 70%);opacity:0;box-shadow:0 0 12px rgba(243,227,181,.8)}
+#hoodFx.go .sp{animation:spk 2.4s ease-in-out infinite}
+@keyframes spk{0%{opacity:0;transform:translateY(10px) scale(.4)}40%{opacity:1}100%{opacity:0;transform:translateY(-40px) scale(1)}}
+#hoodFx .hf{width:min(90vw,480px);padding:34px 24px 26px;gap:10px;border-radius:30px;background:radial-gradient(400px 220px at 50% 0,rgba(211,177,110,.18),transparent 70%),linear-gradient(165deg,#1B4470,#0F2A44 55%,#0A1C2E);border:1.5px solid #D3B16E;box-shadow:0 40px 90px rgba(5,14,24,.55),0 0 0 8px rgba(211,177,110,.08),inset 0 1px 0 rgba(255,255,255,.1)}
+#hoodFx .hfl{display:none}
+.hfRing{position:relative;width:132px;height:132px;display:grid;place-items:center;margin-bottom:6px}
+.hfRing svg{position:absolute;inset:0;width:100%;height:100%}
+#hoodFx.go .hfRing .r1{transform-origin:100px 100px;animation:rot 9s linear infinite}
+#hoodFx.go .hfRing .r2{transform-origin:100px 100px;animation:rot 1.6s cubic-bezier(.6,.1,.4,.9) infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hfRing img{width:86px;height:86px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.4);position:relative;overflow:hidden}
+#hoodFx.go .hfRing img{animation:lgIn .7s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes lgIn{from{transform:scale(.5) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+#hoodFx .hf1{font-size:27px}
+.hfBar{width:72%;height:4px;border-radius:4px;background:rgba(211,177,110,.18);overflow:hidden;margin:12px 0 4px}
+.hfBar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#9C7428,#F3E3B5,#D2AE62)}
+#hoodFx.go .hfBar i{animation:bar 2.5s cubic-bezier(.4,.1,.2,1) .2s forwards}
+@keyframes bar{to{width:100%}}
+#hoodFx .hf3{font-size:16px;padding:7px 20px}
+.hf4{font-size:13px;color:#B9C8D6;opacity:0}
+#hoodFx.go .hf4{animation:hfUp .5s ease 1.6s forwards}
+@media (prefers-reduced-motion: reduce){#hoodFx.go .sp,#hoodFx.go .hfRing .r1,#hoodFx.go .hfRing .r2{animation:none}#hoodFx.go .hfBar i{width:100%;animation:none}.hf4{opacity:1}}
+/* my-ad fab */
+#myAdFab{position:fixed;left:16px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 8px;border-radius:999px;border:1.5px solid #D3B16E;background:linear-gradient(160deg,#16395C,#0A1C2E);color:#F3E3B5;font:800 16px Tajawal;cursor:pointer;box-shadow:0 14px 30px rgba(10,28,46,.35);animation:fabIn .5s cubic-bezier(.2,.9,.25,1.2)}
+#myAdFab[hidden]{display:none}
+#myAdFab .fbI{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E}
+@keyframes fabIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+/* send ad to any number */
+.apSend{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:#fff;border:1px solid #E8D3A2;box-shadow:0 10px 24px rgba(168,130,58,.12)}
+.apSend>b{font-size:17px;color:#0F2A44}.apSend>small{font-size:13px;color:#6B7884}
+.apRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.apRow input{flex:1 1 160px;height:50px;border:1px solid #E2D3B0;border-radius:14px;padding:0 14px;font:700 18px Tajawal;color:#0F2A44;background:#FFFDF8;text-align:left}
+.apRow input:focus{outline:none;border-color:#D3B16E;box-shadow:0 0 0 3px rgba(211,177,110,.22)}
+.apRow button{height:50px;padding:0 16px;border-radius:14px;font:800 15px Tajawal;cursor:pointer;border:0}
+#apMsg{background:linear-gradient(135deg,#34C77B,#1E9E5A);color:#fff;box-shadow:0 8px 18px rgba(30,158,90,.25)}
+#apPdfWa{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E}
+.apErr{font-size:13px;color:#B42318;font-weight:700;min-height:1em}
+@media(max-width:520px){.apRow button{flex:1}}
 </style>
 </head>
 <body>
@@ -712,9 +754,17 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <header class="apH"><button type="button" class="apBack" id="adBack" aria-label="رجوع">›</button><div><h3 id="adPgT">إعلانك</h3><span>بهوية شركة فرص المعتمد للعقارات</span></div><img src="/brand/m3tmd-nn-logo-256.png" alt="" width="40" height="40"></header>
   <div class="apV" id="adView"><div class="apLd">يجهّز إعلانك…</div></div>
   <div class="apNote">يُنشر الإعلان في موقعنا بعد مراجعة الإدارة واعتماده</div>
+  <div class="apSend"><b>أرسل إعلانك لأي رقم واتساب</b><small>اكتب الرقم واختر: رسالة مرتبة أو ملف PDF</small>
+   <div class="apRow"><input id="apNum" inputmode="numeric" dir="ltr" placeholder="05XXXXXXXX" aria-label="رقم الواتساب"><button type="button" id="apMsg">رسالة واتساب</button><button type="button" id="apPdfWa">PDF واتساب</button></div><span class="apErr" id="apErr"></span></div>
   <div class="apB"><button type="button" id="apPdf">حمّل إعلانك PDF</button><button type="button" id="apPng">صورة PNG</button><button type="button" id="apJpg">صورة JPG</button></div>
 </div></div>
-<div id="hoodFx" hidden aria-live="polite"><div class="hf"><span class="hfl"></span><b class="hf1"><i>شركة</i> <i>فرص</i> <i>المعتمد</i> <i>للعقارات</i></b><span class="hf2"><i>حيث</i> <i>تُصنع</i> <i>الفرص</i></span><span class="hf3" id="hfHood"></span></div></div>
+<button type="button" id="myAdFab" hidden><span class="fbI"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>إعلاني</button>
+<div id="hoodFx" hidden aria-live="polite"><div class="hfSky"><i class="sp" style="left:45%;top:29%;animation-delay:0.87s;--s:0.6"></i><i class="sp" style="left:13%;top:78%;animation-delay:0.21s;--s:0.6"></i><i class="sp" style="left:68%;top:37%;animation-delay:0.08s;--s:1.3"></i><i class="sp" style="left:57%;top:18%;animation-delay:0.53s;--s:1.3"></i><i class="sp" style="left:11%;top:82%;animation-delay:0.27s;--s:0.8"></i><i class="sp" style="left:84%;top:90%;animation-delay:1.28s;--s:0.6"></i><i class="sp" style="left:77%;top:84%;animation-delay:0.87s;--s:0.8"></i><i class="sp" style="left:9%;top:81%;animation-delay:1.89s;--s:1.0"></i><i class="sp" style="left:57%;top:28%;animation-delay:1.19s;--s:1.0"></i><i class="sp" style="left:75%;top:33%;animation-delay:0.23s;--s:0.8"></i><i class="sp" style="left:51%;top:22%;animation-delay:1.21s;--s:0.6"></i><i class="sp" style="left:76%;top:17%;animation-delay:1.36s;--s:1.3"></i><i class="sp" style="left:91%;top:78%;animation-delay:0.94s;--s:1.0"></i><i class="sp" style="left:63%;top:84%;animation-delay:2.03s;--s:1.0"></i><i class="sp" style="left:42%;top:41%;animation-delay:1.75s;--s:0.8"></i><i class="sp" style="left:14%;top:83%;animation-delay:0.66s;--s:1.3"></i><i class="sp" style="left:47%;top:67%;animation-delay:0.63s;--s:0.6"></i><i class="sp" style="left:19%;top:75%;animation-delay:0.92s;--s:1.0"></i><i class="sp" style="left:23%;top:72%;animation-delay:0.93s;--s:0.6"></i><i class="sp" style="left:75%;top:83%;animation-delay:1.74s;--s:1.0"></i><i class="sp" style="left:47%;top:54%;animation-delay:1.31s;--s:1.3"></i><i class="sp" style="left:12%;top:21%;animation-delay:2.08s;--s:1.3"></i></div><div class="hf">
+  <div class="hfRing"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="hfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".5" stop-color="#D2AE62"/><stop offset="1" stop-color="#9C7428"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="none" stroke="url(#hfg)" stroke-width="2" stroke-dasharray="6 10" class="r1"/><circle cx="100" cy="100" r="80" fill="none" stroke="url(#hfg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="120 380" class="r2"/></svg><img src="/brand/m3tmd-nn-logo-256.png" alt=""></div>
+  <b class="hf1"><i>شركة</i> <i>فرص</i> <i>المعتمد</i> <i>للعقارات</i></b><span class="hf2"><i>حيث</i> <i>تُصنع</i> <i>الفرص</i></span>
+  <div class="hfBar"><i></i></div>
+  <span class="hf3" id="hfHood"></span><span class="hf4" id="hfMsg">نجهّز لك موقع الحي على الخريطة…</span>
+</div></div>
 <div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo">
   <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
   <div class="cnt" id="okNo">500</div>
@@ -847,7 +897,7 @@ function upd(){const h=hs.value;const sale=st.deal==='sale';$('#specBox').hidden
 /* hood chosen: brand splash then pin drop */
 const HC={"الجامعة":[24.13733,47.26467],"الخالدية":[24.13018,47.27901],"الدانة":[24.17178,47.22634],"الرفاع":[24.31582,47.14593],"الرفيعة":[24.16243,47.22329],"الريحان":[24.17007,47.50683],"الزاهر":[24.11738,47.37646],"السلام":[24.15641,47.31907],"السلمية":[24.21303,47.29172],"السليمانية":[24.15627,47.30808],"السهباء":[24.21014,47.39781],"العالية":[24.17601,47.35144],"العدامة":[24.0795,47.23349],"العقيق":[24.17291,47.3884],"العيون":[24.09666,47.25362],"الفيصلية":[24.15998,47.35917],"القطار":[24.25933,47.33314],"المحمدية":[24.16515,47.208],"الملقا":[24.16605,47.28368],"الناصفة":[24.18406,47.29793],"النخيل":[24.24995,47.21993],"النهضة":[24.15377,47.33001],"الهدا":[24.07277,47.28249],"الواحة":[23.98996,47.32928],"الورود":[24.16902,47.30857],"اليرموك":[24.14098,47.3856],"اليمامة":[24.19974,47.33332],"طويق":[24.14126,47.34962],"غياضة":[24.10141,47.23269],"فرزان":[24.19354,47.25888],"مشرف":[24.10233,47.27942],"مشرفة":[24.16454,47.26355],"السيح":[24.15404,47.30533],"النسيم":[23.99451,47.3805],"الرحاب":[23.99333,47.41899],"القيروان":[24.06611,47.34696],"النفل":[23.99779,47.31626],"الندى":[24.03745,47.28648],"التعاون":[23.99269,47.28746],"الرمال":[24.0328,47.25089],"الثليماء":[24.03786,47.34871],"المنار":[24.04485,47.38759],"النرجس":[24.09947,47.40973],"الإزدهار":[24.17554,47.42254],"نجد":[24.17275,47.46017],"العارض":[24.12833,47.42127],"المجد":[24.13702,47.46396],"الشهداء":[24.18151,47.55638],"البساتين":[24.2034,47.35951],"الراية":[24.13001,47.57813],"الريف":[24.22238,47.58659],"البديع":[24.20874,47.25895],"العفجة":[24.23458,47.20758],"الصافي":[24.21327,47.47982],"أم السلام":[24.17581,47.25721],"المسيل":[24.17078,47.24094],"سلطانة":[24.14982,47.21244],"العسيلة":[24.15948,47.2295],"الديرة":[24.1649,47.24404],"بدر":[24.18658,47.61681],"أحد":[24.15028,47.42271],"البدع":[24.20665,47.25616],"الهياثم":[24.16555,47.23764]};
 function hoodSplash(name,ready){const o=$('#hoodFx');$('#hfHood').textContent='حي '+name;o.hidden=false;o.classList.remove('go','out');void o.offsetWidth;o.classList.add('go');
- const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const min=new Promise(r=>setTimeout(r,rm?700:2000));
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const min=new Promise(r=>setTimeout(r,rm?700:2700));$('#hfMsg').textContent=(HC[name]?'نجهّز لك موقع حي '+name+' على الخريطة…':'نجهّز لك خريطة الخرج…');
  return Promise.all([min,ready]).then(([,v])=>new Promise(r=>{o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('go','out');r(v)},rm?0:600)}))}
 let hoodTok=0;
 hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const tok=++hoodTok;const c=HC[name]||null;
@@ -938,6 +988,18 @@ let apCv=null;
 async function openAdPage(){const pg=$('#adPg'),v=$('#adView');pg.hidden=false;document.body.style.overflow='hidden';v.innerHTML='<div class="apLd">يجهّز إعلانك…</div>';try{history.pushState({ad:1},'')}catch(e){}
  try{apCv=await renderAd();const im=new Image();im.alt='إعلانك بهوية فرص المعتمد';im.src=apCv.toDataURL('image/jpeg',.92);v.innerHTML='';v.appendChild(im)}catch(e){v.innerHTML='<div class="apLd">ما قدرنا نجهّز الإعلان، حدّث الصفحة وجرّب</div>'}}
 function closeAdPage(fromPop){const pg=$('#adPg');if(pg.hidden)return;pg.hidden=true;document.body.style.overflow='';if(!fromPop){try{history.back()}catch(e){}}}
+
+/* my-ad fab + send to any WhatsApp */
+const fab=$('#myAdFab');fab.onclick=()=>openAdPage();
+function fabShow(){fab.hidden=!(hs.value||$('#det').value.trim()||$('#name').value.trim())}
+['hood','det','name'].forEach(id=>{$('#'+id).addEventListener('input',fabShow);$('#'+id).addEventListener('change',fabShow)});
+function apWaNum(){const n=num($('#apNum').value);if(!/^05\d{8}$/.test(n)){$('#apErr').textContent='اكتب رقم جوال صحيح يبدأ بـ 05';$('#apNum').focus();return null}$('#apErr').textContent='';return '966'+n.slice(1)}
+$('#apMsg').onclick=()=>{const w=apWaNum();if(!w)return;window.open('https://wa.me/'+w+'?text='+encodeURIComponent(msgText()+'\n\n🏠 اعرض عقارك أنت بعد: furas24.net/offer'),'_blank','noopener')};
+$('#apPdfWa').onclick=async e=>{const w=apWaNum();if(!w)return;const b=e.currentTarget,o=b.textContent;b.textContent='يجهّز…';
+ try{const cv=apCv||await renderAd();const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[1080,1920],hotfixes:['px_scaling'],compress:false});pdf.addImage(cv.toDataURL('image/jpeg',.97),'JPEG',0,0,1080,1920,undefined,'NONE');
+  const nm='إعلان فرص المعتمد '+(st.no||code)+'.pdf';const f=new File([pdf.output('blob')],nm,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:msgText()})}else{dl(f,nm);window.open('https://wa.me/'+w+'?text='+encodeURIComponent(msgText()),'_blank','noopener')}
+  b.textContent='✓ جاهز'}catch(x){b.textContent=o}setTimeout(()=>b.textContent=o,1800)};
 $('#openAd').onclick=openAdPage;if(location.hash==='#ad'){setTimeout(openAdPage,1200)}$('#adBack').onclick=()=>closeAdPage(false);addEventListener('popstate',()=>closeAdPage(true));
 async function apSave(kind,b){const o=b.textContent;b.textContent='يجهّز…';try{const cv=apCv||await renderAd();const nm='إعلان فرص المعتمد '+(st.no||code);
  if(kind==='pdf'){const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[1080,1920],hotfixes:['px_scaling'],compress:false});pdf.addImage(cv.toDataURL('image/jpeg',.97),'JPEG',0,0,1080,1920,undefined,'NONE');dl(pdf.output('blob'),nm+'.pdf')}
