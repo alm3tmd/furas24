@@ -237,6 +237,69 @@ form{max-width:620px}
 @media(max-width:700px){.fh{align-items:flex-start}.fsoc{align-items:flex-start;width:100%}.fht h2{font-size:26px}}
 @media(max-width:700px){.side,.main{padding:26px 16px}.side h1{font-size:26px}.cc .v{font-size:20px}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+
+/* ===== redesign layer ===== */
+:root{--r-out:20px;--r-in:12px;--r-chip:12px}
+body{background:#F8F6F1}
+.wrap{align-items:stretch}
+.side{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;padding:40px 48px;gap:24px;background:radial-gradient(900px 600px at 0% 0%,#1A4166 0,transparent 60%),linear-gradient(165deg,#0F2A44 0%,#0A1C2E 100%);scrollbar-width:thin}
+.side::before{width:760px;height:760px;left:-300px;top:auto;bottom:-300px;background:repeating-radial-gradient(circle at center,rgba(211,177,110,.10) 0 1px,transparent 1px 46px);opacity:1;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 0,transparent 70%);mask:radial-gradient(circle,#000 0,transparent 70%)}
+.brand img{width:64px;height:64px;object-fit:contain;border-radius:14px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.side h1{font-size:34px;line-height:1.35;letter-spacing:0;text-wrap:balance}
+.cc,.card{border-radius:var(--r-out)}
+.cc{background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(211,177,110,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px rgba(0,0,0,.25);padding:18px 20px}
+.cc .v{font-size:30px}
+.cp{border-radius:10px;height:34px;padding:0 14px}
+.card{box-shadow:0 24px 50px rgba(0,0,0,.35);border:1px solid rgba(211,177,110,.35)}
+.card .wm{width:36px;height:36px;object-fit:contain;border-radius:9px}
+.kv div{border-radius:var(--r-in)}
+.mk{padding:16px 18px;border-radius:var(--r-out);background:rgba(255,255,255,.04);border:1px solid rgba(211,177,110,.25)}
+.foot{padding-top:14px;border-top:1px solid rgba(211,177,110,.2)}
+.main{padding:48px 56px 64px}
+form{gap:20px}
+.fh{border-bottom:1px solid #EADFC8;padding-bottom:20px;margin-bottom:6px}
+.fht h2{font-size:32px;color:var(--n8)}
+.dev{display:flex;align-items:center;gap:6px;margin-top:12px}
+.dev small{font-size:13px;color:var(--mut);font-weight:700;margin-left:4px}
+.dev button{height:34px;padding:0 12px;border-radius:10px;border:1px solid #E6DCC6;background:#fff;font:700 13px 'Tajawal';color:var(--n8);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.dev button[aria-checked="true"]{background:linear-gradient(135deg,var(--n8),var(--n9));color:#fff;border-color:var(--gold)}
+.dev button[aria-checked="true"] svg{color:var(--gold)}
+form{counter-reset:stp}
+.box{border-radius:var(--r-out);padding:22px 22px 22px;border:1px solid #E9DFCB;background:#fff;box-shadow:0 1px 0 #fff inset,0 10px 28px rgba(15,42,68,.06)}
+.box:has(>.badge){padding-top:22px}
+.box>.bt{position:static;display:flex;align-items:center;gap:12px;background:none;border:0;box-shadow:none;padding:0;margin:0 0 16px;color:var(--n8);font-size:17px;font-weight:800;line-height:1}
+.box>.bt::before{counter-increment:stp;content:counter(stp);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#16395C,#0A1C2E);color:var(--gold);font-size:15px;font-weight:800;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(211,177,110,.7),0 6px 12px rgba(15,42,68,.18)}
+.box>.bt .req{color:#C0392B;margin-right:-6px}
+.badge{top:24px;left:22px;border-radius:999px;padding:4px 12px;font-size:12px}
+.lead{margin:0 0 14px;font-size:15px}
+.fx{border-radius:var(--r-in);border-color:#E3D9C4}
+.grp>.fx:first-child{border-radius:var(--r-in) var(--r-in) 0 0}.grp>.fx:last-child{border-radius:0 0 var(--r-in) var(--r-in)}
+.grp>.row:first-child>.fx:first-child{border-radius:0 var(--r-in) 0 0}.grp>.row:first-child>.fx:last-child{border-radius:var(--r-in) 0 0 0}
+.grp>.row:last-child>.fx:first-child{border-radius:0 0 var(--r-in) 0}.grp>.row:last-child>.fx:last-child{border-radius:0 0 0 var(--r-in)}
+.seg{border-radius:var(--r-in);background:#F4EFE4}.seg button{border-radius:9px}
+.chip{border-radius:var(--r-chip);border-color:#E3D9C4}
+.st{border-radius:16px;border-color:#EADBB8}
+.st .fx{border-radius:10px}
+.sn{width:30px;height:30px;box-shadow:0 0 0 3px #FFFDF8,0 0 0 4px rgba(211,177,110,.7)}
+.geo,.drop,#map{border-radius:var(--r-in)}
+.send.big{height:62px;font-size:19px;border-radius:16px;box-shadow:0 14px 30px rgba(156,116,40,.28)}
+.share{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;padding:16px 18px;border-radius:var(--r-out);background:linear-gradient(135deg,#0F2A44,#0A1C2E);color:#DCE6EF}
+.share span{font-size:15px;font-weight:700}
+.shbtn{height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:800 15px 'Tajawal';display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s,color .2s}
+.shbtn:hover,.shbtn:focus-visible{background:var(--gold);color:var(--n9);outline:none}
+.fsoc a.si{border-radius:11px}
+/* mobile view mode */
+body.vm-mobile{background:#E9E3D6}
+body.vm-mobile .wrap{width:430px;max-width:calc(100% - 24px);margin:24px auto;position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(15,42,68,.25);flex-direction:column}
+body.vm-mobile .side{position:relative;height:auto;flex-basis:auto;padding:26px 18px}
+body.vm-mobile .main{flex-basis:auto;padding:26px 16px 32px}
+body.vm-mobile .side h1{font-size:26px}
+body.vm-mobile .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.vm-mobile .locrow{grid-template-columns:1fr}
+body.vm-mobile .fh{flex-direction:column;align-items:flex-start}
+body.vm-mobile .fsoc{align-items:flex-start}
+@media(max-width:900px){.side{position:relative;height:auto}}
+.mk div,.lead,.side h1,.fht span{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -276,7 +339,11 @@ form{max-width:620px}
 
   <main class="main">
     <form id="f" novalidate>
-      <div class="fh"><div class="fht"><h2>اعرض عقارك</h2><span>عبّ البيانات وخذ رقم إعلانك في دقيقة</span></div>
+      <div class="fh"><div class="fht"><h2>اعرض عقارك</h2><span>عبّ البيانات وخذ رقم إعلانك في دقيقة</span>
+          <div class="dev" role="radiogroup" aria-label="طريقة التصفح"><small>تتصفح من:</small>
+            <button type="button" role="radio" data-vm="mobile" aria-checked="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>جوال</button>
+            <button type="button" role="radio" data-vm="desktop" aria-checked="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>كمبيوتر</button>
+          </div></div>
         <div class="fsoc"><span>تابعنا <b dir="ltr">@m3tmd300</b></span><div class="row"><a class="si" href="https://www.snapchat.com/add/m3tmd300" target="_blank" rel="noopener" aria-label="سناب شات @m3tmd300" title="سناب شات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c2.7 0 4.5 2 4.5 4.6v2.2l1.6-.5c.5 0 .8.5.4.9-.6.5-1.7.7-1.9 1.1.6 1.6 2 2.9 3.2 3.3-.3.7-1.6.9-2.5 1-.2.5-.2 1-.7 1-.6 0-1.3-.3-2.2-.1-1 .3-1.6 1.5-2.4 1.5s-1.4-1.2-2.4-1.5c-.9-.2-1.6.1-2.2.1-.5 0-.5-.5-.7-1-.9-.1-2.2-.3-2.5-1 1.2-.4 2.6-1.7 3.2-3.3-.2-.4-1.3-.6-1.9-1.1-.4-.4-.1-.9.4-.9l1.6.5V8.1C7.5 5.5 9.3 3.5 12 3.5z"/></svg></a><a class="si" href="https://www.tiktok.com/@m3tmd300" target="_blank" rel="noopener" aria-label="تيك توك @m3tmd300" title="تيك توك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.6a3.6 3.6 0 1 1-3.1-3.56"/><path d="M14 4c.5 2.3 2.1 3.8 4.4 4"/></svg></a><a class="si" href="https://x.com/m3tmd300" target="_blank" rel="noopener" aria-label="إكس @m3tmd300" title="إكس"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a><a class="si" href="https://www.instagram.com/m3tmd300" target="_blank" rel="noopener" aria-label="إنستقرام @m3tmd300" title="إنستقرام"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/></svg></a><a class="si" href="https://www.youtube.com/@m3tmd300" target="_blank" rel="noopener" aria-label="يوتيوب @m3tmd300" title="يوتيوب"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4.3-2.5z" fill="currentColor"/></svg></a><a class="si" href="https://www.facebook.com/m3tmd300" target="_blank" rel="noopener" aria-label="فيسبوك @m3tmd300" title="فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 7.5H16V4.6h-2c-2.4 0-3.6 1.5-3.6 3.8v1.9H8.5v2.9h1.9V20h3v-6.8h2.1l.5-2.9h-2.6V8.7c0-.8.3-1.2 1.1-1.2z" fill="currentColor" stroke="none"/></svg></a><a class="si" href="https://www.threads.net/@m3tmd300" target="_blank" rel="noopener" aria-label="ثريدز @m3tmd300" title="ثريدز"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.6 11.2c-.4-2.4-2-3.6-4.3-3.6-2.6 0-4.3 1.9-4.3 4.5s1.7 4.3 4.1 4.3c2.2 0 3.6-1.4 3.6-3.2 0-2.2-2.2-2.8-4.2-2.3"/><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/></svg></a></div>
     </div></div>
 
@@ -343,6 +410,9 @@ form{max-width:620px}
 
       <div class="err" id="err" role="alert"></div>
       <button class="send big" id="send" type="submit" disabled>أرسل عرضك واحصل على رقم إعلانك</button>
+      <div class="share"><span>تعرف أحد عنده عقار؟</span>
+        <button type="button" class="shbtn" id="shareBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>شارك الصفحة</button>
+      </div>
     </form>
   </main>
 </div>
@@ -405,7 +475,7 @@ const FACES=['شمالية','جنوبية','شرقية','غربية','زاوية
 const $=s=>document.querySelector(s);
 const st={deal:'sale',kind:'أرض',faces:[],media:[],lat:null,lng:null,read:false,no:null};
 let code='';const GET='https://abacus.jasoncameron.dev/get/furas24net/ad-seq';
-(async()=>{try{const r=await Promise.race([fetch(GET).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);code=String(500+(+r.value||0))}catch(e){}$('#codeV').textContent=code||'يُعطى عند الإرسال'})();
+(async()=>{try{const r=await Promise.race([fetch(GET).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);code=String(500+(+r.value||0))}catch(e){}const cv=$('#codeV');cv.textContent=code||'يُعطى عند الإرسال';if(!code)cv.style.fontSize='18px'})();
 const norm=s=>String(s||'').replace(/^حي\s+/,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
 const hs=$('#hood');function addHood(h){const o=document.createElement('option');o.value=h;o.textContent='حي '+h;hs.appendChild(o);return o}
 HOODS.forEach(addHood);
@@ -507,7 +577,7 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err'
  if(st.media.some(m=>m.busy))miss.push('انتظر لين تخلص الصور من الختم');
  if(miss.length){er.textContent='ناقص: '+miss.join('، ');return}
  const btn=$('#send');btn.disabled=true;btn.textContent='يسجّل إعلانك…';
- if(!st.no){try{const r=await Promise.race([fetch(SEQ).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);st.no=499+(+r.value||0);code=String(st.no);$('#codeV').textContent=code;$('#codeS').textContent='· تم تأكيده'}catch(x){st.no=null}}
+ if(!st.no){try{const r=await Promise.race([fetch(SEQ).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);st.no=499+(+r.value||0);code=String(st.no);$('#codeV').textContent=code;$('#codeV').style.fontSize='';$('#codeS').textContent='· تم تأكيده'}catch(x){st.no=null}}
  btn.textContent='أرسل عرضك واحصل على رقم إعلانك';btn.disabled=false;showOk()});
 function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true;$('#okWa').className='send';$('#okWa').textContent='أرسل العرض للإدارة';$('#saveOpts').hidden=true;
  const files=st.media.map(m=>m.file).filter(Boolean);$('#shareMedia').hidden=!(files.length&&navigator.canShare&&navigator.canShare({files}));
@@ -539,6 +609,17 @@ async function save(kind){const b=kind==='pdf'?$('#sPdf'):$('#sImg');const o=b.t
 $('#sPdf').onclick=()=>save('pdf');$('#sImg').onclick=()=>save('img');
 $('#shareMedia').onclick=async()=>{try{await navigator.share({files:st.media.map(m=>m.file).filter(Boolean),text:'مرفقات الإعلان '+(st.no||code)})}catch(e){}};
 upd();
+})();
+</script>
+<script>
+(function(){const b=document.body,btns=document.querySelectorAll('.dev button');
+ function set(m,save){b.classList.toggle('vm-mobile',m==='mobile');btns.forEach(x=>x.setAttribute('aria-checked',x.dataset.vm===m));if(save)try{localStorage.setItem('f24vm',m)}catch(e){}}
+ let m=null;try{m=localStorage.getItem('f24vm')}catch(e){}
+ if(!m)m=matchMedia('(max-width:700px)').matches?'mobile':'desktop';set(m,false);
+ btns.forEach(x=>x.onclick=()=>{set(x.dataset.vm,true);if(window.dispatchEvent)window.dispatchEvent(new Event('resize'))});
+ const sb=document.getElementById('shareBtn');sb.onclick=async()=>{const d={title:document.title,text:'اعرض عقارك مع شركة فرص المعتمد للعقارات',url:'https://furas24.net/offer/'};
+  try{if(navigator.share){await navigator.share(d);return}}catch(e){return}
+  try{await navigator.clipboard.writeText(d.url);const o=sb.lastChild.textContent;sb.lastChild.textContent='تم نسخ الرابط ✓';setTimeout(()=>sb.lastChild.textContent=o,1600)}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url)}};
 })();
 </script>
 <script src="/t.js" defer></script>
