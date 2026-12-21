@@ -383,6 +383,11 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .err:not(:empty){background:#FFF1EF;border:1px solid #F3C1BB;color:#B42318;border-radius:12px;padding:10px 14px;font-weight:700}
 .send.big{line-height:1.3;padding:0 18px;text-wrap:balance}
 @media(max-width:700px){.send.big{font-size:17px}}
+
+#specBox[hidden]{display:none!important}
+.sg.spec .sf.full{grid-column:1/-1}
+.st .fx.out{background:linear-gradient(145deg,#5A3A22,#3B2414)!important;border:1px solid #A8823A!important;color:#F3E3B5!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px rgba(59,36,20,.22)!important;font-size:18px}
+.st .fx.out::before{filter:brightness(0) saturate(100%) invert(84%) sepia(27%) saturate(560%) hue-rotate(352deg);opacity:.9!important}
 </style>
 </head>
 <body>
@@ -429,10 +434,10 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
         <div class="chips" id="faces" role="group" aria-label="الواجهة"></div>
       </section>
 
-      <section class="box"><span class="bt">المواصفات</span><span class="badge">الشوارع تنضاف حسب الواجهة</span>
+      <section class="box" id="specBox"><span class="bt">المواصفات</span><span class="badge">الشوارع تنضاف حسب الواجهة</span>
         <div class="sg spec">
-          <label class="sf"><span>المساحة م²</span><input class="fx" id="area" inputmode="numeric" dir="ltr" placeholder="مثال 625" aria-label="المساحة بالمتر المربع"></label>
-          <label class="sf"><span>السعر المطلوب ريال</span><input class="fx" id="price" inputmode="numeric" dir="ltr" placeholder="مثال 850000" aria-label="السعر"></label>
+          <input type="hidden" id="area">
+          <label class="sf full"><span>السعر المطلوب ريال</span><input class="fx" id="price" inputmode="numeric" dir="ltr" placeholder="مثال 850000" aria-label="السعر"></label>
           <label class="sf"><span>رقم المخطط</span><input class="fx" id="plan" inputmode="numeric" dir="ltr" placeholder="أرقام فقط" aria-label="رقم المخطط"></label>
           <label class="sf"><span>رقم القطعة</span><input class="fx" id="lot" inputmode="numeric" dir="ltr" placeholder="أرقام فقط" aria-label="رقم القطعة"></label>
         </div>
@@ -569,7 +574,7 @@ function drawStreets(){const box=$('#streets');box.innerHTML='';const names=stre
   const t=document.createElement('div');t.className='stt';const n=document.createElement('span');n.className='sn';n.textContent=i+1;const l=document.createElement('b');l.textContent=nm;t.append(n,l);
   const out=document.createElement('output');
   const calc=()=>{const L=+num(v.len),D=+num(v.dep);v.res=L&&D?L*D:0;out.textContent=v.res?v.res.toLocaleString('en-US')+' م²':'—'};
-  const fld=(k,lab,ph)=>{const w=document.createElement('label');w.className='sf';const s=document.createElement('span');s.textContent=lab;const x=document.createElement('input');x.className='fx';x.inputMode='numeric';x.dir='ltr';x.placeholder=ph;x.setAttribute('aria-label',nm+' — '+lab);x.value=v[k]||'';x.oninput=()=>{v[k]=x.value;calc();upd()};w.append(s,x);return w};
+  const fld=(k,lab,ph)=>{const w=document.createElement('label');w.className='sf';const s=document.createElement('span');s.textContent=lab;const x=document.createElement('input');x.className='fx';x.inputMode='numeric';x.dir='ltr';x.placeholder=ph;x.setAttribute('aria-label',nm+' — '+lab);x.value=v[k]||'';x.oninput=()=>{x.value=x.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9.]/g,'');v[k]=x.value;calc();upd()};w.append(s,x);return w};
   const g1=document.createElement('div');g1.className='sg';g1.append(fld('len','الطول على الشارع','م'),fld('dep','العمق','م'));
   const rw=document.createElement('div');rw.className='sf res';const rs=document.createElement('span');rs.textContent='المساحة · مقفلة';
   out.className='fx out';out.setAttribute('aria-label',nm+' — المساحة الناتجة، للقراءة فقط');rw.append(rs,out);
@@ -616,7 +621,7 @@ function drawMedia(){const box=$('#media');box.innerHTML='';st.media.forEach((m,
  if(m.kind==='vid'){const v=document.createElement('span');v.className='vb';v.textContent='فيديو';d.appendChild(v);const l=document.createElement('img');l.className='lg';l.src='/brand/m3tmd-nn-logo-900.png';l.alt='';d.appendChild(l)}
  const x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label','حذف');x.onclick=()=>{st.media.splice(i,1);drawMedia()};d.appendChild(x);box.appendChild(d)});upd()}
 function firstImg(){const m=st.media.find(m=>m.kind==='img'&&m.url);return m&&m.url}
-function upd(){const h=hs.value;$('#pvDeal').textContent=st.deal==='sale'?'للبيع':'للإيجار';$('#pvTitle').textContent=st.kind+' '+(st.deal==='sale'?'للبيع':'للإيجار')+' · '+(h?'حي '+h:'الخرج');
+function upd(){const h=hs.value;const sale=st.deal==='sale';$('#specBox').hidden=!sale;{const r=sale?Math.max(0,...streetData().map(s=>s.res||0)):0;$('#area').value=r?String(r):''}$('#pvDeal').textContent=st.deal==='sale'?'للبيع':'للإيجار';$('#pvTitle').textContent=st.kind+' '+(st.deal==='sale'?'للبيع':'للإيجار')+' · '+(h?'حي '+h:'الخرج');
  $('#pvPrice').textContent=fmt($('#price').value)||'—';$('#pvUnit').textContent=st.deal==='sale'?'ريال':'ريال سنوياً';$('#pvArea').textContent=fmt($('#area').value)?fmt($('#area').value)+' م²':'—';$('#pvHood').textContent=h||'—';$('#pvFace').textContent=st.faces.join('، ')||'—';
  const f1=firstImg();$('#pvTop').style.backgroundImage=f1?'url('+f1+')':'';const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.length-ni;$('#pvMedia').textContent=st.media.length?(ni+' صورة'+(nv?' · '+nv+' فيديو':'')+' · مختومة بشعارنا'):'لا توجد صور بعد';
  $('#detN').textContent=$('#det').value.length.toLocaleString('en-US')+' حرف · بدون حد';
@@ -632,9 +637,9 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.dat
 function message(){const ph=num($('#phone').value);const L=[];
  L.push('السلام عليكم، أبي أعرض عقاري مع فرص المعتمد');L.push('رقم الإعلان وكود التواصل: '+(st.no||'—'));L.push('');
  L.push('نوع العرض: '+(st.deal==='sale'?'للبيع':'للإيجار')+' — '+st.kind);L.push('الحي: '+(hs.value||'—'));
- if(st.faces.length)L.push('الواجهة: '+st.faces.join('، '));if($('#area').value)L.push('المساحة: '+fmt($('#area').value)+' م²');
- if($('#price').value)L.push((st.deal==='sale'?'السعر المطلوب: ':'الإيجار السنوي: ')+fmt($('#price').value)+' ريال');
- streetData().forEach((s,i)=>L.push(s.name+': الطول على الشارع '+(fmt(s.len)||'—')+' م × العمق '+(fmt(s.dep)||'—')+' م = '+(s.res?s.res.toLocaleString('en-US')+' م²':'—')+' · عرض الشارع '+(fmt(s.w)||'—')+' م'));if($('#plan').value.trim())L.push('رقم المخطط: '+$('#plan').value.trim());if($('#lot').value.trim())L.push('رقم القطعة: '+$('#lot').value.trim());
+ if(st.faces.length)L.push('الواجهة: '+st.faces.join('، '));if(st.deal==='sale'&&$('#area').value)L.push('المساحة: '+fmt($('#area').value)+' م²');
+ if(st.deal==='sale'){if($('#price').value)L.push((st.deal==='sale'?'السعر المطلوب: ':'الإيجار السنوي: ')+fmt($('#price').value)+' ريال');
+ streetData().forEach((s,i)=>L.push(s.name+': الطول على الشارع '+(fmt(s.len)||'—')+' م × العمق '+(fmt(s.dep)||'—')+' م = '+(s.res?s.res.toLocaleString('en-US')+' م²':'—')+' · عرض الشارع '+(fmt(s.w)||'—')+' م'));if($('#plan').value.trim())L.push('رقم المخطط: '+$('#plan').value.trim());if($('#lot').value.trim())L.push('رقم القطعة: '+$('#lot').value.trim())}
  L.push('التفاصيل: '+$('#det').value.trim());L.push('الموقع: '+($('#loc').value.trim()||'—'));
  const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.length-ni;L.push('المرفقات: '+ni+' صورة، '+nv+' فيديو'+(st.media.length?' (أرسلها بعد الرسالة)':''));L.push('');
  L.push('الاسم: '+$('#name').value.trim());L.push('الجوال: '+ph);L.push('الصفة: '+$('#role').value);L.push('');
