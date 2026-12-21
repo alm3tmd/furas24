@@ -384,7 +384,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .send.big{line-height:1.3;padding:0 18px;text-wrap:balance}
 @media(max-width:700px){.send.big{font-size:17px}}
 
-#specBox[hidden]{display:none!important}
+#specBox[hidden],#faceBox[hidden]{display:none!important}
 .sg.spec .sf.full{grid-column:1/-1}
 .st .fx.out{background:linear-gradient(145deg,#5A3A22,#3B2414)!important;border:1px solid #A8823A!important;color:#F3E3B5!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px rgba(59,36,20,.22)!important;font-size:18px}
 .st .fx.out::before{filter:brightness(0) saturate(100%) invert(84%) sepia(27%) saturate(560%) hue-rotate(352deg);opacity:.9!important}
@@ -460,7 +460,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
         <input class="fx" id="loc" dir="ltr" style="text-align:right" placeholder="أو الصق رابط الموقع من قوقل ماب" aria-label="رابط الموقع">
       </section>
 
-      <section class="box"><span class="bt">الواجهة</span><span class="badge">تقدر تختار أكثر من واجهة</span>
+      <section class="box" id="faceBox"><span class="bt">الواجهة</span><span class="badge">تقدر تختار أكثر من واجهة</span>
         <div class="chips" id="faces" role="group" aria-label="الواجهة"></div>
       </section>
 
@@ -653,8 +653,8 @@ function drawMedia(){const box=$('#media');box.innerHTML='';st.media.forEach((m,
  if(m.kind==='vid'){const v=document.createElement('span');v.className='vb';v.textContent='فيديو';d.appendChild(v);const l=document.createElement('img');l.className='lg';l.src='/brand/m3tmd-nn-logo-900.png';l.alt='';d.appendChild(l)}
  const x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label','حذف');x.onclick=()=>{st.media.splice(i,1);drawMedia()};d.appendChild(x);box.appendChild(d)});upd()}
 function firstImg(){const m=st.media.find(m=>m.kind==='img'&&m.url);return m&&m.url}
-function upd(){const h=hs.value;const sale=st.deal==='sale';$('#specBox').hidden=!sale;{const r=sale?Math.max(0,...streetData().map(s=>s.res||0)):0;$('#area').value=r?String(r):''}$('#pvDeal').textContent=st.deal==='sale'?'للبيع':'للإيجار';$('#pvTitle').textContent=st.kind+' '+(st.deal==='sale'?'للبيع':'للإيجار')+' · '+(h?'حي '+h:'الخرج');
- $('#pvPrice').textContent=fmt($('#price').value)||'—';$('#pvUnit').textContent=st.deal==='sale'?'ريال':'ريال سنوياً';$('#pvArea').textContent=fmt($('#area').value)?fmt($('#area').value)+' م²':'—';$('#pvHood').textContent=h||'—';$('#pvFace').textContent=st.faces.join('، ')||'—';
+function upd(){const h=hs.value;const sale=st.deal==='sale';$('#specBox').hidden=!sale;$('#faceBox').hidden=!sale;{const r=sale?Math.max(0,...streetData().map(s=>s.res||0)):0;$('#area').value=r?String(r):''}$('#pvDeal').textContent=st.deal==='sale'?'للبيع':'للإيجار';$('#pvTitle').textContent=st.kind+' '+(st.deal==='sale'?'للبيع':'للإيجار')+' · '+(h?'حي '+h:'الخرج');
+ $('#pvPrice').textContent=fmt($('#price').value)||'—';$('#pvUnit').textContent=st.deal==='sale'?'ريال':'ريال سنوياً';$('#pvArea').textContent=fmt($('#area').value)?fmt($('#area').value)+' م²':'—';$('#pvHood').textContent=h||'—';$('#pvFace').textContent=(st.deal==='sale'&&st.faces.join('، '))||'—';
  const f1=firstImg();$('#pvTop').style.backgroundImage=f1?'url('+f1+')':'';const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.length-ni;$('#pvMedia').textContent=st.media.length?(ni+' صورة'+(nv?' · '+nv+' فيديو':'')+' · مختومة بشعارنا'):'لا توجد صور بعد';
  $('#detN').textContent=$('#det').value.length.toLocaleString('en-US')+' حرف · بدون حد';
  $('#send').disabled=!($('#c1').checked&&$('#c2').checked)}
@@ -684,7 +684,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.dat
 function message(){const ph=num($('#phone').value);const L=[];
  L.push('السلام عليكم، أبي أعرض عقاري مع فرص المعتمد');L.push('رقم الإعلان وكود التواصل: '+(st.no||'—'));L.push('');
  L.push('نوع العرض: '+(st.deal==='sale'?'للبيع':'للإيجار')+' — '+st.kind);L.push('الحي: '+(hs.value||'—'));
- if(st.faces.length)L.push('الواجهة: '+st.faces.join('، '));if(st.deal==='sale'&&$('#area').value)L.push('المساحة: '+fmt($('#area').value)+' م²');
+ if(st.deal==='sale'&&st.faces.length)L.push('الواجهة: '+st.faces.join('، '));if(st.deal==='sale'&&$('#area').value)L.push('المساحة: '+fmt($('#area').value)+' م²');
  if(st.deal==='sale'){if($('#price').value)L.push((st.deal==='sale'?'السعر المطلوب: ':'الإيجار السنوي: ')+fmt($('#price').value)+' ريال');
  streetData().forEach((s,i)=>L.push(s.name+': الطول على الشارع '+(fmt(s.len)||'—')+' م × العمق '+(fmt(s.dep)||'—')+' م = '+(s.res?s.res.toLocaleString('en-US')+' م²':'—')+' · عرض الشارع '+(fmt(s.w)||'—')+' م'));if($('#plan').value.trim())L.push('رقم المخطط: '+$('#plan').value.trim());if($('#lot').value.trim())L.push('رقم القطعة: '+$('#lot').value.trim())}
  L.push('التفاصيل: '+$('#det').value.trim());L.push('الموقع: '+($('#loc').value.trim()||'—'));
@@ -718,7 +718,7 @@ $('#sNo').onclick=()=>{$('#saveOpts').hidden=true};
 async function renderAd(){$('#arNo').textContent=st.no||code||'—';$('#arC').textContent=st.no||code||'';$('#arTag').textContent=st.deal==='sale'?'للبيع':'للإيجار';
  const h=hs.value;$('#arTi').textContent=st.kind+' '+(st.deal==='sale'?'للبيع':'للإيجار')+(h?' · حي '+h:'')+' · الخرج';
  const p=fmt($('#price').value),pr=$('#arPr');pr.textContent='';if(p){pr.append(p+' ');const s=document.createElement('small');s.textContent=st.deal==='sale'?'ريال':'ريال سنوياً';pr.append(s)}
- $('#arA').textContent=fmt($('#area').value)?fmt($('#area').value)+' م²':'—';$('#arF').textContent=st.faces.join('، ')||'—';{const ws=streetData().map(s=>fmt(s.w)).filter(Boolean);$('#arS').textContent=ws.length?ws.map(w=>w+'م').join(' · '):(streetData().length+' شارع')}
+ $('#arA').textContent=fmt($('#area').value)?fmt($('#area').value)+' م²':'—';$('#arF').textContent=(st.deal==='sale'&&st.faces.join('، '))||'—';{const ws=streetData().map(s=>fmt(s.w)).filter(Boolean);$('#arS').textContent=ws.length?ws.map(w=>w+'م').join(' · '):(streetData().length+' شارع')}
  $('#arD').textContent=$('#det').value.trim();
  const ph=$('#arPh');ph.querySelectorAll(':scope>img,.ph0').forEach(x=>x.remove());const u=firstImg();
  if(u){const im=document.createElement('img');im.src=u;im.alt='';ph.prepend(im);await im.decode().catch(()=>{})}else{const d=document.createElement('div');d.className='ph0';const im=document.createElement('img');im.src='/brand/m3tmd-nn-logo-900.png';im.alt='';d.appendChild(im);ph.prepend(d)}
