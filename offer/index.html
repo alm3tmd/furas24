@@ -769,10 +769,11 @@ function message(){const ph=num($('#phone').value);const L=[];
  if(st.deal==='sale'&&st.faces.length)L.push('الواجهة: '+st.faces.join('، '));if(st.deal==='sale'&&$('#area').value)L.push('المساحة: '+fmt($('#area').value)+' م²');
  if(st.deal==='sale'){if($('#price').value)L.push((st.deal==='sale'?'السعر المطلوب: ':'الإيجار السنوي: ')+fmt($('#price').value)+' ريال');
  streetData().forEach((s,i)=>L.push(s.name+': الطول على الشارع '+(fmt(s.len)||'—')+' م × العمق '+(fmt(s.dep)||'—')+' م = '+(s.res?s.res.toLocaleString('en-US')+' م²':'—')+' · عرض الشارع '+(fmt(s.w)||'—')+' م'));if($('#plan').value.trim())L.push('رقم المخطط: '+$('#plan').value.trim());if($('#lot').value.trim())L.push('رقم القطعة: '+$('#lot').value.trim())}
- L.push('التفاصيل: '+$('#det').value.trim());L.push('الموقع: '+($('#loc').value.trim()||'—'));
- const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.length-ni;L.push('المرفقات: '+ni+' صورة، '+nv+' فيديو'+(st.media.length?' (أرسلها بعد الرسالة)':''));L.push('');
- L.push('الاسم: '+$('#name').value.trim());L.push('الجوال: '+ph);L.push('الصفة: '+$('#role').value);L.push('');
- L.push('✓ أقر بصحة البيانات');L.push('✓ أوافق على اتفاقية الوساطة ونشر العرض مع شركة فرص المعتمد للعقارات (فال 1200051671 · إدارة أملاك 2200005361)');L.push('تاريخ الموافقة: '+new Date().toLocaleDateString('en-GB'));
+ L.push('التفاصيل: '+$('#det').value.trim());L.push('');
+ const lc=$('#loc').value.trim();L.push('📍 موقع العقار 👇');L.push(lc||'—');L.push('');
+ if(st.media.length){L.push('📎 المرفقات: '+st.media.length);st.media.forEach((m,i)=>L.push((i+1)+'. '+(m.kind==='img'?'صورة':'فيديو')));L.push('(تُرسل بعد الرسالة)');L.push('')}
+ L.push('الاسم: *'+$('#name').value.trim()+'*');L.push('الجوال: '+ph);L.push('الصفة: *'+$('#role').value+'*');L.push('');
+ L.push('✓ أقر بصحة البيانات');L.push('✓ أوافق على اتفاقية الوساطة ونشر العرض مع *شركة فرص المعتمد للعقارات*');L.push('( فال 1200051671 )');L.push('( أملاك 2200005361 )');L.push('تاريخ الموافقة: '+new Date().toLocaleDateString('en-GB'));
  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'))}
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err');er.textContent='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
  const miss=[];if(!hs.value&&!$('#loc').value.trim()){hs.classList.add('bad');miss.push('الحي أو الموقع')}
