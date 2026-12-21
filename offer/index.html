@@ -418,6 +418,27 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 @keyframes pSh{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
 @keyframes pRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.2);opacity:0}}
 @media (prefers-reduced-motion: reduce){#hoodFx .hf1{animation:none;color:#D3B16E}.fpin.drop .pdrop,.fpin.drop .pring{animation:none}}
+
+/* agreement */
+.md.ag .body{display:flex;flex-direction:column;gap:14px}
+.agP{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agC{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:#FBF6EA;border:1px solid #E8D3A2;font-size:13px;color:#4A5866;min-width:0}
+.agC>b{font-size:15px;color:#0F2A44;line-height:1.4}
+.agC b[dir]{color:#8A6A2C}
+.agK{font-size:11.5px;font-weight:800;color:#A8823A;letter-spacing:.3px}
+.agL{margin:0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.75;color:#33414E}
+.agL li::marker{color:#A8823A;font-weight:800}
+.agL b{color:#0F2A44}
+.agS{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 12px 12px;border-top:1px dashed #E2CF9F;text-align:center}
+.agLn{width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#D3B16E,transparent);margin-bottom:4px}
+.agB{font:800 18px 'Tajawal';background:linear-gradient(100deg,#9C7428 0%,#D2AE62 30%,#FFF1CC 50%,#D2AE62 70%,#9C7428 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.agT{font-size:13px;font-weight:700;color:#0F2A44}
+.agD{font-size:12px;color:#7A8692;margin-top:4px}.agD b{color:#0F2A44}
+.agS.on .agB{animation:hfSh 2.2s linear infinite}
+.agS.on .agLn,.agS.on .agT,.agS.on .agD{animation:hfUp .5s ease both}
+.agS.on .agT{animation-delay:.15s}.agS.on .agD{animation-delay:.3s}
+@media(max-width:520px){.agP{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.agS.on .agB{animation:none;color:#A8823A}}
 </style>
 </head>
 <body>
@@ -493,7 +514,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 
       <section class="box agree">
         <label class="chk"><input type="checkbox" id="c1"><span>أقرّ أن البيانات صحيحة وأن لي حق عرض هذا العقار.</span></label>
-        <label class="chk"><input type="checkbox" id="c2"><span>أوافق على <a href="#" id="openContract">عقد الوساطة العقارية</a>، ويُنشر الإعلان بموجبه مع شركة فرص المعتمد.</span></label>
+        <label class="chk"><input type="checkbox" id="c2"><span>أوافق على <a href="#" id="openContract">اتفاقية الوساطة ونشر العرض</a>، ويُنشر الإعلان بموجبه مع شركة فرص المعتمد.</span></label>
       </section>
 
       <div class="err" id="err" role="alert"></div>
@@ -523,19 +544,23 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   </div></main>
 </div>
 
-<div class="ov" id="ovC" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="ctT">
-  <header><h3 id="ctT">عقد الوساطة العقارية</h3><button class="x" type="button" data-close aria-label="إغلاق">×</button></header>
+<div class="ov" id="ovC" hidden><div class="md ag" role="dialog" aria-modal="true" aria-labelledby="ctT">
+  <header><h3 id="ctT">اتفاقية وساطة ونشر عرض عقاري</h3><button class="x" type="button" data-close aria-label="إغلاق">×</button></header>
   <div class="body">
-    <p>هذا العقد بين <b>شركة فرص المعتمد للعقارات</b> (الوسيط) و<b>المعلن</b> صاحب البيانات في هذا النموذج.</p>
-    <div class="lic"><span>رخصة فال للوساطة العقارية: <b>1200051671</b></span><span>رخصة إدارة الأملاك: <b>2200005361</b></span></div>
-    <h4>1. موضوع العقد</h4><p>يفوّض المعلن الوسيط بتسويق العقار الموضح في النموذج وعرضه على العملاء والتفاوض حتى إتمام الصفقة.</p>
-    <h4>2. صحة البيانات</h4><p>يقرّ المعلن أن البيانات والصور والفيديو والموقع صحيحة، وأنه المالك أو مفوّض نظامياً من المالك، ويتحمل مسؤولية أي بيانات غير صحيحة.</p>
-    <h4>3. السعي (العمولة)</h4><p>يستحق الوسيط السعي عند إتمام الصفقة مع عميل جلبه الوسيط، وفق نظام الوساطة العقارية ولائحته، ما لم يُتفق كتابياً على غير ذلك.</p>
-    <h4>4. المدة</h4><p>يسري التفويض من تاريخ الإرسال حتى إتمام الصفقة أو إنهائه من أحد الطرفين بإشعار مكتوب، مع حفظ حق الوسيط في أي صفقة تمت مع عميل جلبه قبل الإنهاء.</p>
-    <h4>5. الإعلان والخصوصية</h4><p>يُنشر الإعلان بموجب هذا العقد وبرقم إعلان من شركة فرص المعتمد، ولا يُنشر رقم المعلن للعامة، ولا يُنشر إلا بعد مراجعة الوسيط وتأكيده مع المعلن، وفق ضوابط الإعلانات العقارية للهيئة العامة للعقار.</p>
-    <h4>6. التوثيق</h4><p>يُوثّق عقد الوساطة رسمياً عبر المنصات المعتمدة عند التواصل مع المعلن، ويُعد هذا الإقرار موافقة مبدئية على بنوده.</p>
+    <div class="agP">
+      <div class="agC"><span class="agK">الطرف الأول · الوسيط</span><b>شركة فرص المعتمد للعقارات</b><span>رخصة فال للوساطة <b dir="ltr">1200051671</b></span><span>رخصة إدارة الأملاك <b dir="ltr">2200005361</b></span></div>
+      <div class="agC"><span class="agK">الطرف الثاني · المعلن</span><b id="agN">—</b><span>الجوال <b dir="ltr" id="agM">—</b></span><span>رقم العرض <b dir="ltr" id="agNo">—</b></span></div>
+    </div>
+    <ol class="agL">
+      <li><b>التفويض:</b> يفوّض المعلن الوسيط بتسويق العقار المذكور في هذا الطلب ونشره والتفاوض عليه حتى إتمام الصفقة.</li>
+      <li><b>صحة البيانات:</b> يقرّ المعلن بأنه المالك أو مفوّض نظامياً، وأن البيانات والصور والموقع صحيحة، ويتحمل مسؤوليتها.</li>
+      <li><b>النشر:</b> يُنشر العرض برقم إعلان من الوسيط بعد مراجعته وتأكيده مع المعلن، ولا يُنشر رقم المعلن للعامة.</li>
+      <li><b>السعي:</b> يستحق الوسيط السعي عند إتمام الصفقة مع عميل جلبه، وفق نظام الوساطة العقارية، ما لم يُتفق كتابياً على غير ذلك.</li>
+      <li><b>المدة:</b> تسري الاتفاقية من تاريخ الإرسال حتى إتمام الصفقة أو إنهائها بإشعار مكتوب، مع حفظ حق الوسيط فيما سبق.</li>
+    </ol>
+    <div class="agS"><span class="agLn"></span><b class="agB">شركة فرص المعتمد للعقارات</b><span class="agT">حيث تُصنع الفرص</span><span class="agD">تاريخ الموافقة <b dir="ltr" id="agDt">—</b></span></div>
   </div>
-  <footer><button class="send" type="button" id="agree">قرأت العقد وأوافق</button><button class="btn2" type="button" data-close>إغلاق</button></footer>
+  <footer><button class="send" type="button" id="agree">أوافق على الاتفاقية</button><button class="btn2" type="button" data-close>إغلاق</button></footer>
 </div></div>
 
 <div id="hoodFx" hidden aria-live="polite"><div class="hf"><span class="hfl"></span><b class="hf1">شركة فرص المعتمد للعقارات</b><span class="hf2">حيث تُصنع الفرص</span><span class="hf3" id="hfHood"></span></div></div>
@@ -675,8 +700,10 @@ hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const
  if(c&&map){map.flyTo(c,15,{duration:1.2});setTimeout(()=>{setPin(c[0],c[1],false,true);g.className='geo good';g.textContent='✓ حي '+name+' — حرّك الدبوس على مكان العقار بالضبط'},1250)}
  else{g.className='geo';g.textContent='✓ حي '+name+' — اضغط على الخريطة وحط الدبوس على مكان العقار'}});
 const ovC=$('#ovC'),ovOk=$('#ovOk');
-$('#openContract').onclick=e=>{e.preventDefault();ovC.hidden=false};
-$('#c2').addEventListener('click',e=>{if($('#c2').checked&&!st.read){e.preventDefault();ovC.hidden=false}});
+
+function fillAg(){$('#agN').textContent=$('#name').value.trim()||'يُعبّأ من خانة الاسم';$('#agM').textContent=num($('#phone').value)||'05XXXXXXXX';$('#agNo').textContent=st.no||code||'—';const d=new Date();$('#agDt').textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();const s=$('#ovC .agS');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+$('#openContract').onclick=e=>{e.preventDefault();fillAg();ovC.hidden=false};
+$('#c2').addEventListener('click',e=>{if($('#c2').checked&&!st.read){e.preventDefault();fillAg();ovC.hidden=false}});
 $('#agree').onclick=()=>{st.read=true;$('#c2').checked=true;ovC.hidden=true;upd()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.ov').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ovC.hidden=true});
@@ -690,14 +717,14 @@ function message(){const ph=num($('#phone').value);const L=[];
  L.push('التفاصيل: '+$('#det').value.trim());L.push('الموقع: '+($('#loc').value.trim()||'—'));
  const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.length-ni;L.push('المرفقات: '+ni+' صورة، '+nv+' فيديو'+(st.media.length?' (أرسلها بعد الرسالة)':''));L.push('');
  L.push('الاسم: '+$('#name').value.trim());L.push('الجوال: '+ph);L.push('الصفة: '+$('#role').value);L.push('');
- L.push('✓ أقر بصحة البيانات');L.push('✓ أوافق على عقد الوساطة العقارية، والإعلان بموجبه مع شركة فرص المعتمد');
+ L.push('✓ أقر بصحة البيانات');L.push('✓ أوافق على اتفاقية الوساطة ونشر العرض مع شركة فرص المعتمد للعقارات (فال 1200051671 · إدارة أملاك 2200005361)');
  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'))}
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err');er.textContent='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
  const miss=[];if(!hs.value&&!$('#loc').value.trim()){hs.classList.add('bad');miss.push('الحي أو الموقع')}
  if(!$('#det').value.trim()){$('#det').classList.add('bad');miss.push('التفاصيل')}
  if(!$('#name').value.trim()){$('#name').classList.add('bad');miss.push('الاسم')}
  if(!/^05\d{8}$/.test(num($('#phone').value))){$('#phone').classList.add('bad');miss.push('رقم جوال صحيح يبدأ بـ 05')}
- if(!$('#c1').checked||!$('#c2').checked)miss.push('الإقرار والموافقة على عقد الوساطة');
+ if(!$('#c1').checked||!$('#c2').checked)miss.push('الإقرار والموافقة على اتفاقية الوساطة');
  if(st.media.some(m=>m.busy))miss.push('انتظر لين تخلص الصور من الختم');
  if(miss.length){er.textContent='ناقص: '+miss.join('، ');const b=document.querySelector('.bad')||(!$('#c1').checked||!$('#c2').checked?$('#c1'):null);const tgt=b?(b.closest('.box')||b):er;tgt.scrollIntoView({behavior:'smooth',block:'center'});if(tgt.classList)tgt.classList.add('need');setTimeout(()=>tgt.classList&&tgt.classList.remove('need'),2200);return}
  const btn=$('#send');btn.disabled=true;btn.textContent='يسجّل إعلانك…';
