@@ -649,7 +649,9 @@ else mark('pc');
 <script>
 (function(){var el=document.getElementById('vc'),n=document.getElementById('vcn');if(!el||/[?&]frame=1/.test(location.search))return;
 var hit=true;try{if(sessionStorage.getItem('furas_v'))hit=false;else sessionStorage.setItem('furas_v','1')}catch(e){}
-fetch('https://abacus.jasoncameron.dev/'+(hit?'hit':'get')+'/furas24net/visits').then(function(r){return r.json()}).then(function(d){if(typeof d.value==='number'){n.textContent=d.value.toLocaleString('en-US');el.hidden=false}}).catch(function(){});
+var A='https://abacus.jasoncameron.dev/';function show(v){n.textContent=v.toLocaleString('en-US');el.hidden=false}
+function go(k){return fetch(A+k+'/furas24net/visits').then(function(r){return r.json()})}
+go(hit?'hit':'get').then(function(d){if(typeof d.value==='number')show(d.value);else return go('hit').then(function(d2){if(typeof d2.value==='number')show(d2.value)})}).catch(function(){go('hit').then(function(d){if(typeof d.value==='number')show(d.value)}).catch(function(){})});
 })();
 </script>
 </body>
