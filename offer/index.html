@@ -481,6 +481,11 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 #hoodFx .hf1 i{background:linear-gradient(100deg,#B8913F 0%,#E2C27E 35%,#FFF4D6 50%,#E2C27E 65%,#B8913F 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 #hoodFx.go .hf1 i{animation:wIn .7s ease forwards,hfSh 2s linear .9s infinite}
 @media (prefers-reduced-motion: reduce){#hoodFx .hf1 i,#hoodFx .hf2 i{opacity:1;filter:none;transform:none;animation:none!important}}
+
+.okPh{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:4px;padding:10px 12px;border-radius:14px;border:1px solid rgba(211,177,110,.45);background:rgba(255,255,255,.04);font-size:13px;color:#D9E1EA}
+.okPh b{font-size:19px;color:#E8CD8E;letter-spacing:.5px}
+.okCp{all:unset;cursor:pointer;padding:5px 14px;border-radius:999px;border:1px solid #D3B16E;color:#F3E3B5;font-weight:800;font-size:13px}
+.okCp:hover{background:#D3B16E;color:#0A1C2E}
 </style>
 </head>
 <body>
@@ -594,11 +599,8 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
       <div class="agC"><span class="agK">الطرف الثاني · المعلن</span><b id="agN">—</b><span>الجوال <b dir="ltr" id="agM">—</b></span><span>رقم العرض <b dir="ltr" id="agNo">—</b></span></div>
     </div>
     <ol class="agL">
-      <li><b>التفويض:</b> يفوّض المعلن الوسيط بتسويق العقار المذكور في هذا الطلب ونشره والتفاوض عليه حتى إتمام الصفقة.</li>
-      <li><b>صحة البيانات:</b> يقرّ المعلن بأنه المالك أو مفوّض نظامياً، وأن البيانات والصور والموقع صحيحة، ويتحمل مسؤوليتها.</li>
-      <li><b>النشر:</b> يُنشر العرض برقم إعلان من الوسيط بعد مراجعته وتأكيده مع المعلن، ولا يُنشر رقم المعلن للعامة.</li>
-      <li><b>السعي:</b> يستحق الوسيط السعي عند إتمام الصفقة مع عميل جلبه، وفق نظام الوساطة العقارية، ما لم يُتفق كتابياً على غير ذلك.</li>
-      <li><b>المدة:</b> تسري الاتفاقية من تاريخ الإرسال حتى إتمام الصفقة أو إنهائها بإشعار مكتوب، مع حفظ حق الوسيط فيما سبق.</li>
+      <li><b>صحة البيانات:</b> يقرّ المعلن بأنه المالك أو مفوّض نظامياً، وأن جميع البيانات والصور والموقع المدخلة في هذا الطلب صحيحة، ويتحمل مسؤوليتها.</li>
+      <li><b>رقم العرض:</b> رقم العرض <b dir="ltr" id="agNo2">—</b> رقم تنظيمي لطلبك، وسيتم التواصل معك لإبرام عقد وساطة نظامي موثّق بين الطرفين برقم عقد.</li>
     </ol>
     <div class="agS"><span class="agLn"></span><b class="agB">شركة فرص المعتمد للعقارات</b><span class="agT">حيث تُصنع الفرص</span><span class="agD">تاريخ الموافقة <b dir="ltr" id="agDt">—</b></span></div>
   </div>
@@ -627,8 +629,9 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
       <button type="button" id="sImg">صورة</button>
       <button type="button" id="sNo">إلغاء</button>
     </div>
-    <button class="btn2" type="button" id="shareMedia" hidden>أرسل الصور والفيديو على الواتساب</button>
+    <button class="btn2" type="button" id="shareMedia">أرسل الإعلان والصور على الواتساب</button>
     <span class="hint" style="color:#B9C8D6" id="okNote"></span>
+    <div class="okPh"><span>إذا ما فتح الواتساب تواصل معنا</span><b dir="ltr">0555101212</b><button type="button" class="okCp" data-copy="0555101212">نسخ</button></div>
   </div>
 </div></div>
 
@@ -706,14 +709,20 @@ $('#myLoc').onclick=()=>{if(!navigator.geolocation){$('#geoHint').className='geo
 $('#loc').addEventListener('input',()=>{const m=$('#loc').value.match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/);if(m)setPin(+m[1],+m[2],true);else upd()});
 const logo=new Image();logo.src='/brand/m3tmd-nn-logo-900.png';
 const logoReady=new Promise(r=>{if(logo.complete&&logo.naturalWidth)r();else{logo.onload=r;logo.onerror=r}});
-async function stamp(file){await logoReady;let bmp;try{bmp=await createImageBitmap(file)}catch(e){const u=URL.createObjectURL(file);bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
+async function stamp(file){await logoReady;try{await document.fonts.ready}catch(e){}let bmp;try{bmp=await createImageBitmap(file)}catch(e){const u=URL.createObjectURL(file);bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
  const W0=bmp.width,H0=bmp.height,k=Math.min(1,2600/Math.max(W0,H0));const W=Math.round(W0*k),H=Math.round(H0*k);
- const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,W,H);
- if(logo.naturalWidth){const lr=logo.naturalHeight/logo.naturalWidth,s=Math.min(W,H);
-  const bw=Math.round(s*.5);x.globalAlpha=.14;x.drawImage(logo,(W-bw)/2,(H-bw*lr)/2,bw,bw*lr);
-  const sw=Math.round(s*.17),m=Math.round(s*.03);x.globalAlpha=.95;x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=sw*.08;x.drawImage(logo,m,H-m-sw*lr,sw,sw*lr);x.shadowBlur=0;
-  x.globalAlpha=.92;x.font='700 '+Math.round(sw*.22)+'px Tajawal, sans-serif';x.fillStyle='#fff';x.textAlign='left';x.textBaseline='bottom';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=4;x.fillText('furas24.net',m+sw+Math.round(sw*.12),H-m);x.shadowBlur=0;x.globalAlpha=1}
- return await new Promise(r=>c.toBlob(r,'image/jpeg',.93))}
+ const BH=Math.round(Math.max(W*.15,H*.09));const c=document.createElement('canvas');c.width=W;c.height=H+BH;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,W,H);
+ if(logo.naturalWidth){const lr=logo.naturalHeight/logo.naturalWidth,s=Math.min(W,H);const bw=Math.round(s*.45);x.globalAlpha=.12;x.drawImage(logo,(W-bw)/2,(H-bw*lr)/2,bw,bw*lr);x.globalAlpha=1}
+ const g=x.createLinearGradient(0,H,0,H+BH);g.addColorStop(0,'#16395C');g.addColorStop(1,'#0A1C2E');x.fillStyle=g;x.fillRect(0,H,W,BH);
+ const gl=x.createLinearGradient(0,0,W,0);gl.addColorStop(0,'#9C7428');gl.addColorStop(.5,'#F3E3B5');gl.addColorStop(1,'#9C7428');x.fillStyle=gl;x.fillRect(0,H,W,Math.max(3,Math.round(BH*.035)));
+ const pad=Math.round(BH*.18),ls=BH-pad*2;let tx=W-pad;
+ if(logo.naturalWidth){x.drawImage(logo,W-pad-ls,H+pad,ls,ls);tx=W-pad-ls-Math.round(pad*.8)}
+ x.textAlign='right';x.textBaseline='alphabetic';x.direction='rtl';
+ x.fillStyle='#FFFFFF';x.font='800 '+Math.round(BH*.24)+'px Tajawal, sans-serif';x.fillText('شركة فرص المعتمد للعقارات',tx,H+pad+Math.round(BH*.27));
+ x.fillStyle='#D3B16E';x.font='700 '+Math.round(BH*.17)+'px Tajawal, sans-serif';x.fillText('حيث تُصنع الفرص',tx,H+pad+Math.round(BH*.56));
+ x.direction='ltr';x.textAlign='left';x.fillStyle='#D3B16E';x.font='800 '+Math.round(BH*.26)+'px Tajawal, sans-serif';x.fillText('0555101212',pad,H+pad+Math.round(BH*.33));
+ x.fillStyle='#C9D4DF';x.font='600 '+Math.round(BH*.14)+'px Tajawal, sans-serif';x.fillText('furas24.net',pad,H+pad+Math.round(BH*.58));
+ return await new Promise(r=>c.toBlob(r,'image/jpeg',.95))}
 const fi=$('#files'),drop=$('#drop');
 fi.onchange=()=>{addFiles(fi.files);fi.value=''};
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on')}));
@@ -747,7 +756,7 @@ hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const
  else{if(map)map.flyTo([24.148,47.305],13,{duration:1.2});g.className='geo';g.textContent='✓ حي '+name+' — اضغط على الخريطة وحط الدبوس على مكان العقار'}});
 const ovC=$('#ovC'),ovOk=$('#ovOk');
 
-function fillAg(){$('#agN').textContent=$('#name').value.trim()||'يُعبّأ من خانة الاسم';$('#agM').textContent=num($('#phone').value)||'05XXXXXXXX';$('#agNo').textContent=st.no||code||'—';const d=new Date();$('#agDt').textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();const s=$('#ovC .agS');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+function fillAg(){$('#agN').textContent=$('#name').value.trim()||'يُعبّأ من خانة الاسم';$('#agM').textContent=num($('#phone').value)||'05XXXXXXXX';$('#agNo').textContent=st.no||code||'—';$('#agNo2').textContent=st.no||code||'—';const d=new Date();$('#agDt').textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();const s=$('#ovC .agS');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
 $('#openContract').onclick=e=>{e.preventDefault();fillAg();ovC.hidden=false};
 $('#c2').addEventListener('click',e=>{if($('#c2').checked&&!st.read){e.preventDefault();fillAg();ovC.hidden=false}});
 $('#agree').onclick=()=>{st.read=true;$('#c2').checked=true;ovC.hidden=true;upd()};
@@ -763,7 +772,7 @@ function message(){const ph=num($('#phone').value);const L=[];
  L.push('التفاصيل: '+$('#det').value.trim());L.push('الموقع: '+($('#loc').value.trim()||'—'));
  const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.length-ni;L.push('المرفقات: '+ni+' صورة، '+nv+' فيديو'+(st.media.length?' (أرسلها بعد الرسالة)':''));L.push('');
  L.push('الاسم: '+$('#name').value.trim());L.push('الجوال: '+ph);L.push('الصفة: '+$('#role').value);L.push('');
- L.push('✓ أقر بصحة البيانات');L.push('✓ أوافق على اتفاقية الوساطة ونشر العرض مع شركة فرص المعتمد للعقارات (فال 1200051671 · إدارة أملاك 2200005361)');
+ L.push('✓ أقر بصحة البيانات');L.push('✓ أوافق على اتفاقية الوساطة ونشر العرض مع شركة فرص المعتمد للعقارات (فال 1200051671 · إدارة أملاك 2200005361)');L.push('تاريخ الموافقة: '+new Date().toLocaleDateString('en-GB'));
  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'))}
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err');er.textContent='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
  const miss=[];if(!hs.value&&!$('#loc').value.trim()){hs.classList.add('bad');miss.push('الحي أو الموقع')}
@@ -777,8 +786,8 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err'
  if(!st.no){try{const r=await Promise.race([fetch(SEQ).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);st.no=499+(+r.value||0);code=String(st.no);$('#codeV').textContent=code;$('#codeV').style.fontSize='';$('#codeS').textContent='· تم تأكيده'}catch(x){st.no=null}}
  btn.disabled=false;btn.classList.add('done');btn.textContent='✓ تم إرسال عرضك';showOk()});
 function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true;$('#okWa').className='send';$('#okWa').textContent='أرسل العرض للإدارة';$('#saveOpts').hidden=true;
- const files=st.media.map(m=>m.file).filter(Boolean);$('#shareMedia').hidden=!(files.length&&navigator.canShare&&navigator.canShare({files}));
- $('#okNote').textContent=st.media.length?'الواتساب ما يرفق الصور تلقائياً، أرسلها بعد الرسالة':'';
+ $('#shareMedia').hidden=false;
+ $('#okNote').textContent=st.media.length?'الواتساب ما يرفق الصور تلقائياً، أرسلها بالزر اللي فوق بعد الرسالة':'';
  document.querySelectorAll('#ovOk .l,#ovOk .ring circle,#ovOk .ring path').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=''});
  ovOk.hidden=false;const el=$('#okNo');
  if(!n){el.textContent='✓';$('#okL1').textContent='وصلنا طلبك';return}
@@ -816,7 +825,8 @@ async function apSave(kind,b){const o=b.textContent;b.textContent='يجهّز…
  b.textContent='✓ تم التحميل'}catch(e){b.textContent='ما تم، جرّب مرة ثانية'}setTimeout(()=>b.textContent=o,1800)}
 $('#apPdf').onclick=e=>apSave('pdf',e.currentTarget);$('#apPng').onclick=e=>apSave('png',e.currentTarget);$('#apJpg').onclick=e=>apSave('jpg',e.currentTarget);
 $('#sPdf').onclick=()=>save('pdf');$('#sImg').onclick=()=>save('img');
-$('#shareMedia').onclick=async()=>{try{await navigator.share({files:st.media.map(m=>m.file).filter(Boolean),text:'مرفقات الإعلان '+(st.no||code)})}catch(e){}};
+$('#shareMedia').onclick=async e=>{const b=e.currentTarget,o=b.textContent;b.textContent='يجهّز…';try{const cv=await renderAd();const ad=await new Promise(r=>cv.toBlob(r,'image/png'));const nm='إعلان فرص المعتمد '+(st.no||code);const files=[new File([ad],nm+'.png',{type:'image/png'}),...st.media.map(m=>m.file).filter(Boolean)];
+ if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:'إعلان رقم '+(st.no||code)+' — شركة فرص المعتمد للعقارات'})}else{dl(ad,nm+'.png');st.media.forEach((m,i)=>m.file&&setTimeout(()=>dl(m.file,m.file.name||('مرفق '+(i+1))),400*(i+1)))}b.textContent=o}catch(x){b.textContent=o}};
 upd();
 })();
 </script>
