@@ -672,7 +672,7 @@ hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const
  await hoodSplash(name);if(hs.value!==name)return;
  $('#map').scrollIntoView({behavior:'smooth',block:'center'});const g=$('#geoHint');
  const c=await gp;if(hs.value!==name)return;
- if(c&&map){map.flyTo(c,16,{duration:1.2});setTimeout(()=>{setPin(c[0],c[1],false,true);g.className='geo good';g.textContent='✓ حي '+name+' — حرّك الدبوس على مكان العقار بالضبط'},1250)}
+ if(c&&map){map.flyTo(c,15,{duration:1.2});setTimeout(()=>{setPin(c[0],c[1],false,true);g.className='geo good';g.textContent='✓ حي '+name+' — حرّك الدبوس على مكان العقار بالضبط'},1250)}
  else{g.className='geo';g.textContent='✓ حي '+name+' — اضغط على الخريطة وحط الدبوس على مكان العقار'}});
 const ovC=$('#ovC'),ovOk=$('#ovOk');
 $('#openContract').onclick=e=>{e.preventDefault();ovC.hidden=false};
