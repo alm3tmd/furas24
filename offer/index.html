@@ -203,6 +203,26 @@ select.fx{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:point
 .btn2.gold{background:linear-gradient(135deg,var(--n8),var(--n9))!important;color:#fff!important;border:1.5px solid var(--gold)!important;box-shadow:0 6px 16px rgba(15,42,68,.25)!important;font-weight:800}
 .btn2.gold svg{color:var(--gold)}
 .btn2.gold:hover{box-shadow:0 0 0 3px rgba(211,177,110,.3),0 6px 16px rgba(15,42,68,.25)!important}
+
+.soc .row{gap:8px}
+.soc a.si{width:42px;height:42px;padding:0;justify-content:center;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(211,177,110,.55);color:var(--gold);transition:background .2s,color .2s,transform .2s}
+.soc a.si:hover,.soc a.si:focus-visible{background:var(--gold);color:var(--n9);transform:translateY(-2px);outline:none}
+.st .fx.out{background:#FBF6EA!important;border:1px solid #E8D3A2!important;color:#B42318!important}
+.st .fx.out::before{opacity:.8}
+/* precision */
+.fx,.locrow .fx{height:48px;border-radius:12px}
+.grp>.fx,.grp>.row>.fx{height:48px}
+.st .fx{height:46px}
+.seg{border-radius:14px;padding:5px;gap:5px}.seg button{border-radius:10px;height:44px}.seg.small button{height:40px}
+.chip{height:48px;border-radius:12px;transition:border-color .15s,background .15s,transform .15s}.chip:active{transform:scale(.98)}
+.box{border-radius:20px;padding:28px 20px 20px}
+.box:has(>.badge){padding-top:52px}
+.badge{top:14px;left:14px;border-radius:9px;padding:5px 11px}
+.btn2{border-radius:12px}
+.drop{border-radius:14px}
+#map{border-radius:16px}
+.geo{border-radius:12px}
+.send{border-radius:14px}
 @media(max-width:700px){.side,.main{padding:26px 16px}.side h1{font-size:26px}.cc .v{font-size:20px}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style>
@@ -239,15 +259,7 @@ select.fx{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:point
 
     <div class="soc">
       <div class="h">تابعنا في كل المنصات <b>@m3tmd300</b></div>
-      <div class="row">
-        <a href="https://www.snapchat.com/add/m3tmd300" target="_blank" rel="noopener">سناب شات</a>
-        <a href="https://www.tiktok.com/@m3tmd300" target="_blank" rel="noopener">تيك توك</a>
-        <a href="https://x.com/m3tmd300" target="_blank" rel="noopener">إكس</a>
-        <a href="https://www.instagram.com/m3tmd300" target="_blank" rel="noopener">إنستقرام</a>
-        <a href="https://www.youtube.com/@m3tmd300" target="_blank" rel="noopener">يوتيوب</a>
-        <a href="https://www.facebook.com/m3tmd300" target="_blank" rel="noopener">فيسبوك</a>
-        <a href="https://www.threads.net/@m3tmd300" target="_blank" rel="noopener">ثريدز</a>
-      </div>
+      <div class="row"><a class="si" href="https://www.snapchat.com/add/m3tmd300" target="_blank" rel="noopener" aria-label="سناب شات @m3tmd300" title="سناب شات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c2.7 0 4.5 2 4.5 4.6v2.2l1.6-.5c.5 0 .8.5.4.9-.6.5-1.7.7-1.9 1.1.6 1.6 2 2.9 3.2 3.3-.3.7-1.6.9-2.5 1-.2.5-.2 1-.7 1-.6 0-1.3-.3-2.2-.1-1 .3-1.6 1.5-2.4 1.5s-1.4-1.2-2.4-1.5c-.9-.2-1.6.1-2.2.1-.5 0-.5-.5-.7-1-.9-.1-2.2-.3-2.5-1 1.2-.4 2.6-1.7 3.2-3.3-.2-.4-1.3-.6-1.9-1.1-.4-.4-.1-.9.4-.9l1.6.5V8.1C7.5 5.5 9.3 3.5 12 3.5z"/></svg></a><a class="si" href="https://www.tiktok.com/@m3tmd300" target="_blank" rel="noopener" aria-label="تيك توك @m3tmd300" title="تيك توك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.6a3.6 3.6 0 1 1-3.1-3.56"/><path d="M14 4c.5 2.3 2.1 3.8 4.4 4"/></svg></a><a class="si" href="https://x.com/m3tmd300" target="_blank" rel="noopener" aria-label="إكس @m3tmd300" title="إكس"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a><a class="si" href="https://www.instagram.com/m3tmd300" target="_blank" rel="noopener" aria-label="إنستقرام @m3tmd300" title="إنستقرام"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/></svg></a><a class="si" href="https://www.youtube.com/@m3tmd300" target="_blank" rel="noopener" aria-label="يوتيوب @m3tmd300" title="يوتيوب"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4.3-2.5z" fill="currentColor"/></svg></a><a class="si" href="https://www.facebook.com/m3tmd300" target="_blank" rel="noopener" aria-label="فيسبوك @m3tmd300" title="فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 7.5H16V4.6h-2c-2.4 0-3.6 1.5-3.6 3.8v1.9H8.5v2.9h1.9V20h3v-6.8h2.1l.5-2.9h-2.6V8.7c0-.8.3-1.2 1.1-1.2z" fill="currentColor" stroke="none"/></svg></a><a class="si" href="https://www.threads.net/@m3tmd300" target="_blank" rel="noopener" aria-label="ثريدز @m3tmd300" title="ثريدز"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.6 11.2c-.4-2.4-2-3.6-4.3-3.6-2.6 0-4.3 1.9-4.3 4.5s1.7 4.3 4.1 4.3c2.2 0 3.6-1.4 3.6-3.2 0-2.2-2.2-2.8-4.2-2.3"/><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/></svg></a></div>
     </div>
 
     <div class="foot">رخصة فال للوساطة <b dir="ltr">1200051671</b> · رخصة إدارة الأملاك <b dir="ltr">2200005361</b><br>إعلاناتنا: <a href="/ads/m3tmd/" style="color:#D3B16E">furas24.net/ads/m3tmd</a></div>
