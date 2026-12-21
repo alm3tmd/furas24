@@ -98,6 +98,32 @@ ART = [
 for s, t, kick, desc, body in ART:
     pages.append(dict(slug=s, title=t + ' | فرص عقارية', h1=t, desc=desc, kicker=kick, body=body + f'<a class="cta" href="{wa("عندي سؤال عن: " + t)}" target="_blank" rel="noopener">اسألنا على الواتساب</a>', tag=kick))
 
+# ---------- district hubs: كل أحياء الخرج ----------
+ALL_D = ['مشرف','اليرموك','الصناعية الجديدة','الراشدية','العالية','الخالدية','الفيصلية','الصفاء','النهضة','الأندلس','السلام','العزيزية','الزاهر','العيون','القطار','الرفيعة','الهدا','الجامعة','الورود','الخزامى','السليمانية','الناصفة','الريان','الرفاع','العدامة','اليمامة','السهباء','الصفوة','البرج','جوهرة البرج','السعادة','المصيف','الثقافة','السحاب','النزهة','البركة','الدانة','فرزان','الروضة','البدع','غرناطة','الروابي','المنصورة','الحمراء','حطين','مقبولة','المحمدية','المنتزه','اللؤلؤة','السلمية','المنيفية','الوسيطاء','الهياثم','الحزامي','طويق','الواحة','الملقا','النخيل','العقيق','الريحان','غياضة','مشرفة','العاصمية']
+_seen = set(); ALL_D = [d for d in ALL_D if not (d in _seen or _seen.add(d))]
+for d in ALL_D:
+    rows = ''; links = []
+    for cat, (label, one, many) in CAT.items():
+        c = M['cats'].get(cat) or {}
+        rec = (c.get('districts') or {}).get(d)
+        cnt = (c.get('listed') or {}).get(d) or (rec or {}).get('n')
+        if cnt:
+            med = f(rec['price_med']) + ' ريال' if rec and rec['n'] >= 3 else '—'
+            rows += f'<tr><td>{label}</td><td>{cnt}</td><td>{med}</td></tr>'
+        sl = slug(label, 'حي', d)
+        if any(p['slug'] == sl for p in pages): links.append((sl, f'{label} في حي {d}'))
+    if rows:
+        data_html = (f'<h2>العروض المعلنة في حي {E(d)} هالأسبوع</h2><table class="tb"><thead><tr><th>النوع</th><th>عدد العروض</th><th>وسيط السعر</th></tr></thead><tbody>{rows}</tbody></table>'
+                     '<p class="muted">الأسعار مطلوبة في الإعلانات وليست أسعار بيع نهائية.</p>')
+    else:
+        data_html = f'<p class="muted">ما رصدنا عروض معلنة كافية في حي {E(d)} هالأسبوع. راسلنا ونبحث لك مباشرة عن المتاح فيه.</p>'
+    lk = ''.join(f'<li><a href="{s}.html">{E(t)}</a></li>' for s, t in links)
+    lk_html = ('<h2>مواضيع الحي</h2><ul>' + lk + '</ul>') if lk else ''
+    body = (f'<p class="lead">حي {E(d)} من أحياء محافظة الخرج. هنا ملخص سوق العقار فيه من العروض المعلنة، ويتحدث تلقائياً كل أسبوع.</p>{data_html}{lk_html}'
+            f'<h2>تبي تشتري أو تستأجر في حي {E(d)}؟</h2><ul><li>قل لنا النوع والمساحة والميزانية، ونرسل لك المتاح في الحي.</li><li>عندك عقار في حي {E(d)} تبي تبيعه أو تأجره؟ نسوّقه لك بهوية احترافية.</li></ul>'
+            f'<a class="cta" href="{wa("أبي عقار في حي " + d + " بالخرج")}" target="_blank" rel="noopener">اطلب عروض حي {E(d)} على الواتساب</a>')
+    pages.append(dict(slug=slug('حي', d, 'الخرج'), title=f'حي {d} بالخرج — دليل العقار والأسعار', h1=f'حي {d} بالخرج: دليل العقار', desc=f'دليل العقار في حي {d} بالخرج: عدد العروض ووسيط الأسعار للأراضي والفلل والعماير والإيجار، تحديث أسبوعي.', kicker='دليل الأحياء', body=body, tag='أحياء'))
+
 # ---------- render ----------
 CSS = open(os.path.join(ROOT, 'tools/topics.css')).read()
 def card(p):
@@ -113,6 +139,7 @@ def shell(title, desc, canon, inner, ld):
 <style>{CSS}</style></head><body>
 <header class="th"><a class="brand" href="/">{PIN}<span><b>فرص عقارية</b><small>الخرج بعيون عقارية 24</small></span></a><nav><a href="/">الرئيسية</a><a href="/topics/">كل المواضيع</a><a class="wa" href="https://wa.me/966555101212" target="_blank" rel="noopener">واتساب</a></nav></header>
 {inner}
+<script src="/t.js" defer></script>
 <footer class="tf">جميع الحقوق محفوظة © {UPD[:4]} · <a href="/">فرص عقارية</a> · الخرج</footer></body></html>'''
 
 os.makedirs(os.path.join(ROOT, 'topics'), exist_ok=True)
@@ -133,9 +160,11 @@ for i, p in enumerate(pages):
 <section class="more"><h2>مواضيع ذات صلة</h2><div class="tg">{"".join(card(r) for r in rel)}</div></section></main>'''
     open(os.path.join(ROOT, 'topics', p['slug'] + '.html'), 'w').write(shell(p['title'], p['desc'], canon, inner, ld))
 
+HUBS = sorted([p for p in pages if p['tag'] == 'أحياء'], key=lambda p: p['h1'])
+DZ = [f'<a href="/topics/{p["slug"]}.html">حي {E(p["h1"].split(":")[0][3:])}</a>' for p in HUBS]
 idx_inner = f'''<main class="tm"><nav class="bc"><a href="/">الرئيسية</a> ‹ <span>مواضيع عقار الخرج</span></nav>
 <div class="art"><em class="k">مواضيع</em><h1>مواضيع عقار الخرج</h1><p class="lead">{len(pages)} موضوع عن أسعار الأراضي والفلل والعماير والإيجارات في أحياء الخرج، مع أدلة الشراء والاستثمار. تتحدث المؤشرات تلقائياً كل أسبوع. آخر تحديث: {dmy(UPD)}.</p></div>
-<div class="tg">{"".join(card(p) for p in pages)}</div></main>'''
+<h2 class="sec">دليل أحياء الخرج ({len(HUBS)} حي)</h2><div class="dz">{"".join(DZ)}</div><h2 class="sec">مؤشرات السوق والأدلة</h2><div class="tg">{"".join(card(p) for p in pages if p["tag"] != "أحياء")}</div></main>'''
 ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "مواضيع عقار الخرج", "url": SITE + "/topics/", "inLanguage": "ar", "dateModified": UPD}
 open(os.path.join(ROOT, 'topics', 'index.html'), 'w').write(shell('مواضيع عقار الخرج — أسعار وأحياء وأدلة | فرص عقارية', 'أسعار الأراضي والفلل والعماير والإيجارات في أحياء الخرج، وأدلة الشراء والاستثمار. تحديث أسبوعي.', SITE + '/topics/', idx_inner, ld))
 
@@ -156,3 +185,11 @@ ip = os.path.join(ROOT, 'index.html'); h = open(ip).read()
 h = re.sub(r'<!--TOPICS-->.*?<!--/TOPICS-->', '<!--TOPICS-->' + cards.replace('\\', '\\\\') + '<!--/TOPICS-->', h, flags=re.S)
 open(ip, 'w').write(h)
 print('home cards', len(pick))
+
+# inject all district hub links into home hoods
+hood_links = ''.join(f'<a class="hd" href="/topics/{p["slug"]}.html">حي {E(p["h1"].split(":")[0][3:])}</a>' for p in HUBS)
+h = open(ip).read()
+h = re.sub(r'<!--HOODS-->.*?<!--/HOODS-->', '<!--HOODS-->' + hood_links + '<!--/HOODS-->', h, flags=re.S)
+h = h.replace('اختر الحي، ونرسل لك المتاح فيه الآن.', f'{len(HUBS)} حي في الخرج، لكل حي دليل فيه العروض والأسعار.')
+open(ip, 'w').write(h)
+print('hoods', len(HUBS))
