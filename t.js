@@ -16,4 +16,8 @@ var src=u||r;if(src&&src.indexOf('furas24.net')<0){s='other';for(var i=0;i<M.len
 hit('src-'+s);
 hit('dev-'+(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop'));
 hit('h-'+('0'+d.getHours()).slice(-2));
+var ua=navigator.userAgent,os=/iPhone/.test(ua)?'iphone':/iPad/.test(ua)?'ipad':/Android/.test(ua)?(/Mobi/.test(ua)?'android':'androidtab'):/Windows/.test(ua)?'windows':/Mac OS X|Macintosh/.test(ua)?'mac':'other';
+hit('os-'+os);
+var b=/Edg\//.test(ua)?'edge':/SamsungBrowser/.test(ua)?'samsung':/CriOS|Chrome\//.test(ua)?'chrome':/Safari\//.test(ua)?'safari':/Firefox|FxiOS/.test(ua)?'firefox':'other';
+hit('br-'+b);
 })();
