@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إعلانات فرص عقارية في الخرج | m3tmd</title>
+<meta name="description" content="إعلانات عقارية موثّقة في الخرج من شركة فرص المعتمد للعقارات: أراضي وعقارات ومحلات للبيع والإيجار، مرقّمة برقم إعلان.">
+<link rel="canonical" href="https://furas24.net/ads/m3tmd/">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:image" content="https://furas24.net/brand/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n9:#0A1C2E;--n8:#0F2A44;--n7:#16395C;--gold:#D3B16E;--gold-d:#A8823A;--cream:#F8F6F1;--mut:#4A626C}
+*{box-sizing:border-box}body{margin:0;font-family:'Tajawal',system-ui,sans-serif;background:var(--cream);color:var(--n9)}
+header.hd{background:linear-gradient(160deg,var(--n8),var(--n9));color:#fff;padding:34px 20px 44px;position:relative;overflow:hidden}
+header.hd::before{content:"";position:absolute;width:420px;height:500px;left:-80px;top:-60px;background:url(/brand/wm-logo-600.png) no-repeat center/contain;opacity:.06}
+.in{max-width:1100px;margin:0 auto;position:relative}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.brand img{width:44px;height:auto}.brand b{font-size:20px;font-weight:800;display:block}.brand small{color:var(--gold);font-weight:700;font-size:13px}
+h1{margin:22px 0 6px;font-size:34px;font-weight:800}.sub{color:#B9C8D6;font-size:16px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.pill{border:1px solid rgba(211,177,110,.55);border-radius:99px;padding:7px 14px;font-size:14px;color:#E9EEF3}.pill b{color:var(--gold);direction:ltr;display:inline-block}
+.cta{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:12px;background:linear-gradient(135deg,#F3E3B5,#D2AE62 50%,#9C7428);color:var(--n9);font-weight:800;text-decoration:none}
+main{max-width:1100px;margin:-22px auto 40px;padding:0 20px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ad{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #EADFC8;box-shadow:0 10px 30px rgba(15,42,68,.08);text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.ad .ph{aspect-ratio:4/3;background:linear-gradient(135deg,var(--n7),var(--n8)) center/cover;position:relative}
+.ad .no{position:absolute;top:10px;left:10px;background:rgba(10,28,46,.85);color:var(--gold);font-weight:800;padding:4px 10px;border-radius:9px;direction:ltr}
+.ad .tg{position:absolute;top:10px;right:10px;background:var(--gold);color:var(--n9);font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
+.ad .bd{padding:14px 16px;display:flex;flex-direction:column;gap:6px}.ad h2{margin:0;font-size:19px}.ad .pr{font-size:20px;font-weight:800;color:var(--n8)}.ad .m{font-size:14px;color:var(--mut)}
+.empty{background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:36px 24px;text-align:center;line-height:1.9}
+.empty .n{font-size:56px;font-weight:800;color:var(--gold-d);direction:ltr}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px;line-height:1.9}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <a class="brand" href="/"><img src="/brand/wm-logo-600.png" alt="شعار فرص عقارية"><span><b>فرص عقارية</b><small>شركة فرص المعتمد للعقارات</small></span></a>
+  <h1>إعلاناتنا في الخرج</h1><div class="sub">كل إعلان برقم موثّق ويُنشر بعد مراجعته وعقد وساطة مع المعلن.</div>
+  <div class="bar"><span class="pill">الإعلان القادم رقم <b id="next">501</b></span><span class="pill">للتواصل <b>0555101212</b></span><span class="pill"><b>@m3tmd300</b></span><a class="cta" href="/offer/">اعرض عقارك</a></div>
+</div></header>
+<main><div class="grid" id="grid"></div></main>
+<footer>رخصة فال للوساطة <b dir="ltr">1200051671</b> · رخصة إدارة الأملاك <b dir="ltr">2200005361</b> · <a href="/" style="color:#A8823A">furas24.net</a></footer>
+<script>
+(async function(){const g=document.getElementById('grid');let d={items:[],next:501};
+try{d=await (await fetch('/data/ads.json',{cache:'no-store'})).json()}catch(e){}
+try{const r=await Promise.race([fetch('https://abacus.jasoncameron.dev/get/furas24net/ad-seq').then(r=>r.json()),new Promise((_,j)=>setTimeout(j,6000))]);if(r&&r.value!=null)d.next=500+(+r.value)+1}catch(e){}
+document.getElementById('next').textContent=d.next;
+const items=(d.items||[]).slice().sort((a,b)=>b.no-a.no);
+if(!items.length){const e=document.createElement('div');e.className='empty';e.innerHTML='<div class="n"></div><div>أول الإعلانات تنزل هنا بعد مراجعتها مع أصحابها.</div><a class="cta" href="/offer/" style="margin-top:12px">اعرض عقارك الحين</a>';e.querySelector('.n').textContent=d.next;g.appendChild(e);return}
+const fmt=n=>Number(n).toLocaleString('en-US');
+items.forEach(a=>{const el=document.createElement('a');el.className='ad';el.href=a.url&&/^https:/.test(a.url)?a.url:'/offer/';
+ const ph=document.createElement('div');ph.className='ph';if(a.img)ph.style.backgroundImage='url("'+encodeURI(a.img)+'")';
+ const no=document.createElement('span');no.className='no';no.textContent='#'+a.no;const tg=document.createElement('span');tg.className='tg';tg.textContent=a.deal||'';ph.append(no,tg);
+ const bd=document.createElement('div');bd.className='bd';const h=document.createElement('h2');h.textContent=a.title||'';const pr=document.createElement('div');pr.className='pr';pr.textContent=a.price?fmt(a.price)+' ريال':'';const m=document.createElement('div');m.className='m';m.textContent=[a.hood?'حي '+a.hood:'',a.area?fmt(a.area)+' م²':''].filter(Boolean).join(' · ');
+ bd.append(h,pr,m);el.append(ph,bd);g.appendChild(el)});})();
+</script>
+<script src="/t.js" defer></script>
+</body>
+</html>

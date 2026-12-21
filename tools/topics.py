@@ -177,7 +177,7 @@ open(os.path.join(ROOT, 'topics', 'index.html'), 'w').write(shell('مواضيع 
 
 # home cards feed + sitemap
 json.dump({'updated': UPD, 'count': len(pages), 'items': [{'slug': p['slug'], 'h1': p['h1'], 'kicker': p['kicker'], 'desc': p['desc']} for p in pages]}, open(os.path.join(ROOT, 'data/topics.json'), 'w'), ensure_ascii=False)
-urls = [SITE + '/', SITE + '/offer/', SITE + '/topics/'] + [f'{SITE}/topics/{U.quote(p["slug"])}.html' for p in pages]
+urls = [SITE + '/', SITE + '/offer/', SITE + '/ads/m3tmd/', SITE + '/topics/'] + [f'{SITE}/topics/{U.quote(p["slug"])}.html' for p in pages]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{UPD}</lastmod></url>\n' for u in urls) + '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
 print('pages', len(pages))
