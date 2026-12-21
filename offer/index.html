@@ -509,8 +509,8 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 
       <section class="box"><span class="bt">نوع العرض <span class="req">*</span></span>
         <div class="seg" role="radiogroup" aria-label="نوع العرض" id="segDeal">
-          <button type="button" role="radio" aria-checked="true" data-v="sale">للبيع</button>
-          <button type="button" role="radio" aria-checked="false" data-v="rent">للإيجار</button>
+          <button type="button" role="radio" aria-checked="true" data-v="sale">بيع</button>
+          <button type="button" role="radio" aria-checked="false" data-v="rent">إيجار</button>
         </div>
         <div class="subq"><span id="kindLab">وش تبيع؟</span>
           <div class="seg small" role="radiogroup" aria-labelledby="kindLab" id="segKind"></div>
@@ -666,7 +666,7 @@ const num=v=>String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(
 const fmt=v=>{const n=num(v);return n?Number(n).toLocaleString('en-US'):''};
 function seg(el,vals,cur,cb){el.innerHTML='';vals.forEach(v=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.textContent=v;b.setAttribute('aria-checked',v===cur);b.onclick=()=>cb(v);el.appendChild(b)})}
 function drawKind(){seg($('#segKind'),KINDS[st.deal],st.kind,v=>{st.kind=v;drawKind();upd()});$('#kindLab').textContent=st.deal==='sale'?'وش تبيع؟':'وش تأجّر؟'}
-document.querySelectorAll('#segDeal button').forEach(b=>b.onclick=()=>{st.deal=b.dataset.v;document.querySelectorAll('#segDeal button').forEach(x=>x.setAttribute('aria-checked',x===b));if(!KINDS[st.deal].includes(st.kind))st.kind=KINDS[st.deal][0];$('#price').placeholder=st.deal==='sale'?'السعر المطلوب ريال':'الإيجار السنوي ريال';drawKind();upd()});
+document.querySelectorAll('#segDeal button').forEach(b=>b.onclick=()=>{st.deal=b.dataset.v;document.querySelectorAll('#segDeal button').forEach(x=>x.setAttribute('aria-checked',x===b));st.kind=KINDS[st.deal][0];$('#price').placeholder=st.deal==='sale'?'السعر المطلوب ريال':'الإيجار السنوي ريال';drawKind();upd()});
 drawKind();
 const fc=$('#faces');FACES.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=f;b.setAttribute('aria-pressed','false');b.onclick=()=>{const i=st.faces.indexOf(f);if(i<0)st.faces.push(f);else st.faces.splice(i,1);b.setAttribute('aria-pressed',i<0);drawStreets();upd()};fc.appendChild(b)});
 const DIRN={'شمالية':'الشارع الشمالي','جنوبية':'الشارع الجنوبي','شرقية':'الشارع الشرقي','غربية':'الشارع الغربي'};
