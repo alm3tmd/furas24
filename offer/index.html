@@ -391,6 +391,33 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 
 .st .fx.out{background:#FBF6EA!important;border:1px solid #E8D3A2!important;color:#A8823A!important;box-shadow:none!important;font-weight:800}
 .st .fx.out::before{filter:brightness(0) saturate(100%) invert(52%) sepia(46%) saturate(560%) hue-rotate(4deg)!important;opacity:.85!important}
+
+/* hood splash */
+#hoodFx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(10,28,46,.18);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);pointer-events:none;opacity:0}
+#hoodFx.go{animation:hfIn .45s ease forwards}#hoodFx.out{animation:hfOut .45s ease forwards}
+@keyframes hfIn{to{opacity:1}}@keyframes hfOut{from{opacity:1}to{opacity:0}}
+#hoodFx .hf{position:relative;overflow:hidden;width:min(88vw,460px);padding:30px 24px 26px;border-radius:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;background:linear-gradient(160deg,#16395C,#0A1C2E);border:1px solid #D3B16E;box-shadow:0 30px 70px rgba(10,28,46,.45),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(16px) scale(.94);opacity:0}
+#hoodFx.go .hf{animation:hfCard .6s cubic-bezier(.2,.9,.25,1.15) .05s forwards}
+@keyframes hfCard{to{transform:none;opacity:1}}
+#hoodFx .hfl{width:46px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#D3B16E,transparent);margin-bottom:6px}
+#hoodFx .hf1{font:800 24px/1.4 'Tajawal';background:linear-gradient(100deg,#9C7428 0%,#D2AE62 30%,#FFF4D6 50%,#D2AE62 70%,#9C7428 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hfSh 1.8s linear infinite}
+@keyframes hfSh{from{background-position:120% 0}to{background-position:-120% 0}}
+#hoodFx .hf2{font:700 15px 'Tajawal';color:#F3E3B5;opacity:0;letter-spacing:.5px}
+#hoodFx .hf3{margin-top:6px;font:800 14px 'Tajawal';color:#0A1C2E;background:linear-gradient(135deg,#F3E3B5,#D2AE62);padding:5px 16px;border-radius:999px;opacity:0}
+#hoodFx.go .hf2{animation:hfUp .5s ease .35s forwards}#hoodFx.go .hf3{animation:hfUp .5s ease .6s forwards}
+@keyframes hfUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* gold pin */
+.fpin{background:none;border:0}
+.fpin .pdrop{position:absolute;left:0;top:0;display:block;filter:drop-shadow(0 6px 8px rgba(10,28,46,.35));transform-origin:50% 100%}
+.fpin .pshadow{position:absolute;left:12px;top:46px;width:16px;height:6px;border-radius:50%;background:rgba(10,28,46,.3)}
+.fpin .pring{position:absolute;left:4px;top:40px;width:32px;height:14px;border-radius:50%;border:2px solid #D2AE62;opacity:0}
+.fpin.drop .pdrop{animation:pDrop .75s cubic-bezier(.3,1.4,.5,1) both}
+.fpin.drop .pshadow{animation:pSh .75s ease both}
+.fpin.drop .pring{animation:pRing 1s ease .55s both}
+@keyframes pDrop{0%{transform:translateY(-120px);opacity:0}55%{transform:translateY(0) scale(1.06,.9);opacity:1}75%{transform:translateY(-10px)}100%{transform:none}}
+@keyframes pSh{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion: reduce){#hoodFx .hf1{animation:none;color:#D3B16E}.fpin.drop .pdrop,.fpin.drop .pring{animation:none}}
 </style>
 </head>
 <body>
@@ -511,6 +538,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <footer><button class="send" type="button" id="agree">قرأت العقد وأوافق</button><button class="btn2" type="button" data-close>إغلاق</button></footer>
 </div></div>
 
+<div id="hoodFx" hidden aria-live="polite"><div class="hf"><span class="hfl"></span><b class="hf1">شركة فرص المعتمد للعقارات</b><span class="hf2">حيث تُصنع الفرص</span><span class="hf3" id="hfHood"></span></div></div>
 <div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo">
   <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
   <div class="cnt" id="okNo">500</div>
@@ -585,13 +613,14 @@ function drawStreets(){const box=$('#streets');box.innerHTML='';const names=stre
   calc();c.append(t,g1,g2);box.appendChild(c)})}
 drawStreets();
 ['plan','lot','area','price'].forEach(id=>{const x=$('#'+id);x.addEventListener('input',()=>{const v=x.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g,'');if(v!==x.value)x.value=v})});
-let map,mk;
+let map,mk;const PIN=(window.L&&L.divIcon)?L.divIcon({className:'fpin',html:'<span class="pdrop"><svg viewBox="0 0 40 52" width="40" height="52"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".55" stop-color="#D2AE62"/><stop offset="1" stop-color="#9C7428"/></linearGradient></defs><path d="M20 1C9.5 1 1.5 9 1.5 19.2 1.5 32.5 20 51 20 51S38.5 32.5 38.5 19.2C38.5 9 30.5 1 20 1Z" fill="#0F2A44" stroke="url(#pg)" stroke-width="2.4"/><circle cx="20" cy="19" r="7" fill="url(#pg)"/></svg></span><i class="pshadow"></i><i class="pring"></i>',iconSize:[40,52],iconAnchor:[20,51]}):undefined;
 try{map=L.map('map').setView([24.1483,47.305],15);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng))}catch(e){$('#map').textContent='الخريطة ما اشتغلت، اختر الحي أو الصق رابط الموقع.'}
 let geoT;
-function setPin(lat,lng,keep){st.lat=+(+lat).toFixed(6);st.lng=+(+lng).toFixed(6);
- if(map){if(mk)mk.setLatLng([lat,lng]);else{mk=L.marker([lat,lng],{draggable:true}).addTo(map);mk.on('dragend',()=>{const q=mk.getLatLng();setPin(q.lat,q.lng)})}map.setView([lat,lng],Math.max(map.getZoom(),15))}
+function setPin(lat,lng,keep,noHood){st.lat=+(+lat).toFixed(6);st.lng=+(+lng).toFixed(6);
+ if(map){if(mk)mk.setLatLng([lat,lng]);else{mk=L.marker([lat,lng],{draggable:true,icon:PIN}).addTo(map);mk.on('dragend',()=>{const q=mk.getLatLng();setPin(q.lat,q.lng)})}map.setView([lat,lng],Math.max(map.getZoom(),15))}
  if(!keep)$('#loc').value='https://maps.google.com/?q='+st.lat+','+st.lng;
- clearTimeout(geoT);geoT=setTimeout(()=>autoHood(st.lat,st.lng),350);upd()}
+ if(mk&&mk._icon){const ic=mk._icon;ic.classList.remove('drop');void ic.offsetWidth;ic.classList.add('drop')}
+ if(!noHood){clearTimeout(geoT);geoT=setTimeout(()=>autoHood(st.lat,st.lng),350)}upd()}
 async function autoHood(lat,lng){const gh=$('#geoHint');gh.className='geo busy';gh.textContent='يحدد الحي…';
  try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language=ar&lat='+lat+'&lon='+lng);const j=await r.json();const a=j.address||{};
   const cand=[a.neighbourhood,a.suburb,a.quarter,a.city_district,a.residential].filter(Boolean);let hit=null;
@@ -630,6 +659,21 @@ function upd(){const h=hs.value;const sale=st.deal==='sale';$('#specBox').hidden
  $('#detN').textContent=$('#det').value.length.toLocaleString('en-US')+' حرف · بدون حد';
  $('#send').disabled=!($('#c1').checked&&$('#c2').checked)}
 ['hood','area','price','plan','lot','det','name','phone','c1','c2'].forEach(id=>{$('#'+id).addEventListener('input',upd);$('#'+id).addEventListener('change',()=>{if(id==='hood'&&hs.value){const g=$('#geoHint');g.className='geo good';g.textContent='✓ الحي: حي '+hs.value}upd()})});
+
+/* hood chosen: brand splash then pin drop */
+const HC={};
+async function hoodGeo(name){if(HC[name])return HC[name];
+ const qs=['حي '+name+'، الخرج','حي '+name+' الخرج السعودية',name+' الخرج'];
+ for(const q of qs){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=ar&countrycodes=sa&viewbox=46.95,24.45,47.75,23.85&bounded=1&q='+encodeURIComponent(q));const j=await r.json();if(j&&j[0]){return HC[name]=[+j[0].lat,+j[0].lon]}}catch(e){}}
+ return null}
+function hoodSplash(name){const o=$('#hoodFx');$('#hfHood').textContent='حي '+name;o.hidden=false;o.classList.remove('go');void o.offsetWidth;o.classList.add('go');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;return new Promise(r=>setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('go','out');r()},rm?0:450)},rm?900:1900))}
+hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const gp=hoodGeo(name);
+ await hoodSplash(name);if(hs.value!==name)return;
+ $('#map').scrollIntoView({behavior:'smooth',block:'center'});const g=$('#geoHint');
+ const c=await gp;if(hs.value!==name)return;
+ if(c&&map){map.flyTo(c,16,{duration:1.2});setTimeout(()=>{setPin(c[0],c[1],false,true);g.className='geo good';g.textContent='✓ حي '+name+' — حرّك الدبوس على مكان العقار بالضبط'},1250)}
+ else{g.className='geo';g.textContent='✓ حي '+name+' — اضغط على الخريطة وحط الدبوس على مكان العقار'}});
 const ovC=$('#ovC'),ovOk=$('#ovOk');
 $('#openContract').onclick=e=>{e.preventDefault();ovC.hidden=false};
 $('#c2').addEventListener('click',e=>{if($('#c2').checked&&!st.read){e.preventDefault();ovC.hidden=false}});
