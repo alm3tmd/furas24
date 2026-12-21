@@ -363,6 +363,26 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 
 .btn2.gold{background:linear-gradient(160deg,#FFFFFF,#F4EAD5)!important;color:#8A6A2C!important;border:1px solid #D2AE62!important;box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(168,130,58,.14)!important}
 .btn2.gold:hover,.btn2.gold:focus-visible{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428)!important;color:#0A1C2E!important}
+
+/* fixes 22/12 */
+.box>.badge{position:static!important;display:inline-flex;align-self:flex-start;margin:-4px 0 14px;white-space:normal;line-height:1.5}
+.box{display:flex;flex-direction:column}
+.box>.bt{flex-wrap:wrap;line-height:1.3!important}
+.sg.spec{margin-bottom:6px}
+.sg{align-items:end}
+.sf>span{min-height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px!important;color:var(--n8)!important;font-weight:700}
+.sf .fx{height:50px;text-align:right;font-size:17px}
+.st .fx.out{height:50px}
+
+.fsoc .row{display:grid!important;grid-template-columns:repeat(7,minmax(0,44px));gap:8px;flex-wrap:nowrap}
+.fsoc a.si{width:100%!important;height:auto!important;aspect-ratio:1/1;border-radius:12px!important}
+@media(max-width:700px){.fh{flex-direction:column;align-items:stretch}.fsoc{width:100%;align-items:flex-start}.fsoc .row{grid-template-columns:repeat(7,minmax(0,1fr));width:100%}.fsoc a.si svg{width:20px;height:20px}}
+.send.done{background:linear-gradient(135deg,#34C77B,#1E9E5A 60%,#14804A)!important;color:#fff!important;box-shadow:0 12px 26px rgba(30,158,90,.3)!important;filter:none!important;opacity:1!important}
+.send.done::after{display:none!important}
+.box.need{border-color:#E0574B!important;box-shadow:0 0 0 4px rgba(224,87,75,.15)!important}
+.err:not(:empty){background:#FFF1EF;border:1px solid #F3C1BB;color:#B42318;border-radius:12px;padding:10px 14px;font-weight:700}
+.send.big{line-height:1.3;padding:0 18px;text-wrap:balance}
+@media(max-width:700px){.send.big{font-size:17px}}
 </style>
 </head>
 <body>
@@ -410,15 +430,11 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
       </section>
 
       <section class="box"><span class="bt">المواصفات</span><span class="badge">الشوارع تنضاف حسب الواجهة</span>
-        <div class="grp">
-          <div class="row">
-            <input class="fx" id="area" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="المساحة م²" aria-label="المساحة بالمتر المربع">
-            <input class="fx" id="price" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="السعر المطلوب ريال" aria-label="السعر">
-          </div>
-          <div class="row">
-            <input class="fx" id="plan" placeholder="رقم المخطط" aria-label="رقم المخطط">
-            <input class="fx" id="lot" placeholder="رقم القطعة" aria-label="رقم القطعة">
-          </div>
+        <div class="sg spec">
+          <label class="sf"><span>المساحة م²</span><input class="fx" id="area" inputmode="numeric" dir="ltr" placeholder="مثال 625" aria-label="المساحة بالمتر المربع"></label>
+          <label class="sf"><span>السعر المطلوب ريال</span><input class="fx" id="price" inputmode="numeric" dir="ltr" placeholder="مثال 850000" aria-label="السعر"></label>
+          <label class="sf"><span>رقم المخطط</span><input class="fx" id="plan" inputmode="numeric" dir="ltr" placeholder="أرقام فقط" aria-label="رقم المخطط"></label>
+          <label class="sf"><span>رقم القطعة</span><input class="fx" id="lot" inputmode="numeric" dir="ltr" placeholder="أرقام فقط" aria-label="رقم القطعة"></label>
         </div>
         <div class="streets" id="streets"></div>
       </section>
@@ -555,11 +571,12 @@ function drawStreets(){const box=$('#streets');box.innerHTML='';const names=stre
   const calc=()=>{const L=+num(v.len),D=+num(v.dep);v.res=L&&D?L*D:0;out.textContent=v.res?v.res.toLocaleString('en-US')+' م²':'—'};
   const fld=(k,lab,ph)=>{const w=document.createElement('label');w.className='sf';const s=document.createElement('span');s.textContent=lab;const x=document.createElement('input');x.className='fx';x.inputMode='numeric';x.dir='ltr';x.placeholder=ph;x.setAttribute('aria-label',nm+' — '+lab);x.value=v[k]||'';x.oninput=()=>{v[k]=x.value;calc();upd()};w.append(s,x);return w};
   const g1=document.createElement('div');g1.className='sg';g1.append(fld('len','الطول على الشارع','م'),fld('dep','العمق','م'));
-  const rw=document.createElement('div');rw.className='sf res';const rs=document.createElement('span');rs.innerHTML='المساحة <i>الطول × العمق · مقفلة</i>';
+  const rw=document.createElement('div');rw.className='sf res';const rs=document.createElement('span');rs.textContent='المساحة · مقفلة';
   out.className='fx out';out.setAttribute('aria-label',nm+' — المساحة الناتجة، للقراءة فقط');rw.append(rs,out);
   const g2=document.createElement('div');g2.className='sg';g2.append(fld('w','عرض الشارع','م'),rw);
   calc();c.append(t,g1,g2);box.appendChild(c)})}
 drawStreets();
+['plan','lot','area','price'].forEach(id=>{const x=$('#'+id);x.addEventListener('input',()=>{const v=x.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g,'');if(v!==x.value)x.value=v})});
 let map,mk;
 try{map=L.map('map').setView([24.1483,47.305],15);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng))}catch(e){$('#map').textContent='الخريطة ما اشتغلت، اختر الحي أو الصق رابط الموقع.'}
 let geoT;
@@ -630,10 +647,10 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err'
  if(!/^05\d{8}$/.test(num($('#phone').value))){$('#phone').classList.add('bad');miss.push('رقم جوال صحيح يبدأ بـ 05')}
  if(!$('#c1').checked||!$('#c2').checked)miss.push('الإقرار والموافقة على عقد الوساطة');
  if(st.media.some(m=>m.busy))miss.push('انتظر لين تخلص الصور من الختم');
- if(miss.length){er.textContent='ناقص: '+miss.join('، ');return}
+ if(miss.length){er.textContent='ناقص: '+miss.join('، ');const b=document.querySelector('.bad')||(!$('#c1').checked||!$('#c2').checked?$('#c1'):null);const tgt=b?(b.closest('.box')||b):er;tgt.scrollIntoView({behavior:'smooth',block:'center'});if(tgt.classList)tgt.classList.add('need');setTimeout(()=>tgt.classList&&tgt.classList.remove('need'),2200);return}
  const btn=$('#send');btn.disabled=true;btn.textContent='يسجّل إعلانك…';
  if(!st.no){try{const r=await Promise.race([fetch(SEQ).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);st.no=499+(+r.value||0);code=String(st.no);$('#codeV').textContent=code;$('#codeV').style.fontSize='';$('#codeS').textContent='· تم تأكيده'}catch(x){st.no=null}}
- btn.textContent='أرسل عرضك واحصل على رقم إعلانك';btn.disabled=false;showOk()});
+ btn.disabled=false;btn.classList.add('done');btn.textContent='✓ تم إرسال عرضك';showOk()});
 function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true;$('#okWa').className='send';$('#okWa').textContent='أرسل العرض للإدارة';$('#saveOpts').hidden=true;
  const files=st.media.map(m=>m.file).filter(Boolean);$('#shareMedia').hidden=!(files.length&&navigator.canShare&&navigator.canShare({files}));
  $('#okNote').textContent=st.media.length?'الواتساب ما يرفق الصور تلقائياً، أرسلها بعد الرسالة':'';
@@ -643,7 +660,7 @@ function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true
  $('#okL1').textContent='طالب خدمة رقم '+n;
  const from=Math.max(0,n-40),t0=performance.now(),D=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1600;
  (function step(t){const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(n-from)*e);if(p<1)requestAnimationFrame(step)})(t0)}
-$('#okWa').addEventListener('click',()=>{setTimeout(()=>{$('#sent').hidden=false;const a=$('#okWa');a.textContent='أرسل مرة ثانية';a.className='btn2';a.style.justifyContent='center'},600)});
+$('#okWa').addEventListener('click',()=>{setTimeout(()=>{$('#sent').hidden=false;const a=$('#okWa');a.textContent='✓ تم الإرسال — أرسل مرة ثانية';a.className='send done';a.style.justifyContent='center'},600)});
 $('#saveBtn').onclick=()=>{$('#saveOpts').hidden=false};
 $('#sNo').onclick=()=>{$('#saveOpts').hidden=true};
 async function renderAd(){$('#arNo').textContent=st.no||code||'—';$('#arC').textContent=st.no||code||'';$('#arTag').textContent=st.deal==='sale'?'للبيع':'للإيجار';
