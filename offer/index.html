@@ -130,7 +130,7 @@ select.fx{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:point
 .saveopts[hidden]{display:none}
 .saveopts button{height:46px;border-radius:12px;border:1px solid rgba(211,177,110,.7);background:rgba(255,255,255,.06);color:#fff;font:700 15px 'Tajawal';cursor:pointer}
 .saveopts button.pri{background:var(--gold);color:var(--n9);border-color:var(--gold)}
-#adR{position:fixed;left:-10000px;top:0;width:1080px;height:1350px;background:linear-gradient(165deg,#13324F,#0A1C2E);color:#fff;font-family:'Tajawal',sans-serif;direction:rtl;overflow:hidden}
+#adR{position:fixed;left:-10000px;top:0;width:1080px;height:1920px;background:linear-gradient(165deg,#13324F,#0A1C2E);color:#fff;font-family:'Tajawal',sans-serif;direction:rtl;overflow:hidden}
 #adR .bgl{position:absolute;width:640px;left:220px;top:360px;opacity:.07}
 #adR .hd{position:absolute;top:40px;right:56px;left:56px;display:flex;justify-content:space-between;align-items:center}
 #adR .hd .b{display:flex;align-items:center;gap:16px}#adR .hd .b img{width:72px;height:auto}
@@ -562,6 +562,23 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 #adR .ph.art{height:520px}
 #adR .bd2{top:700px}
 #adR .mid .ds{font-size:28px;color:#E7EDF3;max-height:92px}
+
+/* story size 1080x1920 */
+#adR .frame{inset:20px;border-radius:38px}
+#adR .hd{top:64px}
+#adR .hd .b img{width:96px;height:96px;border-radius:22px}#adR .hd b{font-size:48px}#adR .hd small{font-size:23px}
+#adR .no{padding:10px 26px}#adR .no b{font-size:46px}
+#adR .ph.art{top:200px;height:760px;border-radius:34px}
+#adR .a1{font-size:56px}#adR .a2{font-size:132px}#adR .a3{font-size:34px;padding:10px 30px}#adR .orn i{width:160px}
+#adR .ph.art::before{width:900px;height:900px;margin:-450px 0 0 -450px}
+#adR .bgl{width:680px;left:200px;top:900px}
+#adR .bd2{top:990px;bottom:220px;gap:26px}
+#adR .pr{font-size:64px}#adR .mid .ds{font-size:32px;max-height:156px;line-height:1.6}
+#adR .ins{padding:26px 28px!important;gap:16px!important;border-radius:30px}
+#adR .ins .it{font-size:32px}#adR .ins .g span{font-size:22px}#adR .ins .g b{font-size:38px}#adR .ins .an{font-size:26px}#adR .ins .sr{font-size:18px}
+#adR .ft{height:180px;left:20px;right:20px;bottom:20px;border-radius:0 0 38px 38px;padding:0 48px}
+#adR .ft .c b{font-size:56px}#adR .ft .c span{font-size:25px}#adR .ft .r{font-size:23px}#adR .ft .r b{font-size:29px}
+.apV img{aspect-ratio:9/16}
 </style>
 </head>
 <body>
@@ -845,7 +862,7 @@ $('#agree').onclick=()=>{st.read=true;$('#c2').checked=true;ovC.hidden=true;upd(
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.ov').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ovC.hidden=true});
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.dataset.copy==='code'?code:b.dataset.copy;navigator.clipboard&&navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='تم ✓';setTimeout(()=>b.textContent=o,1200)});
-function message(){const ph=num($('#phone').value);const L=[];
+function msgText(){const ph=num($('#phone').value);const L=[];
  L.push('السلام عليكم، أبي أعرض عقاري مع فرص المعتمد');L.push('رقم الإعلان وكود التواصل: '+(st.no||'—'));L.push('');
  L.push('نوع العرض: '+(st.deal==='sale'?'للبيع':'للإيجار')+' — '+st.kind);L.push('الحي: '+(hs.value||'—'));
  if(st.deal==='sale'&&st.faces.length)L.push('الواجهة: '+st.faces.join('، '));if(st.deal==='sale'&&$('#area').value)L.push('المساحة: '+fmt($('#area').value)+' م²');
@@ -856,7 +873,8 @@ function message(){const ph=num($('#phone').value);const L=[];
  if(st.media.length){L.push('📎 المرفقات: '+st.media.length);st.media.forEach((m,i)=>L.push((i+1)+'. '+(m.kind==='img'?'صورة':'فيديو')));L.push('(تُرسل بعد الرسالة)');L.push('')}
  L.push('الاسم: *'+$('#name').value.trim()+'*');L.push('الجوال: '+ph);L.push('الصفة: *'+$('#role').value+'*');L.push('');
  L.push('✓ أقر بصحة البيانات');L.push('✓ أوافق على اتفاقية الوساطة ونشر العرض مع *شركة فرص المعتمد للعقارات*');L.push('( فال 1200051671 )');L.push('( أملاك 2200005361 )');L.push('تاريخ الموافقة: '+new Date().toLocaleDateString('en-GB'));
- return 'https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'))}
+ return L.join('\n')}
+function message(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msgText())}
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err');er.textContent='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
  const miss=[];if(!hs.value&&!$('#loc').value.trim()){hs.classList.add('bad');miss.push('الحي أو الموقع')}
  if(!$('#det').value.trim()){$('#det').classList.add('bad');miss.push('التفاصيل')}
@@ -904,12 +922,12 @@ async function renderAd(){$('#arNo').textContent=st.no||code||'—';$('#arC').te
  {const sale=st.deal==='sale';$('#arK').textContent=st.kind+(sale?' للبيع':' للإيجار');$('#arH').textContent=h?'حي '+h:'في الخرج';
   const SL=sale?['فرصتك تبدأ من هنا','استثمار يستاهل','موقع يصنع الفرق']:['سكنك يبدأ من هنا','راحتك في موقع مميز','جاهز لك'];$('#arS').textContent=(h?'الخرج · ':'')+SL[(+(st.no||code)||0)%SL.length]}
  await document.fonts.ready;const r=$('#adR');r.style.left='0';r.style.zIndex='-1';
- try{return await html2canvas(r,{scale:2,backgroundColor:'#0A1C2E',useCORS:true,logging:false,width:1080,height:1350,windowWidth:1200})}finally{r.style.left='-10000px'}}
+ try{return await html2canvas(r,{scale:3,backgroundColor:'#0A1C2E',useCORS:true,logging:false,width:1080,height:1920,windowWidth:1200})}finally{r.style.left='-10000px'}}
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 async function save(kind){const b=kind==='pdf'?$('#sPdf'):$('#sImg');const o=b.textContent;b.textContent='يجهّز…';
  try{const cv=await renderAd();const nm='إعلان فرص المعتمد '+(st.no||code);
   if(kind==='img'){const bl=await new Promise(r=>cv.toBlob(r,'image/png'));dl(bl,nm+'.png')}
-  else{const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[1080,1350],hotfixes:['px_scaling']});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,1080,1350);dl(pdf.output('blob'),nm+'.pdf')}
+  else{const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[1080,1920],hotfixes:['px_scaling'],compress:false});pdf.addImage(cv.toDataURL('image/jpeg',.97),'JPEG',0,0,1080,1920,undefined,'NONE');dl(pdf.output('blob'),nm+'.pdf')}
   b.textContent='تم ✓'}catch(x){b.textContent='ما تم'}setTimeout(()=>b.textContent=o,1800)}
 
 /* ad page */
@@ -919,13 +937,13 @@ async function openAdPage(){const pg=$('#adPg'),v=$('#adView');pg.hidden=false;d
 function closeAdPage(fromPop){const pg=$('#adPg');if(pg.hidden)return;pg.hidden=true;document.body.style.overflow='';if(!fromPop){try{history.back()}catch(e){}}}
 $('#openAd').onclick=openAdPage;if(location.hash==='#ad'){setTimeout(openAdPage,1200)}$('#adBack').onclick=()=>closeAdPage(false);addEventListener('popstate',()=>closeAdPage(true));
 async function apSave(kind,b){const o=b.textContent;b.textContent='يجهّز…';try{const cv=apCv||await renderAd();const nm='إعلان فرص المعتمد '+(st.no||code);
- if(kind==='pdf'){const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[1080,1350],hotfixes:['px_scaling']});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,1080,1350);dl(pdf.output('blob'),nm+'.pdf')}
- else{const bl=await new Promise(r=>cv.toBlob(r,kind==='png'?'image/png':'image/jpeg',.95));dl(bl,nm+(kind==='png'?'.png':'.jpg'))}
+ if(kind==='pdf'){const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[1080,1920],hotfixes:['px_scaling'],compress:false});pdf.addImage(cv.toDataURL('image/jpeg',.97),'JPEG',0,0,1080,1920,undefined,'NONE');dl(pdf.output('blob'),nm+'.pdf')}
+ else{const bl=await new Promise(r=>cv.toBlob(r,kind==='png'?'image/png':'image/jpeg',.97));dl(bl,nm+(kind==='png'?'.png':'.jpg'))}
  b.textContent='✓ تم التحميل'}catch(e){b.textContent='ما تم، جرّب مرة ثانية'}setTimeout(()=>b.textContent=o,1800)}
 $('#apPdf').onclick=e=>apSave('pdf',e.currentTarget);$('#apPng').onclick=e=>apSave('png',e.currentTarget);$('#apJpg').onclick=e=>apSave('jpg',e.currentTarget);
 $('#sPdf').onclick=()=>save('pdf');$('#sImg').onclick=()=>save('img');
 $('#shareMedia').onclick=async e=>{const b=e.currentTarget,o=b.textContent;b.textContent='يجهّز…';try{const cv=await renderAd();const ad=await new Promise(r=>cv.toBlob(r,'image/png'));const nm='إعلان فرص المعتمد '+(st.no||code);const files=[new File([ad],nm+'.png',{type:'image/png'}),...st.media.map(m=>m.file).filter(Boolean)];
- if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:'إعلان رقم '+(st.no||code)+' — شركة فرص المعتمد للعقارات'})}else{dl(ad,nm+'.png');st.media.forEach((m,i)=>m.file&&setTimeout(()=>dl(m.file,m.file.name||('مرفق '+(i+1))),400*(i+1)))}b.textContent=o}catch(x){b.textContent=o}};
+ if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:msgText()})}else{dl(ad,nm+'.png');st.media.forEach((m,i)=>m.file&&setTimeout(()=>dl(m.file,m.file.name||('مرفق '+(i+1))),400*(i+1)))}b.textContent=o}catch(x){b.textContent=o}};
 upd();
 })();
 </script>
