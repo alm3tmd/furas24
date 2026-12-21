@@ -327,50 +327,57 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .chip[aria-pressed="true"]{box-shadow:0 0 0 3px rgba(211,177,110,.18)}
 .fht h2{background:linear-gradient(90deg,#0F2A44,#2D5378);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion: reduce){form>.box{animation:none}.send.big::after{display:none}.box:hover{transform:none}}
+
+/* ===== single-column layout ===== */
+.page{min-height:100vh}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 50% -10%,#1E4A73 0,transparent 70%),linear-gradient(170deg,#12304D 0%,#0A1C2E 100%);color:#fff;padding:44px 20px 40px}
+.hero::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-330px;margin-left:-450px;background:repeating-radial-gradient(circle at center,rgba(211,177,110,.10) 0 1px,transparent 1px 52px);-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);pointer-events:none}
+.hin{position:relative;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.hlogo{position:relative;display:block;width:128px;height:128px;border-radius:26%;overflow:hidden;filter:drop-shadow(0 14px 28px rgba(0,0,0,.4))}
+.hlogo img{width:100%;height:100%;display:block}
+.hlogo::after{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:lshine 3.6s ease-in-out infinite}
+@keyframes lshine{0%,50%{left:-70%}100%{left:140%}}
+.hsub{font-size:16px;color:#D3B16E;font-weight:700;margin-top:6px}
+.hero h1{margin:0;font-size:34px;line-height:1.4;font-weight:800;text-wrap:balance;max-width:620px}
+.hero .cc{width:100%;max-width:620px;margin-top:10px;text-align:right}
+.main1{padding:36px 20px 56px;background:radial-gradient(900px 400px at 50% 0,#FBF6EA 0,#F8F6F1 60%)}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.col form{max-width:none}
+.after{display:flex;flex-direction:column;gap:18px}
+.after .sub{color:var(--n8)!important;font-size:15px!important;margin-bottom:10px!important}
+.after .card{box-shadow:0 18px 40px rgba(15,42,68,.14)}
+.after .mk{background:#fff;border:1px solid #EADFC8;color:#26384A;box-shadow:0 8px 22px rgba(15,42,68,.06)}
+.after .mk b{color:var(--gold-d)}
+.after .foot{color:var(--mut);border-top:1px solid #EADFC8;text-align:center;padding-top:16px}
+.after .foot b{color:var(--n8)}
+/* lighter accents */
+.box>.bt::before{background:linear-gradient(160deg,#FFFFFF,#F4EAD5)!important;color:#8A6A2C!important;border:1px solid #D9BD80!important;box-shadow:inset 0 1px 0 #fff,0 0 0 4px #fff,0 0 0 5px rgba(211,177,110,.35),0 6px 12px rgba(168,130,58,.15)!important}
+.sn{background:linear-gradient(160deg,#FFFFFF,#F4EAD5)!important;color:#8A6A2C!important;border:1px solid #D9BD80!important;box-shadow:inset 0 1px 0 #fff,0 0 0 3px #FFFDF8,0 0 0 4px rgba(211,177,110,.35)!important}
+.fsoc a.si{background:linear-gradient(160deg,#FFFFFF,#F6EEDD)!important;color:#A8823A!important;border:1px solid #DCC28B!important;box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(168,130,58,.14)!important}
+.fsoc a.si:hover,.fsoc a.si:focus-visible{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428)!important;color:#0A1C2E!important}
+.share{background:linear-gradient(135deg,#FFFDF7,#F7EEDB)!important;border:1px solid #E5CF9C;color:var(--n8)!important;box-shadow:0 8px 22px rgba(168,130,58,.1)}
+.shbtn{background:#fff!important;color:#8A6A2C!important;border:1px solid #D2AE62!important;box-shadow:0 4px 10px rgba(168,130,58,.12)!important}
+.shbtn:hover,.shbtn:focus-visible{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428)!important;color:#0A1C2E!important}
+@media(max-width:700px){.hero{padding:30px 16px 30px}.hero h1{font-size:26px}.hlogo{width:104px;height:104px}.main1{padding:26px 14px 40px}}
+@media (prefers-reduced-motion: reduce){.hlogo::after{animation:none;display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <aside class="side">
-    <a class="brand" href="/"><img src="/brand/m3tmd-logo-900.png" alt="شعار شركة فرص المعتمد للعقارات"><span><b>شركة فرص المعتمد للعقارات</b><small>حيث تُصنع الفرص بإبداع</small></span></a>
-    <div><div class="sub">اعرض عقارك مع فرص المعتمد</div><h1>عقارك يوصل للمشتري والمستأجر الجاد في الخرج</h1></div>
-
+<div class="page">
+  <header class="hero"><div class="hin">
+    <a class="hlogo" href="/" aria-label="شركة فرص المعتمد للعقارات — الرئيسية"><img src="/brand/m3tmd-logo-900.png" alt="شعار شركة فرص المعتمد للعقارات" width="128" height="128"></a>
+    <div class="hsub">اعرض عقارك مع فرص المعتمد</div>
+    <h1>عقارك يوصل للمشتري والمستأجر الجاد في الخرج</h1>
     <div class="cc" aria-label="كود التواصل">
       <div><div class="t">كود التواصل لعرضك <small id="codeS">· يتأكد عند الإرسال</small></div><div class="v" id="codeV">…</div></div>
       <button class="cp" type="button" data-copy="code">نسخ الكود</button>
       <div><div class="t">اتصل علينا واذكر الكود</div><div class="ph">0555101212</div></div>
       <button class="cp" type="button" data-copy="0555101212">نسخ الرقم</button>
     </div>
-
-    <div>
-      <div class="sub" style="font-size:13px;font-weight:700;margin-bottom:8px">معاينة إعلانك</div>
-      <div class="card">
-        <div class="top" id="pvTop"><span class="tag" id="pvDeal">للبيع</span><img class="wm" src="/brand/m3tmd-logo-900.png" alt=""><span class="ttl" id="pvTitle">أرض · الخرج</span></div>
-        <div class="bd">
-          <div><span class="price" id="pvPrice" dir="ltr">—</span> <span style="font-size:14px;color:var(--mut)" id="pvUnit">ريال</span></div>
-          <div class="kv"><div><span>المساحة</span><b id="pvArea" dir="ltr">—</b></div><div><span>الحي</span><b id="pvHood">—</b></div><div><span>الواجهة</span><b id="pvFace">—</b></div></div>
-          <div class="hint" id="pvMedia">لا توجد صور بعد</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="mk">
-      <div><b>نسوّق عقارك بإبداع:</b> تصوير، محتوى، وإعلانات توصل للجاد.</div>
-      <div><b>وندير أملاكك باحتراف:</b> برخصة إدارة أملاك رسمية.</div>
-    </div>
-
-    
-
-    <div class="foot">رخصة فال للوساطة <b dir="ltr">1200051671</b> · رخصة إدارة الأملاك <b dir="ltr">2200005361</b><br>إعلاناتنا: <a href="/ads/m3tmd/" style="color:#D3B16E">furas24.net/ads/m3tmd</a></div>
-  </aside>
-
-  <main class="main">
+  </div></header>
+  <main class="main1"><div class="col">
     <form id="f" novalidate>
-      <div class="fh"><div class="fht"><h2>اعرض عقارك</h2><span>عبّ البيانات وخذ رقم إعلانك في دقيقة</span>
-          <div class="dev" role="radiogroup" aria-label="طريقة التصفح"><small>تتصفح من:</small>
-            <button type="button" role="radio" data-vm="mobile" aria-checked="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>جوال</button>
-            <button type="button" role="radio" data-vm="desktop" aria-checked="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>كمبيوتر</button>
-          </div></div>
+      <div class="fh"><div class="fht"><h2>اعرض عقارك</h2><span>عبّ البيانات وخذ رقم إعلانك في دقيقة</span></div>
         <div class="fsoc"><span>تابعنا <b dir="ltr">@m3tmd300</b></span><div class="row"><a class="si" href="https://www.snapchat.com/add/m3tmd300" target="_blank" rel="noopener" aria-label="سناب شات @m3tmd300" title="سناب شات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c2.7 0 4.5 2 4.5 4.6v2.2l1.6-.5c.5 0 .8.5.4.9-.6.5-1.7.7-1.9 1.1.6 1.6 2 2.9 3.2 3.3-.3.7-1.6.9-2.5 1-.2.5-.2 1-.7 1-.6 0-1.3-.3-2.2-.1-1 .3-1.6 1.5-2.4 1.5s-1.4-1.2-2.4-1.5c-.9-.2-1.6.1-2.2.1-.5 0-.5-.5-.7-1-.9-.1-2.2-.3-2.5-1 1.2-.4 2.6-1.7 3.2-3.3-.2-.4-1.3-.6-1.9-1.1-.4-.4-.1-.9.4-.9l1.6.5V8.1C7.5 5.5 9.3 3.5 12 3.5z"/></svg></a><a class="si" href="https://www.tiktok.com/@m3tmd300" target="_blank" rel="noopener" aria-label="تيك توك @m3tmd300" title="تيك توك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.6a3.6 3.6 0 1 1-3.1-3.56"/><path d="M14 4c.5 2.3 2.1 3.8 4.4 4"/></svg></a><a class="si" href="https://x.com/m3tmd300" target="_blank" rel="noopener" aria-label="إكس @m3tmd300" title="إكس"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a><a class="si" href="https://www.instagram.com/m3tmd300" target="_blank" rel="noopener" aria-label="إنستقرام @m3tmd300" title="إنستقرام"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/></svg></a><a class="si" href="https://www.youtube.com/@m3tmd300" target="_blank" rel="noopener" aria-label="يوتيوب @m3tmd300" title="يوتيوب"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4.3-2.5z" fill="currentColor"/></svg></a><a class="si" href="https://www.facebook.com/m3tmd300" target="_blank" rel="noopener" aria-label="فيسبوك @m3tmd300" title="فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 7.5H16V4.6h-2c-2.4 0-3.6 1.5-3.6 3.8v1.9H8.5v2.9h1.9V20h3v-6.8h2.1l.5-2.9h-2.6V8.7c0-.8.3-1.2 1.1-1.2z" fill="currentColor" stroke="none"/></svg></a><a class="si" href="https://www.threads.net/@m3tmd300" target="_blank" rel="noopener" aria-label="ثريدز @m3tmd300" title="ثريدز"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.6 11.2c-.4-2.4-2-3.6-4.3-3.6-2.6 0-4.3 1.9-4.3 4.5s1.7 4.3 4.1 4.3c2.2 0 3.6-1.4 3.6-3.2 0-2.2-2.2-2.8-4.2-2.3"/><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/></svg></a></div>
     </div></div>
 
@@ -437,11 +444,29 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 
       <div class="err" id="err" role="alert"></div>
       <button class="send big" id="send" type="submit" disabled>أرسل عرضك واحصل على رقم إعلانك</button>
+    </form>
+    <section class="after">
+      <div>
+      <div class="sub" style="font-size:13px;font-weight:700;margin-bottom:8px">معاينة إعلانك</div>
+      <div class="card">
+        <div class="top" id="pvTop"><span class="tag" id="pvDeal">للبيع</span><img class="wm" src="/brand/m3tmd-logo-900.png" alt=""><span class="ttl" id="pvTitle">أرض · الخرج</span></div>
+        <div class="bd">
+          <div><span class="price" id="pvPrice" dir="ltr">—</span> <span style="font-size:14px;color:var(--mut)" id="pvUnit">ريال</span></div>
+          <div class="kv"><div><span>المساحة</span><b id="pvArea" dir="ltr">—</b></div><div><span>الحي</span><b id="pvHood">—</b></div><div><span>الواجهة</span><b id="pvFace">—</b></div></div>
+          <div class="hint" id="pvMedia">لا توجد صور بعد</div>
+        </div>
+      </div>
+    </div>
+      <div class="mk">
+      <div><b>نسوّق عقارك بإبداع:</b> تصوير، محتوى، وإعلانات توصل للجاد.</div>
+      <div><b>وندير أملاكك باحتراف:</b> برخصة إدارة أملاك رسمية.</div>
+    </div>
+      <div class="foot">رخصة فال للوساطة <b dir="ltr">1200051671</b> · رخصة إدارة الأملاك <b dir="ltr">2200005361</b><br>إعلاناتنا: <a href="/ads/m3tmd/" style="color:#D3B16E">furas24.net/ads/m3tmd</a></div>
       <div class="share"><span>تعرف أحد عنده عقار؟</span>
         <button type="button" class="shbtn" id="shareBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>شارك الصفحة</button>
       </div>
-    </form>
-  </main>
+    </section>
+  </div></main>
 </div>
 
 <div class="ov" id="ovC" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="ctT">
@@ -639,11 +664,7 @@ upd();
 })();
 </script>
 <script>
-(function(){const b=document.body,btns=document.querySelectorAll('.dev button');
- function set(m,save){b.classList.toggle('vm-mobile',m==='mobile');btns.forEach(x=>x.setAttribute('aria-checked',x.dataset.vm===m));if(save)try{localStorage.setItem('f24vm',m)}catch(e){}}
- let m=null;try{m=localStorage.getItem('f24vm')}catch(e){}
- if(!m)m=matchMedia('(max-width:700px)').matches?'mobile':'desktop';set(m,false);
- btns.forEach(x=>x.onclick=()=>{set(x.dataset.vm,true);if(window.dispatchEvent)window.dispatchEvent(new Event('resize'))});
+(function(){
  const sb=document.getElementById('shareBtn');sb.onclick=async()=>{const d={title:document.title,text:'اعرض عقارك مع شركة فرص المعتمد للعقارات',url:'https://furas24.net/offer/'};
   try{if(navigator.share){await navigator.share(d);return}}catch(e){return}
   try{await navigator.clipboard.writeText(d.url);const o=sb.lastChild.textContent;sb.lastChild.textContent='تم نسخ الرابط ✓';setTimeout(()=>sb.lastChild.textContent=o,1600)}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url)}};
