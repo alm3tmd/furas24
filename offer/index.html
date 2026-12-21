@@ -467,6 +467,20 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .apLd{padding:40px 20px;color:#8A6A2C;font-weight:800}
 .apNote{text-align:center;font-size:13px;color:#6B7884}
 .apB{display:grid;grid-template-columns:1fr 1fr;gap:10px}.apB .send{grid-column:1/-1;height:54px}.apB .apImg{height:48px;justify-content:center;font-weight:800}
+
+#hoodFx .hf1 i,#hoodFx .hf2 i{font-style:normal;display:inline-block;opacity:0;filter:blur(8px);transform:translateY(6px)}
+#hoodFx .hf2{opacity:1!important;animation:none!important}
+#hoodFx.go .hf1 i,#hoodFx.go .hf2 i{animation:wIn .7s ease forwards}
+#hoodFx.go .hf1 i:nth-child(1){animation-delay:.15s}#hoodFx.go .hf1 i:nth-child(2){animation-delay:.3s}#hoodFx.go .hf1 i:nth-child(3){animation-delay:.45s}#hoodFx.go .hf1 i:nth-child(4){animation-delay:.6s}
+#hoodFx.go .hf2 i:nth-child(1){animation-delay:.85s}#hoodFx.go .hf2 i:nth-child(2){animation-delay:1s}#hoodFx.go .hf2 i:nth-child(3){animation-delay:1.15s}
+#hoodFx.go .hf3{animation-delay:1.35s!important}
+@keyframes wIn{to{opacity:1;filter:blur(0);transform:none}}
+#hoodFx.out .hf{animation:hfFade .6s ease forwards!important}
+@keyframes hfFade{from{opacity:1;filter:blur(0);transform:none}to{opacity:0;filter:blur(10px);transform:scale(1.04)}}
+#hoodFx .hf1{animation:none!important;background:none!important;color:#E8CD8E}
+#hoodFx .hf1 i{background:linear-gradient(100deg,#B8913F 0%,#E2C27E 35%,#FFF4D6 50%,#E2C27E 65%,#B8913F 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+#hoodFx.go .hf1 i{animation:wIn .7s ease forwards,hfSh 2s linear .9s infinite}
+@media (prefers-reduced-motion: reduce){#hoodFx .hf1 i,#hoodFx .hf2 i{opacity:1;filter:none;transform:none;animation:none!important}}
 </style>
 </head>
 <body>
@@ -597,7 +611,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <div class="apNote">يُنشر الإعلان في موقعنا بعد مراجعة الإدارة واعتماده</div>
   <div class="apB"><button type="button" class="send" id="apPdf">تحميل PDF</button><button type="button" class="btn2 apImg" id="apPng">تحميل صورة PNG</button><button type="button" class="btn2 apImg" id="apJpg">تحميل صورة JPG</button></div>
 </div></div>
-<div id="hoodFx" hidden aria-live="polite"><div class="hf"><span class="hfl"></span><b class="hf1">شركة فرص المعتمد للعقارات</b><span class="hf2">حيث تُصنع الفرص</span><span class="hf3" id="hfHood"></span></div></div>
+<div id="hoodFx" hidden aria-live="polite"><div class="hf"><span class="hfl"></span><b class="hf1"><i>شركة</i> <i>فرص</i> <i>المعتمد</i> <i>للعقارات</i></b><span class="hf2"><i>حيث</i> <i>تُصنع</i> <i>الفرص</i></span><span class="hf3" id="hfHood"></span></div></div>
 <div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo">
   <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
   <div class="cnt" id="okNo">500</div>
@@ -635,7 +649,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 <script>
 (function(){
 const WA='966502809902',SEQ='https://abacus.jasoncameron.dev/hit/furas24net/ad-seq';
-const HOODS=['الأندلس','البدع','البرج','البركة','الثقافة','الجامعة','الحزامي','الحمراء','الخالدية','الخزامى','الدانة','الراشدية','الرفاع','الرفيعة','الروابي','الروضة','الريان','الريحان','الزاهر','السحاب','السعادة','السلام','السلمية','السليمانية','السهباء','الصفاء','الصفوة','الصناعية الجديدة','العاصمية','العالية','العدامة','العزيزية','العقيق','العيون','الفيصلية','القطار','اللؤلؤة','المحمدية','المصيف','الملقا','المنتزه','المنصورة','المنيفية','الناصفة','النخيل','النزهة','النهضة','الهدا','الهياثم','الواحة','الورود','الوسيطاء','اليرموك','اليمامة','جوهرة البرج','حطين','طويق','غرناطة','غياضة','فرزان','مشرف','مشرفة','مقبولة'];
+const HOODS=['أحد','الإزدهار','الأندلس','البدع','البديع','البرج','البركة','البساتين','التعاون','الثقافة','الثليماء','الجامعة','الحزامي','الحمراء','الخالدية','الخزامى','الدانة','الديرة','الراشدية','الراية','الرحاب','الرفاع','الرفيعة','الرمال','الروابي','الروضة','الريان','الريحان','الريف','الزاهر','السحاب','السعادة','السلام','السلمية','السليمانية','السهباء','السيح','الشهداء','الصافي','الصفاء','الصفوة','الصناعية الجديدة','العارض','العاصمية','العالية','العدامة','العزيزية','العسيلة','العفجة','العقيق','العيون','الفيصلية','القطار','القيروان','اللؤلؤة','المجد','المحمدية','المسيل','المصيف','الملقا','المنار','المنتزه','المنصورة','المنيفية','الناصفة','النخيل','الندى','النرجس','النزهة','النسيم','النفل','النهضة','الهدا','الهياثم','الواحة','الورود','الوسيطاء','اليرموك','اليمامة','أم السلام','بدر','جوهرة البرج','حطين','سلطانة','طويق','غرناطة','غياضة','فرزان','مشرف','مشرفة','مقبولة','نجد'];
 const KINDS={sale:['أرض','عقار'],rent:['عقار','محل','أرض']};
 const FACES=['شمالية','جنوبية','شرقية','غربية','زاوية','ثلاث شوارع','أربع شوارع'];
 const $=s=>document.querySelector(s);
@@ -720,19 +734,17 @@ function upd(){const h=hs.value;const sale=st.deal==='sale';$('#specBox').hidden
 ['hood','area','price','plan','lot','det','name','phone','c1','c2'].forEach(id=>{$('#'+id).addEventListener('input',upd);$('#'+id).addEventListener('change',()=>{if(id==='hood'&&hs.value){const g=$('#geoHint');g.className='geo good';g.textContent='✓ الحي: حي '+hs.value}upd()})});
 
 /* hood chosen: brand splash then pin drop */
-const HC={};
-async function hoodGeo(name){if(HC[name])return HC[name];
- const qs=['حي '+name+'، الخرج','حي '+name+' الخرج السعودية',name+' الخرج'];
- for(const q of qs){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=ar&countrycodes=sa&viewbox=46.95,24.45,47.75,23.85&bounded=1&q='+encodeURIComponent(q));const j=await r.json();if(j&&j[0]){return HC[name]=[+j[0].lat,+j[0].lon]}}catch(e){}}
- return null}
-function hoodSplash(name){const o=$('#hoodFx');$('#hfHood').textContent='حي '+name;o.hidden=false;o.classList.remove('go');void o.offsetWidth;o.classList.add('go');
- const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;return new Promise(r=>setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('go','out');r()},rm?0:450)},rm?900:1900))}
-hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const gp=hoodGeo(name);
- await hoodSplash(name);if(hs.value!==name)return;
- $('#map').scrollIntoView({behavior:'smooth',block:'center'});const g=$('#geoHint');
- const c=await gp;if(hs.value!==name)return;
- if(c&&map){map.flyTo(c,15,{duration:1.2});setTimeout(()=>{setPin(c[0],c[1],false,true);g.className='geo good';g.textContent='✓ حي '+name+' — حرّك الدبوس على مكان العقار بالضبط'},1250)}
- else{g.className='geo';g.textContent='✓ حي '+name+' — اضغط على الخريطة وحط الدبوس على مكان العقار'}});
+const HC={"الجامعة":[24.13733,47.26467],"الخالدية":[24.13018,47.27901],"الدانة":[24.17178,47.22634],"الرفاع":[24.31582,47.14593],"الرفيعة":[24.16243,47.22329],"الريحان":[24.17007,47.50683],"الزاهر":[24.11738,47.37646],"السلام":[24.15641,47.31907],"السلمية":[24.21303,47.29172],"السليمانية":[24.15627,47.30808],"السهباء":[24.21014,47.39781],"العالية":[24.17601,47.35144],"العدامة":[24.0795,47.23349],"العقيق":[24.17291,47.3884],"العيون":[24.09666,47.25362],"الفيصلية":[24.15998,47.35917],"القطار":[24.25933,47.33314],"المحمدية":[24.16515,47.208],"الملقا":[24.16605,47.28368],"الناصفة":[24.18406,47.29793],"النخيل":[24.24995,47.21993],"النهضة":[24.15377,47.33001],"الهدا":[24.07277,47.28249],"الواحة":[23.98996,47.32928],"الورود":[24.16902,47.30857],"اليرموك":[24.14098,47.3856],"اليمامة":[24.19974,47.33332],"طويق":[24.14126,47.34962],"غياضة":[24.10141,47.23269],"فرزان":[24.19354,47.25888],"مشرف":[24.10233,47.27942],"مشرفة":[24.16454,47.26355],"السيح":[24.15404,47.30533],"النسيم":[23.99451,47.3805],"الرحاب":[23.99333,47.41899],"القيروان":[24.06611,47.34696],"النفل":[23.99779,47.31626],"الندى":[24.03745,47.28648],"التعاون":[23.99269,47.28746],"الرمال":[24.0328,47.25089],"الثليماء":[24.03786,47.34871],"المنار":[24.04485,47.38759],"النرجس":[24.09947,47.40973],"الإزدهار":[24.17554,47.42254],"نجد":[24.17275,47.46017],"العارض":[24.12833,47.42127],"المجد":[24.13702,47.46396],"الشهداء":[24.18151,47.55638],"البساتين":[24.2034,47.35951],"الراية":[24.13001,47.57813],"الريف":[24.22238,47.58659],"البديع":[24.20874,47.25895],"العفجة":[24.23458,47.20758],"الصافي":[24.21327,47.47982],"أم السلام":[24.17581,47.25721],"المسيل":[24.17078,47.24094],"سلطانة":[24.14982,47.21244],"العسيلة":[24.15948,47.2295],"الديرة":[24.1649,47.24404],"بدر":[24.18658,47.61681],"أحد":[24.15028,47.42271],"البدع":[24.20665,47.25616],"الهياثم":[24.16555,47.23764]};
+function hoodSplash(name,ready){const o=$('#hoodFx');$('#hfHood').textContent='حي '+name;o.hidden=false;o.classList.remove('go','out');void o.offsetWidth;o.classList.add('go');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const min=new Promise(r=>setTimeout(r,rm?700:2000));
+ return Promise.all([min,ready]).then(([,v])=>new Promise(r=>{o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('go','out');r(v)},rm?0:600)}))}
+let hoodTok=0;
+hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const tok=++hoodTok;const c=HC[name]||null;
+ if(map){try{map.stop()}catch(e){}}
+ await hoodSplash(name,Promise.resolve(c));if(tok!==hoodTok||hs.value!==name)return;
+ const g=$('#geoHint');$('#map').scrollIntoView({behavior:'smooth',block:'center'});
+ if(c&&map){setTimeout(()=>{if(tok!==hoodTok)return;map.flyTo(c,16,{duration:1.3});map.once('moveend',()=>{if(tok!==hoodTok)return;setPin(c[0],c[1],false,true);g.className='geo good';g.textContent='✓ حي '+name+' — الدبوس على الحي، حرّكه على مكان العقار بالضبط'})},350)}
+ else{if(map)map.flyTo([24.148,47.305],13,{duration:1.2});g.className='geo';g.textContent='✓ حي '+name+' — اضغط على الخريطة وحط الدبوس على مكان العقار'}});
 const ovC=$('#ovC'),ovOk=$('#ovOk');
 
 function fillAg(){$('#agN').textContent=$('#name').value.trim()||'يُعبّأ من خانة الاسم';$('#agM').textContent=num($('#phone').value)||'05XXXXXXXX';$('#agNo').textContent=st.no||code||'—';const d=new Date();$('#agDt').textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();const s=$('#ovC .agS');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
