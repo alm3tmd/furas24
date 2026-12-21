@@ -439,6 +439,34 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .agS.on .agT{animation-delay:.15s}.agS.on .agD{animation-delay:.3s}
 @media(max-width:520px){.agP{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.agS.on .agB{animation:none;color:#A8823A}}
+
+/* footer */
+.ftr{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:22px;background:linear-gradient(180deg,#FFFDF8,#F8F0DF);border:1px solid #E8D3A2;box-shadow:0 14px 34px rgba(168,130,58,.12)}
+.fAd,.fRef{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #E8D9B5;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;font-family:'Tajawal'}
+.fAd:hover,.fRef:hover,.fAd:focus-visible,.fRef:focus-visible{transform:translateY(-2px);border-color:#D2AE62;box-shadow:0 10px 22px rgba(168,130,58,.16)}
+.fAdI{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.fAdT,.fRefT{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:right}
+.fAdT b,.fRefT b{font-size:17px;font-weight:800;color:#0F2A44}
+.fAdT small,.fRefT small{font-size:13px;color:#6B7884;line-height:1.5}
+.fArr{flex:none;font-size:26px;color:#A8823A;line-height:1}
+.fCp{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid #D2AE62;color:#8A6A2C;font-weight:800;font-size:14px;background:#FFFDF7;transition:background .2s,color .2s}
+.fRef.ok{border-color:#3FB57A;background:#F1FBF5}.fRef.ok .fCp{background:linear-gradient(135deg,#34C77B,#1E9E5A);border-color:#1E9E5A;color:#fff}.fRef.ok small{color:#1E7F4C;font-weight:700}
+.fBrand{display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:6px;text-align:center}
+.fBrand .agB{animation:hfSh 2.6s linear infinite}.fBrand>span:last-child{font-size:13px;font-weight:700;color:#0F2A44}
+.fLic{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;font-size:12.5px;color:#6B7884;border-top:1px dashed #E2CF9F;padding-top:12px;text-align:center}
+.fLic span{white-space:nowrap}.fLic b{color:#0F2A44}.fLic i{width:4px;height:4px;border-radius:50%;background:#D3B16E}
+/* ad page */
+#adPg{position:fixed;inset:0;z-index:95;background:radial-gradient(800px 400px at 50% 0,#FBF6EA,#F3ECDD);overflow:auto;animation:hfIn .3s ease forwards;opacity:0}
+.apIn{max-width:560px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.apH{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:linear-gradient(160deg,#16395C,#0A1C2E);border:1px solid #D3B16E;color:#fff;position:sticky;top:8px;z-index:2;box-shadow:0 12px 26px rgba(10,28,46,.22)}
+.apH>div{flex:1;display:flex;flex-direction:column}.apH h3{margin:0;font-size:19px;font-weight:800;color:#F3E3B5}.apH span{font-size:12.5px;color:#D9E1EA}
+.apH img{border-radius:10px}
+.apBack{all:unset;cursor:pointer;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:28px;line-height:1;color:#F3E3B5;border:1px solid rgba(211,177,110,.6)}
+.apV{border-radius:18px;overflow:hidden;background:#fff;border:1px solid #E8D3A2;box-shadow:0 18px 40px rgba(15,42,68,.16);min-height:240px;display:grid;place-items:center}
+.apV img{display:block;width:100%;height:auto}
+.apLd{padding:40px 20px;color:#8A6A2C;font-weight:800}
+.apNote{text-align:center;font-size:13px;color:#6B7884}
+.apB{display:grid;grid-template-columns:1fr 1fr;gap:10px}.apB .send{grid-column:1/-1;height:54px}.apB .apImg{height:48px;justify-content:center;font-weight:800}
 </style>
 </head>
 <body>
@@ -521,6 +549,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
       <button class="send big" id="send" type="submit" disabled>أرسل عرضك واحصل على رقم إعلانك</button>
     </form>
     <section class="after">
+      <div hidden aria-hidden="true">
       <div>
       <div class="sub" style="font-size:13px;font-weight:700;margin-bottom:8px">معاينة إعلانك</div>
       <div class="card">
@@ -532,14 +561,13 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
         </div>
       </div>
     </div>
-      <div class="mk">
-      <div><b>نسوّق عقارك بإبداع:</b> تصوير، محتوى، وإعلانات توصل للجاد.</div>
-      <div><b>وندير أملاكك باحتراف:</b> برخصة إدارة أملاك رسمية.</div>
-    </div>
-      <div class="foot">رخصة فال للوساطة <b dir="ltr">1200051671</b> · رخصة إدارة الأملاك <b dir="ltr">2200005361</b><br>إعلاناتنا: <a href="/ads/m3tmd/" style="color:#D3B16E">furas24.net/ads/m3tmd</a></div>
-      <div class="share"><span>تعرف أحد عنده عقار؟</span>
-        <button type="button" class="shbtn" id="shareBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>شارك الصفحة</button>
       </div>
+      <footer class="ftr">
+        <button type="button" class="fAd" id="openAd"><span class="fAdI"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="fAdT"><b>إعلانك</b><small>بهوية فرص · حمّله PDF أو صورة</small></span><span class="fArr">‹</span></button>
+        <button type="button" class="fRef" id="copyRef"><span class="fRefT"><b>تعرف أحد عنده عقار؟</b><small id="refS">اضغط هنا وأرسل الرابط لمن يستاهل عقاره ينعرض عندنا</small></span><span class="fCp" id="refB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>نسخ</span></span></button>
+        <div class="fBrand"><span class="agLn"></span><b class="agB">شركة فرص المعتمد للعقارات</b><span>حيث تُصنع الفرص</span></div>
+        <div class="fLic"><span>رخصة فال للوساطة <b dir="ltr">1200051671</b></span><i></i><span>رخصة إدارة الأملاك <b dir="ltr">2200005361</b></span></div>
+      </footer>
     </section>
   </div></main>
 </div>
@@ -563,6 +591,12 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <footer><button class="send" type="button" id="agree">أوافق على الاتفاقية</button><button class="btn2" type="button" data-close>إغلاق</button></footer>
 </div></div>
 
+<div id="adPg" hidden role="dialog" aria-modal="true" aria-labelledby="adPgT"><div class="apIn">
+  <header class="apH"><button type="button" class="apBack" id="adBack" aria-label="رجوع">›</button><div><h3 id="adPgT">إعلانك</h3><span>بهوية شركة فرص المعتمد للعقارات</span></div><img src="/brand/m3tmd-nn-logo-256.png" alt="" width="40" height="40"></header>
+  <div class="apV" id="adView"><div class="apLd">يجهّز إعلانك…</div></div>
+  <div class="apNote">يُنشر الإعلان في موقعنا بعد مراجعة الإدارة واعتماده</div>
+  <div class="apB"><button type="button" class="send" id="apPdf">تحميل PDF</button><button type="button" class="btn2 apImg" id="apPng">تحميل صورة PNG</button><button type="button" class="btn2 apImg" id="apJpg">تحميل صورة JPG</button></div>
+</div></div>
 <div id="hoodFx" hidden aria-live="polite"><div class="hf"><span class="hfl"></span><b class="hf1">شركة فرص المعتمد للعقارات</b><span class="hf2">حيث تُصنع الفرص</span><span class="hf3" id="hfHood"></span></div></div>
 <div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo">
   <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
@@ -757,6 +791,18 @@ async function save(kind){const b=kind==='pdf'?$('#sPdf'):$('#sImg');const o=b.t
   if(kind==='img'){const bl=await new Promise(r=>cv.toBlob(r,'image/png'));dl(bl,nm+'.png')}
   else{const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[1080,1350],hotfixes:['px_scaling']});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,1080,1350);dl(pdf.output('blob'),nm+'.pdf')}
   b.textContent='تم ✓'}catch(x){b.textContent='ما تم'}setTimeout(()=>b.textContent=o,1800)}
+
+/* ad page */
+let apCv=null;
+async function openAdPage(){const pg=$('#adPg'),v=$('#adView');pg.hidden=false;document.body.style.overflow='hidden';v.innerHTML='<div class="apLd">يجهّز إعلانك…</div>';try{history.pushState({ad:1},'')}catch(e){}
+ try{apCv=await renderAd();const im=new Image();im.alt='إعلانك بهوية فرص المعتمد';im.src=apCv.toDataURL('image/jpeg',.92);v.innerHTML='';v.appendChild(im)}catch(e){v.innerHTML='<div class="apLd">ما قدرنا نجهّز الإعلان، حدّث الصفحة وجرّب</div>'}}
+function closeAdPage(fromPop){const pg=$('#adPg');if(pg.hidden)return;pg.hidden=true;document.body.style.overflow='';if(!fromPop){try{history.back()}catch(e){}}}
+$('#openAd').onclick=openAdPage;$('#adBack').onclick=()=>closeAdPage(false);addEventListener('popstate',()=>closeAdPage(true));
+async function apSave(kind,b){const o=b.textContent;b.textContent='يجهّز…';try{const cv=apCv||await renderAd();const nm='إعلان فرص المعتمد '+(st.no||code);
+ if(kind==='pdf'){const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[1080,1350],hotfixes:['px_scaling']});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,1080,1350);dl(pdf.output('blob'),nm+'.pdf')}
+ else{const bl=await new Promise(r=>cv.toBlob(r,kind==='png'?'image/png':'image/jpeg',.95));dl(bl,nm+(kind==='png'?'.png':'.jpg'))}
+ b.textContent='✓ تم التحميل'}catch(e){b.textContent='ما تم، جرّب مرة ثانية'}setTimeout(()=>b.textContent=o,1800)}
+$('#apPdf').onclick=e=>apSave('pdf',e.currentTarget);$('#apPng').onclick=e=>apSave('png',e.currentTarget);$('#apJpg').onclick=e=>apSave('jpg',e.currentTarget);
 $('#sPdf').onclick=()=>save('pdf');$('#sImg').onclick=()=>save('img');
 $('#shareMedia').onclick=async()=>{try{await navigator.share({files:st.media.map(m=>m.file).filter(Boolean),text:'مرفقات الإعلان '+(st.no||code)})}catch(e){}};
 upd();
@@ -764,9 +810,10 @@ upd();
 </script>
 <script>
 (function(){
- const sb=document.getElementById('shareBtn');sb.onclick=async()=>{const d={title:document.title,text:'اعرض عقارك مع شركة فرص المعتمد للعقارات',url:'https://furas24.net/offer/'};
-  try{if(navigator.share){await navigator.share(d);return}}catch(e){return}
-  try{await navigator.clipboard.writeText(d.url);const o=sb.lastChild.textContent;sb.lastChild.textContent='تم نسخ الرابط ✓';setTimeout(()=>sb.lastChild.textContent=o,1600)}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url)}};
+ const URLP='https://furas24.net/offer/';
+ const cb=document.getElementById('copyRef');cb.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(URLP);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=URLP;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(x){}}
+  const s=document.getElementById('refS'),bt=document.querySelector('#refB span');if(ok){cb.classList.add('ok');bt.textContent='تم النسخ';s.textContent='✓ تم نسخ رابط الصفحة، أرسله له الحين'}else{s.textContent='ما قدرنا ننسخ، جرّب مرة ثانية'}
+  clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.classList.remove('ok');bt.textContent='نسخ';s.textContent='اضغط هنا وأرسل الرابط لمن يستاهل عقاره ينعرض عندنا'},2600)};
 })();
 </script>
 <script src="/t.js" defer></script>
