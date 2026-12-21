@@ -51,7 +51,7 @@ def build(stats_path, out_pdf):
     S = json.load(open(stats_path)); C = S.get('counters', {}); G = S.get('gsc', {})
     M = json.load(open(os.path.join(ROOT, 'data/market.json')))
     T = json.load(open(os.path.join(ROOT, 'data/topics.json')))
-    now = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=3)
     dstr = now.strftime('%d/%m/%Y %H:%M')
     visits = C.get('visits', 0)
     srcs = sorted([(SRC_AR[s], C.get(f'src-{s}', 0)) for s in SRC], key=lambda x: -x[1])
@@ -111,9 +111,9 @@ td.n{white-space:nowrap;direction:ltr;text-align:right;color:#A8823A;font-weight
 .note{background:#FBF6EA;border-right:3px solid #D3B16E;padding:3mm 4mm;border-radius:2mm;margin:3mm 0;font-size:10.5pt}
 .ok{color:#2F8F5B;font-weight:800}
 ul.r{padding-right:6mm}ul.r li{margin:1.5mm 0}
-.hours{display:flex;align-items:flex-end;gap:1mm;height:28mm;margin:3mm 0}
+.hours{direction:ltr;display:flex;align-items:flex-end;gap:1mm;height:28mm;margin:3mm 0}
 .hours div{flex:1;background:#D3B16E;border-radius:1mm 1mm 0 0;min-height:.6mm;position:relative}
-.hl{display:flex;gap:1mm;font-size:7pt;color:#5B6878}.hl span{flex:1;text-align:center}
+.hl{direction:ltr;display:flex;gap:1mm;font-size:7pt;color:#5B6878}.hl span{flex:1;text-align:center}
 .ft{position:absolute;bottom:8mm;left:16mm;right:16mm;font-size:8.5pt;color:#8A96A5;display:flex;justify-content:space-between}
 '''
     def page(n, title, body):
@@ -122,7 +122,7 @@ ul.r{padding-right:6mm}ul.r li{margin:1.5mm 0}
     hrs = ''.join(f'<div style="height:{int(100*v/mxh) if v else 1}%" title="{v}"></div>' for _, v in hours)
     hl = ''.join(f'<span>{i}</span>' for i, _ in hours)
     p1 = f'''<div class="kpis"><div class="kpi"><b>{fmt(visits)}</b><span>إجمالي الزيارات (من بداية العداد)</span></div><div class="kpi"><b>{fmt(se)}</b><span>زيارة من محركات البحث</span></div><div class="kpi"><b>{fmt(mob)} / {fmt(desk)}</b><span>جوال / كمبيوتر</span></div><div class="kpi"><b>{fmt(pg_total)}</b><span>مشاهدة صفحات</span></div></div>
-<h3>من وين جاء الزوار</h3><table><thead><tr><th>المصدر</th><th>الزيارات</th><th></th></tr></thead><tbody>{"".join(f"<tr><td>{s}</td><td>{fmt(v)}</td><td>{bar(v,mxs)}</td></tr>" for s,v in srcs)}</tbody></table>
+<h3>من وين جاء الزوار</h3><table><thead><tr><th>المصدر</th><th>الزيارات</th><th></th></tr></thead><tbody>{"".join(f"<tr><td>{s}</td><td>{fmt(v)}</td><td>{bar(v,mxs)}</td></tr>" for s,v in srcs if v) or "<tr><td colspan=3>ما فيه زيارات مسجلة بمصدر بعد</td></tr>"}</tbody></table><p class="note">المصادر اللي ما جاب منها أحد: {"، ".join(s for s,v in srcs if not v)}.</p>
 <h3>أوقات الزيارة (بتوقيت الزائر)</h3><div class="hours">{hrs}</div><div class="hl">{hl}</div>
 <h3>الزيارات اليومية</h3><table><thead><tr><th>اليوم</th><th>زيارات</th><th></th></tr></thead><tbody>{"".join(f"<tr><td class='n'>{d[6:]}/{d[4:6]}/{d[:4]}</td><td>{fmt(v)}</td><td>{bar(v,mxd)}</td></tr>" for d,v in days if v) or "<tr><td colspan=3>ما فيه بيانات يومية بعد</td></tr>"}</tbody></table>
 <p class="note">تتبع المصادر والأجهزة والصفحات بدأ 21/12/2026، والعداد العام بدأ قبله بساعات. الأرقام تكبر مع ظهور الموقع في قوقل.</p>'''
