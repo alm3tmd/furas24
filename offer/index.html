@@ -300,6 +300,33 @@ body.vm-mobile .fh{flex-direction:column;align-items:flex-start}
 body.vm-mobile .fsoc{align-items:flex-start}
 @media(max-width:900px){.side{position:relative;height:auto}}
 .mk div,.lead,.side h1,.fht span{text-wrap:pretty}
+
+/* ===== glass-gold accents (same family as copy buttons) ===== */
+:root{--glass:linear-gradient(160deg,#304760 0%,#22374E 55%,#1B2F45 100%);--gl-b:rgba(211,177,110,.78);--gl-in:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.25)}
+.box>.bt::before{width:34px;height:34px;background:var(--glass);color:var(--gold);border:1px solid var(--gl-b);box-shadow:var(--gl-in),0 0 0 4px #fff,0 0 0 5px rgba(211,177,110,.35),0 8px 16px rgba(15,42,68,.16);font-size:15px;font-variant-numeric:tabular-nums;line-height:1}
+.sn{width:30px;height:30px;background:var(--glass);border:1px solid var(--gl-b);color:var(--gold);box-shadow:var(--gl-in),0 0 0 3px #FFFDF8,0 0 0 4px rgba(211,177,110,.35);font-variant-numeric:tabular-nums}
+.fsoc a.si{background:var(--glass);border:1px solid var(--gl-b);color:var(--gold);box-shadow:var(--gl-in),0 6px 14px rgba(15,42,68,.18)}
+.fsoc a.si:hover,.fsoc a.si:focus-visible{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E;border-color:#D2AE62}
+.dev button{transition:background .2s,color .2s,border-color .2s}
+.dev button[aria-checked="true"]{background:var(--glass);color:var(--gold);border-color:var(--gl-b);box-shadow:var(--gl-in)}
+.dev button[aria-checked="true"] svg{color:var(--gold)}
+.btn2.gold{background:var(--glass)!important;color:var(--gold)!important;border:1px solid var(--gl-b)!important;box-shadow:var(--gl-in),0 8px 18px rgba(15,42,68,.22)!important}
+.btn2.gold:hover{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428)!important;color:#0A1C2E!important}
+.shbtn{background:rgba(255,255,255,.06);box-shadow:var(--gl-in)}
+/* lively touches */
+.box{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.box:hover{transform:translateY(-2px);box-shadow:0 1px 0 #fff inset,0 16px 34px rgba(15,42,68,.09)}
+.box::after{content:"";position:absolute;top:0;right:24px;left:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(211,177,110,.55),transparent);opacity:0;transition:opacity .25s}
+.box:hover::after,.box:focus-within::after{opacity:1}
+.send.big{position:relative;overflow:hidden}
+.send.big:not(:disabled)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+form>.box{animation:rise .6s ease both}
+form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation-delay:.1s}form>.box:nth-of-type(4){animation-delay:.15s}form>.box:nth-of-type(5){animation-delay:.2s}form>.box:nth-of-type(6){animation-delay:.25s}form>.box:nth-of-type(7){animation-delay:.3s}form>.box:nth-of-type(8){animation-delay:.35s}
+.chip[aria-pressed="true"]{box-shadow:0 0 0 3px rgba(211,177,110,.18)}
+.fht h2{background:linear-gradient(90deg,#0F2A44,#2D5378);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion: reduce){form>.box{animation:none}.send.big::after{display:none}.box:hover{transform:none}}
 </style>
 </head>
 <body>
