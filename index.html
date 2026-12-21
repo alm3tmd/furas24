@@ -386,6 +386,21 @@ footer{padding:14px 0 20px}.fbox{padding:12px 20px;border-radius:16px}.fbox svg.
 .sm-opt b{display:block;font-size:18px;color:var(--navy-800);font-weight:800}
 .sm-opt small{display:block;font-size:13px;color:var(--muted);line-height:1.5}
 .sm-opt i{font-style:normal;margin-inline-start:auto;color:var(--gold);font-weight:800;font-size:20px}
+
+.adreq-s{padding:26px 0 6px}
+.adreq{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:24px;text-decoration:none;background:linear-gradient(135deg,#16395C,#0A1C2E);border:1.5px solid #D3B16E;box-shadow:0 18px 40px rgba(10,28,46,.22);color:#fff;transition:transform .25s,box-shadow .25s}
+.adreq::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(243,227,181,.2),transparent);transform:skewX(-20deg);animation:arsh 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes arsh{0%,55%{left:-50%}100%{left:130%}}
+.adreq:hover{transform:translateY(-3px);box-shadow:0 24px 48px rgba(10,28,46,.3)}
+.arI{flex:none;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E}
+.arT{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.arT small{font-size:13px;font-weight:700;color:#D3B16E;letter-spacing:.3px}
+.arT b{font-size:24px;font-weight:800;color:#fff;line-height:1.35}
+.arT span{font-size:14px;color:#C9D4DF}
+.arB{flex:none;display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 22px;border-radius:14px;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E;font-weight:800;font-size:17px}
+.arB i{font-style:normal;font-size:24px;line-height:1}
+@media(max-width:700px){.adreq{flex-wrap:wrap;padding:18px}.arT b{font-size:20px}.arB{width:100%;justify-content:center}}
+@media (prefers-reduced-motion: reduce){.adreq::after{display:none}}
 </style>
 <!--FAQLD--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "وش أفضل مكتب عقار في الخرج؟", "acceptedAnswer": {"@type": "Answer", "text": "فرص عقارية مكتب عقاري من أهل الخرج، نعرف أحياءها ومخططاتها وأسعارها من الميدان، ونرسل لك العروض المتاحة فعلاً بالموقع والمساحة والسعر. تواصل معنا على الواتساب 0555101212."}}, {"@type": "Question", "name": "كم أسعار الأراضي في الخرج؟", "acceptedAnswer": {"@type": "Answer", "text": "وسيط الأسعار المطلوبة لأراضي الخرج في العروض المعلنة حوالي 500,280 ريال، ووسيط سعر المتر حوالي 750 ريال، والسعر يختلف كثير حسب الحي والشارع والمساحة. التفاصيل لكل حي في موضوع أراضي للبيع في الخرج، آخر تحديث 21/12/2026."}}, {"@type": "Question", "name": "كم سعر الفلل للبيع في الخرج؟", "acceptedAnswer": {"@type": "Answer", "text": "وسيط الأسعار المطلوبة للفلل في الخرج حوالي 870,000 ريال حسب العروض المعلنة، ويختلف حسب الحي وعمر البناء والمساحة. آخر تحديث 21/12/2026."}}, {"@type": "Question", "name": "هل عندكم عمائر للبيع في الخرج؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، نتابع عمائر الخرج السكنية والتجارية، ووسيط الأسعار المطلوبة حوالي 1,175,000 ريال. ونسوي لك حسبة عائد العمارة قبل ما تقرر."}}, {"@type": "Question", "name": "كم إيجار الشقق في الخرج؟", "acceptedAnswer": {"@type": "Answer", "text": "وسيط الإيجار المطلوب للشقق في الخرج حوالي 24,000 ريال سنوياً، ويختلف حسب الحي والمساحة وعمر العمارة."}}, {"@type": "Question", "name": "وش المناطق اللي تغطونها؟", "acceptedAnswer": {"@type": "Answer", "text": "نغطي كل أحياء الخرج والمخططات الجديدة حولها، ونخدم عملاء الرياض اللي يدورون عقار في الخرج."}}, {"@type": "Question", "name": "أبي أبيع أرضي، كيف أبدأ؟", "acceptedAnswer": {"@type": "Answer", "text": "أرسل لنا الموقع والمساحة على الواتساب، ونرجع لك بتسعير مبني على أسعار الحي وخطة تسويق واضحة."}}, {"@type": "Question", "name": "هل تساعدوني في حسبة الاستثمار؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، نسوي لك حسبة عائد للعمارة أو الأرض التجارية قبل ما تقرر."}}]}</script><!--/FAQLD-->
 </head>
@@ -449,6 +464,13 @@ footer{padding:14px 0 20px}.fbox{padding:12px 20px;border-radius:16px}.fbox svg.
 
 
 <main>
+  <section class="adreq-s" aria-label="اعرض عقارك مع فرص المعتمد"><div class="wrap">
+    <a class="adreq" href="/offer/">
+      <span class="arI"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M12 13v5M9.5 15.5h5"/></svg></span>
+      <span class="arT"><small>طلب إعلان</small><b>أضف إعلانك واعرض عقارك</b><span>بيع أو إيجار في الخرج، خذ رقم إعلانك في دقيقة</span></span>
+      <span class="arB">أضف إعلانك<i>‹</i></span>
+    </a>
+  </div></section>
 
 
   <section id="offers">
