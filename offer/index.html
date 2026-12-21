@@ -183,16 +183,26 @@ select.fx{appearance:none;-webkit-appearance:none;padding-left:40px;cursor:point
 .sth{font-size:14px;font-weight:800;color:var(--n8);display:flex;align-items:center;gap:8px}
 .sth::before{content:"";width:18px;height:2px;background:var(--gold);border-radius:2px}
 .st{border:1px solid #E8D3A2;border-radius:14px;background:#FFFDF8;padding:12px;display:flex;flex-direction:column;gap:10px}
-.stt{display:grid;grid-template-columns:auto 1fr minmax(0,170px);gap:10px;align-items:center}
+.stt{display:flex;gap:10px;align-items:center}
 .stt b{font-size:15px;color:var(--n8)}
 .sn{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--n8),var(--n9));color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:14px;border:1px solid var(--gold)}
 .sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .st .fx{height:42px;font-size:14px;border-radius:10px}
-.st .fx.sw{border-color:#E8D3A2;background:#FBF6EA;font-weight:700}
+
 .sent{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;background:rgba(58,210,159,.12);border:1px solid rgba(58,210,159,.5);animation:up .4s ease}
 .sent[hidden]{display:none}
 .sent b{font-size:20px;color:#7FE3BF}.sent span{font-size:15px;color:#E4ECF3;line-height:1.7}
-@media(max-width:700px){.stt{grid-template-columns:auto 1fr}.stt .fx{grid-column:1/-1}}
+
+
+.sf{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sf>span{font-size:12.5px;font-weight:700;color:var(--mut)}
+.sf>span i{font-style:normal;font-weight:500;color:#A0AAB2;font-size:11px}
+.st .sf .fx{text-align:right}
+.st .fx.out{display:flex;align-items:center;justify-content:flex-end;direction:ltr;background:linear-gradient(135deg,#FFF5F4,#FCE9E7);border:1px solid #F0B9B3;color:#B42318;font-weight:800;font-size:17px;cursor:not-allowed;user-select:all;position:relative;padding-left:34px}
+.st .fx.out::before{content:"";position:absolute;left:12px;top:50%;width:14px;height:14px;margin-top:-7px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B42318' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+.btn2.gold{background:linear-gradient(135deg,var(--n8),var(--n9))!important;color:#fff!important;border:1.5px solid var(--gold)!important;box-shadow:0 6px 16px rgba(15,42,68,.25)!important;font-weight:800}
+.btn2.gold svg{color:var(--gold)}
+.btn2.gold:hover{box-shadow:0 0 0 3px rgba(211,177,110,.3),0 6px 16px rgba(15,42,68,.25)!important}
 @media(max-width:700px){.side,.main{padding:26px 16px}.side h1{font-size:26px}.cc .v{font-size:20px}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style>
@@ -393,10 +403,14 @@ function drawStreets(){const box=$('#streets');box.innerHTML='';const names=stre
  const hd=document.createElement('div');hd.className='sth';hd.textContent=names.length===1?'الشارع وأطوال الأرض':'الشوارع وأطوال الأرض · '+names.length+' شوارع';box.appendChild(hd);
  names.forEach((nm,i)=>{const v=st.sv[nm]=st.sv[nm]||{};const c=document.createElement('div');c.className='st';
   const t=document.createElement('div');t.className='stt';const n=document.createElement('span');n.className='sn';n.textContent=i+1;const l=document.createElement('b');l.textContent=nm;t.append(n,l);
-  const mk=(k,ph,cls)=>{const x=document.createElement('input');x.className='fx '+cls;x.inputMode='numeric';x.dir='ltr';x.style.textAlign='right';x.placeholder=ph;x.setAttribute('aria-label',nm+' — '+ph);x.value=v[k]||'';x.oninput=()=>{v[k]=x.value;upd()};return x};
-  const w=mk('w','عرض الشارع م','sw');t.appendChild(w);
-  const g=document.createElement('div');g.className='sg';g.append(mk('len','الطول على الشارع م',''),mk('dep','العمق م',''));
-  c.append(t,g);box.appendChild(c)})}
+  const out=document.createElement('output');
+  const calc=()=>{const L=+num(v.len),D=+num(v.dep);v.res=L&&D?L*D:0;out.textContent=v.res?v.res.toLocaleString('en-US')+' م²':'—'};
+  const fld=(k,lab,ph)=>{const w=document.createElement('label');w.className='sf';const s=document.createElement('span');s.textContent=lab;const x=document.createElement('input');x.className='fx';x.inputMode='numeric';x.dir='ltr';x.placeholder=ph;x.setAttribute('aria-label',nm+' — '+lab);x.value=v[k]||'';x.oninput=()=>{v[k]=x.value;calc();upd()};w.append(s,x);return w};
+  const g1=document.createElement('div');g1.className='sg';g1.append(fld('len','الطول على الشارع','م'),fld('dep','العمق','م'));
+  const rw=document.createElement('div');rw.className='sf res';const rs=document.createElement('span');rs.innerHTML='المساحة <i>الطول × العمق · مقفلة</i>';
+  out.className='fx out';out.setAttribute('aria-label',nm+' — المساحة الناتجة، للقراءة فقط');rw.append(rs,out);
+  const g2=document.createElement('div');g2.className='sg';g2.append(fld('w','عرض الشارع','م'),rw);
+  calc();c.append(t,g1,g2);box.appendChild(c)})}
 drawStreets();
 let map,mk;
 try{map=L.map('map').setView([24.1483,47.305],15);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng))}catch(e){$('#map').textContent='الخريطة ما اشتغلت، اختر الحي أو الصق رابط الموقع.'}
@@ -455,7 +469,7 @@ function message(){const ph=num($('#phone').value);const L=[];
  L.push('نوع العرض: '+(st.deal==='sale'?'للبيع':'للإيجار')+' — '+st.kind);L.push('الحي: '+(hs.value||'—'));
  if(st.faces.length)L.push('الواجهة: '+st.faces.join('، '));if($('#area').value)L.push('المساحة: '+fmt($('#area').value)+' م²');
  if($('#price').value)L.push((st.deal==='sale'?'السعر المطلوب: ':'الإيجار السنوي: ')+fmt($('#price').value)+' ريال');
- streetData().forEach((s,i)=>L.push(s.name+': عرض الشارع '+(fmt(s.w)||'—')+' م · الطول على الشارع '+(fmt(s.len)||'—')+' م · العمق '+(fmt(s.dep)||'—')+' م'));if($('#plan').value.trim())L.push('رقم المخطط: '+$('#plan').value.trim());if($('#lot').value.trim())L.push('رقم القطعة: '+$('#lot').value.trim());
+ streetData().forEach((s,i)=>L.push(s.name+': الطول على الشارع '+(fmt(s.len)||'—')+' م × العمق '+(fmt(s.dep)||'—')+' م = '+(s.res?s.res.toLocaleString('en-US')+' م²':'—')+' · عرض الشارع '+(fmt(s.w)||'—')+' م'));if($('#plan').value.trim())L.push('رقم المخطط: '+$('#plan').value.trim());if($('#lot').value.trim())L.push('رقم القطعة: '+$('#lot').value.trim());
  L.push('التفاصيل: '+$('#det').value.trim());L.push('الموقع: '+($('#loc').value.trim()||'—'));
  const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.length-ni;L.push('المرفقات: '+ni+' صورة، '+nv+' فيديو'+(st.media.length?' (أرسلها بعد الرسالة)':''));L.push('');
  L.push('الاسم: '+$('#name').value.trim());L.push('الجوال: '+ph);L.push('الصفة: '+$('#role').value);L.push('');
