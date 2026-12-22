@@ -624,6 +624,10 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 #apPdfWa{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E}
 .apErr{font-size:13px;color:#B42318;font-weight:700;min-height:1em}
 @media(max-width:520px){.apRow button{flex:1}}
+
+#ovOk .ok{position:relative}
+.okX{position:absolute;top:14px;left:14px;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(211,177,110,.6);background:rgba(255,255,255,.06);color:#F3E3B5;font:400 26px/1 Tajawal;cursor:pointer;transition:background .2s,transform .2s}
+.okX:hover,.okX:focus-visible{background:#D3B16E;color:#0A1C2E;transform:rotate(90deg);outline:none}
 </style>
 </head>
 <body>
@@ -765,7 +769,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <div class="hfBar"><i></i></div>
   <span class="hf3" id="hfHood"></span><span class="hf4" id="hfMsg">نجهّز لك موقع الحي على الخريطة…</span>
 </div></div>
-<div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo">
+<div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo"><button type="button" class="okX" id="okX" aria-label="إغلاق">×</button>
   <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
   <div class="cnt" id="okNo">500</div>
   <div class="l l1" id="okL1">طالب خدمة رقم —</div>
@@ -949,6 +953,7 @@ function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true
  const from=Math.max(0,n-40),t0=performance.now(),D=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1600;
  (function step(t){const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(n-from)*e);if(p<1)requestAnimationFrame(step)})(t0)}
 $('#okWa').addEventListener('click',()=>{setTimeout(()=>{$('#sent').hidden=false;const a=$('#okWa');a.textContent='✓ تم الإرسال — أرسل مرة ثانية';a.className='send done';a.style.justifyContent='center'},600)});
+$('#okX').onclick=()=>{ovOk.hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape')ovOk.hidden=true});ovOk.addEventListener('click',e=>{if(e.target===ovOk)ovOk.hidden=true});
 $('#saveBtn').onclick=()=>{$('#saveOpts').hidden=false};
 $('#sNo').onclick=()=>{$('#saveOpts').hidden=true};
 
