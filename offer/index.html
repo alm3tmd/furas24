@@ -504,7 +504,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 #adR .ins{position:absolute;top:936px;right:60px;left:60px;height:236px;border-radius:26px;border:1.5px solid rgba(211,177,110,.6);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));padding:20px 26px;display:flex;flex-direction:column;gap:14px}
 #adR .ins .it{display:flex;align-items:center;justify-content:center;gap:12px;font-size:26px;font-weight:800;color:#E8CD8E}
 #adR .ins .it i{display:block;width:46px;height:2px;background:#D3B16E;opacity:.7}
-#adR .ins .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#adR .ins .g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}
 #adR .ins .g div{background:rgba(10,28,46,.55);border:1px solid rgba(211,177,110,.35);border-radius:18px;padding:12px 14px;text-align:center}
 #adR .ins .g span{display:block;font-size:19px;color:#B9C8D6;line-height:1.3}
 #adR .ins .g b{display:block;font-size:32px;font-weight:800;color:#fff;margin-top:4px;white-space:nowrap}
@@ -514,8 +514,9 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 #adR .ft{height:150px;background:rgba(0,0,0,.28);border-radius:0 0 34px 34px;left:18px;right:18px;bottom:18px;padding:0 42px}
 /* shine on ad page */
 .apV{position:relative}
-.apV::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.28),transparent);transform:skewX(-18deg);animation:apsh 3.8s ease-in-out infinite;pointer-events:none}
-@keyframes apsh{0%,50%{left:-45%}100%{left:130%}}
+.apV::after{content:"";position:absolute;inset:-50%;background:linear-gradient(135deg,transparent 43%,rgba(255,244,214,.1) 46%,rgba(255,244,214,.34) 50%,rgba(255,244,214,.1) 54%,transparent 57%);transform:translate(-45%,-45%);animation:apsh 120s linear 1.2s infinite;pointer-events:none}
+/* تدخل من برا الزاوية يسار فوق وتطلع من يمين تحت، مرة كل دقيقتين */
+@keyframes apsh{0%{transform:translate(-45%,-45%)}2.4%,100%{transform:translate(45%,45%)}}
 @media (prefers-reduced-motion: reduce){.apV::after{display:none}}
 
 #adR .bd2{position:absolute;top:650px;bottom:186px;right:60px;left:60px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
@@ -653,10 +654,34 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 #ovOk .ok>*:not(.okX){position:relative;z-index:1}
 #ovOk .ok .ring circle{stroke:#D3B16E}
 
-.apV::after{animation:apsh2 5s ease-in-out infinite alternate!important;width:35%}
-@keyframes apsh2{from{left:-40%}to{left:105%}}
+
 
 #map{position:relative;overflow:hidden}
+#adR .bd2 .mid{position:relative;top:auto;right:auto;left:auto;min-height:0}
+#adR .mid .mky{width:300px;height:auto;display:block;margin-bottom:14px}
+#adR .bd2 .mid .pr,#adR .bd2 .mid .ds,#adR .bd2 .mid .fx2{position:relative;top:auto;right:auto;left:auto;z-index:1}
+#adR .mid.full .mky{position:absolute;width:400px;left:280px;top:50%;margin:-177px 0 0;opacity:.5;z-index:0}
+#adR .mid .ds:empty,#adR .fx2:empty{display:none}
+#adR .fx2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:960px;margin-top:8px}
+#adR .fx2 span{font-size:27px;font-weight:700;color:#F3E9D0;background:#10273D;border:1.5px solid rgba(211,177,110,.5);border-radius:16px;padding:8px 20px;line-height:1.45;max-width:940px}
+/* صوت وسند */
+.vx{margin-top:12px;border-radius:14px;padding:14px;background:linear-gradient(160deg,#12304D,#0A1C2E);border:1px solid rgba(211,177,110,.7);color:#F4EFE2;display:grid;gap:11px}
+.vx button{font:700 15px 'Tajawal';min-height:44px;border-radius:12px;border:1px solid rgba(211,177,110,.55);background:rgba(255,255,255,.05);color:#F3E3B5;cursor:pointer;padding:8px 12px}
+.vx button:focus-visible{outline:2px solid #F3E3B5;outline-offset:2px}.vx button:disabled{opacity:.45;cursor:default}
+.vxM{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vxM button[aria-checked=true]{background:#D3B16E;color:#0A1C2E;border-color:#D3B16E}
+.vxG{display:flex;align-items:center;gap:12px}
+.vx .vxMic{flex:none;width:64px;height:64px;border-radius:50%;padding:0;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E;display:grid;place-items:center;border:0}
+.vx .vxMic.on{background:#B93A32;color:#fff;animation:vxp 1.4s ease-in-out infinite}@keyframes vxp{0%,100%{box-shadow:0 0 0 0 rgba(224,90,80,.55)}50%{box-shadow:0 0 0 12px rgba(224,90,80,0)}}
+.vxT{min-width:0;line-height:1.65;font-size:14.5px;color:#DCE6EF}.vxT b{display:block;color:#fff;font-size:16px}
+.vxB{display:grid;grid-template-columns:2fr 1fr;gap:8px}.vx .vxS{background:#D3B16E;color:#0A1C2E;border-color:#D3B16E;font-weight:800}
+.vxA{display:grid;gap:8px}.vxC{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.vxC audio{width:100%;height:42px}.vx .vxC button{min-height:42px;font-size:14px}
+.vxN{font-size:14px;color:#F3D9A0;min-height:1.6em}
+.mi.aud{display:grid;place-items:center;background:#12304D;color:#F3E3B5;font-weight:700;font-size:14px}
+/* موافقة الوساطة */
+.agI{padding:14px 22px 0;display:grid;gap:8px;border-top:1px solid #EEE6D6}.agI[hidden]{display:none}.agI .err{margin:0;min-height:0}
+.agDone{border-radius:12px;background:#EEF6EF;border:1px solid #BFDcc6;color:#1C4D33;padding:12px 14px;font-size:14.5px;line-height:1.7;display:grid;gap:8px}.agDone[hidden]{display:none}
+.agDone a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#17653F;color:#fff;font-weight:800;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.vx .vxMic.on{animation:none}}
 </style>
 </head>
 <body>
@@ -719,7 +744,14 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
       </section>
 
       <section class="box"><label class="bt" for="det">تفاصيل العقار <span class="req">*</span></label><span class="badge soft" id="detN">0 حرف · بدون حد</span>
-        <textarea class="fx" id="det" placeholder="شركة فرص المعتمد للعقارات — حيث تُصنع الفرص"></textarea>
+        <textarea class="fx" id="det" placeholder="اكتب بكلامك، أو تكلّم وينكتب لك"></textarea>
+        <div class="vx" id="vx">
+          <div class="vxM" id="vxM" role="radiogroup" aria-label="وش تسوي بصوتك"><button type="button" role="radio" data-m="add" aria-checked="true">أضف</button><button type="button" role="radio" data-m="edit" aria-checked="false">عدّل</button><button type="button" role="radio" data-m="del" aria-checked="false">احذف</button></div>
+          <div class="vxG" id="vxG"><button type="button" class="vxMic" id="vxMic" aria-label="ابدأ الكلام"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="vxT" id="vxT"></div></div>
+          <div class="vxB"><button type="button" class="vxS" id="vxS">سند، رتّب عرضي</button><button type="button" id="vxU" disabled>تراجع</button></div>
+          <div class="vxA"><div id="vxL" class="vxA"></div><button type="button" id="vxR">أرفق مقطع بصوتك</button></div>
+          <div class="vxN" id="vxN" role="status"></div>
+        </div>
       </section>
 
       <section class="box"><span class="bt">الصور والفيديو</span><span class="badge">بدون حد · مختومة بشعارنا</span>
@@ -738,6 +770,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
       <section class="box agree">
         <label class="chk"><input type="checkbox" id="c1"><span>أقرّ أن البيانات صحيحة وأن لي حق عرض هذا العقار.</span></label>
         <label class="chk"><input type="checkbox" id="c2"><span>أوافق على <a href="#" id="openContract">اتفاقية الوساطة ونشر العرض</a>، ويُنشر الإعلان بموجبه مع شركة فرص المعتمد.</span></label>
+        <div class="agDone" id="agDone" hidden><span id="agDt2"></span><a id="agWa" target="_blank" rel="noopener">أرسل الموافقة واتساب</a></div>
       </section>
 
       <div class="err" id="err" role="alert"></div>
@@ -780,7 +813,8 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
     </ol>
     <div class="agS"><span class="agLn"></span><b class="agB">شركة فرص المعتمد للعقارات</b><span class="agT">حيث تُصنع الفرص</span><span class="agD">تاريخ الموافقة <b dir="ltr" id="agDt">—</b></span></div>
   </div>
-  <footer><button class="send" type="button" id="agree">أوافق على الاتفاقية</button><button class="btn2" type="button" data-close>إغلاق</button></footer>
+  <div class="agI" id="agI" hidden><b>اسمك وجوالك عشان تتسجل موافقتك</b><input class="fx" id="agIn" placeholder="الاسم" aria-label="الاسم"><input class="fx" id="agIp" type="tel" dir="ltr" style="text-align:right" placeholder="05XXXXXXXX" aria-label="رقم الجوال"><div class="err" id="agE" role="alert"></div></div>
+  <footer><button class="send" type="button" id="agree">أوافق وأرسل موافقتي واتساب</button><button class="btn2" type="button" data-close>إغلاق</button></footer>
 </div></div>
 
 <div id="adPg" hidden role="dialog" aria-modal="true" aria-labelledby="adPgT"><div class="apIn">
@@ -809,7 +843,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <div class="l l3">شركة فرص المعتمد — حيث تُصنع الفرص بإبداع</div>
   <div class="l acts">
     <a class="send" id="okWa" target="_blank" rel="noopener">أرسل العرض للإدارة</a>
-    <div class="sent" id="sent" hidden><b>✓ تم إرسال عرضك</b><span>إلى إدارة شركة فرص المعتمد للعقارات | أبو ياسر</span><span>وسوف يتم التواصل معك قريباً</span></div>
+    <div class="sent" id="sent" hidden><b>اضغط إرسال داخل الواتساب</b><span>عشان يوصل عرضك إلى إدارة شركة فرص المعتمد للعقارات | أبو ياسر</span><span>وسوف يتم التواصل معك قريباً</span></div>
     <button type="button" class="okFile" id="okFile"><span class="ofI"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="2.2"/><path d="M8.5 17.5a3.5 3.5 0 0 1 7 0"/></svg></span><span class="ofT"><b>ملفي</b><small>شوف إعلانك واحفظه PDF وراسلنا</small></span><span class="ofA">‹</span></button>
     <button class="btn2" type="button" id="saveBtn">احفظ إعلانك</button>
     <div class="saveopts" id="saveOpts" hidden>
@@ -819,19 +853,18 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
     </div>
     <button class="btn2" type="button" id="shareMedia">أرسل الإعلان والصور على الواتساب</button>
     <span class="hint" style="color:#B9C8D6" id="okNote"></span>
-    <div class="okPh"><span>إذا ما فتح الواتساب تواصل معنا</span><b dir="ltr">0555101212</b><button type="button" class="okCp" data-copy="0555101212">نسخ</button></div>
+    <div class="okPh"><span>إذا ما فتح الواتساب اتصل علينا</span><b dir="ltr">0555101212</b><button type="button" class="okCp" data-copy="0555101212">نسخ</button></div>
   </div>
 </div></div>
 
 <div id="adR" aria-hidden="true">
   <div class="frame"></div>
-  <img class="bgl" src="/brand/m3tmd-nn-logo-900.png" alt="">
-  <div class="hd"><div class="b"><img src="/brand/m3tmd-nn-logo-256.png" alt=""><div><b>فرص المعتمد</b><small>شركة فرص المعتمد للعقارات · حيث تُصنع الفرص</small></div></div><div class="no"><span>رقم الإعلان</span><b id="arNo">501</b></div></div>
+  <div class="hd"><div class="b"><img src="/brand/m3tmd-nn-logo-256.png" alt=""><div><b>حيث تُصنع الفرص</b><small>شركة فرص المعتمد للعقارات</small></div></div><div class="no"><span>رقم الإعلان</span><b id="arNo">501</b></div></div>
   <div class="ph art" id="arPh"><span class="tg" id="arTag">للبيع</span>
     <div class="aw"><span class="a1" id="arK">أرض للبيع</span><span class="orn"><i></i><em>✦</em><i></i></span><b class="a2" id="arH">في الخرج</b><span class="a3" id="arS">فرصتك تبدأ من هنا</span></div></div>
-  <div class="bd2"><div class="mid"><div class="ti" id="arTi"></div><div class="pr" id="arPr"></div><div class="ds" id="arD"></div></div>
+  <div class="bd2"><div class="mid" id="arMid"><img class="mky" src="/brand/m-skyline.png" alt=""><div class="ti" id="arTi"></div><div class="pr" id="arPr"></div><div class="ds" id="arD"></div><div class="fx2" id="arF"></div></div>
   <div class="ins" id="arIns"></div></div>
-  <div class="ft"><div class="c"><span>للتواصل · اذكر الكود <span style="color:#D3B16E;font-weight:800" id="arC"></span></span><b>0555101212</b></div><div class="r"><b>furas24.net/ads/m3tmd</b><br><span dir="ltr">@m3tmd300</span> · فال <span dir="ltr">1200051671</span> · إدارة أملاك <span dir="ltr">2200005361</span><br>معلن بموجب عقد وساطة مع شركة فرص المعتمد</div></div>
+  <div class="ft"><div class="c"><span>للاتصال · اذكر الكود <span style="color:#D3B16E;font-weight:800" id="arC"></span></span><b>0555101212</b></div><div class="r"><b>furas24.net/ads/m3tmd</b><br><span dir="ltr">@m3tmd300</span> · فال <span dir="ltr">1200051671</span> · إدارة أملاك <span dir="ltr">2200005361</span><br>معلن بموجب عقد وساطة مع شركة فرص المعتمد</div></div>
 
 </div>
 
@@ -848,7 +881,7 @@ const FACES=['شمالية','جنوبية','شرقية','غربية','زاوية
 const $=s=>document.querySelector(s);
 const st={deal:'sale',kind:'أرض',faces:[],media:[],lat:null,lng:null,read:false,no:null};
 let code='';const GET='https://abacus.jasoncameron.dev/get/furas24net/ad-seq';
-(async()=>{try{const r=await Promise.race([fetch(GET).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);code=String(500+(+r.value||0))}catch(e){}const cv=$('#codeV');cv.textContent=code||'يُعطى عند الإرسال';if(!code)cv.style.fontSize='18px'})();
+(async()=>{try{const r=await Promise.race([fetch(GET).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);if(!st.no)code=String(500+(+r.value||0))}catch(e){}const cv=$('#codeV');cv.textContent=code||'يُعطى عند الإرسال';if(!code)cv.style.fontSize='18px'})();
 const norm=s=>String(s||'').replace(/^حي\s+/,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
 const hs=$('#hood');function addHood(h){const o=document.createElement('option');o.value=h;o.textContent='حي '+h;hs.appendChild(o);return o}
 HOODS.forEach(addHood);
@@ -920,14 +953,14 @@ fi.onchange=()=>{addFiles(fi.files);fi.value=''};
 drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 function addFiles(list){[...list].forEach(f=>{if(/^image\//.test(f.type)){const it={kind:'img',name:f.name,busy:true};st.media.push(it);drawMedia();stamp(f).then(b=>{it.file=new File([b],(f.name.replace(/\.[^.]+$/,'')||'photo')+'-furas24.jpg',{type:'image/jpeg'});it.url=URL.createObjectURL(b);it.busy=false;drawMedia()}).catch(()=>{it.file=f;it.url=URL.createObjectURL(f);it.busy=false;drawMedia()})}
  else if(/^video\//.test(f.type)){st.media.push({kind:'vid',name:f.name,file:f,url:URL.createObjectURL(f)});drawMedia()}})}
-function drawMedia(){const box=$('#media');box.innerHTML='';st.media.forEach((m,i)=>{const d=document.createElement('div');d.className='mi'+(m.busy?' busy':'');
- if(m.url){const el=document.createElement(m.kind==='img'?'img':'video');el.src=m.url;if(m.kind==='vid'){el.muted=true;el.playsInline=true;el.preload='metadata'}else el.alt='صورة '+(i+1);d.appendChild(el)}
+function drawMedia(){const box=$('#media');box.innerHTML='';st.media.forEach((m,i)=>{const d=document.createElement('div');d.className='mi'+(m.busy?' busy':'')+(m.kind==='aud'?' aud':'');
+ if(m.kind==='aud')d.textContent='مقطع صوت';else if(m.url){const el=document.createElement(m.kind==='img'?'img':'video');el.src=m.url;if(m.kind==='vid'){el.muted=true;el.playsInline=true;el.preload='metadata'}else el.alt='صورة '+(i+1);d.appendChild(el)}
  if(m.kind==='vid'){const v=document.createElement('span');v.className='vb';v.textContent='فيديو';d.appendChild(v);const l=document.createElement('img');l.className='lg';l.src='/brand/m3tmd-nn-logo-900.png';l.alt='';d.appendChild(l)}
- const x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label','حذف');x.onclick=()=>{st.media.splice(i,1);drawMedia()};d.appendChild(x);box.appendChild(d)});upd()}
+ const x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label','حذف');x.onclick=()=>{st.media.splice(i,1);drawMedia();drawAud()};d.appendChild(x);box.appendChild(d)});upd()}
 function firstImg(){const m=st.media.find(m=>m.kind==='img'&&m.url);return m&&m.url}
 function upd(){const h=hs.value;const sale=st.deal==='sale';$('#specBox').hidden=!sale;$('#faceBox').hidden=!sale;{const r=sale?Math.max(0,...streetData().map(s=>s.res||0)):0;$('#area').value=r?String(r):''}$('#pvDeal').textContent=st.deal==='sale'?'للبيع':'للإيجار';$('#pvTitle').textContent=st.kind+' '+(st.deal==='sale'?'للبيع':'للإيجار')+' · '+(h?'حي '+h:'الخرج');
  $('#pvPrice').textContent=fmt($('#price').value)||'—';$('#pvUnit').textContent=st.deal==='sale'?'ريال':'ريال سنوياً';$('#pvArea').textContent=fmt($('#area').value)?fmt($('#area').value)+' م²':'—';$('#pvHood').textContent=h||'—';$('#pvFace').textContent=(st.deal==='sale'&&st.faces.join('، '))||'—';
- const f1=firstImg();$('#pvTop').style.backgroundImage=f1?'url('+f1+')':'';const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.length-ni;$('#pvMedia').textContent=st.media.length?(ni+' صورة'+(nv?' · '+nv+' فيديو':'')+' · مختومة بشعارنا'):'لا توجد صور بعد';
+ const f1=firstImg();$('#pvTop').style.backgroundImage=f1?'url('+f1+')':'';const ni=st.media.filter(m=>m.kind==='img').length,nv=st.media.filter(m=>m.kind==='vid').length;$('#pvMedia').textContent=st.media.length?(ni+' صورة'+(nv?' · '+nv+' فيديو':'')+' · مختومة بشعارنا'):'لا توجد صور بعد';
  $('#detN').textContent=$('#det').value.length.toLocaleString('en-US')+' حرف · بدون حد';
  $('#send').disabled=!($('#c1').checked&&$('#c2').checked)}
 ['hood','area','price','plan','lot','det','name','phone','c1','c2'].forEach(id=>{$('#'+id).addEventListener('input',upd);$('#'+id).addEventListener('change',()=>{if(id==='hood'&&hs.value){const g=$('#geoHint');g.className='geo good';g.textContent='✓ الحي: حي '+hs.value}upd()})});
@@ -947,10 +980,22 @@ hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const
  else{if(map)map.flyTo([24.148,47.305],13,{duration:1.2});g.className='geo';g.textContent='✓ حي '+name+' — اضغط على الخريطة وحط الدبوس على مكان العقار'}});
 const ovC=$('#ovC'),ovOk=$('#ovOk');
 
-function fillAg(){$('#agN').textContent=$('#name').value.trim()||'يُعبّأ من خانة الاسم';$('#agM').textContent=num($('#phone').value)||'05XXXXXXXX';$('#agNo').textContent=st.no||code||'—';$('#agNo2').textContent=st.no||code||'—';const d=new Date();$('#agDt').textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();const s=$('#ovC .agS');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+function fillAg(){$('#agN').textContent=$('#name').value.trim()||'يُعبّأ من خانة الاسم';$('#agM').textContent=num($('#phone').value)||'05XXXXXXXX';$('#agNo').textContent=st.no||code||'—';$('#agNo2').textContent=st.no||code||'—';const d=new Date();$('#agDt').textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();const s=$('#ovC .agS');s.classList.remove('on');void s.offsetWidth;s.classList.add('on');const ms=!$('#name').value.trim()||!/^05\d{8}$/.test(num($('#phone').value));$('#agI').hidden=!ms;$('#agE').textContent='';if(ms){$('#agIn').value=$('#name').value;$('#agIp').value=$('#phone').value}}
 $('#openContract').onclick=e=>{e.preventDefault();fillAg();ovC.hidden=false};
 $('#c2').addEventListener('click',e=>{if($('#c2').checked&&!st.read){e.preventDefault();fillAg();ovC.hidden=false}});
-$('#agree').onclick=()=>{st.read=true;$('#c2').checked=true;ovC.hidden=true;upd()};
+function agText(){const L=['السلام عليكم','✓ موافقة على اتفاقية الوساطة ونشر العرض','','رقم العرض: '+(st.no||code||'—'),'الاسم: *'+$('#name').value.trim()+'*','الجوال: '+num($('#phone').value),'الصفة: '+$('#role').value,'العرض: '+st.kind+(st.deal==='sale'?' للبيع':' للإيجار')+(hs.value?' · حي '+hs.value:'')];
+ L.push('','أقرّ بأني المالك أو مفوّض نظامياً وأن البيانات صحيحة، وأوافق على اتفاقية الوساطة ونشر العرض مع *شركة فرص المعتمد للعقارات*','( فال 1200051671 )','وقت الموافقة: '+st.agAt);return L.join('\n')}
+function agDraw(){const on=!!st.agAt&&$('#c2').checked;$('#agDone').hidden=!on;if(on){$('#agDt2').textContent='وافقت على الاتفاقية '+st.agAt+'. الموافقة توصل الإدارة إذا ضغطت إرسال داخل الواتساب.';$('#agWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(agText())}}
+let seqP=null;function takeNo(ms){if(st.no)return Promise.resolve(st.no);
+ if(!seqP)seqP=fetch(SEQ).then(r=>r.json()).then(j=>{if(!+j.value)throw 0;st.no=499+(+j.value);code=String(st.no);$('#codeV').textContent=code;$('#codeV').style.fontSize='';$('#codeS').textContent='· تم تأكيده';agDraw();return st.no}).catch(()=>{seqP=null;return null});
+ return Promise.race([seqP,new Promise(r=>setTimeout(()=>r(null),ms))])}
+const okPh=v=>/^05\d{8}$/.test(num(v));
+$('#agree').onclick=async()=>{const nm=$('#name'),ph=$('#phone');
+ if(!$('#agI').hidden){const n=$('#agIn').value.trim(),q=num($('#agIp').value);if(!n||!okPh(q)){$('#agE').textContent=!n?'اكتب اسمك':'اكتب رقم جوال صحيح يبدأ بـ 05';(!n?$('#agIn'):$('#agIp')).focus();return}nm.value=n;ph.value=q}
+ const b=$('#agree');b.disabled=true;await takeNo(900);b.disabled=false;
+ const d=new Date();st.agAt=d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});st.read=true;$('#c2').checked=true;ovC.hidden=true;upd();agDraw();keep();
+ window.open($('#agWa').href,'_blank','noopener');$('#agDone').scrollIntoView({behavior:'smooth',block:'center'})};
+['name','phone','role','hood','c2'].forEach(id=>$('#'+id).addEventListener('change',agDraw));
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.ov').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ovC.hidden=true});
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.dataset.copy==='code'?code:b.dataset.copy;navigator.clipboard&&navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='تم ✓';setTimeout(()=>b.textContent=o,1200)});
@@ -962,7 +1007,7 @@ function msgText(){const ph=num($('#phone').value);const L=[];
  streetData().forEach((s,i)=>L.push(s.name+': الطول على الشارع '+(fmt(s.len)||'—')+' م × العمق '+(fmt(s.dep)||'—')+' م = '+(s.res?s.res.toLocaleString('en-US')+' م²':'—')+' · عرض الشارع '+(fmt(s.w)||'—')+' م'));if($('#plan').value.trim())L.push('رقم المخطط: '+$('#plan').value.trim());if($('#lot').value.trim())L.push('رقم القطعة: '+$('#lot').value.trim())}
  L.push('التفاصيل: '+$('#det').value.trim());L.push('');
  const lc=$('#loc').value.trim();L.push('📍 موقع العقار 👇');L.push(lc||'—');L.push('');
- if(st.media.length){L.push('📎 المرفقات: '+st.media.length);st.media.forEach((m,i)=>L.push((i+1)+'. '+(m.kind==='img'?'صورة':'فيديو')));L.push('(تُرسل بعد الرسالة)');L.push('')}
+ if(st.media.length){L.push('📎 المرفقات: '+st.media.length);st.media.forEach((m,i)=>L.push((i+1)+'. '+(m.kind==='img'?'صورة':m.kind==='aud'?'مقطع صوت':'فيديو')));L.push('(تُرسل بعد الرسالة)');L.push('')}
  L.push('الاسم: *'+$('#name').value.trim()+'*');L.push('الجوال: '+ph);L.push('الصفة: *'+$('#role').value+'*');L.push('');
  L.push('✓ أقر بصحة البيانات');L.push('✓ أوافق على اتفاقية الوساطة ونشر العرض مع *شركة فرص المعتمد للعقارات*');L.push('( فال 1200051671 )');L.push('( أملاك 2200005361 )');L.push('تاريخ الموافقة: '+new Date().toLocaleDateString('en-GB'));
  return L.join('\n')}
@@ -976,8 +1021,8 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err'
  if(st.media.some(m=>m.busy))miss.push('انتظر لين تخلص الصور من الختم');
  if(miss.length){er.textContent='ناقص: '+miss.join('، ');const b=document.querySelector('.bad')||(!$('#c1').checked||!$('#c2').checked?$('#c1'):null);const tgt=b?(b.closest('.box')||b):er;tgt.scrollIntoView({behavior:'smooth',block:'center'});if(tgt.classList)tgt.classList.add('need');setTimeout(()=>tgt.classList&&tgt.classList.remove('need'),2200);return}
  const btn=$('#send');btn.disabled=true;btn.textContent='يسجّل إعلانك…';const wMin=new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?600:3000));if(window.FurasWait)FurasWait.show();
- if(!st.no){try{const r=await Promise.race([fetch(SEQ).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);st.no=499+(+r.value||0);code=String(st.no);$('#codeV').textContent=code;$('#codeV').style.fontSize='';$('#codeS').textContent='· تم تأكيده'}catch(x){st.no=null}}
- await wMin;if(window.FurasWait)await FurasWait.hide();btn.disabled=false;btn.classList.add('done');btn.textContent='✓ تم إرسال عرضك';showOk()});
+ await takeNo(8000);
+ await wMin;if(window.FurasWait)await FurasWait.hide();btn.disabled=false;btn.classList.add('done');btn.textContent='انسجّل رقمك، باقي ترسله واتساب';keep();showOk()});
 function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true;$('#okWa').className='send';$('#okWa').textContent='أرسل العرض للإدارة';$('#saveOpts').hidden=true;
  $('#shareMedia').hidden=false;
  $('#okNote').textContent=st.media.length?'الواتساب ما يرفق الصور تلقائياً، أرسلها بالزر اللي فوق بعد الرسالة':'';
@@ -987,7 +1032,7 @@ function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true
  $('#okL1').textContent='طالب خدمة رقم '+n;
  const from=Math.max(0,n-40),t0=performance.now(),D=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1600;
  (function step(t){const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(n-from)*e);if(p<1)requestAnimationFrame(step)})(t0)}
-$('#okWa').addEventListener('click',()=>{setTimeout(()=>{$('#sent').hidden=false;const a=$('#okWa');a.textContent='✓ تم الإرسال — أرسل مرة ثانية';a.className='send done';a.style.justifyContent='center'},600)});
+$('#okWa').addEventListener('click',()=>{st.sent=true;keep();setTimeout(()=>{$('#sent').hidden=false;const a=$('#okWa');a.textContent='أرسل مرة ثانية';a.className='send done';a.style.justifyContent='center'},600)});
 $('#okX').onclick=()=>{ovOk.hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape')ovOk.hidden=true});ovOk.addEventListener('click',e=>{if(e.target===ovOk)ovOk.hidden=true});
 $('#saveBtn').onclick=()=>{$('#saveOpts').hidden=false};
 $('#sNo').onclick=()=>{$('#saveOpts').hidden=true};
@@ -995,7 +1040,7 @@ $('#sNo').onclick=()=>{$('#saveOpts').hidden=true};
 let MKT=null;async function mkt(){if(MKT)return MKT;try{MKT=await fetch('/data/market.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){MKT={cats:{}}}return MKT}
 const nz=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
 function pick(obj,h){if(!obj||!h)return null;const k=Object.keys(obj).find(x=>nz(x)===nz(h));return k?obj[k]:null}
-function cell(l,v,u){return '<div><span>'+l+'</span><b>'+v+(u?' <small>'+u+'</small>':'')+'</b></div>'}
+function cell(l,v,u){if(st.deal==='rent'&&v==='—')return '';return '<div><span>'+l+'</span><b>'+v+(u?' <small>'+u+'</small>':'')+'</b></div>'}
 async function buildIns(){const box=$('#arIns'),h=hs.value,M=await mkt(),C=M.cats||{},f=n=>Number(n).toLocaleString('en-US'),upd=String(M.updated||'').split('-').reverse().join('/');
  if(st.deal==='rent'){const ap=C.apt_rent||{},fl=C.floor_rent||{};const d=pick(ap.districts,h),df=pick(fl.districts,h);const lst=(pick(ap.listed,h)||0)+(pick(fl.listed,h)||0);
   const rank=Object.entries(ap.listed||{}).sort((a,b)=>b[1]-a[1]).map(x=>nz(x[0])).indexOf(nz(h));
@@ -1009,7 +1054,7 @@ async function buildIns(){const box=$('#arIns'),h=hs.value,M=await mkt(),C=M.cat
 async function renderAd(){$('#arNo').textContent=st.no||code||'—';$('#arC').textContent=st.no||code||'';$('#arTag').textContent=st.deal==='sale'?'للبيع':'للإيجار';
  const h=hs.value;$('#arTi').textContent=st.kind+' '+(st.deal==='sale'?'للبيع':'للإيجار')+(h?' · حي '+h:'')+' · الخرج';
  const p=fmt($('#price').value),pr=$('#arPr');pr.textContent='';if(p){pr.append(p+' ');const s=document.createElement('small');s.textContent=st.deal==='sale'?'ريال':'ريال سنوياً';pr.append(s)}
- $('#arD').textContent=$('#det').value.trim();
+ adText();
  await buildIns();
 
  {const sale=st.deal==='sale';$('#arK').textContent=st.kind+(sale?' للبيع':' للإيجار');$('#arH').textContent=h?'حي '+h:'في الخرج';
@@ -1031,7 +1076,7 @@ $('#okFile').onclick=()=>{ovOk.hidden=true;openAdPage()};$('#adX').onclick=()=>c
 document.querySelectorAll('#adPg [data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='تم ✓';setTimeout(()=>b.textContent=o,1200)});
 function fillInfo(){const n=st.no||code||'—',hd=hs.value;const d=new Date(),dt=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
  const it=(k,v)=>'<div><span>'+k+'</span><b>'+String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</b></div>';
- $('#apInfo').innerHTML=it('رقم الطلب',n)+it('العرض',st.kind+(st.deal==='sale'?' للبيع':' للإيجار'))+it('الحي',hd||'—')+it('الحالة',st.no?'وصل للإدارة':'لم يُرسل بعد');
+ $('#apInfo').innerHTML=it('رقم الطلب',n)+it('العرض',st.kind+(st.deal==='sale'?' للبيع':' للإيجار'))+it('الحي',hd||'—')+it('الحالة',st.sent?'أرسلته واتساب':(st.agAt?'باقي ترسله واتساب':'لم يُرسل بعد'));
  $('#apUsWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، بخصوص طلبي رقم '+n+(hd?' في حي '+hd:'')+' في فرص المعتمد')}
 async function openAdPage(){fillInfo();const pg=$('#adPg'),v=$('#adView');pg.hidden=false;document.body.style.overflow='hidden';v.innerHTML='<div class="apLd">يجهّز إعلانك…</div>';try{history.pushState({ad:1},'')}catch(e){}
  try{apCv=await renderAd();const im=new Image();im.alt='إعلانك بهوية فرص المعتمد';im.src=apCv.toDataURL('image/jpeg',.92);v.innerHTML='';v.appendChild(im)}catch(e){v.innerHTML='<div class="apLd">ما قدرنا نجهّز الإعلان، حدّث الصفحة وجرّب</div>'}}
@@ -1054,10 +1099,82 @@ async function apSave(kind,b){const o=b.textContent;b.textContent='يجهّز…
  else{const bl=await new Promise(r=>cv.toBlob(r,kind==='png'?'image/png':'image/jpeg',.97));dl(bl,nm+(kind==='png'?'.png':'.jpg'))}
  b.textContent='✓ تم التحميل'}catch(e){b.textContent='ما تم، جرّب مرة ثانية'}setTimeout(()=>b.textContent=o,1800)}
 $('#apPdf').onclick=e=>apSave('pdf',e.currentTarget);$('#apPng').onclick=e=>apSave('png',e.currentTarget);$('#apJpg').onclick=e=>apSave('jpg',e.currentTarget);
+/* صوت المعلن: يضيف ويعدّل ويحذف، وسند يرتّب بدون ما يخترع أو يسقط كلمة */
+const det=$('#det'),vxN=$('#vxN'),undo=[];let vMode='add',rec=null,recOn=false,heard='';
+const dg=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const say=t=>{vxN.textContent=t};
+function setDet(v){if(v===det.value)return;undo.push(det.value);if(undo.length>30)undo.shift();det.value=v;$('#vxU').disabled=false;det.dispatchEvent(new Event('input',{bubbles:true}));grow()}
+function grow(){det.style.height='auto';det.style.height=Math.min(520,Math.max(120,det.scrollHeight+4))+'px'}det.addEventListener('input',grow);
+$('#vxU').onclick=()=>{if(!undo.length)return;det.value=undo.pop();$('#vxU').disabled=!undo.length;det.dispatchEvent(new Event('input',{bubbles:true}));say('رجّعنا النص قبل آخر تغيير')};
+/* بحث يتجاهل الهمزات والتشكيل */
+function flat(t){let o='',m=[];[...dg(t)].reduce((k,c)=>{if(!/[\u064B-\u0652\u0640]/.test(c)){o+=c.replace(/[أإآ]/,'ا').replace('ة','ه').replace('ى','ي');m.push(k)}return k+c.length},0);m.push(t.length);return{o,m}}
+function findIn(t,q){const a=flat(t),b=flat(q.trim()).o;if(!b)return null;const W=/[\u0621-\u064A0-9]/;let i=-1;while((i=a.o.indexOf(b,i+1))>-1){if(!(i&&W.test(a.o[i-1]))&&!(a.o[i+b.length]&&W.test(a.o[i+b.length])))return[a.m[i],a.m[i+b.length]]}
+ return /^ال/.test(b)?findIn(t,b.slice(2)):null}
+const tidy=t=>t.replace(/[ \t]+/g,' ').replace(/ ?([،,.]) ?(?=[،,.])/g,'').replace(/ +([،,.])/g,'$1').replace(/^[•\s،,.]+$/gm,'').replace(/^(• )?[،,.]\s*/gm,'$1').replace(/\n{3,}/g,'\n\n').trim();
+function vDel(q){q=q.replace(/^(احذف|امسح|شيل|الغ|الغي)\s+/,'').trim();const t=det.value;if(!t.trim())return say('ما فيه نص نحذف منه');
+ if(/^(الكل|كل شي|كل شيء|النص كامل|كله)$/.test(q)){setDet('');return say('مسحنا النص كله، وتقدر تتراجع')}
+ if(/^(اخر|آخر) (جمله|جملة|سطر|شي|شيء)$/.test(q)){const p=t.trim().split(/(?<=[\n،.])/);p.pop();setDet(tidy(p.join('').replace(/[،\s]+$/,'')));return say('حذفنا آخر جملة')}
+ const f=findIn(t,q);if(!f)return say('ما لقينا «'+q+'» في النص، وما تغيّر شي');setDet(tidy(t.slice(0,f[0])+t.slice(f[1])));say('حذفنا «'+q+'»')}
+function vEdit(q){const t=det.value;if(!t.trim())return say('ما فيه نص نعدّله');q=dg(q).replace(/^(بدل|بدّل|غير|غيّر|عدل|عدّل|استبدل|خل|خلي)\s+/,'').trim();
+ const re=/\s+(?:الى|إلى|يصير|تصير|خله|خلها|بدالها|بداله)\s+|\s+ب(?=\S)/g;let m;while((m=re.exec(q))){const a=q.slice(0,m.index).trim(),b=q.slice(m.index+m[0].length).trim();if(!a||!b)continue;const f=findIn(t,a);if(!f)continue;
+  if(/^[\d]/.test(b)&&/(سعر|مساح|شارع|ايجار|إيجار|عمر|مطلوب)/.test(a)){const n=t.slice(f[1]).match(/^([^\n\d]{0,14})([\d,.]+(?:\s*(?:الف|ألف|مليون))?)/);if(n){setDet(t.slice(0,f[1])+n[1]+b+t.slice(f[1]+n[0].length));return say('صار '+a+' '+b)}}
+  setDet(t.slice(0,f[0])+b+t.slice(f[1]));return say('بدّلنا «'+a+'» بـ «'+b+'»')}
+ say('ما لقينا اللي تبي تعدّله. قل مثلاً: بدّل غرفتين بثلاث غرف')}
+function vAdd(q){q=dg(q).replace(/^(اضف|أضف|زيد|زد)\s+/,'').trim();if(!q)return;const t=det.value.replace(/\s+$/,'');setDet(t?t+(/[\n،.]$/.test(t)?' ':'\n')+q:q)}
+function vRun(q){q=q.trim();if(!q)return;const k=flat(q).o;if(/^(احذف|امسح|شيل) /.test(k))return vDel(flat(q).o===q?q:q);if(/^(بدل|غير|عدل|استبدل) /.test(k))return vEdit(q);vMode==='del'?vDel(q):vMode==='edit'?vEdit(q):vAdd(q)}
+const VT={add:['تكلّم وينكتب','مثال: محل على شارعين، مساحته 60 متر، قريب من الجامعة'],edit:['قل وش يتبدّل','مثال: بدّل غرفتين بثلاث غرف'],del:['قل وش ينحذف','مثال: قريب من الجامعة، أو آخر جملة']};
+function vTxt(a,b){const x=$('#vxT');x.textContent='';const h=document.createElement('b');h.textContent=a;x.append(h,b)}
+const vIdle=()=>vTxt(...VT[vMode]);
+document.querySelectorAll('#vxM button').forEach(b=>b.onclick=()=>{if(recOn)vStop();vMode=b.dataset.m;document.querySelectorAll('#vxM button').forEach(x=>x.setAttribute('aria-checked',x===b));vIdle()});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function vStop(){recOn=false;try{rec&&rec.stop()}catch(e){}}
+function vEnd(){recOn=false;$('#vxMic').classList.remove('on');$('#vxMic').setAttribute('aria-label','ابدأ الكلام');vIdle();if(vMode==='add'&&heard){heard='';setTimeout(()=>sanad(true),150)}heard=''}
+function vStart(){heard='';recOn=true;say('');$('#vxMic').classList.add('on');$('#vxMic').setAttribute('aria-label','وقّف');vTxt('نسمعك…','اضغط الزر إذا خلصت');let bad='';
+ const go=()=>{rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=false;rec.onresult=e=>{let live='',fin='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];r.isFinal?fin+=r[0].transcript:live+=r[0].transcript}if(live)vTxt('نسمعك…',live);if(fin.trim()){heard+=fin;vRun(fin);if(vMode!=='add')recOn=false}};
+  rec.onerror=e=>{if(e.error==='no-speech')return;bad=e.error;recOn=false;say(/not-allowed|service/.test(e.error)?'اسمح للمتصفح يستخدم المايك، وجرّب مرة ثانية':e.error==='network'?'الاتصال ضعيف، جرّب مرة ثانية أو أرفق مقطع بصوتك':'ما وضح الصوت، جرّب مرة ثانية')};
+  rec.onend=()=>{if(recOn)setTimeout(()=>{if(recOn)go();else vEnd()},120);else vEnd()};try{rec.start()}catch(e){recOn=false;vEnd()}};go()}
+$('#vxMic').onclick=()=>recOn?vStop():(mr?say('خلّص تسجيل المقطع أول'):vStart());
+if(!SR){$('#vxG').hidden=true;$('#vxM').hidden=true;$('#vxG').style.display=$('#vxM').style.display='none';say('متصفحك ما يحوّل الصوت لكتابة. أرفق مقطع بصوتك، أو افتح الصفحة من كروم أو سفاري')}else vIdle();
+
+/* سند يرتّب: يقسّم كلام المعلن نفسه تحت عناوين */
+const SEC=[['السعر والدفع',/(سعر|ريال|مليون|دفع|قسط|اقساط|تامين|تفاوض|نهائي|السوم|ايجاره|الايجار|مطلوب|\d\s*الف)/],['الموقع',/(شارع|شوارع|حي |قريب|جنب|بجوار|خلف|مقابل|طريق|زاوي|شمال|جنوب|شرقي|غربي|موقع|مدرس|مسجد|جامع|ممشي|حديق)/],['المواصفات',/(غرف|صال|مجلس|مقلط|دور|ادوار|مطبخ|حمام|دورات|ملحق|مستودع|مساح|متر|م2|م²|عمر|سنوات|مكيف|مصعد|سطح|حوش|محل|فتح|واجه|شقق|شقه|طابق|ارتفاع|كهرب|مويه|صك|مدخل|موقف|مواقف|مسبح|تشطيب|جديد|مجدد|خيم)/]];
+const HN=['المواصفات','الموقع','السعر والدفع','معلومات إضافية'];
+function parts(raw){let t=dg(raw).replace(/\r/g,'');const kinds='(?:أرض|عقار|محل)';
+ t=t.split('\n').map(l=>l.trim()).filter(l=>l&&!HN.includes(l.replace(/:$/,''))&&!new RegExp('^'+kinds+' (?:للبيع|للإيجار)(?: في حي .+)?$').test(l)).map(l=>l.replace(/^[•\-*–]\s*/,'')).join('\n');
+ t=t.replace(/(^|\s)(?:اممم*|اههه*|يعني|طيب|السلام عليكم(?: ورحمة الله وبركاته)?)(?=\s|،|$)/g,'$1');
+ t=t.replace(/\s+و(?=(?:ال)?(?:غرف|صال|مجلس|مطبخ|حمام|دورات|ملحق|مستودع|حوش|سطح|مصعد|موقف|مواقف|سعر|مساح|عمر|قريب|شارع|ايجار|إيجار|مدخل|مسبح|دور))/g,'\n');
+ const seen=new Set();return t.split(/\n|،|؛|!|؟|,(?!\d)|\.(?!\d)/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>{const k=flat(x).o;if(!k||seen.has(k))return false;seen.add(k);return true})}
+function sanad(auto){const P=parts(det.value);if(!P.length)return say(auto?'':'اكتب أو تكلّم أول، وبعدها سند يرتّبه');const G={};P.forEach(x=>{const k=flat(x).o,h=(SEC.find(s=>s[1].test(k))||['معلومات إضافية'])[0];(G[h]=G[h]||[]).push(x)});
+ const L=[st.kind+(st.deal==='sale'?' للبيع':' للإيجار')+(hs.value?' في حي '+hs.value:'')];const H=HN.filter(h=>G[h]);
+ if(P.length<4||H.length===1){L.push(...P.map(x=>'• '+x))}else H.forEach(h=>L.push('',h,...G[h].map(x=>'• '+x)));setDet(L.join('\n'));say('سند رتّب عرضك بكلامك نفسه. راجعه، وإذا ما ناسبك اضغط تراجع')}
+$('#vxS').onclick=()=>sanad(false);
+/* وصف الإعلان: قصير يطلع سطر، ومفصّل يطلع مربعات، وأرقام الجوال ما تنشر */
+function adText(){const t=dg(det.value).replace(/(?:\+?966|0)5[\d\s-]{8,11}/g,'').trim(),P=parts(t),mid=$('#arMid'),D=$('#arD'),F=$('#arF');D.textContent='';F.textContent='';const long=P.join(' ').length>70||P.length>2;mid.classList.toggle('full',long);
+ if(!long){D.textContent=P.join(' · ');return}let n=0,used=0;for(const x of P){if(n>=9||used+x.length>330)break;const e=document.createElement('span');e.textContent=x.length>95?x.slice(0,x.lastIndexOf(' ',92))+'…':x;F.append(e);n++;used+=x.length+6}
+ if(n<P.length){const e=document.createElement('span');e.textContent='وباقي التفاصيل عند التواصل';F.append(e)}}
+
+/* مقطع صوت مرفق: تسجيل، سماع، إعادة، حذف */
+let mr=null,mrT=0;const vxR=$('#vxR');
+function drawAud(){const L=$('#vxL');L.textContent='';st.media.filter(m=>m.kind==='aud').forEach(m=>{const r=document.createElement('div');r.className='vxC';const a=document.createElement('audio');a.controls=true;a.src=m.url;const e=document.createElement('button');e.type='button';e.textContent='أعد';e.onclick=()=>recClip(m);const d=document.createElement('button');d.type='button';d.textContent='احذف';d.onclick=()=>{st.media.splice(st.media.indexOf(m),1);drawAud();drawMedia()};r.append(a,e,d);L.append(r)});vxR.textContent=st.media.some(m=>m.kind==='aud')?'أضف مقطع ثاني':'أرفق مقطع بصوتك'}
+async function recClip(old){if(mr){mr.stop();return}if(recOn)vStop();let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return say('اسمح للمتصفح يستخدم المايك، وجرّب مرة ثانية')}
+ const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(x=>MediaRecorder.isTypeSupported(x))||'';const ch=[];mr=new MediaRecorder(s,ty?{mimeType:ty}:{});mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ mr.onstop=()=>{clearInterval(mrT);s.getTracks().forEach(t=>t.stop());const base=(mr.mimeType||ty||'audio/webm').split(';')[0],ext={'audio/mp4':'m4a','audio/ogg':'ogg'}[base]||'webm';mr=null;const b=new Blob(ch,{type:base});if(b.size<800){drawAud();return say('ما انسجل صوت، جرّب مرة ثانية')}
+  const it={kind:'aud',name:'صوت',file:new File([b],'صوت المعلن '+Date.now().toString().slice(-4)+'.'+ext,{type:base}),url:URL.createObjectURL(b)};const i=old?st.media.indexOf(old):-1;i>-1?st.media.splice(i,1,it):st.media.push(it);drawAud();drawMedia();say('انحفظ المقطع، وينرسل مع الصور')};
+ mr.start();let n=0;vxR.textContent='وقّف التسجيل · 0:00';mrT=setInterval(()=>{n++;vxR.textContent='وقّف التسجيل · '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n>=120&&mr)mr.stop()},1000)}
+if(!(window.MediaRecorder&&navigator.mediaDevices))vxR.hidden=true;else vxR.onclick=()=>recClip();
+
+/* مسودة على جهاز المعلن: إذا راح للواتساب ورجع ما يضيع تعبه */
+const KF=['price','plan','lot','name','phone','role','det','loc'];
+function keep(){try{const o={t:Date.now(),deal:st.deal,kind:st.kind,faces:st.faces,sv:st.sv,no:st.no,agAt:st.agAt,read:st.read,sent:st.sent,lat:st.lat,lng:st.lng,hood:hs.value,c1:$('#c1').checked,c2:$('#c2').checked,f:{}};KF.forEach(k=>o.f[k]=$('#'+k).value);sessionStorage.setItem('f24o',JSON.stringify(o))}catch(e){}}
+addEventListener('pagehide',keep);document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});
+function unkeep(){try{const o=JSON.parse(sessionStorage.getItem('f24o')||'null');if(!o||Date.now()-o.t>6*36e5)return;const b=document.querySelector('#segDeal button[data-v="'+o.deal+'"]');b&&b.click();if(KINDS[st.deal].includes(o.kind)){st.kind=o.kind;drawKind()}
+ st.sv=o.sv||{};(o.faces||[]).forEach(x=>{const c=[...fc.children].find(q=>q.textContent===x);c&&c.click()});drawStreets();if(o.hood){if(![...hs.options].some(q=>q.value===o.hood))addHood(o.hood);hs.value=o.hood}if(o.lat)setPin(o.lat,o.lng,true,true);KF.forEach(k=>{if(o.f&&o.f[k]!=null)$('#'+k).value=o.f[k]});
+ st.no=o.no||null;if(st.no){code=String(st.no);$('#codeV').textContent=code;$('#codeS').textContent='· تم تأكيده'}st.agAt=o.agAt;st.read=o.read;st.sent=o.sent;$('#c1').checked=!!o.c1;$('#c2').checked=!!o.c2;grow();fabShow()}catch(e){}}
+
 $('#sPdf').onclick=()=>save('pdf');$('#sImg').onclick=()=>save('img');
 $('#shareMedia').onclick=async e=>{const b=e.currentTarget,o=b.textContent;b.textContent='يجهّز…';try{const cv=await renderAd();const ad=await new Promise(r=>cv.toBlob(r,'image/png'));const nm='إعلان فرص المعتمد '+(st.no||code);const files=[new File([ad],nm+'.png',{type:'image/png'}),...st.media.map(m=>m.file).filter(Boolean)];
  if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:msgText()})}else{dl(ad,nm+'.png');st.media.forEach((m,i)=>m.file&&setTimeout(()=>dl(m.file,m.file.name||('مرفق '+(i+1))),400*(i+1)))}b.textContent=o}catch(x){b.textContent=o}};
-upd();
+unkeep();upd();agDraw();
 })();
 </script>
 <script>

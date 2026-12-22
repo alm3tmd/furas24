@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = json.load(open(os.path.join(ROOT, 'data/market.json')))
 UPD = M['updated']
 SITE = 'https://furas24.net'
-WA = 'https://wa.me/966555101212?text='
+WA = 'https://wa.me/966502809902?text='
 PIN = open(os.path.join(ROOT, 'brand/classic-icon-white.svg')).read().replace(' width="860" height="1060"', '').replace('<svg ', '<svg class="pin" aria-hidden="true" ', 1)
 E = html.escape
 
@@ -144,7 +144,7 @@ def shell(title, desc, canon, inner, ld):
 <meta name="theme-color" content="#0F2A44"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
-<header class="th"><a class="brand" href="/">{PIN}<span><b>فرص عقارية</b><small>الخرج بعيون عقارية 24</small></span></a><nav><a href="/">الرئيسية</a><a href="/topics/">كل المواضيع</a><a class="wa" href="https://wa.me/966555101212" target="_blank" rel="noopener">واتساب</a></nav></header>
+<header class="th"><a class="brand" href="/">{PIN}<span><b>فرص عقارية</b><small>الخرج بعيون عقارية 24</small></span></a><nav><a href="/">الرئيسية</a><a href="/topics/">كل المواضيع</a><a class="wa" href="https://wa.me/966502809902" target="_blank" rel="noopener">واتساب</a></nav></header>
 {inner}
 <script src="/t.js" defer></script>
 <footer class="tf">جميع الحقوق محفوظة © {UPD[:4]} · <a href="/">فرص عقارية</a> · الخرج</footer></body></html>'''
