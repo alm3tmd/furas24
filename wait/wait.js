@@ -9,11 +9,12 @@ if(!css){css=document.createElement('style');css.id='fwCss';css.textContent=
 "@font-face{font-family:'TajawalFW';font-weight:700;font-display:block;src:url(/fonts/tajawal-arabic-700-normal.woff2) format('woff2')}"+
 "@font-face{font-family:'TajawalFW';font-weight:800;font-display:block;src:url(/fonts/tajawal-arabic-800-normal.woff2) format('woff2')}"+
 ".fwOv{position:fixed;inset:0;z-index:120;background:linear-gradient(180deg,#07111C,#172E46);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.4s ease}"+
+".fwOv[hidden]{display:none!important}.fwBox{position:absolute;inset:0;z-index:1100;border-radius:inherit;overflow:hidden;background:linear-gradient(180deg,#07111C,#172E46);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .9s ease}.fwBox.on{opacity:1}.fwBox.out{opacity:0;transition:opacity .5s ease}.fwBox[hidden]{display:none!important}.fwBox svg{width:100%;height:100%;display:block}"+
 ".fwOv.on{opacity:1}.fwOv.out{opacity:0;transition:opacity .6s ease}.fwOv svg{width:100%;height:100%;display:block}";
 document.head.appendChild(css)}
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function build(){
- const svg=el('svg',{viewBox:'0 0 1080 1920',preserveAspectRatio:'xMidYMid meet',direction:'rtl'});
+function build(box){
+ const svg=el('svg',{viewBox:box?'20 405 1040 1140':'0 0 1080 1920',preserveAspectRatio:'xMidYMid meet',direction:'rtl'});
  const d=el('defs',{},svg);
  const bg=el('linearGradient',{id:'fwBg',x1:0,y1:0,x2:0,y2:1},d);el('stop',{offset:0,'stop-color':'#07111C'},bg);el('stop',{offset:1,'stop-color':'#172E46'},bg);
  const ln=el('linearGradient',{id:'fwLn',x1:0,y1:0,x2:1,y2:0},d);[[0,0],[.5,1],[1,0]].forEach(([o,a])=>el('stop',{offset:o,'stop-color':GOLD,'stop-opacity':a},ln));
@@ -56,14 +57,18 @@ function build(){
   if(sp<0){h2.setAttribute('stop-opacity',0)}else{h2.setAttribute('stop-opacity',.9*Math.sin(Math.PI*sp));h1.setAttribute('offset',Math.max(0,cxp-bw));h2.setAttribute('offset',Math.min(1,Math.max(0,cxp)));h3.setAttribute('offset',Math.min(1,Math.max(0,cxp+bw)))}
   dots.forEach((dt,i)=>{const ph=((t/2)-i*.18)%1,v=.5-.5*Math.cos(2*Math.PI*(ph<0?ph+1:ph));dt.setAttribute('fill-opacity',(.3+.7*v).toFixed(3));dt.setAttribute('r',(5+3*v).toFixed(2))})}
  return {svg,render}}
-let ov=null,raf=0,t0=0,inst=null;
-function loop(now){inst.render((now-t0)/1000);raf=requestAnimationFrame(loop)}
+let ov=null,raf=0,t0=0,inst=null,bx=null,binst=null,braf=0,safe=0;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function run(i,setRaf){const st=performance.now();if(RM()){i.render(4.6);return}(function f(n){i.render((n-st)/1000);setRaf(requestAnimationFrame(f))})(st)}
 window.FurasWait={
  build,
  show(){if(!ov){ov=document.createElement('div');ov.className='fwOv';ov.setAttribute('role','status');ov.setAttribute('aria-label','لحظات من فضلك');inst=build();ov.appendChild(inst.svg);document.body.appendChild(ov)}
-  ov.classList.remove('out');ov.hidden=false;t0=performance.now();cancelAnimationFrame(raf);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){inst.render(4.6)}else raf=requestAnimationFrame(loop);
-  requestAnimationFrame(()=>ov.classList.add('on'))},
- hide(){if(!ov)return Promise.resolve();ov.classList.add('out');ov.classList.remove('on');return new Promise(r=>setTimeout(()=>{ov.hidden=true;cancelAnimationFrame(raf);r()},600))}
+  ov.classList.remove('out','on');ov.hidden=false;cancelAnimationFrame(raf);run(inst,v=>raf=v);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));clearTimeout(safe);safe=setTimeout(()=>this.hide(),9000)},
+ hide(){clearTimeout(safe);if(!ov||ov.hidden)return Promise.resolve();ov.classList.add('out');ov.classList.remove('on');return new Promise(r=>setTimeout(()=>{ov.hidden=true;cancelAnimationFrame(raf);r()},600))},
+ showIn(host){if(!host)return;if(!bx){bx=document.createElement('div');bx.className='fwBox';bx.setAttribute('role','status');bx.setAttribute('aria-label','لحظات من فضلك');binst=build(true);bx.appendChild(binst.svg)}
+  if(bx.parentNode!==host)host.appendChild(bx);bx.classList.remove('out','on');bx.hidden=false;cancelAnimationFrame(braf);run(binst,v=>braf=v);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bx.classList.add('on')));clearTimeout(bx._s);bx._s=setTimeout(()=>this.hideIn(),9000)},
+ hideIn(){if(!bx||bx.hidden)return Promise.resolve();clearTimeout(bx._s);bx.classList.add('out');bx.classList.remove('on');return new Promise(r=>setTimeout(()=>{bx.hidden=true;cancelAnimationFrame(braf);r()},500))}
 };
 })();
