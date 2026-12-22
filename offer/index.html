@@ -1129,9 +1129,12 @@ document.querySelectorAll('#vxM button').forEach(b=>b.onclick=()=>{if(recOn)vSto
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function vStop(){recOn=false;try{rec&&rec.stop()}catch(e){}}
 function vEnd(){recOn=false;$('#vxMic').classList.remove('on');$('#vxMic').setAttribute('aria-label','ابدأ الكلام');vIdle();if(vMode==='add'&&heard){heard='';setTimeout(()=>sanad(true),150)}heard=''}
-function vStart(){heard='';recOn=true;say('');$('#vxMic').classList.add('on');$('#vxMic').setAttribute('aria-label','وقّف');vTxt('نسمعك…','اضغط الزر إذا خلصت');let bad='';
+async function micHelp(){let q='';try{q=(await navigator.permissions.query({name:'microphone'})).state}catch(e){}
+ say(q==='denied'?'المايك مقفل لهذا الموقع. اضغط العلامة اللي جنب الرابط فوق ← الأذونات ← الميكروفون ← سماح، وحدّث الصفحة. أو تكلّم من مايك الكيبورد وينكتب هنا':q==='granted'?'الموقع مسموح له، بس المايك مشغول أو مقفل من الجوال. أغلق التطبيقات اللي تستخدمه وجرّب':'ما وصلنا إذن المايك. إذا فيه تطبيق عائم فوق شاشتك أخفه، واضغط المايك واختر السماح. أو تكلّم من مايك الكيبورد وينكتب هنا')}
+function vStart(){heard='';recOn=true;say('');$('#vxMic').classList.add('on');$('#vxMic').setAttribute('aria-label','وقّف');vTxt('لحظة، نشغّل المايك…','إذا طلع لك طلب، اختر السماح');
  const go=()=>{rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=false;rec.onresult=e=>{let live='',fin='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];r.isFinal?fin+=r[0].transcript:live+=r[0].transcript}if(live)vTxt('نسمعك…',live);if(fin.trim()){heard+=fin;vRun(fin);if(vMode!=='add')recOn=false}};
-  rec.onerror=e=>{if(e.error==='no-speech')return;bad=e.error;recOn=false;say(/not-allowed|service/.test(e.error)?'اسمح للمتصفح يستخدم المايك، وجرّب مرة ثانية':e.error==='network'?'الاتصال ضعيف، جرّب مرة ثانية أو أرفق مقطع بصوتك':'ما وضح الصوت، جرّب مرة ثانية')};
+  rec.onaudiostart=()=>{if(recOn&&!heard)vTxt('نسمعك…','اضغط الزر إذا خلصت')};
+  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;recOn=false;setTimeout(vEnd,60);if(/not-allowed|service/.test(e.error))return micHelp();say(e.error==='network'?'الاتصال ضعيف، جرّب مرة ثانية أو أرفق مقطع بصوتك':'ما وضح الصوت، جرّب مرة ثانية')};
   rec.onend=()=>{if(recOn)setTimeout(()=>{if(recOn)go();else vEnd()},120);else vEnd()};try{rec.start()}catch(e){recOn=false;vEnd()}};go()}
 $('#vxMic').onclick=()=>recOn?vStop():(mr?say('خلّص تسجيل المقطع أول'):vStart());
 if(!SR){$('#vxG').hidden=true;$('#vxM').hidden=true;$('#vxG').style.display=$('#vxM').style.display='none';say('متصفحك ما يحوّل الصوت لكتابة. أرفق مقطع بصوتك، أو افتح الصفحة من كروم أو سفاري')}else vIdle();
@@ -1156,7 +1159,7 @@ function adText(){const t=dg(det.value).replace(/(?:\+?966|0)5[\d\s-]{8,11}/g,''
 /* مقطع صوت مرفق: تسجيل، سماع، إعادة، حذف */
 let mr=null,mrT=0;const vxR=$('#vxR');
 function drawAud(){const L=$('#vxL');L.textContent='';st.media.filter(m=>m.kind==='aud').forEach(m=>{const r=document.createElement('div');r.className='vxC';const a=document.createElement('audio');a.controls=true;a.src=m.url;const e=document.createElement('button');e.type='button';e.textContent='أعد';e.onclick=()=>recClip(m);const d=document.createElement('button');d.type='button';d.textContent='احذف';d.onclick=()=>{st.media.splice(st.media.indexOf(m),1);drawAud();drawMedia()};r.append(a,e,d);L.append(r)});vxR.textContent=st.media.some(m=>m.kind==='aud')?'أضف مقطع ثاني':'أرفق مقطع بصوتك'}
-async function recClip(old){if(mr){mr.stop();return}if(recOn)vStop();let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return say('اسمح للمتصفح يستخدم المايك، وجرّب مرة ثانية')}
+async function recClip(old){if(mr){mr.stop();return}if(recOn)vStop();let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return micHelp()}
  const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(x=>MediaRecorder.isTypeSupported(x))||'';const ch=[];mr=new MediaRecorder(s,ty?{mimeType:ty}:{});mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
  mr.onstop=()=>{clearInterval(mrT);s.getTracks().forEach(t=>t.stop());const base=(mr.mimeType||ty||'audio/webm').split(';')[0],ext={'audio/mp4':'m4a','audio/ogg':'ogg'}[base]||'webm';mr=null;const b=new Blob(ch,{type:base});if(b.size<800){drawAud();return say('ما انسجل صوت، جرّب مرة ثانية')}
   const it={kind:'aud',name:'صوت',file:new File([b],'صوت المعلن '+Date.now().toString().slice(-4)+'.'+ext,{type:base}),url:URL.createObjectURL(b)};const i=old?st.media.indexOf(old):-1;i>-1?st.media.splice(i,1,it):st.media.push(it);drawAud();drawMedia();say('انحفظ المقطع، وينرسل مع الصور')};
