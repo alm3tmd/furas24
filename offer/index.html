@@ -646,6 +646,12 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .apUs>b{font-size:17px;color:#F3E3B5}.apUs>small{font-size:13px;color:#C9D6E2}
 .apW,.apC,.apCp{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 14px;border-radius:14px;font:800 15px Tajawal;text-decoration:none;cursor:pointer;flex:1}
 .apW{background:linear-gradient(135deg,#34C77B,#1E9E5A);color:#fff;border:0}.apC{background:rgba(255,255,255,.06);color:#F3E3B5;border:1px solid #D3B16E}.apC b{color:#fff}.apCp{background:transparent;color:#E8CD8E;border:1px solid rgba(211,177,110,.6)}
+
+/* success window in waiting identity */
+#ovOk .ok{background:radial-gradient(420px 260px at 50% 0,rgba(211,177,110,.12),transparent 70%),linear-gradient(180deg,#07111C,#172E46)!important;border:1px solid rgba(211,177,110,.45)!important}
+#ovOk .ok::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;opacity:.45;background:no-repeat bottom/100% 90px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V190h60v-45h50v30h40v-75l25-10 25 10v70h50v-40h50v-70h30v-20h20v20h30v100h50v-45h40v-25h50v60h40V20l20-20 20 20v125h40v-45h50v65h40v-85h30V55h40v80h50v-30h40v65h40v-45h50v60h50v-35h50v185z' fill='%231E3A57'/%3E%3C/svg%3E")}
+#ovOk .ok>*:not(.okX){position:relative;z-index:1}
+#ovOk .ok .ring circle{stroke:#D3B16E}
 </style>
 </head>
 <body>
@@ -824,6 +830,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 
 </div>
 
+<script src="/wait/wait.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -922,9 +929,9 @@ function upd(){const h=hs.value;const sale=st.deal==='sale';$('#specBox').hidden
 
 /* hood chosen: brand splash then pin drop */
 const HC={"الجامعة":[24.13733,47.26467],"الخالدية":[24.13018,47.27901],"الدانة":[24.17178,47.22634],"الرفاع":[24.31582,47.14593],"الرفيعة":[24.16243,47.22329],"الريحان":[24.17007,47.50683],"الزاهر":[24.11738,47.37646],"السلام":[24.15641,47.31907],"السلمية":[24.21303,47.29172],"السليمانية":[24.15627,47.30808],"السهباء":[24.21014,47.39781],"العالية":[24.17601,47.35144],"العدامة":[24.0795,47.23349],"العقيق":[24.17291,47.3884],"العيون":[24.09666,47.25362],"الفيصلية":[24.15998,47.35917],"القطار":[24.25933,47.33314],"المحمدية":[24.16515,47.208],"الملقا":[24.16605,47.28368],"الناصفة":[24.18406,47.29793],"النخيل":[24.24995,47.21993],"النهضة":[24.15377,47.33001],"الهدا":[24.07277,47.28249],"الواحة":[23.98996,47.32928],"الورود":[24.16902,47.30857],"اليرموك":[24.14098,47.3856],"اليمامة":[24.19974,47.33332],"طويق":[24.14126,47.34962],"غياضة":[24.10141,47.23269],"فرزان":[24.19354,47.25888],"مشرف":[24.10233,47.27942],"مشرفة":[24.16454,47.26355],"السيح":[24.15404,47.30533],"النسيم":[23.99451,47.3805],"الرحاب":[23.99333,47.41899],"القيروان":[24.06611,47.34696],"النفل":[23.99779,47.31626],"الندى":[24.03745,47.28648],"التعاون":[23.99269,47.28746],"الرمال":[24.0328,47.25089],"الثليماء":[24.03786,47.34871],"المنار":[24.04485,47.38759],"النرجس":[24.09947,47.40973],"الإزدهار":[24.17554,47.42254],"نجد":[24.17275,47.46017],"العارض":[24.12833,47.42127],"المجد":[24.13702,47.46396],"الشهداء":[24.18151,47.55638],"البساتين":[24.2034,47.35951],"الراية":[24.13001,47.57813],"الريف":[24.22238,47.58659],"البديع":[24.20874,47.25895],"العفجة":[24.23458,47.20758],"الصافي":[24.21327,47.47982],"أم السلام":[24.17581,47.25721],"المسيل":[24.17078,47.24094],"سلطانة":[24.14982,47.21244],"العسيلة":[24.15948,47.2295],"الديرة":[24.1649,47.24404],"بدر":[24.18658,47.61681],"أحد":[24.15028,47.42271],"البدع":[24.20665,47.25616],"الهياثم":[24.16555,47.23764]};
-function hoodSplash(name,ready){const o=$('#hoodFx');$('#hfHood').textContent='حي '+name;o.hidden=false;o.classList.remove('go','out');void o.offsetWidth;o.classList.add('go');
- const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const min=new Promise(r=>setTimeout(r,rm?700:2700));$('#hfMsg').textContent=(HC[name]?'نجهّز لك موقع حي '+name+' على الخريطة…':'نجهّز لك خريطة الخرج…');
- return Promise.all([min,ready]).then(([,v])=>new Promise(r=>{o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('go','out');r(v)},rm?0:600)}))}
+function hoodSplash(name,ready){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!window.FurasWait)return Promise.resolve(ready);FurasWait.show();const min=new Promise(r=>setTimeout(r,rm?700:3000));
+ return Promise.all([min,ready]).then(([,v])=>FurasWait.hide().then(()=>v))}
 let hoodTok=0;
 hs.addEventListener('change',async()=>{const name=hs.value;if(!name)return;const tok=++hoodTok;const c=HC[name]||null;
  if(map){try{map.stop()}catch(e){}}
@@ -962,9 +969,9 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();const er=$('#err'
  if(!$('#c1').checked||!$('#c2').checked)miss.push('الإقرار والموافقة على اتفاقية الوساطة');
  if(st.media.some(m=>m.busy))miss.push('انتظر لين تخلص الصور من الختم');
  if(miss.length){er.textContent='ناقص: '+miss.join('، ');const b=document.querySelector('.bad')||(!$('#c1').checked||!$('#c2').checked?$('#c1'):null);const tgt=b?(b.closest('.box')||b):er;tgt.scrollIntoView({behavior:'smooth',block:'center'});if(tgt.classList)tgt.classList.add('need');setTimeout(()=>tgt.classList&&tgt.classList.remove('need'),2200);return}
- const btn=$('#send');btn.disabled=true;btn.textContent='يسجّل إعلانك…';
+ const btn=$('#send');btn.disabled=true;btn.textContent='يسجّل إعلانك…';const wMin=new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?600:3000));if(window.FurasWait)FurasWait.show();
  if(!st.no){try{const r=await Promise.race([fetch(SEQ).then(r=>r.json()),new Promise((_,j)=>setTimeout(j,8000))]);st.no=499+(+r.value||0);code=String(st.no);$('#codeV').textContent=code;$('#codeV').style.fontSize='';$('#codeS').textContent='· تم تأكيده'}catch(x){st.no=null}}
- btn.disabled=false;btn.classList.add('done');btn.textContent='✓ تم إرسال عرضك';showOk()});
+ await wMin;if(window.FurasWait)await FurasWait.hide();btn.disabled=false;btn.classList.add('done');btn.textContent='✓ تم إرسال عرضك';showOk()});
 function showOk(){const n=st.no;$('#okWa').href=message();$('#sent').hidden=true;$('#okWa').className='send';$('#okWa').textContent='أرسل العرض للإدارة';$('#saveOpts').hidden=true;
  $('#shareMedia').hidden=false;
  $('#okNote').textContent=st.media.length?'الواتساب ما يرفق الصور تلقائياً، أرسلها بالزر اللي فوق بعد الرسالة':'';
