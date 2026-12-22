@@ -628,6 +628,24 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 #ovOk .ok{position:relative}
 .okX{position:absolute;top:14px;left:14px;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(211,177,110,.6);background:rgba(255,255,255,.06);color:#F3E3B5;font:400 26px/1 Tajawal;cursor:pointer;transition:background .2s,transform .2s}
 .okX:hover,.okX:focus-visible{background:#D3B16E;color:#0A1C2E;transform:rotate(90deg);outline:none}
+
+/* my file */
+.okFile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(243,227,181,.16),rgba(211,177,110,.06));border:1.5px solid #D3B16E;font-family:Tajawal;transition:transform .2s,background .2s}
+.okFile:hover,.okFile:focus-visible{transform:translateY(-2px);background:linear-gradient(135deg,rgba(243,227,181,.26),rgba(211,177,110,.1))}
+.ofI{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E}
+.ofT{flex:1;display:flex;flex-direction:column;gap:2px;text-align:right}.ofT b{font-size:18px;font-weight:800;color:#F3E3B5}.ofT small{font-size:13px;color:#C9D6E2}
+.ofA{font-size:26px;color:#D3B16E;line-height:1}
+.apX{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1;color:#F3E3B5;border:1px solid rgba(211,177,110,.6)}
+.apX:hover{background:#D3B16E;color:#0A1C2E}
+.apH{flex-wrap:nowrap}.apH img{display:none}
+.apInfo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.apInfo div{padding:10px 8px;border-radius:14px;background:#fff;border:1px solid #E8D3A2;text-align:center;min-width:0}
+.apInfo span{display:block;font-size:12px;color:#A8823A;font-weight:700}.apInfo b{display:block;font-size:15px;color:#0F2A44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){.apInfo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.apUs{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#16395C,#0A1C2E);border:1.5px solid #D3B16E;color:#fff}
+.apUs>b{font-size:17px;color:#F3E3B5}.apUs>small{font-size:13px;color:#C9D6E2}
+.apW,.apC,.apCp{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 14px;border-radius:14px;font:800 15px Tajawal;text-decoration:none;cursor:pointer;flex:1}
+.apW{background:linear-gradient(135deg,#34C77B,#1E9E5A);color:#fff;border:0}.apC{background:rgba(255,255,255,.06);color:#F3E3B5;border:1px solid #D3B16E}.apC b{color:#fff}.apCp{background:transparent;color:#E8CD8E;border:1px solid rgba(211,177,110,.6)}
 </style>
 </head>
 <body>
@@ -729,7 +747,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
     </div>
       </div>
       <footer class="ftr">
-        <button type="button" class="fAd" id="openAd"><span class="fAdI"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="fAdT"><b>إعلانك</b><small>بهوية فرص · حمّله PDF أو صورة</small></span><span class="fArr">‹</span></button>
+        <button type="button" class="fAd" id="openAd"><span class="fAdI"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="fAdT"><b>ملفي</b><small>إعلانك بهوية فرص · احفظه PDF وراسلنا</small></span><span class="fArr">‹</span></button>
         <button type="button" class="fRef" id="copyRef"><span class="fRefT"><b>تعرف أحد عنده عقار؟</b><small id="refS">اضغط هنا وأرسل الرابط لمن يستاهل عقاره ينعرض عندنا</small></span><span class="fCp" id="refB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>نسخ</span></span></button>
         <div class="fBrand"><span class="agLn"></span><b class="agB">شركة فرص المعتمد للعقارات</b><span>حيث تُصنع الفرص</span></div>
         <div class="fLic"><span>رخصة فال للوساطة <b dir="ltr">1200051671</b></span><i></i><span>رخصة إدارة الأملاك <b dir="ltr">2200005361</b></span></div>
@@ -755,14 +773,17 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 </div></div>
 
 <div id="adPg" hidden role="dialog" aria-modal="true" aria-labelledby="adPgT"><div class="apIn">
-  <header class="apH"><button type="button" class="apBack" id="adBack" aria-label="رجوع">›</button><div><h3 id="adPgT">إعلانك</h3><span>بهوية شركة فرص المعتمد للعقارات</span></div><img src="/brand/m3tmd-nn-logo-256.png" alt="" width="40" height="40"></header>
+  <header class="apH"><button type="button" class="apBack" id="adBack" aria-label="رجوع">›</button><div><h3 id="adPgT">ملفي</h3><span>إعلانك وطلبك وكل شي يخصك في مكان واحد</span></div><button type="button" class="apX" id="adX" aria-label="إغلاق">×</button><img src="/brand/m3tmd-nn-logo-256.png" alt="" width="40" height="40"></header>
+  <div class="apInfo" id="apInfo"></div>
   <div class="apV" id="adView"><div class="apLd">يجهّز إعلانك…</div></div>
   <div class="apNote">يُنشر الإعلان في موقعنا بعد مراجعة الإدارة واعتماده</div>
+  <div class="apUs"><b>راسلنا من ملفك</b><small>أي سؤال أو تعديل على طلبك، فريق فرص معك</small>
+   <div class="apRow"><a class="apW" id="apUsWa" target="_blank" rel="noopener">واتساب الإدارة</a><a class="apC" href="tel:0555101212">اتصل <b dir="ltr">0555101212</b></a><button type="button" class="apCp" data-copy="0555101212">نسخ الرقم</button></div></div>
   <div class="apSend"><b>أرسل إعلانك لأي رقم واتساب</b><small>اكتب الرقم واختر: رسالة مرتبة أو ملف PDF</small>
    <div class="apRow"><input id="apNum" inputmode="numeric" dir="ltr" placeholder="05XXXXXXXX" aria-label="رقم الواتساب"><button type="button" id="apMsg">رسالة واتساب</button><button type="button" id="apPdfWa">PDF واتساب</button></div><span class="apErr" id="apErr"></span></div>
   <div class="apB"><button type="button" id="apPdf">حمّل إعلانك PDF</button><button type="button" id="apPng">صورة PNG</button><button type="button" id="apJpg">صورة JPG</button></div>
 </div></div>
-<button type="button" id="myAdFab" hidden><span class="fbI"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>إعلاني</button>
+<button type="button" id="myAdFab" hidden><span class="fbI"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>ملفي</button>
 <div id="hoodFx" hidden aria-live="polite"><div class="hfSky"><i class="sp" style="left:45%;top:29%;animation-delay:0.87s;--s:0.6"></i><i class="sp" style="left:13%;top:78%;animation-delay:0.21s;--s:0.6"></i><i class="sp" style="left:68%;top:37%;animation-delay:0.08s;--s:1.3"></i><i class="sp" style="left:57%;top:18%;animation-delay:0.53s;--s:1.3"></i><i class="sp" style="left:11%;top:82%;animation-delay:0.27s;--s:0.8"></i><i class="sp" style="left:84%;top:90%;animation-delay:1.28s;--s:0.6"></i><i class="sp" style="left:77%;top:84%;animation-delay:0.87s;--s:0.8"></i><i class="sp" style="left:9%;top:81%;animation-delay:1.89s;--s:1.0"></i><i class="sp" style="left:57%;top:28%;animation-delay:1.19s;--s:1.0"></i><i class="sp" style="left:75%;top:33%;animation-delay:0.23s;--s:0.8"></i><i class="sp" style="left:51%;top:22%;animation-delay:1.21s;--s:0.6"></i><i class="sp" style="left:76%;top:17%;animation-delay:1.36s;--s:1.3"></i><i class="sp" style="left:91%;top:78%;animation-delay:0.94s;--s:1.0"></i><i class="sp" style="left:63%;top:84%;animation-delay:2.03s;--s:1.0"></i><i class="sp" style="left:42%;top:41%;animation-delay:1.75s;--s:0.8"></i><i class="sp" style="left:14%;top:83%;animation-delay:0.66s;--s:1.3"></i><i class="sp" style="left:47%;top:67%;animation-delay:0.63s;--s:0.6"></i><i class="sp" style="left:19%;top:75%;animation-delay:0.92s;--s:1.0"></i><i class="sp" style="left:23%;top:72%;animation-delay:0.93s;--s:0.6"></i><i class="sp" style="left:75%;top:83%;animation-delay:1.74s;--s:1.0"></i><i class="sp" style="left:47%;top:54%;animation-delay:1.31s;--s:1.3"></i><i class="sp" style="left:12%;top:21%;animation-delay:2.08s;--s:1.3"></i></div><div class="hf">
   <div class="hfRing"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="hfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3B5"/><stop offset=".5" stop-color="#D2AE62"/><stop offset="1" stop-color="#9C7428"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="none" stroke="url(#hfg)" stroke-width="2" stroke-dasharray="6 10" class="r1"/><circle cx="100" cy="100" r="80" fill="none" stroke="url(#hfg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="120 380" class="r2"/></svg><img src="/brand/m3tmd-nn-logo-256.png" alt=""></div>
   <b class="hf1"><i>شركة</i> <i>فرص</i> <i>المعتمد</i> <i>للعقارات</i></b><span class="hf2"><i>حيث</i> <i>تُصنع</i> <i>الفرص</i></span>
@@ -778,6 +799,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <div class="l acts">
     <a class="send" id="okWa" target="_blank" rel="noopener">أرسل العرض للإدارة</a>
     <div class="sent" id="sent" hidden><b>✓ تم إرسال عرضك</b><span>إلى إدارة شركة فرص المعتمد للعقارات | أبو ياسر</span><span>وسوف يتم التواصل معك قريباً</span></div>
+    <button type="button" class="okFile" id="okFile"><span class="ofI"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="2.2"/><path d="M8.5 17.5a3.5 3.5 0 0 1 7 0"/></svg></span><span class="ofT"><b>ملفي</b><small>شوف إعلانك واحفظه PDF وراسلنا</small></span><span class="ofA">‹</span></button>
     <button class="btn2" type="button" id="saveBtn">احفظ إعلانك</button>
     <div class="saveopts" id="saveOpts" hidden>
       <button type="button" class="pri" id="sPdf">PDF</button>
@@ -990,7 +1012,15 @@ async function save(kind){const b=kind==='pdf'?$('#sPdf'):$('#sImg');const o=b.t
 
 /* ad page */
 let apCv=null;
-async function openAdPage(){const pg=$('#adPg'),v=$('#adView');pg.hidden=false;document.body.style.overflow='hidden';v.innerHTML='<div class="apLd">يجهّز إعلانك…</div>';try{history.pushState({ad:1},'')}catch(e){}
+
+
+$('#okFile').onclick=()=>{ovOk.hidden=true;openAdPage()};$('#adX').onclick=()=>closeAdPage(false);
+document.querySelectorAll('#adPg [data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='تم ✓';setTimeout(()=>b.textContent=o,1200)});
+function fillInfo(){const n=st.no||code||'—',hd=hs.value;const d=new Date(),dt=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+ const it=(k,v)=>'<div><span>'+k+'</span><b>'+String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</b></div>';
+ $('#apInfo').innerHTML=it('رقم الطلب',n)+it('العرض',st.kind+(st.deal==='sale'?' للبيع':' للإيجار'))+it('الحي',hd||'—')+it('الحالة',st.no?'وصل للإدارة':'لم يُرسل بعد');
+ $('#apUsWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، بخصوص طلبي رقم '+n+(hd?' في حي '+hd:'')+' في فرص المعتمد')}
+async function openAdPage(){fillInfo();const pg=$('#adPg'),v=$('#adView');pg.hidden=false;document.body.style.overflow='hidden';v.innerHTML='<div class="apLd">يجهّز إعلانك…</div>';try{history.pushState({ad:1},'')}catch(e){}
  try{apCv=await renderAd();const im=new Image();im.alt='إعلانك بهوية فرص المعتمد';im.src=apCv.toDataURL('image/jpeg',.92);v.innerHTML='';v.appendChild(im)}catch(e){v.innerHTML='<div class="apLd">ما قدرنا نجهّز الإعلان، حدّث الصفحة وجرّب</div>'}}
 function closeAdPage(fromPop){const pg=$('#adPg');if(pg.hidden)return;pg.hidden=true;document.body.style.overflow='';if(!fromPop){try{history.back()}catch(e){}}}
 
