@@ -42,6 +42,10 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
 .send{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E;border:0;flex:1 1 220px}
 .ghost{background:transparent;color:#F3E3B5;border:1px solid rgba(211,177,110,.6)}
 .acts[hidden]{display:none}
+.alt{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border-radius:18px;border:1px dashed rgba(211,177,110,.55);background:rgba(211,177,110,.06);text-align:center}
+.alt[hidden]{display:none}.alt b{font-size:15px;color:#F3E3B5}.alt small{font-size:13px;color:#B9C8D6;line-height:1.7}
+.altB{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.altB a,.altB button{height:44px;padding:0 16px;border-radius:12px;font:800 14px 'Tajawal';cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.altB a[hidden]{display:none}
 .note{font-size:12.5px;color:#8FA3B6;text-align:center;line-height:1.7}
 .note b{color:#F3E3B5;direction:ltr;unicode-bidi:isolate}
 .cp{background:none;border:1px solid rgba(211,177,110,.6);color:#F3E3B5;border-radius:999px;padding:2px 10px;font:700 12px 'Tajawal';cursor:pointer;margin-inline-start:6px}
@@ -56,6 +60,7 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
   <div class="box" id="box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="كلامك" data-ph="مثلاً: أرض للبيع في حي السلام، مساحتها 625 متر، على شارعين، والسعر 850 ألف…"></div>
   <button class="mic intro" id="mic" type="button" aria-label="ابدأ التسجيل"><svg class="s1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="currentColor"/></svg><svg class="s2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><i></i><i></i></button>
   <div class="timer" id="tm"></div>
+  <div class="alt" id="alt" hidden><b>تبي كلامك ينكتب؟</b><div class="altB"><a class="ghost" id="inChrome" hidden>افتح في كروم</a><button class="ghost" id="kbd" type="button">اكتب بصوت الكيبورد</button></div><small id="altS">اضغط المربع، ثم أيقونة المايك 🎤 في الكيبورد وتكلّم</small></div>
   <div class="acts" id="acts" hidden><button class="send" id="send" type="button">أرسل لفرص المعتمد</button><button class="ghost" id="raed" type="button">مساعدة رائد</button><button class="ghost" id="clr" type="button">امسح</button></div>
   <p class="note">يوصل كلامك لإدارة شركة فرص المعتمد للعقارات على الواتساب، ونتواصل معك. وإذا ما فتح الواتساب: <b>0555101212</b><button class="cp" type="button" id="cpn">نسخ</button></p>
 </main>
@@ -80,8 +85,14 @@ function start(){if(on)return stop();mic.classList.remove('intro');
  const go=()=>{rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;
   rec.onaudiostart=()=>{if(on)hint.textContent='نسمعك… تكلّم بكيفك، واضغط المايك إذا خلصت'};
   rec.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const f=r[0].transcript.trim();if(f)base=(base?base+' ':'')+f}else live+=r[0].transcript}setLive(live.trim())};
-  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(/not-allowed|service|network|audio-capture|language/.test(e.error)){noSR=true;on=false;try{rec.stop()}catch(x){}clearInterval(ti);tm.textContent='';mic.classList.remove('on');if(window.MediaRecorder&&navigator.mediaDevices){startClip();hint.textContent='متصفحك ما يكتب الصوت، فنسجّل صوتك مقطع وينرسل لنا كامل… اضغط المايك إذا خلصت'}else hint.textContent='متصفحك ما يدعم التسجيل، اكتب كلامك في المربع'}};
+  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(/not-allowed|service|network|audio-capture|language/.test(e.error)){noSR=true;showAlt();on=false;try{rec.stop()}catch(x){}clearInterval(ti);tm.textContent='';mic.classList.remove('on');if(window.MediaRecorder&&navigator.mediaDevices){startClip();hint.textContent='متصفحك ما يكتب الصوت، فنسجّل صوتك مقطع وينرسل لنا كامل… اضغط المايك إذا خلصت'}else hint.textContent='متصفحك ما يدعم التسجيل، اكتب كلامك في المربع'}};
   rec.onend=()=>{if(on)setTimeout(()=>{if(on)go()},150)};try{rec.start()}catch(e){stop()}};go()}
+
+/* أي متصفح أي جوال: إذا ما يكتب الصوت نسجّل مقطع، ونفتح كروم، أو نكتب بمايك الكيبورد */
+const UA=navigator.userAgent,AND=/Android/i.test(UA),INAPP=/; wv\)|FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|musical_ly|Twitter|GSA\/|Claude/i.test(UA);
+function showAlt(){$('#alt').hidden=false;if(AND){const a=$('#inChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end'}}
+$('#kbd').onclick=()=>{if(on)stop();box.focus();const r=document.createRange();r.selectNodeContents(box);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);hint.textContent='اضغط أيقونة المايك 🎤 في الكيبورد وتكلّم'};
+if(!SR||INAPP)showAlt();
 mic.onclick=start;
 /* رائد: يرتّب الكلام العقاري بكلام المعلن نفسه */
 window.RAED=window.RAED||{endpoint:'',prompt:'أنت رائد، مساعد عقاري لشركة فرص المعتمد للعقارات في الخرج. رتّب كلام المعلن عن عقاره فقط، بعربية واضحة ومحترمة، بدون أي إضافة أو اختراع، وارفض أي موضوع خارج العقار بلطف.'};
