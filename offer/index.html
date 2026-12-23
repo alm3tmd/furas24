@@ -728,6 +728,15 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .seoK p{margin:0}.seoK strong{color:#0F2A44}
 .seoL{display:flex;flex-wrap:wrap;gap:8px}.seoL a{font-size:13px;padding:6px 12px;border-radius:999px;background:#FBF6EA;border:1px solid #E8D3A2;color:#0F2A44;text-decoration:none}.seoL a:hover{border-color:#D3B16E;background:#F6ECD6}
 .mtI{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font:800 15px Tajawal;line-height:1;color:#0A1C2E;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);vertical-align:-5px;margin-inline-end:4px;animation:mtP 2.4s ease-in-out infinite;box-shadow:0 0 0 0 rgba(243,227,181,.6)}@keyframes mtP{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(243,227,181,0)}}.capB{display:block;margin:8px 0;padding:11px;border-radius:14px;border:1.5px dashed #D3B16E;color:#F3E3B5;text-align:center;font-weight:700;cursor:pointer}@media (prefers-reduced-motion:reduce){.mtI{animation:none}}
+.mtI .sg2{width:18px;height:18px;overflow:visible}
+.sg2 .t1,.sg2 .t2,.sg2 .t3{transform-box:fill-box;transform-origin:50% 100%;animation:sTw 4.2s cubic-bezier(.3,1.4,.5,1) infinite}
+.sg2 .t2{animation-delay:.12s}.sg2 .t3{animation-delay:.24s}
+.sg2 .bw{stroke-dasharray:100;animation:sBw 4.2s ease-in-out infinite}
+.sg2 .bd{offset-path:path("M34 23H22c0 9.5-16 10.5-16 0");offset-rotate:0deg;animation:sBd 4.2s ease-in-out infinite;opacity:0;filter:drop-shadow(0 0 2px #FFF6DA)}
+@keyframes sTw{0%{transform:scaleY(0)}14%,84%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
+@keyframes sBw{0%,18%{stroke-dashoffset:100}42%,84%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:-100}}
+@keyframes sBd{0%,42%{offset-distance:0%;opacity:0}46%{opacity:1}74%{offset-distance:100%;opacity:1}80%,100%{offset-distance:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.sg2 *{animation:none!important}.sg2 .bw{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -889,7 +898,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <div class="vwL" id="vxT" aria-live="polite"></div>
   <div class="vwQ" id="vwQ" hidden></div>
   <button type="button" class="vxMic" id="vxMic" aria-label="ابدأ الكلام"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-  <div class="vwB" id="vxM"><button type="button" data-m="edit" aria-pressed="false">تعديل</button><button type="button" data-m="del" aria-pressed="false">حذف</button><button type="button" id="vxU" disabled>رجوع</button><button type="button" id="vxS"><span class="mtI" aria-hidden="true">س</span> سند</button><button type="button" id="vxR">مقطع صوت</button><button type="button" class="ok2" id="vwOk">اعتمد</button></div>
+  <div class="vwB" id="vxM"><button type="button" data-m="edit" aria-pressed="false">تعديل</button><button type="button" data-m="del" aria-pressed="false">حذف</button><button type="button" id="vxU" disabled>رجوع</button><button type="button" id="vxS"><span class="mtI" aria-hidden="true"><svg class="sg2" width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path class="t1" d="M22 23V14"/><path class="t2" d="M28 23V9.5"/><path class="t3" d="M34 23V12.5"/><path class="bw" pathLength="100" d="M34 23H22c0 9.5-16 10.5-16 0"/></g><circle class="bd" r="1.6" fill="#FFF6DA"/></svg></span> سند</button><button type="button" id="vxR">مقطع صوت</button><button type="button" class="ok2" id="vwOk">اعتمد</button></div>
   <div class="vwN" id="vxN" role="status"></div>
 </div></div>
 <div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo"><button type="button" class="okX" id="okX" aria-label="إغلاق">×</button>

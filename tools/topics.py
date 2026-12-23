@@ -147,7 +147,7 @@ def shell(title, desc, canon, inner, ld):
 <header class="th"><a class="brand" href="/">{PIN}<span><b>فرص عقارية</b><small>الخرج بعيون عقارية 24</small></span></a><nav><a href="/">الرئيسية</a><a href="/topics/">كل المواضيع</a><a class="wa" href="https://wa.me/966502809902" target="_blank" rel="noopener">واتساب</a></nav></header>
 {inner}
 <script src="/t.js" defer></script>
-<footer class="tf">جميع الحقوق محفوظة © {UPD[:4]} · <a href="/">فرص عقارية</a> · الخرج</footer></body></html>'''
+<footer class="tf">جميع الحقوق محفوظة © {UPD[:4]} · <a href="/">فرص عقارية</a> · الخرج</footer><script src="/sanad.js" defer></script></body></html>'''
 
 os.makedirs(os.path.join(ROOT, 'topics'), exist_ok=True)
 for fn in os.listdir(os.path.join(ROOT, 'topics')):
