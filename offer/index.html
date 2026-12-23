@@ -1187,10 +1187,10 @@ const vIdle=()=>vTxt(...VT[vMode]);
 function vSet(m){vMode=m;document.querySelectorAll('#vxM [data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));const Q=$('#vwQ');Q.textContent='';Q.hidden=m==='add';
  const q=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(recOn)vStop();f();vSet('add');if(!recOn)vIdle()};Q.append(b)};if(m==='del'){q('آخر جملة',()=>vDel('آخر جملة'));q('الكل',()=>vDel('الكل'))}else if(m==='edit')q('أكتب بيدي',()=>setTimeout(()=>vwT.focus(),30))}
 document.querySelectorAll('#vxM [data-m]').forEach(b=>b.onclick=()=>{const m=vMode===b.dataset.m?'add':b.dataset.m;say('');vSet(m);if(m==='add')return recOn?vTxt('نسمعك…',''):vIdle();if(recOn)vTxt(...VT[m]);else if(SR&&!mr)vStart();else vIdle()});
-function vOpen(still){vw.hidden=false;document.body.classList.add('vwOn');vwT.value=det.value;det.dispatchEvent(new Event('input',{bubbles:true}));say('');vSet('add');vIdle();document.body.style.overflow='hidden';try{history.pushState({vx:1},'')}catch(e){}if(still===true)return;if(SR)vStart();else say('متصفحك ما يحوّل الصوت لكتابة. اضغط داخل المربع وتكلّم من مايك الكيبورد، أو سجّل مقطع صوت')}
+function vOpen(still){vw.hidden=false;document.body.classList.add('vwOn');vwT.value=det.value;det.dispatchEvent(new Event('input',{bubbles:true}));say('');vSet('add');vIdle();document.body.style.overflow='hidden';try{history.pushState({vx:1},'')}catch(e){}if(still===true)return;if(SR&&!noSR)vStart();else say('متصفحك ما يحوّل الصوت لكتابة. اضغط داخل المربع وتكلّم من مايك الكيبورد، أو سجّل مقطع صوت')}
 function vClose(pop){if(vw.hidden)return;if(recOn)vStop();if(mr)mr.stop();vw.hidden=true;document.body.classList.remove('vwOn');document.body.style.overflow='';grow();if(!pop){try{history.back()}catch(e){}}$('#vxO').focus({preventScroll:true})}
 $('#vxO').onclick=vOpen;$('#vwX').onclick=$('#vwOk').onclick=()=>vClose();vw.addEventListener('click',e=>{if(e.target===vw)vClose()});addEventListener('popstate',()=>vClose(true));document.addEventListener('keydown',e=>{if(e.key==='Escape')vClose()});
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let noSR=false;
 function vStop(){recOn=false;try{rec&&rec.stop()}catch(e){}}
 function vEnd(){if(!$('#vxMic').classList.contains('on'))return;recOn=false;$('#vxMic').classList.remove('on');$('#vxMic').setAttribute('aria-label','ابدأ الكلام');const add=vMode==='add'&&heard;heard='';vSet('add');vIdle();if(add)setTimeout(()=>sanad(true),150)}
 async function micHelp(){let q='';try{q=(await navigator.permissions.query({name:'microphone'})).state}catch(e){}
@@ -1198,9 +1198,9 @@ async function micHelp(){let q='';try{q=(await navigator.permissions.query({name
 function vStart(){heard='';recOn=true;say('');$('#vxMic').classList.add('on');$('#vxMic').setAttribute('aria-label','وقّف');vTxt('لحظة، نشغّل المايك…','إذا طلع لك طلب، اختر السماح');
  const go=()=>{rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=false;rec.onresult=e=>{let live='',fin='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];r.isFinal?fin+=r[0].transcript:live+=r[0].transcript}if(live)$('#vxT').textContent=live;if(fin.trim()){heard+=fin;vRun(fin);if(vMode!=='add')recOn=false}};
   rec.onaudiostart=()=>{if(recOn&&!heard)vMode==='add'?vTxt('نسمعك…','اضغط المايك إذا خلصت'):vTxt(...VT[vMode])};
-  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;recOn=false;setTimeout(vEnd,60);if(/not-allowed|service/.test(e.error))return micHelp();say(e.error==='network'?'الاتصال ضعيف، جرّب مرة ثانية أو أرفق مقطع بصوتك':'ما وضح الصوت، جرّب مرة ثانية')};
+  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;recOn=false;setTimeout(vEnd,60);if(/not-allowed|service|network|audio-capture|language/.test(e.error)){noSR=true;if(window.MediaRecorder&&navigator.mediaDevices){say('متصفحك ما يكتب الصوت، فنسجّل صوتك مقطع وينرسل مع الإعلان');return setTimeout(()=>recClip(),120)}return micHelp()}say(e.error==='network'?'الاتصال ضعيف، جرّب مرة ثانية أو أرفق مقطع بصوتك':'ما وضح الصوت، جرّب مرة ثانية')};
   rec.onend=()=>{if(recOn)setTimeout(()=>{if(recOn)go();else vEnd()},120);else vEnd()};try{rec.start()}catch(e){recOn=false;vEnd()}};go()}
-$('#vxMic').onclick=()=>recOn?vStop():(mr?say('خلّص تسجيل المقطع أول'):vStart());
+$('#vxMic').onclick=()=>recOn?vStop():(mr?mr.stop():(noSR&&window.MediaRecorder?recClip():vStart()));
 vIdle();
 
 /* سند يرتّب: يقسّم كلام المعلن نفسه تحت عناوين */

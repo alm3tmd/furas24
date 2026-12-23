@@ -63,7 +63,7 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
 (function(){
 const $=s=>document.querySelector(s),box=$('#box'),mic=$('#mic'),hint=$('#hint'),tm=$('#tm'),acts=$('#acts'),WA='966502809902';
 setTimeout(()=>{mic.classList.remove('intro');mic.classList.add('ready')},2700);
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false,base='',sec=0,ti=0,mr=null,chunks=[],clip=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let noSR=false,rec=null,on=false,base='',sec=0,ti=0,mr=null,chunks=[],clip=null;
 const txt=()=>box.innerText.replace(/\s+$/,'');
 function upd(){acts.hidden=!(txt().trim()||clip)}
 box.addEventListener('input',upd);
@@ -75,12 +75,12 @@ async function startClip(){let s;try{s=await navigator.mediaDevices.getUserMedia
  mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());const b=(mr.mimeType||ty||'audio/webm').split(';')[0];const blob=new Blob(chunks,{type:b});if(blob.size>800){clip=new File([blob],'عرض بالصوت.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[b]||'webm'),{type:b});hint.textContent='انحفظ تسجيلك، أرسله لفرص المعتمد'}mr=null;upd()};
  mr.start();on=true;mic.classList.add('on');mic.classList.remove('ready');clock();hint.textContent='نسجّل صوتك… اضغط المايك إذا خلصت'}
 function start(){if(on)return stop();mic.classList.remove('intro');
- if(!SR){if(window.MediaRecorder&&navigator.mediaDevices)return startClip();hint.textContent='متصفحك ما يدعم التسجيل، اكتب كلامك في المربع';box.focus();return}
+ if(mr){mr.stop();return}if(!SR||noSR){if(window.MediaRecorder&&navigator.mediaDevices)return startClip();hint.textContent='متصفحك ما يدعم التسجيل، اكتب كلامك في المربع';box.focus();return}
  base=txt();on=true;mic.classList.add('on');mic.classList.remove('ready');mic.setAttribute('aria-label','وقّف التسجيل');clock();hint.textContent='لحظة، نشغّل المايك…';
  const go=()=>{rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;
   rec.onaudiostart=()=>{if(on)hint.textContent='نسمعك… تكلّم بكيفك، واضغط المايك إذا خلصت'};
   rec.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const f=r[0].transcript.trim();if(f)base=(base?base+' ':'')+f}else live+=r[0].transcript}setLive(live.trim())};
-  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(/not-allowed|service/.test(e.error)){on=false;stop();hint.textContent='المايك مقفل. اسمح للموقع بالمايك من إعدادات المتصفح وحدّث الصفحة';return}};
+  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(/not-allowed|service|network|audio-capture|language/.test(e.error)){noSR=true;on=false;try{rec.stop()}catch(x){}clearInterval(ti);tm.textContent='';mic.classList.remove('on');if(window.MediaRecorder&&navigator.mediaDevices){startClip();hint.textContent='متصفحك ما يكتب الصوت، فنسجّل صوتك مقطع وينرسل لنا كامل… اضغط المايك إذا خلصت'}else hint.textContent='متصفحك ما يدعم التسجيل، اكتب كلامك في المربع'}};
   rec.onend=()=>{if(on)setTimeout(()=>{if(on)go()},150)};try{rec.start()}catch(e){stop()}};go()}
 mic.onclick=start;
 /* رائد: يرتّب الكلام العقاري بكلام المعلن نفسه */
