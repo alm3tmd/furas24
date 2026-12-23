@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مُعتَمَد — ذكاء فرص | شركة فرص المعتمد للعقارات</title>
+<meta name="description" content="مُعتَمَد، مساعد شركة فرص المعتمد للعقارات في الخرج: اسأله عن أسعار الأراضي والإيجارات في أحياء الخرج، واعرض عقارك معه.">
+<meta name="theme-color" content="#0A1C2E">
+<link rel="manifest" href="/m3tmd/manifest.json">
+<link rel="icon" href="/m3tmd/icon-192.png">
+<link rel="apple-touch-icon" href="/m3tmd/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مُعتَمَد">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Tajawal',system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 0,#16395C,#0A1C2E 60%);color:#fff;display:flex;flex-direction:column;min-height:100dvh}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px calc(10px);padding-top:max(14px,env(safe-area-inset-top));border-bottom:1px solid rgba(211,177,110,.25);background:rgba(10,28,46,.7);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
+.top b{display:block;font-size:19px;color:#F3E3B5}.top small{display:block;font-size:12px;color:#B9C8D6}
+#inst{margin-inline-start:auto;padding:8px 12px;border-radius:12px;border:1.5px solid #D3B16E;background:none;color:#F3E3B5;font:700 13px Tajawal;cursor:pointer}
+.fzI{position:relative;flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#0A1C2E;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);box-shadow:0 0 18px rgba(243,227,181,.35);animation:fzp 2.6s ease-in-out infinite}
+.fzI svg{width:27px;height:27px;stroke-dasharray:70;animation:fzd 3.2s ease-in-out infinite}
+.fzI::before{content:"";position:absolute;inset:-5px;border-radius:18px;background:conic-gradient(from 0deg,transparent 0 70%,#F3E3B5 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;animation:fzr 2.4s linear infinite}
+.fzI em{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF6DA;box-shadow:0 0 10px #F3E3B5;top:-4px;inset-inline-end:-4px;animation:fzt 2s ease-in-out infinite}.fzI em+em{top:auto;bottom:-3px;inset-inline-end:auto;inset-inline-start:-3px;width:4px;height:4px;animation-delay:1s}
+.fzI.sm{width:30px;height:30px;border-radius:10px}.fzI.sm svg{width:18px;height:18px}.fzI.sm::before{inset:-4px;border-radius:13px}
+@keyframes fzp{50%{transform:scale(1.07)}}@keyframes fzr{to{transform:rotate(360deg)}}@keyframes fzd{0%{stroke-dashoffset:70}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-70}}@keyframes fzt{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
+.tabs{display:flex;gap:8px;padding:10px 16px 0;max-width:760px;width:100%;margin:0 auto}
+.tabs button{flex:1;padding:10px;border-radius:14px;border:1px solid rgba(211,177,110,.4);background:rgba(255,255,255,.04);color:#DCE6EF;font:700 15px Tajawal;cursor:pointer}
+.tabs button[aria-selected=true]{background:#D3B16E;color:#0A1C2E;border-color:#D3B16E}
+main{flex:1;display:flex;flex-direction:column;max-width:760px;width:100%;margin:0 auto;min-height:0}
+#chat{flex:1;overflow-y:auto;padding:14px 16px 8px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:11px 14px;border-radius:18px;line-height:1.75;font-size:16px;white-space:pre-line;animation:in .35s ease}
+.m.b{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(211,177,110,.3);border-start-start-radius:6px;display:flex;gap:10px;align-items:flex-start}
+.m.u{align-self:flex-end;background:#D3B16E;color:#0A1C2E;border-start-end-radius:6px;font-weight:500}
+.m a{color:#F3E3B5}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 8px}
+.chips button{padding:8px 12px;border-radius:20px;border:1px solid rgba(211,177,110,.55);background:rgba(211,177,110,.1);color:#F3E3B5;font:500 14px Tajawal;cursor:pointer}
+.bar{display:flex;gap:8px;padding:10px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid rgba(211,177,110,.2);background:rgba(10,28,46,.85)}
+.bar input{flex:1;min-width:0;padding:13px 14px;border-radius:16px;border:1px solid rgba(211,177,110,.45);background:rgba(255,255,255,.06);color:#fff;font:16px Tajawal}
+.bar button{flex:none;width:50px;height:50px;border-radius:16px;border:0;cursor:pointer;display:grid;place-items:center}
+#mic{background:#7A1414;color:#fff}#mic.on{animation:fzp 1s infinite;background:#B32020}
+#go{background:#D3B16E;color:#0A1C2E;font:800 15px Tajawal;width:64px}
+#learn{display:none;padding:16px;overflow-y:auto;flex:1}
+#learn.on{display:block}#chatW{display:flex;flex-direction:column;flex:1;min-height:0}#chatW.off{display:none}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(211,177,110,.35);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;color:#F3E3B5;margin-bottom:6px}.card p{font-size:14px;color:#C9D6E2;line-height:1.7}
+textarea{width:100%;min-height:110px;margin-top:10px;padding:12px;border-radius:14px;border:1px solid rgba(211,177,110,.45);background:rgba(255,255,255,.06);color:#fff;font:16px/1.7 Tajawal;resize:vertical}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{padding:11px 16px;border-radius:14px;border:1.5px solid #D3B16E;background:#D3B16E;color:#0A1C2E;font:800 15px Tajawal;cursor:pointer}.btn.g{background:none;color:#F3E3B5}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(211,177,110,.18);font-size:15px;line-height:1.7}
+.note span{flex:1;white-space:pre-line}.note button{flex:none;border:0;background:none;color:#E58C8C;font:700 13px Tajawal;cursor:pointer}
+.cp{margin-inline-start:6px;padding:2px 8px;border-radius:8px;border:1px solid #D3B16E;background:none;color:#F3E3B5;font:12px Tajawal;cursor:pointer}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media (prefers-reduced-motion:reduce){.fzI,.fzI::before,.fzI em,.fzI svg,.m{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="fzI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em></em><em></em></span>
+  <div><b>مُعتَمَد</b><small>ذكاء فرص · شركة فرص المعتمد للعقارات</small></div>
+  <button id="inst" type="button" hidden>ثبّته تطبيق</button>
+</header>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tC" aria-selected="true">المحادثة</button><button type="button" role="tab" id="tL" aria-selected="false">علّمه</button></div>
+<main>
+  <div id="chatW">
+    <div id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="bar" id="f"><button type="button" id="mic" aria-label="تكلّم"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="q" placeholder="اسأل مُعتَمَد…" aria-label="سؤالك" autocomplete="off"><button id="go" type="submit">أرسل</button></form>
+  </div>
+  <section id="learn" aria-label="علّم مُعتَمَد">
+    <div class="card"><h2>علّم مُعتَمَد</h2><p>اكتب أي معلومة تبيه يعرفها: عرض، سعر، شرط، أسلوب رد، معلومة عن حي. ومُعتَمَد يرد منها إذا انسأل عنها. المعلومات تنحفظ في جوالك هذا بس.</p>
+      <textarea id="kn" placeholder="مثلاً: عمولة البيع عندنا 2.5% · أو: أرض حي السلام رقم 512 مساحتها 625 متر وسعرها 850 ألف"></textarea>
+      <div class="row"><button class="btn" id="kSave" type="button">احفظ المعلومة</button><button class="btn g" id="kExp" type="button">نسخة احتياطية</button><label class="btn g" for="kImp">استرجاع</label><input type="file" id="kImp" accept=".json,application/json" hidden></div></div>
+    <div class="card"><h2>اللي يعرفه مُعتَمَد <small id="kN"></small></h2><div id="kL"></div></div>
+  </section>
+</main>
+<script>
+(function(){
+const $=s=>document.querySelector(s),chat=$('#chat'),q=$('#q'),PH='0555101212';
+/* ربط الذكاء الحقيقي لاحقاً: ضع رابط الخادم هنا */
+window.M3=window.M3||{endpoint:'',prompt:'أنت مُعتَمَد، مساعد شركة فرص المعتمد للعقارات في الخرج. ترد بلهجة سعودية محترمة ومختصرة، في العقار فقط، وما تخترع معلومة.'};
+const ICO='<span class="fzI sm"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function bot(html){const d=document.createElement('div');d.className='m b';d.innerHTML=ICO+'<div>'+html+'</div>';chat.append(d);chat.scrollTop=chat.scrollHeight;hist.push({r:'b',t:d.innerText});save()}
+function me(t){const d=document.createElement('div');d.className='m u';d.textContent=t;chat.append(d);chat.scrollTop=chat.scrollHeight;hist.push({r:'u',t});save()}
+function chips(a){const c=$('#chips');c.textContent='';a.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>ask(t);c.append(b)})}
+const phone=()=>'<span class="ltr">'+PH+'</span><button class="cp" type="button" data-cp="'+PH+'">نسخ</button>';
+chat.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.cp);b.textContent='تم ✓'}});
+let hist=[];function save(){try{localStorage.m3h=JSON.stringify(hist.slice(-60))}catch(e){}}
+/* المعرفة */
+const nz=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
+const STOP=new Set('في من على عن الى ان او و يا هل كم وش ايش متى وين كيف ابي ابغى عندي عندكم لي انا هو هي هذا هذي ذا اللي مع بس ما لا ثم كل'.split(' '));
+const toks=s=>nz(s).split(/[^\u0621-\u064Aa-z0-9]+/).map(w=>w.replace(/^ال/,'')).filter(w=>w.length>1&&!STOP.has(w));
+let K=[];try{K=JSON.parse(localStorage.m3k||'[]')}catch(e){}
+function kSave(){try{localStorage.m3k=JSON.stringify(K)}catch(e){}kDraw()}
+function kDraw(){const L=$('#kL');L.textContent='';$('#kN').textContent='('+K.length+')';if(!K.length){L.innerHTML='<p>ما علّمته شي للحين.</p>';return}
+ K.slice().reverse().forEach(k=>{const r=document.createElement('div');r.className='note';const s=document.createElement('span');s.textContent=k.t;const b=document.createElement('button');b.type='button';b.textContent='احذف';b.onclick=()=>{K=K.filter(x=>x!==k);kSave()};r.append(s,b);L.append(r)})}
+$('#kSave').onclick=()=>{const t=$('#kn').value.trim();if(!t)return;K.push({t,d:Date.now()});$('#kn').value='';kSave();$('#kSave').textContent='انحفظت ✓';setTimeout(()=>$('#kSave').textContent='احفظ المعلومة',1200)};
+$('#kExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(K,null,1)],{type:'application/json'}));a.download='معرفة معتمد.json';a.click()};
+$('#kImp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const a=JSON.parse(await f.text());if(Array.isArray(a)){const have=new Set(K.map(x=>x.t));a.forEach(x=>x&&x.t&&!have.has(x.t)&&K.push(x));kSave()}}catch(x){alert('الملف ما ينقرأ')}e.target.value=''};
+function fromK(s){const T=toks(s);if(!T.length)return null;let best=null,bs=0;K.forEach(k=>{const kt=new Set(toks(k.t));let sc=0;T.forEach(w=>{if(kt.has(w))sc+=w.length>3?2:1;else if([...kt].some(x=>x.length>3&&(x.startsWith(w)||w.startsWith(x))))sc+=1});if(sc>bs){bs=sc;best=k}});return bs>=2?best:null}
+/* بيانات السوق */
+let MK=null;const mk=async()=>MK||(MK=await fetch('/data/market.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({cats:{}})));
+const f=n=>Number(n).toLocaleString('en-US');
+const CAT=[['apt_rent',/(شقه|شقق)/,'إيجار الشقق','ريال بالسنة'],['floor_rent',/(دور|ادوار)/,'إيجار الأدوار','ريال بالسنة'],['villa',/(فيلا|فلل|فله|بيت|بيوت)/,'الفلل','ريال'],['building',/(عماره|عمائر)/,'العمائر','ريال'],['land',/(ارض|اراضي|متر)/,'الأراضي','ريال']];
+async function market(s){const n=nz(s);if(!/(سعر|اسعار|كم|متر|ايجار|السوق|غالي|رخيص|يسوي|قيمه)/.test(n))return null;const M=await mk(),C=M.cats||{};
+ const c=CAT.find(x=>x[1].test(n))||(/ايجار/.test(n)?CAT[0]:null);const hoods=new Set();Object.values(C).forEach(v=>Object.keys(v.districts||{}).forEach(h=>hoods.add(h)));
+ const h=[...hoods].sort((a,b)=>b.length-a.length).find(x=>n.includes(nz(x).replace(/^ال/,'')));const upd=String(M.updated||'').split('-').reverse().join('/');
+ if(!c&&!h)return null;const cats=c?[c]:CAT.slice().reverse();const L=[];
+ cats.forEach(([k,,lb,u])=>{const v=C[k];if(!v)return;const d=h&&v.districts&&v.districts[h];
+  if(d)L.push(lb+' في حي '+h+': الوسط '+f(d.price_med)+' '+u+(d.ppm_med?' · المتر '+f(d.ppm_med)+' ريال':'')+' (عدد العروض '+d.n+')');
+  else if(!h)L.push(lb+' في الخرج: الوسط '+f(v.price_med)+' '+u+(v.ppm_med?' · المتر '+f(v.ppm_med)+' ريال':'')+' (عدد العروض '+v.sample+')')});
+ if(!L.length)return h?'ما عندي أرقام كافية عن حي '+esc(h)+' للحين. كلّم فريق فرص على '+phone()+' ويعطونك تقييم دقيق':null;
+ return L.map(esc).join('\n')+'\n\nهذي أرقام العروض المعروضة، مو أسعار بيع نهائية. آخر تحديث '+upd+'. وللتقييم الدقيق كلّمنا على '+phone()}
+/* الرد */
+async function think(s){const n=nz(s);
+ if(M3.endpoint){try{const r=await fetch(M3.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:M3.prompt,knowledge:K.map(k=>k.t),history:hist.slice(-12),q:s})});const j=await r.json();if(j&&j.text)return esc(j.text)}catch(e){}}
+ if(/^(السلام|سلام|هلا|مرحبا|اهلين|صباح|مساء|هاي)/.test(n))return 'وعليكم السلام، حيّاك الله 🌟 معك مُعتَمَد من شركة فرص المعتمد للعقارات. وش أقدر أخدمك فيه؟';
+ if(/(شكرا|مشكور|يعطيك العافيه|تسلم)/.test(n))return 'العفو، بالخدمة دايم 🙏';
+ if(/(من انت|وش اسمك|مين انت|عرفني بنفسك|تقدر تسوي|وش تسوي|ساعدني)/.test(n))return 'أنا مُعتَمَد، ذكاء فرص من شركة فرص المعتمد للعقارات في الخرج. أعطيك أسعار السوق في الأحياء، وأساعدك تعرض عقارك، وأتعلّم من اللي تعلّمني إياه.';
+ const k=fromK(s);if(k)return esc(k.t);
+ const m=await market(s);if(m)return m;
+ if(/(اعرض|عرض عقار|ابيع|بيع ارض|ابي ابيع|اجر|تأجير|تاجير|عندي ارض|عندي عماره|عندي بيت|عندي فيلا)/.test(n))return 'أبشر 👌 تقدر تعرض عقارك من هنا:\n← <a href="/offer/">اعرض عقارك</a> (تعبّي البيانات وتاخذ رقم إعلانك)\n← <a href="/offer/voice/">سجّل عرضك بصوتك</a>\nأو كلّمنا على '+phone();
+ if(/(تواصل|رقم|جوال|اتصل|واتس|موقعكم|مكتبكم|وين انتم)/.test(n))return 'تواصل مع شركة فرص المعتمد للعقارات على '+phone()+'\nونخدمك في الخرج وأحيائها.';
+ if(/(عموله|السعي|نسبه)/.test(n))return 'نسبة السعي تتحدد حسب نوع العقار والاتفاق. كلّم الفريق على '+phone()+' ويوضحون لك كل شي.';
+ if(/(ارض|عقار|فيلا|عماره|شقه|ايجار|حي|مخطط|صك|متر|بيع|شراء|استثمار)/.test(n))return 'سؤال عقاري حلو، بس ما عندي إجابته الحين. علّمني المعلومة من تبويب «علّمه»، أو كلّم الفريق على '+phone();
+ return 'أنا مُعتَمَد مختص بالعقار بس 🙏 اسألني عن أسعار الأحياء، أو عرض عقارك، أو أي شي عقاري.'}
+async function ask(t){t=String(t||'').trim();if(!t)return;me(t);q.value='';$('#chips').textContent='';const r=await think(t);setTimeout(()=>{bot(r);chips(['كم سعر المتر في الخرج؟','إيجار الشقق','أبي أعرض عقاري'])},350)}
+$('#f').onsubmit=e=>{e.preventDefault();ask(q.value)};
+/* المايك: يكتب الصوت، وإذا المتصفح ما يدعم يوجّه لمايك الكيبورد */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,BAD=/SamsungBrowser|; wv\)|FBAN|FBAV|Instagram|Snapchat|TikTok/i.test(navigator.userAgent);let r=null;
+$('#mic').onclick=()=>{if(r){try{r.stop()}catch(e){}return}
+ if(!SR||BAD){q.focus();bot('اضغط على خانة الكتابة، ثم أيقونة المايك 🎤 في الكيبورد وتكلّم');return}
+ r=new SR();r.lang='ar-SA';r.interimResults=true;let got=false,fin='';$('#mic').classList.add('on');
+ const wd=setTimeout(()=>{if(r&&!got){try{r.abort()}catch(e){}bot('متصفحك ما يكتب الصوت. اضغط خانة الكتابة ثم مايك الكيبورد 🎤')}},7000);
+ r.onaudiostart=()=>{got=true};r.onresult=e=>{got=true;let l='';for(let i=e.resultIndex;i<e.results.length;i++){e.results[i].isFinal?fin+=e.results[i][0].transcript:l+=e.results[i][0].transcript}q.value=(fin+' '+l).trim()};
+ r.onerror=e=>{if(/not-allowed|service|audio-capture|network/.test(e.error))bot('المايك ما اشتغل هنا. اضغط خانة الكتابة ثم مايك الكيبورد 🎤')};
+ r.onend=()=>{clearTimeout(wd);r=null;$('#mic').classList.remove('on');if(fin.trim())ask(fin)};try{r.start()}catch(e){r=null;$('#mic').classList.remove('on')}};
+/* التبويبات */
+$('#tC').onclick=()=>{$('#tC').setAttribute('aria-selected','true');$('#tL').setAttribute('aria-selected','false');$('#chatW').classList.remove('off');$('#learn').classList.remove('on')};
+$('#tL').onclick=()=>{$('#tL').setAttribute('aria-selected','true');$('#tC').setAttribute('aria-selected','false');$('#chatW').classList.add('off');$('#learn').classList.add('on');kDraw()};
+/* التثبيت كتطبيق */
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').hidden=false});
+const iOS=/iPhone|iPad/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(iOS&&!standalone)$('#inst').hidden=false;
+$('#inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('#inst').hidden=true}else bot('للتثبيت في الآيفون: اضغط زر المشاركة تحت ⬆️، ثم «إضافة إلى الشاشة الرئيسية»')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/m3tmd/sw.js').catch(()=>{});
+/* البداية */
+bot('حيّاك الله 🌟 معك مُعتَمَد، ذكاء فرص من شركة فرص المعتمد للعقارات.\nاسألني عن أسعار الأراضي والإيجارات في أحياء الخرج، أو اعرض عقارك معي.');
+chips(['كم سعر المتر في الخرج؟','إيجار الشقق في مشرف','أبي أعرض عقاري','وش تقدر تسوي؟']);kDraw();
+})();
+</script>
+</body>
+</html>
