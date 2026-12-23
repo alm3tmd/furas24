@@ -62,7 +62,7 @@ textarea{width:100%;min-height:110px;margin-top:10px;padding:12px;border-radius:
   <div><b>مُعتَمَد</b><small>ذكاء فرص · شركة فرص المعتمد للعقارات</small></div>
   <button id="inst" type="button" hidden>ثبّته تطبيق</button>
 </header>
-<div class="tabs" role="tablist"><button type="button" role="tab" id="tC" aria-selected="true">المحادثة</button><button type="button" role="tab" id="tL" aria-selected="false">علّمه</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tC" aria-selected="true">المحادثة</button><button type="button" role="tab" id="tP" aria-selected="false">جلستي</button><button type="button" role="tab" id="tL" aria-selected="false">علّمه</button></div>
 <main>
   <div id="chatW">
     <div id="chat" aria-live="polite"></div>
@@ -132,7 +132,32 @@ async function think(s){const n=nz(s);
  if(/(عموله|السعي|نسبه)/.test(n))return 'نسبة السعي تتحدد حسب نوع العقار والاتفاق. كلّم الفريق على '+phone()+' ويوضحون لك كل شي.';
  if(/(ارض|عقار|فيلا|عماره|شقه|ايجار|حي|مخطط|صك|متر|بيع|شراء|استثمار)/.test(n))return 'سؤال عقاري حلو، بس ما عندي إجابته الحين. علّمني المعلومة من تبويب «علّمه»، أو كلّم الفريق على '+phone();
  return 'أنا مُعتَمَد مختص بالعقار بس 🙏 اسألني عن أسعار الأحياء، أو عرض عقارك، أو أي شي عقاري.'}
-async function ask(t){t=String(t||'').trim();if(!t)return;me(t);q.value='';$('#chips').textContent='';const r=await think(t);setTimeout(()=>{bot(r);chips(['كم سعر المتر في الخرج؟','إيجار الشقق','أبي أعرض عقاري'])},350)}
+/* جلستي: مُعتَمَد الملقوف — يناقش أبو ياسر في صفقاته ويقارنها بالسوق. كل شي ينحفظ في الجوال بس */
+let mode='c',D=null;let PL=[];try{PL=JSON.parse(localStorage.m3p||'[]')}catch(e){}
+const pSave=()=>{try{localStorage.m3p=JSON.stringify(PL.slice(-200))}catch(e){}};
+function money(n){const t=n.replace(/,/g,'');let m;if(m=t.match(/(\d+(?:\.\d+)?)\s*مليون(?:\s*و\s*(\d+)\s*(?:الف|ألف))?/))return Math.round(+m[1]*1e6+(m[2]?+m[2]*1e3:0));if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:الف|ألف|آلاف|الاف)/))return Math.round(+m[1]*1e3);
+ const all=[...t.matchAll(/(\d{4,})(?!\s*(?:متر|م2|م²|م\b))/g)].map(x=>+x[1]);return all.length?Math.max(...all):0}
+async function parseDeal(s){const n=nz(s),M=await mk(),C=M.cats||{};const sale=/(بعت|بيع|باع|انباع|بعناه|بعنا)/.test(n),rent=/(اجرت|اجر|تاجير|ايجار|اجرناه|اجرنا)/.test(n);if(!sale&&!rent)return null;
+ const kind=/(شقه|شقق)/.test(n)?'apt_rent':/(دور)/.test(n)?'floor_rent':/(فيلا|فله|بيت)/.test(n)?'villa':/(عماره)/.test(n)?'building':/(ارض)/.test(n)?'land':(rent?'apt_rent':'land');
+ const hoods=new Set();Object.values(C).forEach(v=>Object.keys(v.districts||{}).forEach(h=>hoods.add(h)));const hood=[...hoods].sort((a,b)=>b.length-a.length).find(x=>n.includes(nz(x).replace(/^ال/,'')))||'';
+ const am=n.match(/(\d+(?:\.\d+)?)\s*(?:متر|م2|م²|م\b)/);const area=am?+am[1]:0;const price=money(n.replace(/(\d+(?:\.\d+)?)\s*(?:متر|م2|م²)/g,''));
+ return {t:s,at:new Date().toLocaleDateString('en-GB'),deal:sale?'بيع':'إيجار',kind,hood,area,price,qa:[]}}
+const KN={land:'الأرض',villa:'الفيلا',building:'العمارة',apt_rent:'الشقة',floor_rent:'الدور'};
+async function dealReply(d){const M=await mk(),c=(M.cats||{})[d.kind]||{},h=d.hood&&c.districts&&c.districts[d.hood],L=[],Q=[];
+ L.push('سجّلتها: '+d.deal+' '+KN[d.kind]+(d.hood?' في حي '+d.hood:'')+(d.area?' · '+f(d.area)+' م²':'')+(d.price?' · '+f(d.price)+' ريال':''));
+ if(d.price){if(d.kind==='land'&&d.area){const ppm=Math.round(d.price/d.area),ref=h&&h.ppm_med?h.ppm_med:c.ppm_med,where=h&&h.ppm_med?'حي '+d.hood:'الخرج';
+   if(ref){const df=Math.round((ppm-ref)/ref*100);L.push('يعني المتر عليك '+f(ppm)+' ريال، ووسط العروض في '+where+' '+f(ref)+' ريال للمتر.');Q.push(df<-5?'بعت أقل من وسط العروض بـ '+Math.abs(df)+'%، ليش؟ كانت فيه عجلة ولا الأرض فيها شي؟':df>5?'بعت أعلى من وسط العروض بـ '+df+'%، وش السر؟ الموقع ولا الشارع ولا الزبون مستعجل؟':'سعرك قريب من السوق، زين. كم كان أول سوم جاك؟')}}
+  else{const ref=h&&h.price_med?h.price_med:c.price_med,where=h&&h.price_med?'حي '+d.hood:'الخرج';if(ref){const df=Math.round((d.price-ref)/ref*100);L.push('وسط العروض في '+where+' '+f(ref)+' ريال'+(d.deal==='إيجار'?' بالسنة':'')+'.');Q.push(df<-5?(d.deal==='إيجار'?'أجّرت':'بعت')+' أقل من السوق بـ '+Math.abs(df)+'%، ليش ما رفعت السعر؟':df>5?'سعرك أعلى من السوق بـ '+df+'%، كيف أقنعته؟':'سعرك على السوق تمام. كم أخذت وقت لين '+(d.deal==='إيجار'?'تأجرت':'انباعت')+'؟')}}}
+ else Q.push('كم السعر اللي '+(d.deal==='إيجار'?'أجّرت':'بعت')+' فيه؟');
+ if(!d.hood)Q.push('في أي حي؟');if(d.kind==='land'&&!d.area)Q.push('كم مساحتها؟');
+ Q.push(d.deal==='إيجار'?'المستأجر عائلة ولا عزاب؟ وكم دفعة؟':'المشتري مستثمر ولا يبي يسكن؟','كم يوم جلس العرض لين '+(d.deal==='إيجار'?'تأجر':'انباع')+'؟','لو ترجع، تسويها بنفس الطريقة ولا تغيّر شي؟');
+ d.q=Q;return L.join('\n')+'\n\n'+Q.shift()}
+async function priv(t){if(/(صفقاتي|وش سجلت|ملخص)/.test(nz(t))){if(!PL.length)return 'للحين ما قلت لي ولا صفقة.';return PL.slice(-8).map((x,i)=>(i+1)+'. '+x.at+' · '+x.deal+' '+KN[x.kind]+(x.hood?' · '+x.hood:'')+(x.price?' · '+f(x.price)+' ريال':'')).join('\n')}
+ if(D&&D.q){D.qa.push(t);const nx=D.q.shift();pSave();if(nx)return nx;const r='تمام، فهمت الصفقة كاملة وحفظتها في جلستك 👌\nعندك صفقة ثانية؟';D=null;return r}
+ const d=await parseDeal(t);if(d){D=d;PL.push(d);const r=await dealReply(d);pSave();return r}
+ return 'هات صفقتك يا أبو ياسر. قل مثلاً: «بعت أرض في حي السلام 625 متر بـ 850 ألف» أو «أجّرت شقة في مشرف بـ 22 ألف»، وأنا أناقشك فيها 😏'}
+async function ask(t){t=String(t||'').trim();if(!t)return;me(t);q.value='';$('#chips').textContent='';const r=mode==='p'?await priv(t):await think(t);setTimeout(()=>{bot(esc0(r));mode==='p'?chips(['صفقاتي']):chips(['كم سعر المتر في الخرج؟','إيجار الشقق','أبي أعرض عقاري'])},350)}
+const esc0=r=>r;
 $('#f').onsubmit=e=>{e.preventDefault();ask(q.value)};
 /* المايك: يكتب الصوت، وإذا المتصفح ما يدعم يوجّه لمايك الكيبورد */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,BAD=/SamsungBrowser|; wv\)|FBAN|FBAV|Instagram|Snapchat|TikTok/i.test(navigator.userAgent);let r=null;
@@ -144,8 +169,10 @@ $('#mic').onclick=()=>{if(r){try{r.stop()}catch(e){}return}
  r.onerror=e=>{if(/not-allowed|service|audio-capture|network/.test(e.error))bot('المايك ما اشتغل هنا. اضغط خانة الكتابة ثم مايك الكيبورد 🎤')};
  r.onend=()=>{clearTimeout(wd);r=null;$('#mic').classList.remove('on');if(fin.trim())ask(fin)};try{r.start()}catch(e){r=null;$('#mic').classList.remove('on')}};
 /* التبويبات */
-$('#tC').onclick=()=>{$('#tC').setAttribute('aria-selected','true');$('#tL').setAttribute('aria-selected','false');$('#chatW').classList.remove('off');$('#learn').classList.remove('on')};
-$('#tL').onclick=()=>{$('#tL').setAttribute('aria-selected','true');$('#tC').setAttribute('aria-selected','false');$('#chatW').classList.add('off');$('#learn').classList.add('on');kDraw()};
+function tab(k){['tC','tP','tL'].forEach(i=>$('#'+i).setAttribute('aria-selected',String(i===k)));$('#chatW').classList.toggle('off',k==='tL');$('#learn').classList.toggle('on',k==='tL');if(k==='tL')return kDraw();const m=k==='tP'?'p':'c';if(m===mode)return;mode=m;D=null;chat.textContent='';
+ if(m==='p'){bot('هلا أبو ياسر 😏 هنا جلستك الخاصة، وأنا ملقوف شوي.\nقل لي وش بعت أو أجّرت، وأنا أقارنه بالسوق وأسألك ليش سويت كذا.\nكل اللي نقوله هنا ينحفظ في جوالك بس.');chips(['صفقاتي'])}else{bot('حيّاك الله 🌟 معك مُعتَمَد. وش أقدر أخدمك فيه؟');chips(['كم سعر المتر في الخرج؟','إيجار الشقق في مشرف','أبي أعرض عقاري'])}}
+$('#tC').onclick=()=>tab('tC');$('#tP').onclick=()=>tab('tP');
+$('#tL').onclick=()=>tab('tL');
 /* التثبيت كتطبيق */
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').hidden=false});
 const iOS=/iPhone|iPad/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
