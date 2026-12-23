@@ -81,7 +81,7 @@ textarea{width:100%;min-height:110px;margin-top:10px;padding:12px;border-radius:
 (function(){
 const $=s=>document.querySelector(s),chat=$('#chat'),q=$('#q'),PH='0555101212';
 /* ربط الذكاء الحقيقي لاحقاً: ضع رابط الخادم هنا */
-window.M3=window.M3||{endpoint:'',prompt:'أنت مُعتَمَد، مساعد شركة فرص المعتمد للعقارات في الخرج. ترد بلهجة سعودية محترمة ومختصرة، في العقار فقط، وما تخترع معلومة.'};
+window.M3=window.M3||{endpoint:'',prompt:'أنت مُعتَمَد، مساعد شركة فرص المعتمد للعقارات في الخرج. ترد بلهجة سعودية عفوية مو فصحى (تراني بروح، أبشر، وش تبي)، بكلمات بسيطة بدون مبالغة، في العقار فقط، وما تخترع معلومة.'};
 const ICO='<span class="fzI sm"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function bot(html){const d=document.createElement('div');d.className='m b';d.innerHTML=ICO+'<div>'+html+'</div>';chat.append(d);chat.scrollTop=chat.scrollHeight;hist.push({r:'b',t:d.innerText});save()}
