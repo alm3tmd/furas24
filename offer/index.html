@@ -888,7 +888,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <div class="vwL" id="vxT" aria-live="polite"></div>
   <div class="vwQ" id="vwQ" hidden></div>
   <button type="button" class="vxMic" id="vxMic" aria-label="ابدأ الكلام"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-  <div class="vwB" id="vxM"><button type="button" data-m="edit" aria-pressed="false">تعديل</button><button type="button" data-m="del" aria-pressed="false">حذف</button><button type="button" id="vxU" disabled>رجوع</button><button type="button" id="vxS">مساعدة</button><button type="button" id="vxR">مقطع صوت</button><button type="button" class="ok2" id="vwOk">اعتمد</button></div>
+  <div class="vwB" id="vxM"><button type="button" data-m="edit" aria-pressed="false">تعديل</button><button type="button" data-m="del" aria-pressed="false">حذف</button><button type="button" id="vxU" disabled>رجوع</button><button type="button" id="vxS">✦ فُرصان</button><button type="button" id="vxR">مقطع صوت</button><button type="button" class="ok2" id="vwOk">اعتمد</button></div>
   <div class="vwN" id="vxN" role="status"></div>
 </div></div>
 <div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo"><button type="button" class="okX" id="okX" aria-label="إغلاق">×</button>
@@ -1180,7 +1180,7 @@ function vEdit(q){const t=det.value;if(!t.trim())return say('ما فيه نص ن
  say('ما لقينا اللي تبي تعدّله. قل مثلاً: بدّل غرفتين بثلاث غرف')}
 function vAdd(q){q=dg(q).replace(/^(اضف|أضف|زيد|زد)\s+/,'').trim();if(!q)return;const t=det.value.replace(/\s+$/,'');setDet(t?t+(/[\n،.]$/.test(t)?' ':'\n')+q:q)}
 function vRun(q){q=q.trim();if(!q)return;const k=flat(q).o.replace(/[.،]/g,'').trim();
- if(/^(تم|خلاص|اعتمد|اعتمده)$/.test(k)){recOn=false;setTimeout(()=>vClose(),500);return}if(/^(رجوع|تراجع|رجع|ارجع)$/.test(k)){$('#vxU').click();return}if(/^((سند|رائد) )?(رتب|رتبه|رتبها|ساعدني|مساعده)( عرضي)?$/.test(k)){sanad(false);return}if(/^(امسح|احذف) (الكل|كل شي)$/.test(k))return vDel(q);if(/^(احذف|امسح|شيل) /.test(k))return vDel(flat(q).o===q?q:q);if(/^(بدل|غير|عدل|استبدل) /.test(k))return vEdit(q);vMode==='del'?vDel(q):vMode==='edit'?vEdit(q):vAdd(q)}
+ if(/^(تم|خلاص|اعتمد|اعتمده)$/.test(k)){recOn=false;setTimeout(()=>vClose(),500);return}if(/^(رجوع|تراجع|رجع|ارجع)$/.test(k)){$('#vxU').click();return}if(/^((سند|رائد|فرصان) )?(رتب|رتبه|رتبها|ساعدني|مساعده)( عرضي)?$/.test(k)){sanad(false);return}if(/^(امسح|احذف) (الكل|كل شي)$/.test(k))return vDel(q);if(/^(احذف|امسح|شيل) /.test(k))return vDel(flat(q).o===q?q:q);if(/^(بدل|غير|عدل|استبدل) /.test(k))return vEdit(q);vMode==='del'?vDel(q):vMode==='edit'?vEdit(q):vAdd(q)}
 const VT={add:['تكلّم وينكتب','اضغط المايك وتكلّم'],edit:['وش تعدّل؟','قل: بدّل غرفتين بثلاث غرف'],del:['وش تحذف؟','قل الكلمة، أو اختر']};
 function vTxt(a,b){$('#vwS').textContent=a;$('#vxT').textContent=b||''}
 const vIdle=()=>vTxt(...VT[vMode]);
@@ -1211,13 +1211,13 @@ function parts(raw){let t=dg(raw).replace(/\r/g,'');const kinds='(?:أرض|عق�
  t=t.replace(/(^|\s)(?:اممم*|اههه*|يعني|طيب|السلام عليكم(?: ورحمة الله وبركاته)?)(?=\s|،|$)/g,'$1');
  t=t.replace(/\s+و(?=(?:ال)?(?:غرف|صال|مجلس|مطبخ|حمام|دورات|ملحق|مستودع|حوش|سطح|مصعد|موقف|مواقف|سعر|مساح|عمر|قريب|شارع|ايجار|إيجار|مدخل|مسبح|دور))/g,'\n');
  const seen=new Set();return t.split(/\n|،|؛|!|؟|,(?!\d)|\.(?!\d)/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>{const k=flat(x).o;if(!k||seen.has(k))return false;seen.add(k);return true})}
-function sanad(auto){const P=parts(det.value);if(!P.length)return say(auto?'':'اكتب أو تكلّم أول، وبعدها رائد يرتّبه');const G={};P.forEach(x=>{const k=flat(x).o,h=(SEC.find(s=>s[1].test(k))||['معلومات إضافية'])[0];(G[h]=G[h]||[]).push(x)});
+function sanad(auto){const P=parts(det.value);if(!P.length)return say(auto?'':'اكتب أو تكلّم أول، وبعدها فُرصان يرتّبه');const G={};P.forEach(x=>{const k=flat(x).o,h=(SEC.find(s=>s[1].test(k))||['معلومات إضافية'])[0];(G[h]=G[h]||[]).push(x)});
  const L=[st.kind+(st.deal==='sale'?' للبيع':' للإيجار')+(hs.value?' في حي '+hs.value:'')];const H=HN.filter(h=>G[h]);
- if(P.length<4||H.length===1){L.push(...P.map(x=>'• '+x))}else H.forEach(h=>L.push('',h,...G[h].map(x=>'• '+x)));setDet(L.join('\n'));say('رائد رتّب عرضك بكلامك نفسه. راجعه، وإذا ما ناسبك اضغط رجوع')}
+ if(P.length<4||H.length===1){L.push(...P.map(x=>'• '+x))}else H.forEach(h=>L.push('',h,...G[h].map(x=>'• '+x)));setDet(L.join('\n'));say('فُرصان رتّب عرضك بكلامك نفسه. راجعه، وإذا ما ناسبك اضغط رجوع')}
 /* رائد: مساعد الكتابة العقارية. إذا ضُبط له خادم ذكاء اصطناعي يستخدمه، وإلا يرتّب محلياً بكلام المعلن نفسه */
 window.RAED=window.RAED||{endpoint:'',prompt:'أنت رائد، مساعد عقاري لشركة فرص المعتمد للعقارات في الخرج. رتّب كلام المعلن عن عقاره فقط، بعربية واضحة ومحترمة، بدون أي إضافة أو اختراع، وارفض أي موضوع خارج العقار بلطف.'};
-async function raed(){const t=det.value.trim();if(!t)return say('اكتب أو تكلّم أول، وبعدها رائد يساعدك');
- if(RAED.endpoint){say('رائد يرتّب عرضك…');try{const r=await fetch(RAED.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:RAED.prompt,deal:st.deal,kind:st.kind,hood:hs.value,text:t})});const j=await r.json();if(j&&j.text){setDet(String(j.text));return say('رائد رتّب عرضك. راجعه، وإذا ما ناسبك اضغط رجوع')}}catch(e){}}
+async function raed(){const t=det.value.trim();if(!t)return say('اكتب أو تكلّم أول، وبعدها فُرصان يساعدك');
+ if(RAED.endpoint){say('فُرصان يرتّب عرضك…');try{const r=await fetch(RAED.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:RAED.prompt,deal:st.deal,kind:st.kind,hood:hs.value,text:t})});const j=await r.json();if(j&&j.text){setDet(String(j.text));return say('فُرصان رتّب عرضك. راجعه، وإذا ما ناسبك اضغط رجوع')}}catch(e){}}
  sanad(false)}
 $('#vxS').onclick=raed;
 /* وصف الإعلان: قصير يطلع سطر، ومفصّل يطلع مربعات، وأرقام الجوال ما تنشر */

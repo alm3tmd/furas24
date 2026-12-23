@@ -50,6 +50,34 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
 .note b{color:#F3E3B5;direction:ltr;unicode-bidi:isolate}
 .cp{background:none;border:1px solid rgba(211,177,110,.6);color:#F3E3B5;border-radius:999px;padding:2px 10px;font:700 12px 'Tajawal';cursor:pointer;margin-inline-start:6px}
 @media (prefers-reduced-motion: reduce){.mic.intro,.mic.intro .s1,.mic.intro .s2{animation:none}.mic.intro{background:#D3B16E;color:#0A1C2E}.mic.on i{animation:none}}
+
+.tools{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tools[hidden]{display:none}
+.tools button{height:44px;border-radius:12px;border:1px solid rgba(211,177,110,.5);background:rgba(255,255,255,.05);color:#F3E3B5;font:700 13.5px 'Tajawal';cursor:pointer}.tools button:disabled{opacity:.4}
+.tools button.on{background:#D3B16E;color:#0A1C2E}
+.fz{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:18px;border:1.5px solid #D3B16E;background:linear-gradient(135deg,rgba(211,177,110,.22),rgba(22,57,92,.6));color:#fff;cursor:pointer;text-align:right;font-family:'Tajawal'}
+.fz::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(243,227,181,.25),transparent);transform:skewX(-18deg);animation:fzs 4.5s ease-in-out infinite alternate}
+@keyframes fzs{to{left:110%}}
+.fz b{display:block;font-size:18px;color:#F3E3B5}.fz small{display:block;font-size:12.5px;color:#C9D6E2}
+.fzI{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#0A1C2E;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);box-shadow:0 0 18px rgba(243,227,181,.35);animation:fzp 2.6s ease-in-out infinite}
+@keyframes fzp{50%{transform:rotate(12deg) scale(1.06)}}
+.fzS{position:fixed;inset:0;z-index:50;background:rgba(7,17,28,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}.fzS[hidden]{display:none}
+.fzC{width:100%;max-width:560px;height:min(86vh,720px);display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:linear-gradient(180deg,#0E2338,#0A1C2E);border:1px solid rgba(211,177,110,.5);border-bottom:0;animation:up .35s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.fzH{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(211,177,110,.25)}.fzH b{display:block;font-size:17px;color:#F3E3B5}.fzH small{display:block;font-size:12px;color:#B9C8D6}
+.fzH button{margin-inline-start:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(211,177,110,.55);background:none;color:#F3E3B5;font-size:22px;cursor:pointer}
+.fzL{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.8;white-space:pre-wrap}
+.m.b{align-self:flex-start;background:rgba(211,177,110,.12);border:1px solid rgba(211,177,110,.35);border-top-right-radius:4px}
+.m.u{align-self:flex-end;background:#D3B16E;color:#0A1C2E;border-top-left-radius:4px}
+.m .k{display:block;font-weight:800;color:#F3E3B5;margin-bottom:2px}
+.fzQ{display:flex;gap:8px;flex-wrap:wrap;padding:6px 14px}
+.fzQ button{padding:8px 14px;border-radius:999px;border:1px solid rgba(211,177,110,.55);background:rgba(255,255,255,.04);color:#F3E3B5;font:700 13.5px 'Tajawal';cursor:pointer}
+.fzIn{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(211,177,110,.25)}
+.fzIn input{flex:1;min-width:0;height:48px;border-radius:14px;border:1px solid rgba(211,177,110,.5);background:rgba(255,255,255,.05);color:#fff;padding:0 14px;font:500 16px 'Tajawal'}
+.fzIn button{height:48px;min-width:48px;border-radius:14px;border:0;cursor:pointer;font:800 14px 'Tajawal'}
+#fzMic{background:#7A1414;color:#fff;display:grid;place-items:center}#fzMic.on{animation:fzp 1s infinite}
+#fzGo{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E;padding:0 14px}
+@media (prefers-reduced-motion: reduce){.fz::after,.fzI,.fzC{animation:none}}
 </style>
 </head>
 <body>
@@ -61,16 +89,24 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
   <button class="mic intro" id="mic" type="button" aria-label="ابدأ التسجيل"><svg class="s1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="currentColor"/></svg><svg class="s2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><i></i><i></i></button>
   <div class="timer" id="tm"></div>
   <div class="alt" id="alt" hidden><b>تبي كلامك ينكتب؟</b><div class="altB"><a class="ghost" id="inChrome" hidden>افتح في كروم</a><button class="ghost" id="kbd" type="button">اكتب بصوت الكيبورد</button></div><small id="altS">اضغط المربع، ثم أيقونة المايك 🎤 في الكيبورد وتكلّم</small></div>
-  <div class="acts" id="acts" hidden><button class="send" id="send" type="button">أرسل لفرص المعتمد</button><button class="ghost" id="raed" type="button">مساعدة رائد</button><button class="ghost" id="clr" type="button">امسح</button></div>
+  <div class="tools" id="tools" hidden><button type="button" id="tEdit">✏️ تعديل</button><button type="button" id="tCut">✂️ قص</button><button type="button" id="tDel">⌫ حذف آخر جملة</button><button type="button" id="tUndo" disabled>↶ تراجع</button></div>
+  <button class="fz" id="fzOpen" type="button"><span class="fzI">✦</span><span><b>فُرصان</b><small>ذكاء فرص · ناقش عرضك معه</small></span></button>
+  <div class="acts" id="acts" hidden><button class="send" id="send" type="button">أرسل لفرص المعتمد</button><button class="ghost" id="clr" type="button">امسح</button></div>
   <p class="note">يوصل كلامك لإدارة شركة فرص المعتمد للعقارات على الواتساب، ونتواصل معك. وإذا ما فتح الواتساب: <b>0555101212</b><button class="cp" type="button" id="cpn">نسخ</button></p>
 </main>
+<div class="fzS" id="fzS" hidden role="dialog" aria-modal="true" aria-labelledby="fzT"><div class="fzC">
+  <div class="fzH"><span class="fzI">✦</span><div><b id="fzT">فُرصان</b><small>ذكاء فرص · من شركة فرص المعتمد للعقارات</small></div><button type="button" id="fzX" aria-label="إغلاق">×</button></div>
+  <div class="fzL" id="fzL" aria-live="polite"></div>
+  <div class="fzQ" id="fzQ"></div>
+  <div class="fzIn"><button type="button" id="fzMic" aria-label="جاوب بصوتك"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="fzTx" placeholder="اكتب ردّك لفُرصان…" aria-label="ردّك"><button type="button" id="fzGo">أرسل</button></div>
+</div></div>
 <script>
 (function(){
 const $=s=>document.querySelector(s),box=$('#box'),mic=$('#mic'),hint=$('#hint'),tm=$('#tm'),acts=$('#acts'),WA='966502809902';
 setTimeout(()=>{mic.classList.remove('intro');mic.classList.add('ready')},2700);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let noSR=false,rec=null,on=false,base='',sec=0,ti=0,mr=null,chunks=[],clip=null;
 const txt=()=>box.innerText.replace(/\s+$/,'');
-function upd(){acts.hidden=!(txt().trim()||clip)}
+function upd(){acts.hidden=!(txt().trim()||clip);$('#tools').hidden=!txt().trim()}
 box.addEventListener('input',upd);
 function setLive(l){const t=base;box.textContent=t;if(l){const s=document.createElement('span');s.className='live';s.textContent=(t?' ':'')+l;box.appendChild(s)}box.scrollTop=box.scrollHeight;upd()}
 function clock(){sec=0;tm.textContent='0:00';clearInterval(ti);ti=setInterval(()=>{sec++;tm.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(sec>=600)stop()},1000)}
@@ -94,13 +130,44 @@ function showAlt(){$('#alt').hidden=false;if(AND){const a=$('#inChrome');a.hidde
 $('#kbd').onclick=()=>{if(on)stop();box.focus();const r=document.createRange();r.selectNodeContents(box);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);hint.textContent='اضغط أيقونة المايك 🎤 في الكيبورد وتكلّم'};
 if(!SR||INAPP)showAlt();
 mic.onclick=start;
-/* رائد: يرتّب الكلام العقاري بكلام المعلن نفسه */
-window.RAED=window.RAED||{endpoint:'',prompt:'أنت رائد، مساعد عقاري لشركة فرص المعتمد للعقارات في الخرج. رتّب كلام المعلن عن عقاره فقط، بعربية واضحة ومحترمة، بدون أي إضافة أو اختراع، وارفض أي موضوع خارج العقار بلطف.'};
-function tidy(t){t=t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/(^|\s)(?:اممم*|اههه*|يعني|طيب)(?=\s|،|$)/g,'$1').replace(/\s+و(?=(?:ال)?(?:غرف|صال|مجلس|مطبخ|حمام|دورات|ملحق|سعر|مساح|عمر|قريب|شارع|ايجار|إيجار|مدخل|دور))/g,'\n');
- const seen=new Set();return t.split(/\n|،|\.(?!\d)/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>{if(!x||seen.has(x))return false;seen.add(x);return true}).map(x=>'• '+x).join('\n')}
-$('#raed').onclick=async()=>{const t=txt().trim();if(!t){hint.textContent='تكلّم أو اكتب أول، وبعدها رائد يساعدك';return}
- if(RAED.endpoint){hint.textContent='رائد يرتّب كلامك…';try{const r=await fetch(RAED.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:RAED.prompt,text:t})});const j=await r.json();if(j&&j.text){box.textContent=j.text;base=txt();hint.textContent='رائد رتّب كلامك، راجعه وأرسله';return}}catch(e){}}
- box.textContent=tidy(t);base=txt();hint.textContent='رائد رتّب كلامك بكلامك نفسه، راجعه وأرسله'};
+/* أدوات التعديل */
+const hist=[];function snap(){hist.push(box.innerText);if(hist.length>40)hist.shift();$('#tUndo').disabled=false}
+function setTxt(t){snap();box.textContent=t;base=txt();upd()}
+$('#tEdit').onclick=e=>{if(on)stop();box.focus();const r=document.createRange();r.selectNodeContents(box);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);hint.textContent='عدّل بإصبعك أو بالكيبورد مباشرة في المربع'};
+$('#tCut').onclick=()=>{const s=getSelection();const t=s&&s.toString();if(!t||!box.contains(s.anchorNode)){hint.textContent='حدّد الكلام اللي تبي تقصه بإصبعك، ثم اضغط «قص»';return}snap();try{navigator.clipboard&&navigator.clipboard.writeText(t)}catch(e){}s.deleteFromDocument();base=txt();upd();hint.textContent='قصّينا الكلام المحدد'};
+$('#tDel').onclick=()=>{const t=txt().trim();if(!t)return;const p=t.split(/(?<=[\n،.؟!])/);p.pop();setTxt(p.join('').replace(/[،\s]+$/,''));hint.textContent='حذفنا آخر جملة'};
+$('#tUndo').onclick=()=>{if(!hist.length)return;box.textContent=hist.pop();base=txt();$('#tUndo').disabled=!hist.length;upd();hint.textContent='رجّعنا آخر تغيير'};
+box.addEventListener('beforeinput',()=>{if(!box._s){snap();box._s=1;setTimeout(()=>box._s=0,1500)}});
+/* فُرصان: ذكاء فرص — يناقش المعلن في عرضه العقاري فقط */
+const HOODS=['أحد','الإزدهار','الأندلس','البدع','البديع','البرج','البركة','البساتين','التعاون','الثليماء','الجامعة','الحمراء','الخالدية','الخزامى','الدانة','الديرة','الراشدية','الراية','الرحاب','الرفاع','الرفيعة','الرمال','الروابي','الروضة','الريان','الريحان','الريف','الزاهر','السحاب','السعادة','السلام','السلمية','السليمانية','السهباء','السيح','الشهداء','الصافي','الصفاء','الصفوة','الصناعية الجديدة','العارض','العاصمية','العالية','العدامة','العزيزية','العسيلة','العفجة','العقيق','العيون','الفيصلية','القطار','القيروان','المجد','المحمدية','المسيل','المصيف','الملقا','المنار','المنتزه','المنصورة','المنيفية','الناصفة','النخيل','الندى','النرجس','النزهة','النسيم','النفل','النهضة','الهدا','الهياثم','الواحة','الورود','اليرموك','اليمامة','أم السلام','بدر','جوهرة البرج','حطين','سلطانة','طويق','غرناطة','غياضة','فرزان','مشرف','مشرفة','مقبولة','نجد'];const N=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function facts(t){const s=N(t),f={};
+ if(/(ايجار|للايجار|اجار|اأجر|تاجير|استئجار)/.test(s))f.deal='إيجار';else if(/(بيع|للبيع|ابيع)/.test(s))f.deal='بيع';
+ const K=[['أرض',/(ارض|اراضي|قطعه)/],['فيلا',/(فيلا|فله|فلل)/],['دبلكس',/دبلكس/],['شقة',/(شقه|شقق)/],['دور',/(دور |ادوار)/],['عمارة',/(عماره|عمائر|عماير)/],['محل',/(محل|محلات)/],['مستودع',/مستودع/],['استراحة',/استراح/],['مزرعة',/مزرع/]];const k=K.find(x=>x[1].test(s));if(k)f.kind=k[0];
+ const hd=HOODS.find(x=>s.includes(N(x).replace(/^ال/,''))&&s.includes(N(x)));if(hd)f.hood=hd;else{const m=s.match(/حي ([^\s،.]+(?: [^\s،.]+)?)/);if(m)f.hood=m[1]}
+ let m=s.match(/(\d[\d,.]*)\s*(?:متر|م2|م²|م\b|مربع)/);if(m)f.area=m[1]+' م²';
+ m=s.match(/(\d[\d,.]*)\s*(الف|مليون|ريال)/)||s.match(/(?:السعر|سعره|بسعر|الايجار|ايجاره)\s*:?\s*(\d[\d,.]*)\s*(الف|مليون|ريال)?/);if(m)f.price=m[1]+(m[2]?' '+m[2].replace('الف','ألف'):'');
+ m=s.match(/(\d+|غرفتين|ثلاث|اربع|خمس)\s*غرف/)||s.match(/(غرفه نوم|غرفتين)/);if(m)f.rooms=m[0];
+ if(/(زاويه|شارعين|ثلاث شوارع|اربع شوارع|على شارع)/.test(s))f.street=s.match(/(زاويه|شارعين|ثلاث شوارع|اربع شوارع|على شارع[^،.]*)/)[0];
+ m=s.match(/05\d{8}/);if(m)f.phone=m[0];return f}
+const ASK=[['deal','بيع ولا إيجار؟',['بيع','إيجار']],['kind','وش نوع العقار؟',['أرض','فيلا','شقة','دبلكس','عمارة','محل']],['hood','في أي حي؟',['السلام','النهضة','الخالدية','العزيزية']],['area','كم المساحة بالمتر؟',[]],['price','كم السعر اللي تبيه؟',['على السوم']],['phone','عطني رقم جوالك عشان نتواصل معك',[]]];
+const LBL={deal:'نوع العرض',kind:'نوع العقار',hood:'الحي',area:'المساحة',price:'السعر',phone:'جوال التواصل',rooms:'الغرف',street:'الشارع'};
+let pend=null;const fzL=$('#fzL'),fzQ=$('#fzQ');
+function bot(html,kicker){const d=document.createElement('div');d.className='m b';if(kicker){const k=document.createElement('span');k.className='k';k.textContent=kicker;d.append(k)}d.append(document.createTextNode(html));fzL.append(d);fzL.scrollTop=fzL.scrollHeight}
+function me(t){const d=document.createElement('div');d.className='m u';d.textContent=t;fzL.append(d);fzL.scrollTop=fzL.scrollHeight}
+function chips(a){fzQ.textContent='';a.forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{me(t);f(t)};fzQ.append(b)})}
+function next(){const f=facts(txt());const miss=ASK.find(a=>!f[a[0]]);
+ if(!miss){pend=null;bot('عرضك صار كامل 👌 تبي أرتّبه لك بشكل إعلان، ولا ترسله على طول؟','أنا أقول');chips([['رتّبه لي',()=>{order();}],['أرسله لفرص',()=>{$('#fzS').hidden=true;$('#send').click()}],['أضيف تفاصيل',()=>{pend='more';bot('تفضّل، قل اللي تبي تضيفه عن العقار')}]]);return}
+ pend=miss[0];bot(miss[1],'أنا أقول');chips(miss[2].map(x=>[x,v=>take(v)]).concat([['ما أعرف / بعدين',()=>{f[miss[0]]='—';ASK.splice(ASK.indexOf(miss),1);next()}]]))}
+function said(){const f=facts(txt());const L=Object.keys(LBL).filter(k=>f[k]).map(k=>'• '+LBL[k]+': '+f[k]);bot(L.length?L.join('\n'):'للحين ما قلت تفاصيل عن العقار','أنت قلت')}
+function take(v){v=v.trim();if(!v)return;const RE=/(عقار|ارض|أرض|بيت|فيلا|فله|شق|دور|عمار|محل|مستودع|استراح|مزرع|حي|متر|سعر|الف|ألف|ريال|شارع|غرف|صال|مطبخ|حمام|بيع|ايجار|إيجار|مساح|واجه|مخطط|قطعه|قطعة|05\d)/;
+ if(!pend&&!RE.test(v)){bot('أنا فُرصان مختص بالعقار بس 🙏 خلنا نكمل عرضك، وإذا عندك سؤال عقاري أبشر');return next()}
+ const lbl=pend&&pend!=='more'?LBL[pend]:'';const t=txt();setTxt((t?t+'\n':'')+(lbl?lbl+': ':'')+v);pend=null;bot('تمام، سجّلتها 👍');said();next()}
+function order(){const f=facts(txt());const head=[(f.kind||'عقار')+' '+(f.deal==='إيجار'?'للإيجار':'للبيع')+(f.hood?' في حي '+f.hood:'')+' — الخرج'];const L=['المساحة','السعر','الغرف','الشارع'].map((l,i)=>{const k=['area','price','rooms','street'][i];return f[k]&&f[k]!=='—'?'• '+l+': '+f[k]:''}).filter(Boolean);
+ const rest=txt().split(/\n|،/).map(x=>x.trim()).filter(x=>x&&!/^(نوع العرض|نوع العقار|الحي|المساحة|السعر|جوال التواصل)\s*:/.test(x)).map(x=>'• '+x.replace(/^•\s*/,''));const out=head.concat(L,rest,f.phone?['للتواصل: '+f.phone]:[]);setTxt([...new Set(out)].join('\n'));bot('رتّبته لك بكلامك نفسه، شوفه في المربع، وتقدر تعدّل عليه','أنا أقول');chips([['أرسله لفرص',()=>{$('#fzS').hidden=true;$('#send').click()}],['تراجع',()=>{$('#tUndo').click();bot('رجّعته مثل ما كان')}]])}
+$('#fzOpen').onclick=()=>{if(on)stop();$('#fzS').hidden=false;if(!fzL.children.length){bot('حيّاك الله 🌟 معك فُرصان، ذكاء فرص من شركة فرص المعتمد للعقارات.\nأساعدك ترتّب عرضك وأسألك عن اللي ناقصه، ونتناقش فيه سوا.');said();next()}setTimeout(()=>$('#fzTx').focus(),200)};
+$('#fzX').onclick=()=>{$('#fzS').hidden=true};$('#fzS').addEventListener('click',e=>{if(e.target.id==='fzS')$('#fzS').hidden=true});
+$('#fzGo').onclick=()=>{const v=$('#fzTx').value.trim();if(!v)return;$('#fzTx').value='';me(v);take(v)};$('#fzTx').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#fzGo').click()}});
+let fr=null;$('#fzMic').onclick=()=>{if(!SR||noSR){$('#fzTx').focus();bot('اضغط على خانة الكتابة، ثم مايك الكيبورد 🎤 وتكلّم');return}if(fr){try{fr.stop()}catch(e){}return}fr=new SR();fr.lang='ar-SA';fr.interimResults=false;$('#fzMic').classList.add('on');fr.onresult=e=>{const v=e.results[0][0].transcript;me(v);take(v)};fr.onerror=()=>{};fr.onend=()=>{fr=null;$('#fzMic').classList.remove('on')};try{fr.start()}catch(e){fr=null;$('#fzMic').classList.remove('on')}};
 $('#clr').onclick=()=>{if(on)stop();box.textContent='';base='';clip=null;hint.textContent='اضغط المايك وتكلّم عن عقارك بكيفك';upd()};
 $('#send').onclick=async()=>{if(on)stop();const t=txt().trim();const msg='السلام عليكم، أبي أعرض عقاري مع فرص المعتمد (طلب بالصوت)\n\n'+(t||'أرسلت لكم تسجيل صوتي عن العقار')+'\n\nمن صفحة: furas24.net/offer/voice';
  if(clip&&navigator.canShare&&navigator.canShare({files:[clip]})){try{await navigator.share({files:[clip],text:msg});return}catch(e){}}
