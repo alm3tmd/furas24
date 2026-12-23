@@ -59,7 +59,11 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
 @keyframes fzs{to{left:110%}}
 .fz b{display:block;font-size:18px;color:#F3E3B5}.fz small{display:block;font-size:12.5px;color:#C9D6E2}
 .fzI{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#0A1C2E;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);box-shadow:0 0 18px rgba(243,227,181,.35);animation:fzp 2.6s ease-in-out infinite}
-@keyframes fzp{50%{transform:rotate(12deg) scale(1.06)}}
+@keyframes fzp{50%{transform:scale(1.07)}}
+.fzI{position:relative;overflow:visible}.fzI svg{width:26px;height:26px;stroke-dasharray:70;animation:fzd 3.2s ease-in-out infinite}
+.fzI::before{content:"";position:absolute;inset:-5px;border-radius:18px;background:conic-gradient(from 0deg,transparent 0 70%,#F3E3B5 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;animation:fzr 2.4s linear infinite}
+.fzI em{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF6DA;box-shadow:0 0 10px #F3E3B5;top:-4px;inset-inline-end:-4px;animation:fzt 2s ease-in-out infinite}.fzI em+em{top:auto;bottom:-3px;inset-inline-end:auto;inset-inline-start:-3px;width:4px;height:4px;animation-delay:1s}
+@keyframes fzr{to{transform:rotate(360deg)}}@keyframes fzd{0%{stroke-dashoffset:70}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-70}}@keyframes fzt{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
 .fzS{position:fixed;inset:0;z-index:50;background:rgba(7,17,28,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}.fzS[hidden]{display:none}
 .fzC{width:100%;max-width:560px;height:min(86vh,720px);display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:linear-gradient(180deg,#0E2338,#0A1C2E);border:1px solid rgba(211,177,110,.5);border-bottom:0;animation:up .35s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -77,7 +81,7 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
 .fzIn button{height:48px;min-width:48px;border-radius:14px;border:0;cursor:pointer;font:800 14px 'Tajawal'}
 #fzMic{background:#7A1414;color:#fff;display:grid;place-items:center}#fzMic.on{animation:fzp 1s infinite}
 #fzGo{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E;padding:0 14px}
-@media (prefers-reduced-motion: reduce){.fz::after,.fzI,.fzC{animation:none}}
+@media (prefers-reduced-motion: reduce){.fz::after,.fzI,.fzC,.fzI::before,.fzI em,.fzI svg{animation:none}}
 </style>
 </head>
 <body>
@@ -88,47 +92,54 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
   <div class="box" id="box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="كلامك" data-ph="مثلاً: أرض للبيع في حي السلام، مساحتها 625 متر، على شارعين، والسعر 850 ألف…"></div>
   <button class="mic intro" id="mic" type="button" aria-label="ابدأ التسجيل"><svg class="s1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="currentColor"/></svg><svg class="s2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><i></i><i></i></button>
   <div class="timer" id="tm"></div>
-  <div class="alt" id="alt" hidden><b>تبي كلامك ينكتب؟</b><div class="altB"><a class="ghost" id="inChrome" hidden>افتح في كروم</a><button class="ghost" id="kbd" type="button">اكتب بصوت الكيبورد</button></div><small id="altS">اضغط المربع، ثم أيقونة المايك 🎤 في الكيبورد وتكلّم</small></div>
+  <div class="alt" id="alt" hidden><b>تبي كلامك ينكتب؟</b><div class="altB"><a class="ghost" id="inChrome" hidden>افتح في كروم</a><button class="ghost" id="kbd" type="button">اكتب بصوت الكيبورد</button><label class="ghost" id="capL" for="capF" hidden>سجّل من مسجّل الجوال</label></div><input type="file" id="capF" accept="audio/*" capture hidden><small id="altS">اضغط المربع، ثم أيقونة المايك 🎤 في الكيبورد وتكلّم</small></div>
+  <audio id="clipA" controls hidden style="width:100%;margin:6px 0"></audio>
   <div class="tools" id="tools" hidden><button type="button" id="tEdit">✏️ تعديل</button><button type="button" id="tCut">✂️ قص</button><button type="button" id="tDel">⌫ حذف آخر جملة</button><button type="button" id="tUndo" disabled>↶ تراجع</button></div>
-  <button class="fz" id="fzOpen" type="button"><span class="fzI">✦</span><span><b>فُرصان</b><small>ذكاء فرص · ناقش عرضك معه</small></span></button>
+  <button class="fz" id="fzOpen" type="button"><span class="fzI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em></em><em></em></span><span><b>مُعتَمَد</b><small>ذكاء فرص · ناقش عرضك معه</small></span></button>
   <div class="acts" id="acts" hidden><button class="send" id="send" type="button">أرسل لفرص المعتمد</button><button class="ghost" id="clr" type="button">امسح</button></div>
   <p class="note">يوصل كلامك لإدارة شركة فرص المعتمد للعقارات على الواتساب، ونتواصل معك. وإذا ما فتح الواتساب: <b>0555101212</b><button class="cp" type="button" id="cpn">نسخ</button></p>
 </main>
 <div class="fzS" id="fzS" hidden role="dialog" aria-modal="true" aria-labelledby="fzT"><div class="fzC">
-  <div class="fzH"><span class="fzI">✦</span><div><b id="fzT">فُرصان</b><small>ذكاء فرص · من شركة فرص المعتمد للعقارات</small></div><button type="button" id="fzX" aria-label="إغلاق">×</button></div>
+  <div class="fzH"><span class="fzI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em></em><em></em></span><div><b id="fzT">مُعتَمَد</b><small>ذكاء فرص · من شركة فرص المعتمد للعقارات</small></div><button type="button" id="fzX" aria-label="إغلاق">×</button></div>
   <div class="fzL" id="fzL" aria-live="polite"></div>
   <div class="fzQ" id="fzQ"></div>
-  <div class="fzIn"><button type="button" id="fzMic" aria-label="جاوب بصوتك"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="fzTx" placeholder="اكتب ردّك لفُرصان…" aria-label="ردّك"><button type="button" id="fzGo">أرسل</button></div>
+  <div class="fzIn"><button type="button" id="fzMic" aria-label="جاوب بصوتك"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="fzTx" placeholder="اكتب ردّك لمُعتَمَد…" aria-label="ردّك"><button type="button" id="fzGo">أرسل</button></div>
 </div></div>
 <script>
 (function(){
 const $=s=>document.querySelector(s),box=$('#box'),mic=$('#mic'),hint=$('#hint'),tm=$('#tm'),acts=$('#acts'),WA='966502809902';
 setTimeout(()=>{mic.classList.remove('intro');mic.classList.add('ready')},2700);
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let noSR=false,rec=null,on=false,base='',sec=0,ti=0,mr=null,chunks=[],clip=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,UA0=navigator.userAgent,BAD=/SamsungBrowser|; wv\)|FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|musical_ly/i.test(UA0);let noSR=BAD||(function(){try{return localStorage.f24noSR==='1'}catch(e){return false}})(),rec=null,on=false,base='',sec=0,ti=0,mr=null,chunks=[],clip=null;
 const txt=()=>box.innerText.replace(/\s+$/,'');
 function upd(){acts.hidden=!(txt().trim()||clip);$('#tools').hidden=!txt().trim()}
 box.addEventListener('input',upd);
 function setLive(l){const t=base;box.textContent=t;if(l){const s=document.createElement('span');s.className='live';s.textContent=(t?' ':'')+l;box.appendChild(s)}box.scrollTop=box.scrollHeight;upd()}
 function clock(){sec=0;tm.textContent='0:00';clearInterval(ti);ti=setInterval(()=>{sec++;tm.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(sec>=600)stop()},1000)}
 function stop(){on=false;clearInterval(ti);tm.textContent='';mic.classList.remove('on');mic.classList.add('ready');mic.setAttribute('aria-label','ابدأ التسجيل');try{rec&&rec.stop()}catch(e){}if(mr&&mr.state!=='inactive')mr.stop();hint.textContent=txt().trim()||clip?'تمام، راجع كلامك وأرسله':'اضغط المايك وتكلّم عن عقارك بكيفك';base=txt();upd()}
-async function startClip(){let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){hint.textContent='المايك مقفل. اسمح للموقع بالمايك من إعدادات المتصفح وحدّث الصفحة';return}
+function showClip(){const a=$('#clipA');try{a.src=URL.createObjectURL(clip);a.hidden=false}catch(e){}}
+function nativeRec(m){showAlt();$('#capL').hidden=false;hint.textContent=m||'اضغط «سجّل من مسجّل الجوال» ويفتح لك مسجّل الصوت'}
+$('#capF').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f){clip=f;showClip();hint.textContent='انحفظ تسجيلك ✓ أرسله لفرص المعتمد';upd()}};
+async function startClip(){if(!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return nativeRec();let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){let q='';try{q=(await navigator.permissions.query({name:'microphone'})).state}catch(x){}return nativeRec(q==='denied'?'المايك مقفل لهذا الموقع: اضغط القفل جنب الرابط ← الأذونات ← الميكروفون ← سماح. أو سجّل من مسجّل الجوال تحت':'ما قدرنا نشغّل المايك هنا، سجّل من مسجّل الجوال تحت')}
  const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||'';chunks=[];mr=new MediaRecorder(s,ty?{mimeType:ty}:{});mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
- mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());const b=(mr.mimeType||ty||'audio/webm').split(';')[0];const blob=new Blob(chunks,{type:b});if(blob.size>800){clip=new File([blob],'عرض بالصوت.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[b]||'webm'),{type:b});hint.textContent='انحفظ تسجيلك، أرسله لفرص المعتمد'}mr=null;upd()};
+ mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());const b=(mr.mimeType||ty||'audio/webm').split(';')[0];const blob=new Blob(chunks,{type:b});if(blob.size>800){clip=new File([blob],'عرض بالصوت.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[b]||'webm'),{type:b});showClip();hint.textContent='انحفظ تسجيلك ✓ اسمعه، ثم أرسله لفرص المعتمد'}else hint.textContent='ما انسجل صوت، اضغط المايك وتكلّم مرة ثانية';mr=null;upd()};
  mr.start();on=true;mic.classList.add('on');mic.classList.remove('ready');clock();hint.textContent='نسجّل صوتك… اضغط المايك إذا خلصت'}
 function start(){if(on)return stop();mic.classList.remove('intro');
- if(mr){mr.stop();return}if(!SR||noSR){if(window.MediaRecorder&&navigator.mediaDevices)return startClip();hint.textContent='متصفحك ما يدعم التسجيل، اكتب كلامك في المربع';box.focus();return}
+ if(mr){mr.stop();return}if(!SR||noSR)return startClip();
  base=txt();on=true;mic.classList.add('on');mic.classList.remove('ready');mic.setAttribute('aria-label','وقّف التسجيل');clock();hint.textContent='لحظة، نشغّل المايك…';
- const go=()=>{rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;
-  rec.onaudiostart=()=>{if(on)hint.textContent='نسمعك… تكلّم بكيفك، واضغط المايك إذا خلصت'};
-  rec.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const f=r[0].transcript.trim();if(f)base=(base?base+' ':'')+f}else live+=r[0].transcript}setLive(live.trim())};
-  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(/not-allowed|service|network|audio-capture|language/.test(e.error)){noSR=true;showAlt();on=false;try{rec.stop()}catch(x){}clearInterval(ti);tm.textContent='';mic.classList.remove('on');if(window.MediaRecorder&&navigator.mediaDevices){startClip();hint.textContent='متصفحك ما يكتب الصوت، فنسجّل صوتك مقطع وينرسل لنا كامل… اضغط المايك إذا خلصت'}else hint.textContent='متصفحك ما يدعم التسجيل، اكتب كلامك في المربع'}};
-  rec.onend=()=>{if(on)setTimeout(()=>{if(on)go()},150)};try{rec.start()}catch(e){stop()}};go()}
+ let fails=0,got=false,dead=false;
+ const fall=k=>{if(dead)return;dead=true;noSR=true;if(k)try{localStorage.f24noSR='1'}catch(x){}on=false;try{rec&&rec.abort()}catch(x){}clearInterval(ti);tm.textContent='';mic.classList.remove('on');showAlt();setTimeout(()=>{startClip();if(mr)hint.textContent='متصفحك ما يكتب الصوت، فنسجّل صوتك مقطع وينرسل لنا كامل… تكلّم، واضغط المايك إذا خلصت'},350)};
+ setTimeout(()=>{if(on&&!got&&!dead)fall()},7000);
+ const go=()=>{if(dead)return;const t0=Date.now();rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=!/Android/i.test(UA0);
+  rec.onresult=e=>{got=true;fails=0;let live='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const f=r[0].transcript.trim();if(f)base=(base?base+' ':'')+f}else live+=r[0].transcript}setLive(live.trim())};
+  rec.onaudiostart=()=>{got=true;if(on)hint.textContent='نسمعك… تكلّم بكيفك، واضغط المايك إذا خلصت'};
+  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(/not-allowed|service|network|audio-capture|language/.test(e.error))fall(1)};
+  rec.onend=()=>{if(!on||dead)return;if(Date.now()-t0<1500&&!got){if(++fails>=2)return fall(1)}setTimeout(()=>{if(on&&!dead)go()},150)};try{rec.start()}catch(e){fall()}};go()}
 
 /* أي متصفح أي جوال: إذا ما يكتب الصوت نسجّل مقطع، ونفتح كروم، أو نكتب بمايك الكيبورد */
 const UA=navigator.userAgent,AND=/Android/i.test(UA),INAPP=/; wv\)|FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|musical_ly|Twitter|GSA\/|Claude/i.test(UA);
 function showAlt(){$('#alt').hidden=false;if(AND){const a=$('#inChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end'}}
 $('#kbd').onclick=()=>{if(on)stop();box.focus();const r=document.createRange();r.selectNodeContents(box);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);hint.textContent='اضغط أيقونة المايك 🎤 في الكيبورد وتكلّم'};
-if(!SR||INAPP)showAlt();
+if(!SR||INAPP||noSR)showAlt();if(!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))$('#capL').hidden=false;
 mic.onclick=start;
 /* أدوات التعديل */
 const hist=[];function snap(){hist.push(box.innerText);if(hist.length>40)hist.shift();$('#tUndo').disabled=false}
@@ -138,7 +149,7 @@ $('#tCut').onclick=()=>{const s=getSelection();const t=s&&s.toString();if(!t||!b
 $('#tDel').onclick=()=>{const t=txt().trim();if(!t)return;const p=t.split(/(?<=[\n،.؟!])/);p.pop();setTxt(p.join('').replace(/[،\s]+$/,''));hint.textContent='حذفنا آخر جملة'};
 $('#tUndo').onclick=()=>{if(!hist.length)return;box.textContent=hist.pop();base=txt();$('#tUndo').disabled=!hist.length;upd();hint.textContent='رجّعنا آخر تغيير'};
 box.addEventListener('beforeinput',()=>{if(!box._s){snap();box._s=1;setTimeout(()=>box._s=0,1500)}});
-/* فُرصان: ذكاء فرص — يناقش المعلن في عرضه العقاري فقط */
+/* مُعتَمَد: ذكاء فرص — يناقش المعلن في عرضه العقاري فقط */
 const HOODS=['أحد','الإزدهار','الأندلس','البدع','البديع','البرج','البركة','البساتين','التعاون','الثليماء','الجامعة','الحمراء','الخالدية','الخزامى','الدانة','الديرة','الراشدية','الراية','الرحاب','الرفاع','الرفيعة','الرمال','الروابي','الروضة','الريان','الريحان','الريف','الزاهر','السحاب','السعادة','السلام','السلمية','السليمانية','السهباء','السيح','الشهداء','الصافي','الصفاء','الصفوة','الصناعية الجديدة','العارض','العاصمية','العالية','العدامة','العزيزية','العسيلة','العفجة','العقيق','العيون','الفيصلية','القطار','القيروان','المجد','المحمدية','المسيل','المصيف','الملقا','المنار','المنتزه','المنصورة','المنيفية','الناصفة','النخيل','الندى','النرجس','النزهة','النسيم','النفل','النهضة','الهدا','الهياثم','الواحة','الورود','اليرموك','اليمامة','أم السلام','بدر','جوهرة البرج','حطين','سلطانة','طويق','غرناطة','غياضة','فرزان','مشرف','مشرفة','مقبولة','نجد'];const N=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 function facts(t){const s=N(t),f={};
  if(/(ايجار|للايجار|اجار|اأجر|تاجير|استئجار)/.test(s))f.deal='إيجار';else if(/(بيع|للبيع|ابيع)/.test(s))f.deal='بيع';
@@ -160,16 +171,16 @@ function next(){const f=facts(txt());const miss=ASK.find(a=>!f[a[0]]);
  pend=miss[0];bot(miss[1],'أنا أقول');chips(miss[2].map(x=>[x,v=>take(v)]).concat([['ما أعرف / بعدين',()=>{f[miss[0]]='—';ASK.splice(ASK.indexOf(miss),1);next()}]]))}
 function said(){const f=facts(txt());const L=Object.keys(LBL).filter(k=>f[k]).map(k=>'• '+LBL[k]+': '+f[k]);bot(L.length?L.join('\n'):'للحين ما قلت تفاصيل عن العقار','أنت قلت')}
 function take(v){v=v.trim();if(!v)return;const RE=/(عقار|ارض|أرض|بيت|فيلا|فله|شق|دور|عمار|محل|مستودع|استراح|مزرع|حي|متر|سعر|الف|ألف|ريال|شارع|غرف|صال|مطبخ|حمام|بيع|ايجار|إيجار|مساح|واجه|مخطط|قطعه|قطعة|05\d)/;
- if(!pend&&!RE.test(v)){bot('أنا فُرصان مختص بالعقار بس 🙏 خلنا نكمل عرضك، وإذا عندك سؤال عقاري أبشر');return next()}
+ if(!pend&&!RE.test(v)){bot('أنا مُعتَمَد مختص بالعقار بس 🙏 خلنا نكمل عرضك، وإذا عندك سؤال عقاري أبشر');return next()}
  const lbl=pend&&pend!=='more'?LBL[pend]:'';const t=txt();setTxt((t?t+'\n':'')+(lbl?lbl+': ':'')+v);pend=null;bot('تمام، سجّلتها 👍');said();next()}
 function order(){const f=facts(txt());const head=[(f.kind||'عقار')+' '+(f.deal==='إيجار'?'للإيجار':'للبيع')+(f.hood?' في حي '+f.hood:'')+' — الخرج'];const L=['المساحة','السعر','الغرف','الشارع'].map((l,i)=>{const k=['area','price','rooms','street'][i];return f[k]&&f[k]!=='—'?'• '+l+': '+f[k]:''}).filter(Boolean);
  const rest=txt().split(/\n|،/).map(x=>x.trim()).filter(x=>x&&!/^(نوع العرض|نوع العقار|الحي|المساحة|السعر|جوال التواصل)\s*:/.test(x)).map(x=>'• '+x.replace(/^•\s*/,''));const out=head.concat(L,rest,f.phone?['للتواصل: '+f.phone]:[]);setTxt([...new Set(out)].join('\n'));bot('رتّبته لك بكلامك نفسه، شوفه في المربع، وتقدر تعدّل عليه','أنا أقول');chips([['أرسله لفرص',()=>{$('#fzS').hidden=true;$('#send').click()}],['تراجع',()=>{$('#tUndo').click();bot('رجّعته مثل ما كان')}]])}
-$('#fzOpen').onclick=()=>{if(on)stop();$('#fzS').hidden=false;if(!fzL.children.length){bot('حيّاك الله 🌟 معك فُرصان، ذكاء فرص من شركة فرص المعتمد للعقارات.\nأساعدك ترتّب عرضك وأسألك عن اللي ناقصه، ونتناقش فيه سوا.');said();next()}setTimeout(()=>$('#fzTx').focus(),200)};
+$('#fzOpen').onclick=()=>{if(on)stop();$('#fzS').hidden=false;if(!fzL.children.length){bot('حيّاك الله 🌟 معك مُعتَمَد، ذكاء فرص من شركة فرص المعتمد للعقارات.\nأساعدك ترتّب عرضك وأسألك عن اللي ناقصه، ونتناقش فيه سوا.');said();next()}setTimeout(()=>$('#fzTx').focus(),200)};
 $('#fzX').onclick=()=>{$('#fzS').hidden=true};$('#fzS').addEventListener('click',e=>{if(e.target.id==='fzS')$('#fzS').hidden=true});
 $('#fzGo').onclick=()=>{const v=$('#fzTx').value.trim();if(!v)return;$('#fzTx').value='';me(v);take(v)};$('#fzTx').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#fzGo').click()}});
 let fr=null;$('#fzMic').onclick=()=>{if(!SR||noSR){$('#fzTx').focus();bot('اضغط على خانة الكتابة، ثم مايك الكيبورد 🎤 وتكلّم');return}if(fr){try{fr.stop()}catch(e){}return}fr=new SR();fr.lang='ar-SA';fr.interimResults=false;$('#fzMic').classList.add('on');fr.onresult=e=>{const v=e.results[0][0].transcript;me(v);take(v)};fr.onerror=()=>{};fr.onend=()=>{fr=null;$('#fzMic').classList.remove('on')};try{fr.start()}catch(e){fr=null;$('#fzMic').classList.remove('on')}};
-$('#clr').onclick=()=>{if(on)stop();box.textContent='';base='';clip=null;hint.textContent='اضغط المايك وتكلّم عن عقارك بكيفك';upd()};
-$('#send').onclick=async()=>{if(on)stop();const t=txt().trim();const msg='السلام عليكم، أبي أعرض عقاري مع فرص المعتمد (طلب بالصوت)\n\n'+(t||'أرسلت لكم تسجيل صوتي عن العقار')+'\n\nمن صفحة: furas24.net/offer/voice';
+$('#clr').onclick=()=>{if(on)stop();box.textContent='';base='';clip=null;$('#clipA').hidden=true;hint.textContent='اضغط المايك وتكلّم عن عقارك بكيفك';upd()};
+$('#send').onclick=async()=>{if(on)stop();const t=txt().trim();const msg='السلام عليكم، أبي أعرض عقاري مع فرص المعتمد (طلب بالصوت)\n\n'+(t||'أرسلت لكم تسجيل صوتي عن العقار')+'\n\nمن صفحة: furas24.net/offer/voice';try{fetch('https://formsubmit.co/ajax/m3tmd.sa@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'فرص — عرض بالصوت جديد',_template:'box',_captcha:'false','النوع':'عرض بالصوت','التفاصيل':msg+(clip?'\n\n(فيه مقطع صوت يرسله المعلن على الواتساب)':'')})}).catch(()=>{})}catch(e){}
  if(clip&&navigator.canShare&&navigator.canShare({files:[clip]})){try{await navigator.share({files:[clip],text:msg});return}catch(e){}}
  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)};
 $('#cpn').onclick=async e=>{try{await navigator.clipboard.writeText('0555101212');e.target.textContent='✓ تم'}catch(x){}setTimeout(()=>e.target.textContent='نسخ',1500)};
