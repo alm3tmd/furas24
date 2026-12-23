@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مُعتَمَد — ذكاء فرص | شركة فرص المعتمد للعقارات</title>
-<meta name="description" content="مُعتَمَد، مساعد شركة فرص المعتمد للعقارات في الخرج: اسأله عن أسعار الأراضي والإيجارات في أحياء الخرج، واعرض عقارك معه.">
+<title>سند — ذكاء فرص | شركة فرص المعتمد للعقارات</title>
+<meta name="description" content="سند، مساعد شركة فرص المعتمد للعقارات في الخرج: اسأله عن أسعار الأراضي والإيجارات في أحياء الخرج، واعرض عقارك معه.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0A1C2E">
 <link rel="manifest" href="/q8n/manifest.json">
 <link rel="icon" href="/q8n/icon-192.png">
 <link rel="apple-touch-icon" href="/q8n/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مُعتَمَد">
+<meta name="apple-mobile-web-app-title" content="سند">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -36,8 +36,10 @@ main{flex:1;display:flex;flex-direction:column;max-width:760px;width:100%;margin
 .m.u{align-self:flex-end;background:#D3B16E;color:#0A1C2E;border-start-end-radius:6px;font-weight:500}
 .m a{color:#F3E3B5}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 8px}
-.chips button{padding:8px 12px;border-radius:20px;border:1px solid rgba(211,177,110,.55);background:rgba(211,177,110,.1);color:#F3E3B5;font:500 14px Tajawal;cursor:pointer}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 10px}
+.chips:empty{display:none}
+.chips button{min-width:0;height:44px;padding:0 10px;border-radius:14px;border:1px solid rgba(211,177,110,.5);background:rgba(211,177,110,.1);color:#F3E3B5;font:500 14px Tajawal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:center}
+.chips button:only-child,.chips button:last-child:nth-child(odd){grid-column:1/-1}
 .bar{display:flex;gap:8px;padding:10px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid rgba(211,177,110,.2);background:rgba(10,28,46,.85)}
 .bar input{flex:1;min-width:0;padding:13px 14px;border-radius:16px;border:1px solid rgba(211,177,110,.45);background:rgba(255,255,255,.06);color:#fff;font:16px Tajawal}
 .bar button{flex:none;width:50px;height:50px;border-radius:16px;border:0;cursor:pointer;display:grid;place-items:center}
@@ -65,19 +67,22 @@ body.lk #pin{display:flex}#pin .fzI{width:64px;height:64px;border-radius:20px}#p
 .pad button{height:62px;border-radius:18px;border:1px solid rgba(211,177,110,.45);background:rgba(255,255,255,.06);color:#fff;font:700 24px Tajawal;cursor:pointer}
 .pad button:active{background:rgba(211,177,110,.3)}.pad button.ok{background:#D3B16E;color:#0A1C2E;font-size:17px}
 .lnk{border:0;background:none;color:#B9C8D6;font:14px Tajawal;text-decoration:underline;cursor:pointer;margin-top:6px}
+.fzI svg.sg{width:27px;height:27px;overflow:visible}.fzI svg.sg path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:34;stroke-linejoin:round;stroke-dasharray:100;animation:sd 3.4s ease-in-out infinite}@keyframes sd{0%{stroke-dashoffset:100;fill-opacity:0}40%{stroke-dashoffset:0;fill-opacity:0}55%,82%{stroke-dashoffset:0;fill-opacity:1}100%{stroke-dashoffset:-100;fill-opacity:0}}
+.fzI.sm svg.sg{width:20px;height:20px}#pin .fzI svg.sg{width:44px;height:44px}
+@media (prefers-reduced-motion:reduce){.fzI svg.sg path{animation:none;fill-opacity:1}}
 </style>
 </head>
 <body class="lk">
 <div id="pin" role="dialog" aria-modal="true" aria-labelledby="pinT">
-  <span class="fzI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em></em><em></em></span>
-  <h1 id="pinT">مُعتَمَد</h1><p id="pinM">اكتب رقمك السري</p>
+  <span class="fzI"><svg class="sg" viewBox="20 -792 1325 1325" aria-hidden="true"><path pathLength="100" transform="scale(1,-1)" d="M1150 373 1295 450V192Q1295 100 1239 48Q1191 2 1112 0H1000Q932 0 884 34Q839 2 774 0H663Q639 0 612 5Q591 -89 512 -142Q441 -190 342 -190Q204 -190 129 -93Q70 -18 70 84Q70 160 105 219L243 248Q206 182 206 108Q206 37 243.5 -6.5Q281 -50 342 -50Q474 -50 474 69V326L619 403V198Q619 165 631.5 152.5Q644 140 676 140H754Q786 140 798.5 152.5Q811 165 811 198V350L957 426V198Q957 165 969.5 152.5Q982 140 1014 140H1093Q1125 140 1137.5 152.5Q1150 165 1150 198Z"/></svg><em></em><em></em></span>
+  <h1 id="pinT">سند</h1><p id="pinM">اكتب رقمك السري</p>
   <div class="dots" id="dots"></div>
   <div class="pad" id="pad"></div>
   <button type="button" id="pinF" class="lnk">نسيت الرقم؟</button>
 </div>
 <header class="top">
-  <span class="fzI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em></em><em></em></span>
-  <div><b>مُعتَمَد</b><small>ذكاء فرص · شركة فرص المعتمد للعقارات</small></div>
+  <span class="fzI"><svg class="sg" viewBox="20 -792 1325 1325" aria-hidden="true"><path pathLength="100" transform="scale(1,-1)" d="M1150 373 1295 450V192Q1295 100 1239 48Q1191 2 1112 0H1000Q932 0 884 34Q839 2 774 0H663Q639 0 612 5Q591 -89 512 -142Q441 -190 342 -190Q204 -190 129 -93Q70 -18 70 84Q70 160 105 219L243 248Q206 182 206 108Q206 37 243.5 -6.5Q281 -50 342 -50Q474 -50 474 69V326L619 403V198Q619 165 631.5 152.5Q644 140 676 140H754Q786 140 798.5 152.5Q811 165 811 198V350L957 426V198Q957 165 969.5 152.5Q982 140 1014 140H1093Q1125 140 1137.5 152.5Q1150 165 1150 198Z"/></svg><em></em><em></em></span>
+  <div><b>سند</b><small>ذكاء فرص · شركة فرص المعتمد للعقارات</small></div>
   <button id="inst" type="button" hidden>ثبّته تطبيق</button>
 </header>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="tC" aria-selected="true">المحادثة</button><button type="button" role="tab" id="tP" aria-selected="false">جلستي</button><button type="button" role="tab" id="tL" aria-selected="false">علّمه</button></div>
@@ -85,11 +90,12 @@ body.lk #pin{display:flex}#pin .fzI{width:64px;height:64px;border-radius:20px}#p
   <div id="chatW">
     <div id="chat" aria-live="polite"></div>
     <div class="chips" id="chips"></div>
-    <form class="bar" id="f"><button type="button" id="mic" aria-label="تكلّم"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="q" placeholder="اسأل مُعتَمَد…" aria-label="سؤالك" autocomplete="off"><button id="go" type="submit">أرسل</button></form>
+    <form class="bar" id="f"><button type="button" id="mic" aria-label="تكلّم"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="q" placeholder="اسأل سند…" aria-label="سؤالك" autocomplete="off"><button id="go" type="submit">أرسل</button></form>
   </div>
-  <section id="learn" aria-label="علّم مُعتَمَد">
-    <div class="card"><h2>الملف الموحّد <small id="kSN"></small></h2><p>هذا عقل مُعتَمَد الواحد: نفس الملف يقرأه في الموقع والتطبيق، وتعطيه لـ Claude أو ChatGPT بالرابط. تضيف له بكلمة «علّم مُعتَمَد» في محادثة Claude.</p><p class="ltr" style="margin-top:6px">furas24.net/q8n/knowledge.md <button class="cp" type="button" id="kCp">نسخ</button></p><div id="kS"></div></div>
-    <div class="card"><h2>ملاحظات خاصة في جوالك</h2><p>ملاحظات تنحفظ في جوالك بس، ما تنشر. ومُعتَمَد يرد منها في جوالك.</p>
+  <section id="learn" aria-label="علّم سند">
+    <div class="card"><h2>الملف الموحّد <small id="kSN"></small></h2><p>هذا عقل سند الواحد: نفس الملف يقرأه في الموقع والتطبيق، وتعطيه لـ Claude أو ChatGPT بالرابط. تضيف له بكلمة «علّم سند» في محادثة Claude.</p><p class="ltr" style="margin-top:6px">furas24.net/q8n/knowledge.md <button class="cp" type="button" id="kCp">نسخ</button></p><div id="kS"></div></div>
+    <div class="card"><h2>إضافة سند لكروم الكمبيوتر</h2><p>سند ينفتح على جنب أي صفحة تفتحها في كروم. تشتغل في كروم الكمبيوتر بس، الجوال ما يقبل إضافات.</p><div class="row"><a class="btn" href="/q8n/sanad-chrome.zip" download="سند - إضافة كروم.zip">نزّل الإضافة</a></div><p style="margin-top:8px">التركيب: فك الملف ← افتح chrome://extensions ← شغّل «وضع المطوّر» ← «تحميل إضافة غير مضغوطة» واختر المجلد.<br>الحذف: نفس الصفحة ← «إزالة» تحت سند.</p></div>
+    <div class="card"><h2>ملاحظات خاصة في جوالك</h2><p>ملاحظات تنحفظ في جوالك بس، ما تنشر. وسند يرد منها في جوالك.</p>
       <textarea id="kn" placeholder="مثلاً: عمولة البيع عندنا 2.5% · أو: أرض حي السلام رقم 512 مساحتها 625 متر وسعرها 850 ألف"></textarea>
       <div class="row"><button class="btn" id="kSave" type="button">احفظ المعلومة</button><button class="btn g" id="kExp" type="button">نسخة احتياطية</button><label class="btn g" for="kImp">استرجاع</label><input type="file" id="kImp" accept=".json,application/json" hidden></div></div>
     <div class="card"><h2>ملاحظاتك <small id="kN"></small></h2><div id="kL"></div></div>
@@ -123,8 +129,8 @@ let okS=false;try{okS=sessionStorage.q8nOk==='1'}catch(e){}if(okS&&get(K))open_(
 (function(){
 const $=s=>document.querySelector(s),chat=$('#chat'),q=$('#q'),PH='0555101212';
 /* ربط الذكاء الحقيقي لاحقاً: ضع رابط الخادم هنا */
-window.M3=window.M3||{endpoint:'',prompt:'أنت مُعتَمَد، مساعد شركة فرص المعتمد للعقارات في الخرج. ترد بلهجة سعودية عفوية مو فصحى (تراني بروح، أبشر، وش تبي)، بكلمات بسيطة بدون مبالغة، في العقار فقط، وما تخترع معلومة.'};
-const ICO='<span class="fzI sm"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+window.M3=window.M3||{endpoint:'',prompt:'أنت سند، مساعد شركة فرص المعتمد للعقارات في الخرج. ترد بلهجة سعودية عفوية مو فصحى (تراني بروح، أبشر، وش تبي)، بكلمات بسيطة بدون مبالغة، في العقار فقط، وما تخترع معلومة.'};
+const ICO='<span class="fzI sm"><svg class="sg" viewBox="20 -792 1325 1325" aria-hidden="true"><path pathLength="100" transform="scale(1,-1)" d="M1150 373 1295 450V192Q1295 100 1239 48Q1191 2 1112 0H1000Q932 0 884 34Q839 2 774 0H663Q639 0 612 5Q591 -89 512 -142Q441 -190 342 -190Q204 -190 129 -93Q70 -18 70 84Q70 160 105 219L243 248Q206 182 206 108Q206 37 243.5 -6.5Q281 -50 342 -50Q474 -50 474 69V326L619 403V198Q619 165 631.5 152.5Q644 140 676 140H754Q786 140 798.5 152.5Q811 165 811 198V350L957 426V198Q957 165 969.5 152.5Q982 140 1014 140H1093Q1125 140 1137.5 152.5Q1150 165 1150 198Z"/></svg></span>';
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function bot(html){const d=document.createElement('div');d.className='m b';d.innerHTML=ICO+'<div>'+html+'</div>';chat.append(d);chat.scrollTop=chat.scrollHeight;hist.push({r:'b',t:d.innerText});save()}
 function me(t){const d=document.createElement('div');d.className='m u';d.textContent=t;chat.append(d);chat.scrollTop=chat.scrollHeight;hist.push({r:'u',t});save()}
@@ -164,17 +170,18 @@ async function market(s){const n=nz(s);if(!/(سعر|اسعار|كم|متر|اي�
 /* الرد */
 async function think(s){const n=nz(s);
  if(M3.endpoint){try{const r=await fetch(M3.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:M3.prompt,knowledge:KS.map(k=>k.sec+': '+k.t).concat(K.map(k=>k.t)),history:hist.slice(-12),q:s})});const j=await r.json();if(j&&j.text)return esc(j.text)}catch(e){}}
- if(/^(السلام|سلام|هلا|مرحبا|اهلين|صباح|مساء|هاي)/.test(n))return 'وعليكم السلام، حيّاك الله 🌟 معك مُعتَمَد من شركة فرص المعتمد للعقارات. وش أقدر أخدمك فيه؟';
+ if(/^(السلام|سلام|هلا|مرحبا|اهلين|صباح|مساء|هاي)/.test(n))return 'وعليكم السلام، حيّاك الله 🌟 معك سند من شركة فرص المعتمد للعقارات. وش أقدر أخدمك فيه؟';
  if(/(شكرا|مشكور|يعطيك العافيه|تسلم)/.test(n))return 'العفو، بالخدمة دايم 🙏';
- if(/(من انت|وش اسمك|مين انت|عرفني بنفسك|تقدر تسوي|وش تسوي|ساعدني)/.test(n))return 'أنا مُعتَمَد، ذكاء فرص من شركة فرص المعتمد للعقارات في الخرج. أعطيك أسعار السوق في الأحياء، وأساعدك تعرض عقارك، وأتعلّم من اللي تعلّمني إياه.';
+ if(/(من انت|وش اسمك|مين انت|عرفني بنفسك|تقدر تسوي|وش تسوي|ساعدني)/.test(n))return 'أنا سند، ذكاء فرص من شركة فرص المعتمد للعقارات في الخرج. أعطيك أسعار السوق في الأحياء، وأساعدك تعرض عقارك، وأتعلّم من اللي تعلّمني إياه.';
+ if(/(اضافه|كروم|extension)/.test(n))return 'إضافة سند لكروم الكمبيوتر: <a href="/q8n/sanad-chrome.zip" download="سند - إضافة كروم.zip">نزّلها من هنا</a>\nالتركيب: فك الملف، افتح chrome://extensions، شغّل «وضع المطوّر»، واضغط «تحميل إضافة غير مضغوطة» واختر المجلد.\nالحذف: من نفس الصفحة اضغط «إزالة» تحت سند.\nالجوال ما يقبل إضافات، فيه تثبّتني تطبيق من زر «ثبّته تطبيق» فوق.';
  const k=fromK(s);if(k)return esc(k.t);
  const m=await market(s);if(m)return m;
  if(/(اعرض|عرض عقار|ابيع|بيع ارض|ابي ابيع|اجر|تأجير|تاجير|عندي ارض|عندي عماره|عندي بيت|عندي فيلا)/.test(n))return 'أبشر 👌 تقدر تعرض عقارك من هنا:\n← <a href="/offer/">اعرض عقارك</a> (تعبّي البيانات وتاخذ رقم إعلانك)\n← <a href="/offer/voice/">سجّل عرضك بصوتك</a>\nأو كلّمنا على '+phone();
  if(/(تواصل|رقم|جوال|اتصل|واتس|موقعكم|مكتبكم|وين انتم)/.test(n))return 'تواصل مع شركة فرص المعتمد للعقارات على '+phone()+'\nونخدمك في الخرج وأحيائها.';
  if(/(عموله|السعي|نسبه)/.test(n))return 'نسبة السعي تتحدد حسب نوع العقار والاتفاق. كلّم الفريق على '+phone()+' ويوضحون لك كل شي.';
  if(/(ارض|عقار|فيلا|عماره|شقه|ايجار|حي|مخطط|صك|متر|بيع|شراء|استثمار)/.test(n))return 'سؤال عقاري حلو، بس ما عندي إجابته الحين. علّمني المعلومة من تبويب «علّمه»، أو كلّم الفريق على '+phone();
- return 'أنا مُعتَمَد مختص بالعقار بس 🙏 اسألني عن أسعار الأحياء، أو عرض عقارك، أو أي شي عقاري.'}
-/* جلستي: مُعتَمَد الملقوف — يناقش أبو ياسر في صفقاته ويقارنها بالسوق. كل شي ينحفظ في الجوال بس */
+ return 'أنا سند مختص بالعقار بس 🙏 اسألني عن أسعار الأحياء، أو عرض عقارك، أو أي شي عقاري.'}
+/* جلستي: سند الملقوف — يناقش أبو ياسر في صفقاته ويقارنها بالسوق. كل شي ينحفظ في الجوال بس */
 let mode='c',D=null;let PL=[];try{PL=JSON.parse(localStorage.m3p||'[]')}catch(e){}
 const pSave=()=>{try{localStorage.m3p=JSON.stringify(PL.slice(-200))}catch(e){}};
 function money(n){const t=n.replace(/,/g,'');let m;if(m=t.match(/(\d+(?:\.\d+)?)\s*مليون(?:\s*و\s*(\d+)\s*(?:الف|ألف))?/))return Math.round(+m[1]*1e6+(m[2]?+m[2]*1e3:0));if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:الف|ألف|آلاف|الاف)/))return Math.round(+m[1]*1e3);
@@ -212,7 +219,7 @@ $('#mic').onclick=()=>{if(r){try{r.stop()}catch(e){}return}
  r.onend=()=>{clearTimeout(wd);r=null;$('#mic').classList.remove('on');if(fin.trim())ask(fin)};try{r.start()}catch(e){r=null;$('#mic').classList.remove('on')}};
 /* التبويبات */
 function tab(k){['tC','tP','tL'].forEach(i=>$('#'+i).setAttribute('aria-selected',String(i===k)));$('#chatW').classList.toggle('off',k==='tL');$('#learn').classList.toggle('on',k==='tL');if(k==='tL')return kDraw();const m=k==='tP'?'p':'c';if(m===mode)return;mode=m;D=null;chat.textContent='';
- if(m==='p'){bot('هلا أبو ياسر 😏 هنا جلستك الخاصة، وأنا ملقوف شوي.\nقل لي وش بعت أو أجّرت، وأنا أقارنه بالسوق وأسألك ليش سويت كذا.\nكل اللي نقوله هنا ينحفظ في جوالك بس.');chips(['صفقاتي'])}else{bot('حيّاك الله 🌟 معك مُعتَمَد. وش أقدر أخدمك فيه؟');chips(['كم سعر المتر في الخرج؟','إيجار الشقق في مشرف','أبي أعرض عقاري'])}}
+ if(m==='p'){bot('هلا أبو ياسر 😏 هنا جلستك الخاصة، وأنا ملقوف شوي.\nقل لي وش بعت أو أجّرت، وأنا أقارنه بالسوق وأسألك ليش سويت كذا.\nكل اللي نقوله هنا ينحفظ في جوالك بس.');chips(['صفقاتي'])}else{bot('حيّاك الله 🌟 معك سند. وش أقدر أخدمك فيه؟');chips(['كم سعر المتر في الخرج؟','إيجار الشقق في مشرف','أبي أعرض عقاري'])}}
 $('#tC').onclick=()=>tab('tC');$('#tP').onclick=()=>tab('tP');
 $('#tL').onclick=()=>tab('tL');
 /* التثبيت كتطبيق */
@@ -222,7 +229,7 @@ if(iOS&&!standalone)$('#inst').hidden=false;
 $('#inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('#inst').hidden=true}else bot('للتثبيت في الآيفون: اضغط زر المشاركة تحت ⬆️، ثم «إضافة إلى الشاشة الرئيسية»')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/q8n/sw.js').catch(()=>{});
 /* البداية */
-bot('حيّاك الله 🌟 معك مُعتَمَد، ذكاء فرص من شركة فرص المعتمد للعقارات.\nاسألني عن أسعار الأراضي والإيجارات في أحياء الخرج، أو اعرض عقارك معي.');
+bot('حيّاك الله 🌟 معك سند، ذكاء فرص من شركة فرص المعتمد للعقارات.\nاسألني عن أسعار الأراضي والإيجارات في أحياء الخرج، أو اعرض عقارك معي.');
 chips(['كم سعر المتر في الخرج؟','إيجار الشقق في مشرف','أبي أعرض عقاري','وش تقدر تسوي؟']);kDraw();
 })();
 </script>

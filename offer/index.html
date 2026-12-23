@@ -727,7 +727,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
 .seoK h2{margin:0 0 8px;font-size:20px;color:#0F2A44;line-height:1.5}.seoK h3{margin:14px 0 8px;font-size:16px;color:#8A6A2C}
 .seoK p{margin:0}.seoK strong{color:#0F2A44}
 .seoL{display:flex;flex-wrap:wrap;gap:8px}.seoL a{font-size:13px;padding:6px 12px;border-radius:999px;background:#FBF6EA;border:1px solid #E8D3A2;color:#0F2A44;text-decoration:none}.seoL a:hover{border-color:#D3B16E;background:#F6ECD6}
-.mtI{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font:800 13px Tajawal;color:#0A1C2E;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);vertical-align:-5px;margin-inline-end:4px;animation:mtP 2.4s ease-in-out infinite;box-shadow:0 0 0 0 rgba(243,227,181,.6)}@keyframes mtP{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(243,227,181,0)}}.capB{display:block;margin:8px 0;padding:11px;border-radius:14px;border:1.5px dashed #D3B16E;color:#F3E3B5;text-align:center;font-weight:700;cursor:pointer}@media (prefers-reduced-motion:reduce){.mtI{animation:none}}
+.mtI{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font:800 15px Tajawal;line-height:1;color:#0A1C2E;background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);vertical-align:-5px;margin-inline-end:4px;animation:mtP 2.4s ease-in-out infinite;box-shadow:0 0 0 0 rgba(243,227,181,.6)}@keyframes mtP{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(243,227,181,0)}}.capB{display:block;margin:8px 0;padding:11px;border-radius:14px;border:1.5px dashed #D3B16E;color:#F3E3B5;text-align:center;font-weight:700;cursor:pointer}@media (prefers-reduced-motion:reduce){.mtI{animation:none}}
 </style>
 </head>
 <body>
@@ -889,7 +889,7 @@ form>.box:nth-of-type(2){animation-delay:.05s}form>.box:nth-of-type(3){animation
   <div class="vwL" id="vxT" aria-live="polite"></div>
   <div class="vwQ" id="vwQ" hidden></div>
   <button type="button" class="vxMic" id="vxMic" aria-label="ابدأ الكلام"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-  <div class="vwB" id="vxM"><button type="button" data-m="edit" aria-pressed="false">تعديل</button><button type="button" data-m="del" aria-pressed="false">حذف</button><button type="button" id="vxU" disabled>رجوع</button><button type="button" id="vxS"><span class="mtI" aria-hidden="true">M</span> مُعتَمَد</button><button type="button" id="vxR">مقطع صوت</button><button type="button" class="ok2" id="vwOk">اعتمد</button></div>
+  <div class="vwB" id="vxM"><button type="button" data-m="edit" aria-pressed="false">تعديل</button><button type="button" data-m="del" aria-pressed="false">حذف</button><button type="button" id="vxU" disabled>رجوع</button><button type="button" id="vxS"><span class="mtI" aria-hidden="true">س</span> سند</button><button type="button" id="vxR">مقطع صوت</button><button type="button" class="ok2" id="vwOk">اعتمد</button></div>
   <div class="vwN" id="vxN" role="status"></div>
 </div></div>
 <div class="ov" id="ovOk" hidden><div class="ok" role="dialog" aria-modal="true" aria-labelledby="okNo"><button type="button" class="okX" id="okX" aria-label="إغلاق">×</button>
@@ -1218,13 +1218,13 @@ function parts(raw){let t=dg(raw).replace(/\r/g,'');const kinds='(?:أرض|عق�
  t=t.replace(/(^|\s)(?:اممم*|اههه*|يعني|طيب|السلام عليكم(?: ورحمة الله وبركاته)?)(?=\s|،|$)/g,'$1');
  t=t.replace(/\s+و(?=(?:ال)?(?:غرف|صال|مجلس|مطبخ|حمام|دورات|ملحق|مستودع|حوش|سطح|مصعد|موقف|مواقف|سعر|مساح|عمر|قريب|شارع|ايجار|إيجار|مدخل|مسبح|دور))/g,'\n');
  const seen=new Set();return t.split(/\n|،|؛|!|؟|,(?!\d)|\.(?!\d)/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>{const k=flat(x).o;if(!k||seen.has(k))return false;seen.add(k);return true})}
-function sanad(auto){const P=parts(det.value);if(!P.length)return say(auto?'':'اكتب أو تكلّم أول، وبعدها مُعتَمَد يرتّبه');const G={};P.forEach(x=>{const k=flat(x).o,h=(SEC.find(s=>s[1].test(k))||['معلومات إضافية'])[0];(G[h]=G[h]||[]).push(x)});
+function sanad(auto){const P=parts(det.value);if(!P.length)return say(auto?'':'اكتب أو تكلّم أول، وبعدها سند يرتّبه');const G={};P.forEach(x=>{const k=flat(x).o,h=(SEC.find(s=>s[1].test(k))||['معلومات إضافية'])[0];(G[h]=G[h]||[]).push(x)});
  const L=[st.kind+(st.deal==='sale'?' للبيع':' للإيجار')+(hs.value?' في حي '+hs.value:'')];const H=HN.filter(h=>G[h]);
- if(P.length<4||H.length===1){L.push(...P.map(x=>'• '+x))}else H.forEach(h=>L.push('',h,...G[h].map(x=>'• '+x)));setDet(L.join('\n'));say('مُعتَمَد رتّب عرضك بكلامك نفسه. راجعه، وإذا ما ناسبك اضغط رجوع')}
+ if(P.length<4||H.length===1){L.push(...P.map(x=>'• '+x))}else H.forEach(h=>L.push('',h,...G[h].map(x=>'• '+x)));setDet(L.join('\n'));say('سند رتّب عرضك بكلامك نفسه. راجعه، وإذا ما ناسبك اضغط رجوع')}
 /* رائد: مساعد الكتابة العقارية. إذا ضُبط له خادم ذكاء اصطناعي يستخدمه، وإلا يرتّب محلياً بكلام المعلن نفسه */
 window.RAED=window.RAED||{endpoint:'',prompt:'أنت رائد، مساعد عقاري لشركة فرص المعتمد للعقارات في الخرج. رتّب كلام المعلن عن عقاره فقط، بعربية واضحة ومحترمة، بدون أي إضافة أو اختراع، وارفض أي موضوع خارج العقار بلطف.'};
-async function raed(){const t=det.value.trim();if(!t)return say('اكتب أو تكلّم أول، وبعدها مُعتَمَد يساعدك');
- if(RAED.endpoint){say('مُعتَمَد يرتّب عرضك…');try{const r=await fetch(RAED.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:RAED.prompt,deal:st.deal,kind:st.kind,hood:hs.value,text:t})});const j=await r.json();if(j&&j.text){setDet(String(j.text));return say('مُعتَمَد رتّب عرضك. راجعه، وإذا ما ناسبك اضغط رجوع')}}catch(e){}}
+async function raed(){const t=det.value.trim();if(!t)return say('اكتب أو تكلّم أول، وبعدها سند يساعدك');
+ if(RAED.endpoint){say('سند يرتّب عرضك…');try{const r=await fetch(RAED.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:RAED.prompt,deal:st.deal,kind:st.kind,hood:hs.value,text:t})});const j=await r.json();if(j&&j.text){setDet(String(j.text));return say('سند رتّب عرضك. راجعه، وإذا ما ناسبك اضغط رجوع')}}catch(e){}}
  sanad(false)}
 $('#vxS').onclick=raed;
 /* وصف الإعلان: قصير يطلع سطر، ومفصّل يطلع مربعات، وأرقام الجوال ما تنشر */
