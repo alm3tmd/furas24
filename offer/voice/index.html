@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سجّل عرضك بصوتك | عقار الخرج — فرص المعتمد للعقارات</title>
+<meta name="description" content="سجّل عرض عقارك في الخرج بصوتك: أرض أو فيلا أو شقة أو محل، للبيع أو الإيجار. تكلّم، وفريق فرص المعتمد للعقارات يكمل الإعلان عنك.">
+<link rel="canonical" href="https://furas24.net/offer/voice/">
+<link rel="icon" type="image/png" sizes="64x64" href="/brand/m3tmd-nn-fav-64.png"><link rel="apple-touch-icon" href="/brand/m3tmd-nn-fav-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Tajawal',system-ui,sans-serif;background:linear-gradient(180deg,#07111C,#172E46);color:#fff;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;max-width:560px;display:flex;align-items:center;gap:10px;padding:16px 18px 0}
+.top img{width:44px;height:44px;border-radius:12px}
+.top b{font-size:16px;color:#F3E3B5}.top small{display:block;font-size:12px;color:#B9C8D6}
+.back{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(211,177,110,.55);color:#F3E3B5;text-decoration:none;font-size:22px}
+.wrap{flex:1;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 18px 36px}
+h1{margin:6px 0 0;font-size:24px;font-weight:800;text-align:center;color:#fff}
+.hint{margin:-8px 0 0;font-size:14px;color:#B9C8D6;text-align:center;min-height:1.4em}
+.box{width:100%;min-height:240px;max-height:46vh;overflow:auto;border-radius:22px;border:1.5px solid rgba(211,177,110,.6);background:rgba(255,255,255,.05);padding:16px 18px;font:500 19px/1.9 'Tajawal';color:#fff;white-space:pre-wrap;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px rgba(0,0,0,.25)}
+.box:empty::before{content:attr(data-ph);color:#8FA3B6}
+.box .live{color:#D3B16E}
+.mic{position:relative;width:112px;height:112px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:#7A1414;box-shadow:0 16px 36px rgba(0,0,0,.35);transition:transform .2s}
+.mic:active{transform:scale(.96)}
+.mic svg{position:absolute;width:44px;height:44px}
+.mic .s1{opacity:0}.mic .s2{opacity:1}
+.mic i{position:absolute;inset:0;border-radius:50%;border:2px solid #D3B16E;opacity:0}
+.mic.intro{animation:mBg 2.6s ease-in-out forwards}.mic.intro .s1{animation:mS1 2.6s ease-in-out forwards}.mic.intro .s2{animation:mS2 2.6s ease-in-out forwards}
+@keyframes mBg{0%,14%{background:#7A1414}34%{background:linear-gradient(180deg,#7A1414,#D3B16E)}48%,100%{background:#D3B16E}}
+@keyframes mS1{0%,12%{opacity:1;transform:scale(1);color:#fff}24%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.25);color:#0A1C2E}52%,60%{opacity:1;transform:scale(1);color:#0A1C2E}70%,100%{opacity:0;transform:scale(.3)}}
+@keyframes mS2{0%,62%{opacity:0;transform:scale(.4) rotate(-20deg)}74%{opacity:1;transform:scale(1.15) rotate(0);color:#0A1C2E}84%,100%{opacity:1;transform:scale(1);color:#0A1C2E}}
+.mic.ready{background:#D3B16E;color:#0A1C2E}
+.mic.on{background:#7A1414;color:#fff}
+.mic.on i{animation:ring 1.6s ease-out infinite}.mic.on i+i{animation-delay:.8s}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.timer{font:700 15px 'Tajawal';color:#F3E3B5;min-height:1.3em;direction:ltr}
+.acts{width:100%;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.acts button,.acts a{height:50px;padding:0 20px;border-radius:14px;font:800 15px 'Tajawal';cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.send{background:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);color:#0A1C2E;border:0;flex:1 1 220px}
+.ghost{background:transparent;color:#F3E3B5;border:1px solid rgba(211,177,110,.6)}
+.acts[hidden]{display:none}
+.note{font-size:12.5px;color:#8FA3B6;text-align:center;line-height:1.7}
+.note b{color:#F3E3B5;direction:ltr;unicode-bidi:isolate}
+.cp{background:none;border:1px solid rgba(211,177,110,.6);color:#F3E3B5;border-radius:999px;padding:2px 10px;font:700 12px 'Tajawal';cursor:pointer;margin-inline-start:6px}
+@media (prefers-reduced-motion: reduce){.mic.intro,.mic.intro .s1,.mic.intro .s2{animation:none}.mic.intro{background:#D3B16E;color:#0A1C2E}.mic.on i{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><img src="/brand/m3tmd-nn-logo-256.png" alt="شعار شركة فرص المعتمد للعقارات"><div><b>شركة فرص المعتمد للعقارات</b><small>حيث تُصنع الفرص</small></div><a class="back" href="/offer/" aria-label="رجوع لصفحة اعرض عقارك">›</a></header>
+<main class="wrap">
+  <h1>سجّل عرضك بصوتك</h1>
+  <p class="hint" id="hint">اضغط المايك وتكلّم عن عقارك بكيفك</p>
+  <div class="box" id="box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="كلامك" data-ph="مثلاً: أرض للبيع في حي السلام، مساحتها 625 متر، على شارعين، والسعر 850 ألف…"></div>
+  <button class="mic intro" id="mic" type="button" aria-label="ابدأ التسجيل"><svg class="s1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="currentColor"/></svg><svg class="s2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><i></i><i></i></button>
+  <div class="timer" id="tm"></div>
+  <div class="acts" id="acts" hidden><button class="send" id="send" type="button">أرسل لفرص المعتمد</button><button class="ghost" id="raed" type="button">مساعدة رائد</button><button class="ghost" id="clr" type="button">امسح</button></div>
+  <p class="note">يوصل كلامك لإدارة شركة فرص المعتمد للعقارات على الواتساب، ونتواصل معك. وإذا ما فتح الواتساب: <b>0555101212</b><button class="cp" type="button" id="cpn">نسخ</button></p>
+</main>
+<script>
+(function(){
+const $=s=>document.querySelector(s),box=$('#box'),mic=$('#mic'),hint=$('#hint'),tm=$('#tm'),acts=$('#acts'),WA='966502809902';
+setTimeout(()=>{mic.classList.remove('intro');mic.classList.add('ready')},2700);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false,base='',sec=0,ti=0,mr=null,chunks=[],clip=null;
+const txt=()=>box.innerText.replace(/\s+$/,'');
+function upd(){acts.hidden=!(txt().trim()||clip)}
+box.addEventListener('input',upd);
+function setLive(l){const t=base;box.textContent=t;if(l){const s=document.createElement('span');s.className='live';s.textContent=(t?' ':'')+l;box.appendChild(s)}box.scrollTop=box.scrollHeight;upd()}
+function clock(){sec=0;tm.textContent='0:00';clearInterval(ti);ti=setInterval(()=>{sec++;tm.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(sec>=600)stop()},1000)}
+function stop(){on=false;clearInterval(ti);tm.textContent='';mic.classList.remove('on');mic.classList.add('ready');mic.setAttribute('aria-label','ابدأ التسجيل');try{rec&&rec.stop()}catch(e){}if(mr&&mr.state!=='inactive')mr.stop();hint.textContent=txt().trim()||clip?'تمام، راجع كلامك وأرسله':'اضغط المايك وتكلّم عن عقارك بكيفك';base=txt();upd()}
+async function startClip(){let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){hint.textContent='المايك مقفل. اسمح للموقع بالمايك من إعدادات المتصفح وحدّث الصفحة';return}
+ const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||'';chunks=[];mr=new MediaRecorder(s,ty?{mimeType:ty}:{});mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());const b=(mr.mimeType||ty||'audio/webm').split(';')[0];const blob=new Blob(chunks,{type:b});if(blob.size>800){clip=new File([blob],'عرض بالصوت.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[b]||'webm'),{type:b});hint.textContent='انحفظ تسجيلك، أرسله لفرص المعتمد'}mr=null;upd()};
+ mr.start();on=true;mic.classList.add('on');mic.classList.remove('ready');clock();hint.textContent='نسجّل صوتك… اضغط المايك إذا خلصت'}
+function start(){if(on)return stop();mic.classList.remove('intro');
+ if(!SR){if(window.MediaRecorder&&navigator.mediaDevices)return startClip();hint.textContent='متصفحك ما يدعم التسجيل، اكتب كلامك في المربع';box.focus();return}
+ base=txt();on=true;mic.classList.add('on');mic.classList.remove('ready');mic.setAttribute('aria-label','وقّف التسجيل');clock();hint.textContent='لحظة، نشغّل المايك…';
+ const go=()=>{rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;
+  rec.onaudiostart=()=>{if(on)hint.textContent='نسمعك… تكلّم بكيفك، واضغط المايك إذا خلصت'};
+  rec.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const f=r[0].transcript.trim();if(f)base=(base?base+' ':'')+f}else live+=r[0].transcript}setLive(live.trim())};
+  rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(/not-allowed|service/.test(e.error)){on=false;stop();hint.textContent='المايك مقفل. اسمح للموقع بالمايك من إعدادات المتصفح وحدّث الصفحة';return}};
+  rec.onend=()=>{if(on)setTimeout(()=>{if(on)go()},150)};try{rec.start()}catch(e){stop()}};go()}
+mic.onclick=start;
+/* رائد: يرتّب الكلام العقاري بكلام المعلن نفسه */
+window.RAED=window.RAED||{endpoint:'',prompt:'أنت رائد، مساعد عقاري لشركة فرص المعتمد للعقارات في الخرج. رتّب كلام المعلن عن عقاره فقط، بعربية واضحة ومحترمة، بدون أي إضافة أو اختراع، وارفض أي موضوع خارج العقار بلطف.'};
+function tidy(t){t=t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/(^|\s)(?:اممم*|اههه*|يعني|طيب)(?=\s|،|$)/g,'$1').replace(/\s+و(?=(?:ال)?(?:غرف|صال|مجلس|مطبخ|حمام|دورات|ملحق|سعر|مساح|عمر|قريب|شارع|ايجار|إيجار|مدخل|دور))/g,'\n');
+ const seen=new Set();return t.split(/\n|،|\.(?!\d)/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>{if(!x||seen.has(x))return false;seen.add(x);return true}).map(x=>'• '+x).join('\n')}
+$('#raed').onclick=async()=>{const t=txt().trim();if(!t){hint.textContent='تكلّم أو اكتب أول، وبعدها رائد يساعدك';return}
+ if(RAED.endpoint){hint.textContent='رائد يرتّب كلامك…';try{const r=await fetch(RAED.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:RAED.prompt,text:t})});const j=await r.json();if(j&&j.text){box.textContent=j.text;base=txt();hint.textContent='رائد رتّب كلامك، راجعه وأرسله';return}}catch(e){}}
+ box.textContent=tidy(t);base=txt();hint.textContent='رائد رتّب كلامك بكلامك نفسه، راجعه وأرسله'};
+$('#clr').onclick=()=>{if(on)stop();box.textContent='';base='';clip=null;hint.textContent='اضغط المايك وتكلّم عن عقارك بكيفك';upd()};
+$('#send').onclick=async()=>{if(on)stop();const t=txt().trim();const msg='السلام عليكم، أبي أعرض عقاري مع فرص المعتمد (طلب بالصوت)\n\n'+(t||'أرسلت لكم تسجيل صوتي عن العقار')+'\n\nمن صفحة: furas24.net/offer/voice';
+ if(clip&&navigator.canShare&&navigator.canShare({files:[clip]})){try{await navigator.share({files:[clip],text:msg});return}catch(e){}}
+ location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)};
+$('#cpn').onclick=async e=>{try{await navigator.clipboard.writeText('0555101212');e.target.textContent='✓ تم'}catch(x){}setTimeout(()=>e.target.textContent='نسخ',1500)};
+})();
+</script>
+</body>
+</html>
