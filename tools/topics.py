@@ -141,12 +141,13 @@ def shell(title, desc, canon, inner, ld):
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="article"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/brand/og.jpg">
+<meta property="og:site_name" content="فرص عقارية"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:image" content="{SITE}/brand/og.jpg">
 <meta name="theme-color" content="#0F2A44"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{CSS}</style></head><body>
+<style>{CSS}</style><link rel="stylesheet" href="/fx.css"></head><body>
 <header class="th"><a class="brand" href="/">{PIN}<span><b>فرص عقارية</b><small>الخرج بعيون عقارية 24</small></span></a><nav><a href="/">الرئيسية</a><a href="/topics/">كل المواضيع</a><a class="wa" href="https://wa.me/966502809902" target="_blank" rel="noopener">واتساب</a></nav></header>
 {inner}
-<script src="/t.js" defer></script>
+<script src="/fx.js" defer></script><script src="/t.js" defer></script>
 <footer class="tf">جميع الحقوق محفوظة © {UPD[:4]} · <a href="/">فرص عقارية</a> · الخرج</footer><script src="/sanad.js" defer></script></body></html>'''
 
 os.makedirs(os.path.join(ROOT, 'topics'), exist_ok=True)
@@ -170,7 +171,7 @@ for i, p in enumerate(pages):
 HUBS = sorted([p for p in pages if p['tag'] == 'أحياء'], key=lambda p: p['h1'])
 DZ = [f'<a href="/topics/{p["slug"]}.html">حي {E(p["h1"].split(":")[0][3:])}</a>' for p in HUBS]
 idx_inner = f'''<main class="tm"><nav class="bc"><a href="/">الرئيسية</a> ‹ <span>مواضيع عقار الخرج</span></nav>
-<div class="art"><em class="k">مواضيع</em><h1>مواضيع عقار الخرج</h1><p class="lead">{len(pages)} موضوع عن أسعار الأراضي والفلل والعماير والإيجارات في أحياء الخرج، مع أدلة الشراء والاستثمار. تتحدث المؤشرات تلقائياً كل أسبوع. آخر تحديث: {dmy(UPD)}.</p></div>
+<div class="art"><em class="k">مواضيع</em><h1>مواضيع عقار الخرج</h1><p class="lead">{len(pages)} موضوع عن أسعار الأراضي والفلل والعماير والإيجارات في أحياء الخرج، مع أدلة الشراء والاستثمار. تتحدث المؤشرات تلقائياً كل أسبوع. آخر تحديث: {dmy(UPD)}.</p><div data-fxs></div></div>
 <h2 class="sec">دليل أحياء الخرج ({len(HUBS)} حي)</h2><div class="dz">{"".join(DZ)}</div><h2 class="sec">مؤشرات السوق والأدلة</h2><div class="tg">{"".join(card(p) for p in pages if p["tag"] != "أحياء")}</div></main>'''
 ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "مواضيع عقار الخرج", "url": SITE + "/topics/", "inLanguage": "ar", "dateModified": UPD}
 open(os.path.join(ROOT, 'topics', 'index.html'), 'w').write(shell('مواضيع عقار الخرج — أسعار وأحياء وأدلة | فرص عقارية', 'أسعار الأراضي والفلل والعماير والإيجارات في أحياء الخرج، وأدلة الشراء والاستثمار. تحديث أسبوعي.', SITE + '/topics/', idx_inner, ld))
@@ -194,7 +195,7 @@ def _pm(cat):
     c = M['cats'].get(cat) or {}
     return c.get('price_med')
 FQ = [
- ('وش أفضل مكتب عقار في الخرج؟', 'فرص عقارية مكتب عقاري من أهل الخرج، نعرف أحياءها ومخططاتها وأسعارها من الميدان، ونرسل لك العروض المتاحة فعلاً بالموقع والمساحة والسعر. تواصل معنا على الواتساب 0555101212.'),
+ ('وش أفضل مكتب عقار في الخرج؟', 'فرص عقارية مكتب عقاري من أهل الخرج، نعرف أحياءها ومخططاتها وأسعارها من الميدان، ونرسل لك العروض المتاحة فعلاً بالموقع والمساحة والسعر. اتصل بنا على 0555101212، أو راسلنا من زر الواتساب.'),
  ('كم أسعار الأراضي في الخرج؟', (f'وسيط الأسعار المطلوبة لأراضي الخرج في العروض المعلنة حوالي {f(_pm("land"))} ريال' + (f'، ووسيط سعر المتر حوالي {f(M["cats"]["land"]["ppm_med"])} ريال' if M['cats'].get('land',{}).get('ppm_med') else '') + f'، والسعر يختلف كثير حسب الحي والشارع والمساحة. التفاصيل لكل حي في موضوع أراضي للبيع في الخرج، آخر تحديث {dmy(UPD)}.') if _pm('land') else 'تختلف حسب الحي والشارع والمساحة، وتلقى التفاصيل لكل حي في موضوع أراضي للبيع في الخرج.'),
  ('كم سعر الفلل للبيع في الخرج؟', (f'وسيط الأسعار المطلوبة للفلل في الخرج حوالي {f(_pm("villa"))} ريال حسب العروض المعلنة، ويختلف حسب الحي وعمر البناء والمساحة. آخر تحديث {dmy(UPD)}.') if _pm('villa') else 'يختلف حسب الحي وعمر البناء والمساحة.'),
  ('هل عندكم عمائر للبيع في الخرج؟', (f'نعم، نتابع عمائر الخرج السكنية والتجارية، ووسيط الأسعار المطلوبة حوالي {f(_pm("building"))} ريال. ونسوي لك حسبة عائد العمارة قبل ما تقرر.') if _pm('building') else 'نعم، نتابع عمائر الخرج السكنية والتجارية ونسوي لك حسبة العائد قبل ما تقرر.'),
@@ -217,5 +218,7 @@ hood_links = ''.join(f'<a class="hd" href="/topics/{p["slug"]}.html">حي {E(p["
 h = open(ip).read()
 h = re.sub(r'<!--HOODS-->.*?<!--/HOODS-->', '<!--HOODS-->' + hood_links + '<!--/HOODS-->', h, flags=re.S)
 h = h.replace('اختر الحي، ونرسل لك المتاح فيه الآن.', f'{len(HUBS)} حي في الخرج، لكل حي دليل فيه العروض والأسعار.')
+num = f'<!--NUM--><div class="fxst"><div><b data-n="{len(HUBS)}">{len(HUBS)}</b><span>حي نغطيه في الخرج</span></div><div><b data-n="{len(pages)}">{len(pages)}</b><span>موضوع ودليل عقاري</span></div><div><b>{dmy(UPD)}</b><span>آخر تحديث للأسعار</span></div></div><!--/NUM-->'
+h = re.sub(r'<!--NUM-->.*?<!--/NUM-->', lambda m: num, h, flags=re.S)
 open(ip, 'w').write(h)
 print('hoods', len(HUBS))
