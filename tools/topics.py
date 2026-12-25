@@ -131,6 +131,35 @@ for d in ALL_D:
             f'<a class="cta" href="{wa("أبي عقار في حي " + d + " بالخرج")}" target="_blank" rel="noopener">اطلب عروض حي {E(d)} على الواتساب</a>')
     pages.append(dict(slug=slug('حي', d, 'الخرج'), title=f'حي {d} بالخرج — دليل العقار والأسعار', h1=f'حي {d} بالخرج: دليل العقار', desc=f'دليل العقار في حي {d} بالخرج: عدد العروض ووسيط الأسعار للأراضي والفلل والعماير والإيجار، تحديث أسبوعي.', kicker='دليل الأحياء', body=body, tag='أحياء'))
 
+# ---------- مقارنات الأحياء (قائمة ثابتة حتى ما تتغير الروابط) ----------
+PAIRS = [('مشرف','الصفاء'),('مشرف','اليرموك'),('مشرف','النهضة'),('مشرف','السلام'),('مشرف','الفيصلية'),('مشرف','العيون'),('الصفاء','الفيصلية'),('الصفاء','اليرموك'),('الفيصلية','الورود'),('العيون','القطار')]
+for a, b in PAIRS:
+    rows = ''; say = []
+    for cat, (label, one, many) in CAT.items():
+        c = M['cats'].get(cat) or {}
+        def g(d):
+            r = (c.get('districts') or {}).get(d) or {}
+            ok = r.get('n', 0) >= 3
+            return (c.get('listed') or {}).get(d) or r.get('n', 0), r.get('price_med') if ok else None, r.get('ppm_med') if ok else None
+        x, y = g(a), g(b)
+        if not (x[0] or y[0]): continue
+        s = lambda v: f(v) if v else '—'
+        rows += f'<tr><td>{label} · عدد العروض</td><td>{s(x[0])}</td><td>{s(y[0])}</td></tr>'
+        if x[1] or y[1]: rows += f'<tr><td>{label} · وسيط السعر</td><td>{s(x[1])}</td><td>{s(y[1])}</td></tr>'
+        if x[2] or y[2]: rows += f'<tr><td>{label} · سعر المتر</td><td>{s(x[2])}</td><td>{s(y[2])}</td></tr>'
+        i = 2 if x[2] and y[2] else 1
+        if x[i] and y[i] and x[i] != y[i]:
+            lo, hi = (a, b) if x[i] < y[i] else (b, a)
+            say.append(f'<li>{label}: {"سعر المتر" if i == 2 else "السعر المطلوب"} في حي {lo} أقل من حي {hi} بحوالي {round(abs(x[i]-y[i])/max(x[i],y[i])*100)}%.</li>')
+    if not say: say = ['<li>العروض هالأسبوع ما تكفي نحكم بينهم بالسعر، فالمعاينة هي الفيصل.</li>']
+    body = (f'<p class="lead">محتار بين حي {E(a)} وحي {E(b)}؟ هذي أرقام الحيين جنب بعض من العروض المعلنة، وتتحدث كل أسبوع.</p>'
+            f'<table class="tb"><thead><tr><th></th><th>حي {E(a)}</th><th>حي {E(b)}</th></tr></thead><tbody>{rows}</tbody></table>'
+            '<p class="muted">الأسعار بالريال، وهي أسعار مطلوبة في الإعلانات مو أسعار بيع نهائية. علامة — يعني العروض قليلة وما تكفي نطلع منها رقم.</p>'
+            f'<h2>وش تقول الأرقام؟</h2><ul>{"".join(say)}</ul>'
+            f'<h2>كمّل قراءتك</h2><ul><li><a href="{slug("حي", a, "الخرج")}.html">دليل حي {E(a)}</a></li><li><a href="{slug("حي", b, "الخرج")}.html">دليل حي {E(b)}</a></li><li><a href="/compare/">قارن بين أي حيين ثانيين</a></li></ul>'
+            f'<a class="cta" href="{wa(f"محتار بين حي {a} وحي {b} في الخرج، وش تنصحوني؟")}" target="_blank" rel="noopener">انصحوني بالأنسب لي</a>')
+    pages.append(dict(slug=slug('حي', a, 'أو', 'حي', b, 'الخرج'), title=f'حي {a} أو حي {b} في الخرج؟ مقارنة الأسعار والعروض', h1=f'حي {a} أو حي {b} في الخرج؟', desc=f'مقارنة بين حي {a} وحي {b} في الخرج: عدد العروض ووسيط الأسعار وسعر المتر، تحديث أسبوعي.', kicker='مقارنة أحياء', body=body, tag='مقارنة'))
+
 # ---------- render ----------
 CSS = open(os.path.join(ROOT, 'tools/topics.css')).read()
 def card(p):
@@ -144,7 +173,7 @@ def shell(title, desc, canon, inner, ld):
 <meta name="theme-color" content="#0F2A44"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
-<header class="th"><a class="brand" href="/">{PIN}<span><b>فرص عقارية</b><small>الخرج بعيون عقارية 24</small></span></a><nav><a href="/">الرئيسية</a><a href="/topics/">كل المواضيع</a><a class="wa" href="https://wa.me/966502809902" target="_blank" rel="noopener">واتساب</a></nav></header>
+<header class="th"><a class="brand" href="/">{PIN}<span><b>فرص عقارية</b><small>الخرج بعيون عقارية 24</small></span></a><nav><a href="/">الرئيسية</a><a href="/topics/">كل المواضيع</a><a href="/calc/">حاسبة التمويل</a><a href="/visit/">احجز معاينة</a><a href="/compare/">قارن الأحياء</a><a class="wa" href="https://wa.me/966502809902" target="_blank" rel="noopener">واتساب</a></nav></header>
 {inner}
 <script src="/t.js" defer></script>
 <footer class="tf">جميع الحقوق محفوظة © {UPD[:4]} · <a href="/">فرص عقارية</a> · الخرج</footer><script src="/sanad.js" defer></script></body></html>'''
@@ -177,7 +206,7 @@ open(os.path.join(ROOT, 'topics', 'index.html'), 'w').write(shell('مواضيع 
 
 # home cards feed + sitemap
 json.dump({'updated': UPD, 'count': len(pages), 'items': [{'slug': p['slug'], 'h1': p['h1'], 'kicker': p['kicker'], 'desc': p['desc']} for p in pages]}, open(os.path.join(ROOT, 'data/topics.json'), 'w'), ensure_ascii=False)
-urls = [SITE + '/', SITE + '/offer/', SITE + '/offer/voice/', SITE + '/ads/m3tmd/', SITE + '/topics/'] + [f'{SITE}/topics/{U.quote(p["slug"])}.html' for p in pages]
+urls = [SITE + '/', SITE + '/offer/', SITE + '/offer/voice/', SITE + '/ads/m3tmd/', SITE + '/calc/', SITE + '/visit/', SITE + '/compare/', SITE + '/topics/'] + [f'{SITE}/topics/{U.quote(p["slug"])}.html' for p in pages]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{UPD}</lastmod></url>\n' for u in urls) + '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
 print('pages', len(pages))
@@ -185,7 +214,7 @@ print('pages', len(pages))
 # inject 12 cards into home page
 over = [p for p in pages if p['kicker'] == 'مؤشر السوق']
 dist = [p for p in pages if p['kicker'].startswith('حي ')]
-arts = [p for p in pages if p not in over and p not in dist]
+arts = [p for p in pages if p not in over and p not in dist and p['tag'] != 'مقارنة']
 pick = (over + dist[:4] + arts[:3])[:12]
 cards = '<div class="tgrid">' + ''.join(f'<a class="tcard" href="/topics/{p["slug"]}.html"><em>{E(p["kicker"])}</em><b>{E(p["h1"])}</b><small>{E(p["desc"])}</small></a>' for p in pick) + '</div>'
 
@@ -219,3 +248,10 @@ h = re.sub(r'<!--HOODS-->.*?<!--/HOODS-->', '<!--HOODS-->' + hood_links + '<!--/
 h = h.replace('اختر الحي، ونرسل لك المتاح فيه الآن.', f'{len(HUBS)} حي في الخرج، لكل حي دليل فيه العروض والأسعار.')
 open(ip, 'w').write(h)
 print('hoods', len(HUBS))
+
+# صفحات الأدوات + روابط المقارنات
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(ROOT, 'tools/apps.py')], check=True)
+cp = os.path.join(ROOT, 'compare/index.html'); h = open(cp).read()
+cmp_cards = '<h2 class="sec">مقارنات جاهزة</h2><div class="tg">' + ''.join(card(p) for p in pages if p['tag'] == 'مقارنة') + '</div>'
+open(cp, 'w').write(re.sub(r'<!--PAIRS-->.*?<!--/PAIRS-->', lambda m: '<!--PAIRS-->' + cmp_cards + '<!--/PAIRS-->', h, flags=re.S))
