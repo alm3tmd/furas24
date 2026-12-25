@@ -111,7 +111,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 let day='',tm='';
 function chips(id,arr,cb){arr.forEach(([v,a,b])=>{const e=document.createElement('button');e.type='button';e.className='ch';e.setAttribute('aria-pressed','false');e.textContent=a;const s=document.createElement('small');s.textContent=b;e.append(s);e.onclick=()=>{$(id).querySelectorAll('.ch').forEach(x=>x.setAttribute('aria-pressed',x===e));cb(v)};$(id).append(e)})}
 const W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],ds=[];
-for(let i=1;i<=7;i++){const t=new Date();t.setDate(t.getDate()+i);const s=t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear();ds.push([W[t.getDay()]+' '+s,i===1?'بكرة':W[t.getDay()],s])}
+for(let i=1;i<=8;i++){const t=new Date();t.setDate(t.getDate()+i);if(t.getDay()===5)continue;const s=t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear();ds.push([W[t.getDay()]+' '+s,i===1?'بكرة':W[t.getDay()],s])}
 chips('days',ds,v=>day=v);chips('times',[['الصبح','الصبح','9 إلى 12'],['العصر','العصر','4 إلى 6'],['المغرب','المغرب','6 إلى 8']],v=>tm=v);
 if(Q.get('n'))$('no').value=N(Q.get('n')).slice(0,8);
 if(Q.get('hood')&&[...$('ho').options].some(o=>o.value===Q.get('hood')))$('ho').value=Q.get('hood');
