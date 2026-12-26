@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خريطة عقارات الخرج — ابحث على الخريطة | فرص عقارية</title>
+<meta name="description" content="خريطة تفاعلية لعروض العقار في الخرج: أراضي وفلل وشقق ومحلات وعماير، مع فلاتر وخدمات حولك وقياس ومقارنة ومشاركة.">
+<link rel="canonical" href="https://furas24.net/map/"><meta name="theme-color" content="#0F2A44"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="خريطة عقارات الخرج | فرص عقارية"><meta property="og:image" content="https://furas24.net/brand/og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(/fonts/tajawal-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FE70-FEFF,U+FB50-FDFF}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(/fonts/tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FE70-FEFF,U+FB50-FDFF}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(/fonts/tajawal-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FE70-FEFF,U+FB50-FDFF}
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(/fonts/tajawal-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(/fonts/tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(/fonts/tajawal-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--n9:#0A1C2E;--n8:#0F2A44;--n7:#16395C;--gold:#D3B16E;--gold-d:#A8823A;--gold-s:#E8D3A2;--gg:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);
+--bg:#F8F6F1;--card:#fff;--tx:#14263A;--mut:#5B6878;--line:#E9E2D2;--glass:rgba(255,255,255,.86);--sh:0 10px 30px rgba(10,28,46,.14)}
+html.dark{--bg:#0A1C2E;--card:#11283F;--tx:#EEF2F6;--mut:#9DB0C3;--line:#21405F;--glass:rgba(13,33,52,.88);--sh:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden;font-size:15px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(120deg,var(--n9),var(--n7));color:#fff;border-bottom:2px solid var(--gold);height:56px}
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap}.brand svg{width:26px;height:32px}.brand b{font-weight:800;font-size:16px;display:block;line-height:1.1}.brand small{font-size:11px;color:var(--gold-s)}
+.top .sp{flex:1}.ib{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:.2s}.ib:hover{background:rgba(255,255,255,.18)}
+.ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.demo{position:fixed;top:56px;inset-inline:0;z-index:19;text-align:center;font-size:12.5px;padding:3px;background:var(--gg);color:var(--n9);font-weight:700}
+.filters{position:fixed;top:82px;inset-inline-start:12px;inset-inline-end:402px;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--sh);font-weight:700;font-size:13.5px;white-space:nowrap;transition:.2s}
+.chip.on{background:var(--n8);color:#fff;border-color:var(--gold)}html.dark .chip.on{background:var(--gold);color:var(--n9)}
+.seg{display:flex;flex:none;border-radius:999px;overflow:hidden;background:var(--glass);border:1px solid var(--line);box-shadow:var(--sh)}
+.seg button{padding:7px 13px;font-weight:700;font-size:13.5px}.seg button.on{background:var(--n8);color:#fff}html.dark .seg button.on{background:var(--gold);color:var(--n9)}
+#map{position:fixed;top:56px;bottom:0;inset-inline-start:0;inset-inline-end:390px}
+.panel{position:fixed;top:56px;bottom:0;inset-inline-end:0;width:390px;z-index:12;background:var(--bg);border-inline-start:1px solid var(--line);display:flex;flex-direction:column}
+.ph{padding:12px 14px 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:16px;font-weight:800}.ph .cnt{color:var(--gold-d);font-weight:800}.ph select{margin-inline-start:auto;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:5px 8px;font-size:13px}
+.handle{display:none}
+.list{overflow-y:auto;flex:1;padding:10px;display:flex;flex-direction:column;gap:10px}
+.it{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px;transition:.2s;cursor:pointer;position:relative}
+.it:hover,.it.hl{border-color:var(--gold);box-shadow:0 0 0 3px rgba(211,177,110,.25)}
+.th{width:104px;height:86px;border-radius:12px;flex:none;background:linear-gradient(135deg,var(--n8),var(--n7));display:grid;place-items:center;overflow:hidden;position:relative}
+.th img{width:100%;height:100%;object-fit:cover}.th svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.badge{position:absolute;top:6px;inset-inline-start:6px;font-size:11px;font-weight:800;padding:1px 7px;border-radius:8px;background:var(--gg);color:var(--n9)}
+.it .b{flex:1;min-width:0}.it h3{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{font-weight:800;color:var(--gold-d);font-size:15.5px;direction:ltr;text-align:right}html.dark .pr{color:var(--gold)}
+.meta{font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+.acts{position:absolute;bottom:8px;inset-inline-end:8px;display:flex;gap:4px}
+.mini{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line)}
+.mini svg{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mini.on svg{stroke:var(--gold-d);fill:var(--gold)}.mini.cmp.on{background:var(--n8)}.mini.cmp.on svg{stroke:var(--gold);fill:none}
+.dist{font-size:12px;font-weight:700;color:var(--n7);background:rgba(211,177,110,.18);padding:0 6px;border-radius:6px}html.dark .dist{color:var(--gold-s)}
+.empty{padding:30px 10px;text-align:center;color:var(--mut)}
+.tools{position:fixed;z-index:14;inset-inline-start:12px;top:132px;display:flex;flex-direction:column;gap:6px}
+.tb{width:44px;height:44px;border-radius:13px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--sh);display:grid;place-items:center;transition:.2s;position:relative}
+.tb svg{width:20px;height:20px;stroke:var(--tx);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb.on{background:var(--n8);border-color:var(--gold)}.tb.on svg{stroke:var(--gold)}
+.tb:hover::after{content:attr(aria-label);position:absolute;inset-inline-start:52px;white-space:nowrap;background:var(--n9);color:#fff;font-size:12.5px;padding:4px 9px;border-radius:8px}
+.pop{position:fixed;z-index:30;inset-inline-start:66px;top:132px;width:270px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:12px;display:none}
+.pop.open{display:block;animation:fi .2s}@keyframes fi{from{opacity:0;transform:translateY(-6px)}}
+.pop h4{font-size:14px;font-weight:800;margin:4px 0 8px;color:var(--gold-d)}html.dark .pop h4{color:var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px}
+.row small{color:var(--mut);font-size:11.5px}
+.sw{appearance:none;width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw:checked{background:var(--gold)}.sw:checked::after{inset-inline-start:19px}
+.bm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bm button{border:2px solid var(--line);border-radius:11px;padding:6px 2px;font-size:12.5px;font-weight:700}.bm button.on{border-color:var(--gold);background:rgba(211,177,110,.15)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.fl label{font-size:12px;color:var(--mut);display:block}
+.fl input,.fl select{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:6px 8px;font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:11px;font-weight:800;font-size:14px;background:var(--n8);color:#fff}
+.btn.g{background:var(--gg);color:var(--n9)}.btn.wa{background:#25D366;color:#fff}.btn.ol{background:none;border:1px solid var(--line);color:var(--tx)}
+.hint{position:fixed;z-index:25;top:130px;left:50%;transform:translateX(-50%);background:var(--n9);color:#fff;border:1px solid var(--gold);padding:8px 14px;border-radius:12px;font-size:13.5px;display:none;align-items:center;gap:10px;box-shadow:var(--sh);max-width:92vw}
+.hint.on{display:flex}.hint b{color:var(--gold)}.hint button{background:var(--gold);color:var(--n9);border-radius:8px;padding:3px 10px;font-weight:800}
+.maplibregl-popup-content{background:var(--card);color:var(--tx);border-radius:16px;padding:0;overflow:hidden;box-shadow:var(--sh);font-family:Tajawal,system-ui;width:250px;border:1px solid var(--line)}
+.maplibregl-popup-tip{border-top-color:var(--card)!important;border-bottom-color:var(--card)!important}
+.maplibregl-popup-close-button{left:6px;right:auto;font-size:20px;color:#fff;z-index:2}
+.pp .im{height:120px;background:linear-gradient(135deg,var(--n8),var(--n7));display:grid;place-items:center;position:relative}
+.pp .im img{width:100%;height:100%;object-fit:cover}.pp .im svg{width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:1.4}
+.pp .bd{padding:10px 12px}.pp h3{font-size:15px;font-weight:800}.pp .bt{display:flex;gap:6px;margin-top:8px}.pp .bt .btn{flex:1;padding:7px 6px;font-size:13px}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(10,28,46,.25);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:14px}
+.ov.open{display:flex}.dlg{background:var(--card);border-radius:20px;border:1px solid var(--line);box-shadow:var(--sh);width:min(720px,100%);max-height:90vh;overflow:auto;padding:18px;animation:fi .2s}
+.dlg h2{font-size:19px;font-weight:800;margin-bottom:10px}.dlg .x{float:left;font-size:24px;line-height:1}
+table.ct{width:100%;border-collapse:collapse;font-size:14px}.ct th,.ct td{border-bottom:1px solid var(--line);padding:8px;text-align:right}.ct th{color:var(--mut);font-weight:700;width:110px}.ct td{font-weight:700}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:10px 0}.kv span{color:var(--mut)}
+.cbar{position:fixed;z-index:22;bottom:16px;left:16px;background:var(--n9);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:8px 10px;display:none;align-items:center;gap:8px;box-shadow:var(--sh)}
+.cbar.on{display:flex}
+.near{max-height:240px;overflow:auto;margin-top:6px}.near .row{border-bottom:1px dashed var(--line)}
+.near .row b{font-weight:700;font-size:13.5px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.mk{width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--n8);box-shadow:0 0 0 6px rgba(211,177,110,.35)}
+.toast{position:fixed;z-index:50;bottom:24px;left:50%;transform:translateX(-50%);background:var(--n9);color:#fff;padding:8px 16px;border-radius:12px;border:1px solid var(--gold);display:none}.toast.on{display:block;animation:fi .2s}
+.maplibregl-ctrl-attrib{font-size:10px}
+.embed .top,.embed .demo{display:none}.embed #map,.embed .panel{top:0}.embed .filters{top:8px}.embed .tools{top:58px}.embed .pop{top:58px}
+@media (max-width:860px){
+.demo .lg{display:none}
+#map{inset-inline-end:0;bottom:0}
+.panel{top:auto;width:auto;inset-inline-start:0;height:var(--sh-h,34vh);border-radius:22px 22px 0 0;border:1px solid var(--line);box-shadow:0 -10px 30px rgba(10,28,46,.18);transition:height .28s cubic-bezier(.2,.8,.2,1)}
+.panel.drag{transition:none}
+.filters{inset-inline-end:12px}
+.handle{display:block;padding:8px 0 2px;cursor:grab;touch-action:none}.handle i{display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto}
+.ph{padding:4px 14px 8px;touch-action:none}
+.tools{top:126px}.pop{inset-inline-start:12px;inset-inline-end:12px;width:auto;top:126px;max-height:60vh;overflow:auto}
+.tb:hover::after{display:none}.brand small{display:none}.cbar{bottom:auto;top:126px;left:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="فرص عقارية — الرئيسية"><svg aria-hidden="true" viewBox="70 -30 860 1060"><path d="M233.4 594.5A330 330 0 1 1 766.6 594.5L500 960Z" fill="#fff"/><path d="M405 270 500 201.6 595 270" fill="none" stroke="#0F2A44" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><g fill="#0F2A44" transform="translate(344.2 500)"><path transform="scale(.25 -.25)" d="M70 162Q168 243 224.5 295.0Q281 347 320.0 404.0Q359 461 359 515Q359 556 340.0 579.0Q321 602 283 602Q245 602 223.5 573.5Q202 545 202 493H37Q39 578 73.5 635.0Q108 692 164.5 719.0Q221 746 290 746Q409 746 469.5 685.0Q530 624 530 526Q530 419 457.0 327.5Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><path transform="translate(142.75 0) scale(.25 -.25)" d="M49 130V268L365 720H556V278H638V130H556V0H385V130ZM397 532 229 278H397Z"/></g></svg><span><b>خريطة عقارات الخرج</b><small>فرص عقارية — الخرج بعيون عقارية 24</small></span></a>
+<span class="sp"></span>
+<button class="ib" id="bShare" aria-label="مشاركة الرابط"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+<button class="ib" id="bTheme" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="demo" id="demo">بيانات تجريبية وهمية لتجربة الخريطة<span class="lg"> — العروض الحقيقية تنضاف بعد موافقة المالك ورخصة الإعلان</span></div>
+
+<div id="map" role="application" aria-label="خريطة العقارات"></div>
+
+<div class="filters" id="filters">
+  <div class="seg" role="group" aria-label="بيع أو إيجار"><button data-deal="" class="on">الكل</button><button data-deal="sale">بيع</button><button data-deal="rent">إيجار</button></div>
+  <button class="chip" data-type="أرض">أراضي</button><button class="chip" data-type="فيلا">فلل</button><button class="chip" data-type="دبلكس">دبلكس</button><button class="chip" data-type="شقة">شقق</button><button class="chip" data-type="عمارة">عماير</button><button class="chip" data-type="محل">محلات</button>
+  <button class="chip" id="bMore">فلاتر أكثر ▾</button>
+  <button class="chip" id="bFav">♡ المفضلة</button>
+</div>
+
+<div class="tools" role="toolbar" aria-label="أدوات الخريطة">
+  <button class="tb" id="tLayers" aria-label="الطبقات وشكل الخريطة"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  <button class="tb" id="tDraw" aria-label="ارسم منطقة"><svg viewBox="0 0 24 24"><path d="M4 18l4-12 6 4 6-4-2 12z"/></svg></button>
+  <button class="tb" id="tMeasure" aria-label="قياس مسافة ومساحة"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
+  <button class="tb" id="tAround" aria-label="وش حولي"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg></button>
+  <button class="tb" id="tWork" aria-label="قريب من شغلي"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></button>
+  <button class="tb" id="tLoc" aria-label="موقعي الحالي"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <button class="tb" id="t3d" aria-label="مباني ثلاثية الأبعاد"><svg viewBox="0 0 24 24"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg></button>
+</div>
+
+<div class="pop" id="pLayers"><h4>شكل الخريطة</h4><div class="bm"><button data-bm="streets" class="on">شوارع</button><button data-bm="sat">قمر صناعي</button><button data-bm="dark">داكنة</button></div>
+<h4>الطبقات</h4>
+<div class="row">حدود وأسماء الأحياء<input type="checkbox" class="sw" data-l="hoods"></div>
+<div class="row"><span>المخططات<br><small>[تنضاف لما يتوفر ملف المخططات]</small></span><input type="checkbox" class="sw" disabled></div>
+<div class="row">الشوارع الرئيسية<input type="checkbox" class="sw" data-l="roads"></div>
+<div class="row">خريطة حرارية للعروض<input type="checkbox" class="sw" data-l="heat"></div>
+<h4>الخدمات <small style="color:var(--mut);font-weight:400">من OpenStreetMap</small></h4>
+<div class="row">🕌 المساجد<input type="checkbox" class="sw" data-s="mosque"></div>
+<div class="row">🏫 المدارس<input type="checkbox" class="sw" data-s="school"></div>
+<div class="row">🏥 المستشفيات والمراكز الصحية<input type="checkbox" class="sw" data-s="health"></div>
+<div class="row">🛒 المراكز التجارية<input type="checkbox" class="sw" data-s="shop"></div>
+<div class="row">🌳 الحدائق<input type="checkbox" class="sw" data-s="park"></div>
+</div>
+
+<div class="pop" id="pMore"><h4>فلاتر أكثر</h4>
+<div class="f2"><div class="fl"><label>السعر من</label><input id="fPmin" inputmode="numeric" placeholder="0"></div><div class="fl"><label>السعر إلى</label><input id="fPmax" inputmode="numeric" placeholder="بلا حد"></div></div>
+<div class="f2"><div class="fl"><label>المساحة من م²</label><input id="fAmin" inputmode="numeric"></div><div class="fl"><label>المساحة إلى م²</label><input id="fAmax" inputmode="numeric"></div></div>
+<div class="f2"><div class="fl"><label>الغرف</label><select id="fRooms"><option value="">الكل</option><option>3</option><option>4</option><option>5</option><option value="6">6+</option></select></div><div class="fl"><label>الحي</label><select id="fHood"><option value="">كل الأحياء</option></select></div></div>
+<div style="display:flex;gap:6px"><button class="btn" id="bApply" style="flex:1">طبّق</button><button class="btn ol" id="bReset">مسح الكل</button></div>
+</div>
+
+<div class="pop" id="pAround"><h4>وش حولي</h4><p style="font-size:13px;color:var(--mut)">اضغط على أي عقار أو أي مكان بالخريطة</p>
+<div class="row">النطاق <b id="rV" style="direction:ltr">1.0 km</b></div><input type="range" id="rR" min="300" max="3000" step="100" value="1000" aria-label="نطاق البحث">
+<div class="near" id="nearList"></div></div>
+
+<aside class="panel" id="panel" aria-label="قائمة العروض">
+  <div class="handle" id="handle"><i></i></div>
+  <div class="ph" id="ph"><h2>العروض <span class="cnt" id="cnt">0</span></h2><select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="pa">الأقل سعر</option><option value="pd">الأعلى سعر</option><option value="area">الأكبر مساحة</option><option value="near">الأقرب لشغلي</option></select></div>
+  <div class="list" id="list"></div>
+</aside>
+
+<div class="hint" id="hint"><span id="hintT"></span><button id="hintB">خلاص</button></div>
+<div class="cbar" id="cbar"><span>المقارنة: <b id="cN" style="color:var(--gold)">0</b>/3</span><button class="btn g" id="bCmp" style="padding:5px 12px">قارن</button><button id="bCmpX" style="color:#fff">✕</button></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+/* ====== الإعدادات — عدّلها من هنا ====== */
+const CFG={
+  center:[47.3120,24.1520], zoom:12.3,             // مركز الخرج
+  wa:'966502809902',                                // واتساب الموقع
+  data:['/data/listings.json','/data/map-demo.geojson'],// أول ملف فيه عروض بإحداثيات يُعتمد
+  overpass:'https://overpass-api.de/api/interpreter',// خدمة مجانية بدون مفتاح
+  bbox:[24.05,47.18,24.27,47.46]                    // جنوب، غرب، شمال، شرق
+};
+const TYPES={'أرض':'M3 20h18M5 20V9l7-5 7 5v11','فيلا':'M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5','دبلكس':'M3 11l9-7 9 7M5 10v10h14V10M12 10v10','شقة':'M5 3h14v18H5zM9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2','عمارة':'M5 3h14v18H5zM9 7h2M13 7h2M9 11h2M13 11h2M11 21v-3h2v3','محل':'M3 9l1.5-5h15L21 9M3 9h18M5 13v8h14v-8'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const short=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0).replace('.0','')+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
+const priceTxt=p=>fmt(p.price)+' SAR'+(p.deal==='rent'?' / سنوي':'');
+const icon=t=>`<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="${TYPES[t]||TYPES['أرض']}"/></svg>`;
+const hav=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const km=d=>d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+
+/* ====== الحالة ====== */
+let ALL=[],DEMO=false,favs=new Set(LS.get('f24fav',[])),cmp=new Set(),work=LS.get('f24work',null),poly=null,mode=null,favOnly=false;
+const F={deal:'',types:new Set(),pmin:'',pmax:'',amin:'',amax:'',rooms:'',hood:''};
+if(LS.get('f24dark',null)??matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('dark');
+
+/* ====== الخريطة: بلاطات مجانية بدون مفتاح ====== */
+const ras=(u,a)=>({type:'raster',tiles:u,tileSize:256,attribution:a,maxzoom:19});
+const map=new maplibregl.Map({container:'map',center:CFG.center,zoom:CFG.zoom,maxPitch:65,attributionControl:{compact:true},
+ cooperativeGestures:document.body.classList.contains('embed'),
+ style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources:{
+   streets:ras(['https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png','https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png'],'© OpenStreetMap © CARTO'),
+   dark:ras(['https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png','https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png'],'© OpenStreetMap © CARTO'),
+   sat:ras(['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],'Imagery © Esri')},
+  layers:[{id:'bm-streets',type:'raster',source:'streets'},{id:'bm-dark',type:'raster',source:'dark',layout:{visibility:'none'}},{id:'bm-sat',type:'raster',source:'sat',layout:{visibility:'none'}}]}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-left');
+map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+
+const empty={type:'FeatureCollection',features:[]};
+map.on('load',async()=>{
+  // الشوارع الرئيسية والمباني من بلاطات OpenFreeMap (تنضاف بعد التحميل عشان لو تعطلت ما توقف الخريطة)
+  map.addSource('omt',{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenFreeMap'});
+  map.addLayer({id:'roads',type:'line',source:'omt','source-layer':'transportation',filter:['in',['get','class'],['literal',['motorway','trunk','primary']]],layout:{visibility:'none','line-cap':'round'},paint:{'line-color':'#D3B16E','line-width':['interpolate',['linear'],['zoom'],10,2,16,7],'line-opacity':.85}});
+  map.addLayer({id:'b3d',type:'fill-extrusion',source:'omt','source-layer':'building',minzoom:14,layout:{visibility:'none'},paint:{'fill-extrusion-color':'#E8D3A2','fill-extrusion-height':['coalesce',['get','render_height'],7],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.75}});
+  // الأحياء
+  map.addSource('hoods',{type:'geojson',data:empty});
+  map.addLayer({id:'hoods-f',type:'fill',source:'hoods',filter:['==',['geometry-type'],'Polygon'],layout:{visibility:'none'},paint:{'fill-color':'#D3B16E','fill-opacity':['case',['boolean',['feature-state','sel'],false],.28,.05]}});
+  map.addLayer({id:'hoods-l',type:'line',source:'hoods',filter:['==',['geometry-type'],'Polygon'],layout:{visibility:'none'},paint:{'line-color':'#A8823A','line-width':['case',['boolean',['feature-state','sel'],false],3,1],'line-dasharray':[2,1]}});
+  map.addLayer({id:'hoods-t',type:'symbol',source:'hoods',filter:['==',['geometry-type'],'Point'],layout:{visibility:'none','text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':13},paint:{'text-color':'#0F2A44','text-halo-color':'#fff','text-halo-width':2}});
+  // الخدمات
+  map.addSource('svc',{type:'geojson',data:empty});
+  map.addLayer({id:'svc',type:'circle',source:'svc',paint:{'circle-radius':6,'circle-color':['match',['get','k'],'mosque','#2E7D5B','school','#1B4A73','health','#B34B33','shop','#7A5BB0','#5C8A2E'],'circle-stroke-width':2,'circle-stroke-color':'#fff'}});
+  // العروض + تجميع
+  map.addSource('ls',{type:'geojson',data:empty,cluster:true,clusterRadius:46,clusterMaxZoom:15,promoteId:'id'});
+  map.addSource('heat',{type:'geojson',data:empty});
+  map.addLayer({id:'heat',type:'heatmap',source:'heat',layout:{visibility:'none'},paint:{'heatmap-radius':['interpolate',['linear'],['zoom'],10,22,15,50],'heatmap-intensity':1.1,'heatmap-opacity':.75,
+    'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(0,0,0,0)',.25,'#E8D3A2',.55,'#D3B16E',.8,'#A8823A',1,'#0F2A44']}});
+  map.addLayer({id:'cl',type:'circle',source:'ls',filter:['has','point_count'],paint:{'circle-color':'#0F2A44','circle-radius':['step',['get','point_count'],18,10,24,30,30],'circle-stroke-width':3,'circle-stroke-color':'#D3B16E'}});
+  map.addLayer({id:'cl-n',type:'symbol',source:'ls',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Noto Sans Bold'],'text-size':14},paint:{'text-color':'#F3E3B5'}});
+  map.addLayer({id:'pt-glow',type:'circle',source:'ls',filter:['all',['!',['has','point_count']],['==',['get','featured'],true]],paint:{'circle-radius':20,'circle-color':'#D3B16E','circle-opacity':.35,'circle-blur':.4}});
+  map.addLayer({id:'pt',type:'circle',source:'ls',filter:['!',['has','point_count']],paint:{'circle-radius':['case',['boolean',['feature-state','hl'],false],11,8],'circle-color':['case',['==',['get','deal'],'rent'],'#1B4A73','#D3B16E'],'circle-stroke-width':['case',['boolean',['feature-state','hl'],false],4,2.5],'circle-stroke-color':['case',['boolean',['feature-state','hl'],false],'#fff','#0F2A44']}});
+  map.addLayer({id:'pt-l',type:'symbol',source:'ls',filter:['!',['has','point_count']],layout:{'text-field':['get','lbl'],'text-font':['Noto Sans Bold'],'text-size':12,'text-offset':[0,-1.7],'text-allow-overlap':false},paint:{'text-color':'#fff','text-halo-color':'#0F2A44','text-halo-width':6,'text-halo-blur':0}});
+  // أدوات الرسم والقياس والنطاق
+  map.addSource('draw',{type:'geojson',data:empty});
+  map.addLayer({id:'draw-f',type:'fill',source:'draw',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#D3B16E','fill-opacity':.15}});
+  map.addLayer({id:'draw-l',type:'line',source:'draw',paint:{'line-color':'#A8823A','line-width':2.5,'line-dasharray':[2,1.5]}});
+  map.addLayer({id:'draw-p',type:'circle',source:'draw',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':5,'circle-color':'#fff','circle-stroke-color':'#A8823A','circle-stroke-width':2}});
+  map.addSource('ring',{type:'geojson',data:empty});
+  map.addLayer({id:'ring',type:'fill',source:'ring',paint:{'fill-color':'#1B4A73','fill-opacity':.08}},'cl');
+  map.addLayer({id:'ring-l',type:'line',source:'ring',paint:{'line-color':'#1B4A73','line-width':2,'line-dasharray':[3,2]}},'cl');
+  await loadData(); readHash(); READY=true; render();
+  if(work)setWork(work,true);
+  map.on('moveend',()=>{renderList();writeHash()});
+});
+
+/* ====== البيانات ====== */
+async function loadData(){
+  for(const u of CFG.data){try{const j=await (await fetch(u,{cache:'no-cache'})).json();const it=(j.items||j.features||[]).map(norm).filter(p=>p&&isFinite(p.lat));
+    if(it.length){ALL=it;DEMO=/demo/.test(u);break}}catch(e){}}
+  $('#demo').style.display=DEMO?'':'none';
+  const hs=[...new Set(ALL.map(p=>p.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+  $('#fHood').insertAdjacentHTML('beforeend',hs.map(h=>`<option>${h}</option>`).join(''));
+}
+function norm(x){ // يقبل عنصر JSON عادي أو Feature من GeoJSON
+  if(x.type==='Feature'){const p={...x.properties};[p.lng,p.lat]=x.geometry.coordinates;x=p}
+  if(x.lat==null)return null; return {images:[],...x,price:+x.price||0,area:+x.area||0};
+}
+function pass(p){
+  if(F.deal&&p.deal!==F.deal)return false; if(F.types.size&&!F.types.has(p.type))return false;
+  if(F.pmin&&p.price<+F.pmin)return false; if(F.pmax&&p.price>+F.pmax)return false;
+  if(F.amin&&p.area<+F.amin)return false; if(F.amax&&p.area>+F.amax)return false;
+  if(F.rooms&&!(p.rooms>= +F.rooms&&(F.rooms==='6'||p.rooms==+F.rooms)))return false;
+  if(F.hood&&p.district!==F.hood)return false; if(favOnly&&!favs.has(p.id))return false;
+  if(poly&&!inPoly([p.lng,p.lat],poly))return false; return true;
+}
+let SHOWN=[];
+function render(){
+  SHOWN=ALL.filter(pass);
+  const fc={type:'FeatureCollection',features:SHOWN.map(p=>({type:'Feature',id:p.id,geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{id:p.id,deal:p.deal,featured:!!(p.featured||p.isNew),lbl:short(p.price)+(p.deal==='rent'?'/y':'')}}))};
+  map.getSource('ls')?.setData(fc); map.getSource('heat')?.setData(fc); renderList(); writeHash();
+}
+function renderList(){
+  const b=map.getBounds(); let v=SHOWN.filter(p=>b.contains([p.lng,p.lat]));
+  const s=$('#sort').value;
+  if(s==='pa')v.sort((a,b)=>a.price-b.price); else if(s==='pd')v.sort((a,b)=>b.price-a.price); else if(s==='area')v.sort((a,b)=>b.area-a.area);
+  else if(s==='near'&&work)v.sort((a,b)=>hav(work,[a.lng,a.lat])-hav(work,[b.lng,b.lat]));
+  else v.sort((a,b)=>(b.featured||b.isNew)-(a.featured||a.isNew));
+  $('#cnt').textContent=v.length;
+  $('#list').innerHTML=v.length?v.slice(0,200).map(card).join(''):`<div class="empty">ما فيه عروض بهالمنطقة أو بهالفلاتر.<br>حرّك الخريطة أو امسح الفلاتر.</div>`;
+}
+function card(p){
+  const img=p.images[0]?`<img loading="lazy" src="${p.images[0]}" alt="">`:icon(p.type);
+  const d=work?`<span class="dist">${km(hav(work,[p.lng,p.lat]))} من شغلك</span>`:'';
+  return `<article class="it" data-id="${p.id}" tabindex="0"><div class="th">${img}${p.featured?'<span class="badge">مميز</span>':p.isNew?'<span class="badge">جديد</span>':''}</div>
+  <div class="b"><h3>${p.title}</h3><div class="pr">${priceTxt(p)}</div><div class="meta"><span>${p.type} · ${p.deal==='rent'?'إيجار':'بيع'}</span><span style="direction:ltr">${fmt(p.area)} m²</span>${p.rooms?`<span>${p.rooms} غرف</span>`:''}<span>${p.district||'[الحي]'}</span>${d}</div></div>
+  <div class="acts"><button class="mini cmp ${cmp.has(p.id)?'on':''}" data-cmp="${p.id}" aria-label="أضف للمقارنة"><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></svg></button><button class="mini ${favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div></article>`;
+}
+const byId=id=>ALL.find(p=>p.id===id);
+const waLink=p=>`https://wa.me/${CFG.wa}?text=${encodeURIComponent(`السلام عليكم، أبي تفاصيل العرض ${p.id} — ${p.title} (${p.type} ${p.deal==='rent'?'إيجار':'بيع'} في ${p.district||'الخرج'})\n${location.origin}/map/#id=${p.id}`)}`;
+
+/* ====== التزامن بين القائمة والخريطة ====== */
+let hlId=null;
+const hl=id=>{if(hlId!=null)map.setFeatureState({source:'ls',id:hlId},{hl:false});hlId=id;if(id!=null)map.setFeatureState({source:'ls',id},{hl:true})};
+$('#list').addEventListener('mouseover',e=>{const c=e.target.closest('.it');if(c)hl(c.dataset.id)});
+$('#list').addEventListener('mouseleave',()=>hl(null));
+$('#list').addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]'),c=e.target.closest('[data-cmp]'),it=e.target.closest('.it');
+  if(f){toggleFav(f.dataset.fav);return} if(c){toggleCmp(c.dataset.cmp);return} if(it)openListing(it.dataset.id,true);
+});
+$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('it'))openListing(e.target.dataset.id,true)});
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);LS.set('f24fav',[...favs]);toast(favs.has(id)?'انحفظ بالمفضلة':'انشال من المفضلة');favOnly?render():renderList()}
+function toggleCmp(id){if(cmp.has(id))cmp.delete(id);else{if(cmp.size>=3){toast('المقارنة لين 3 عروض بس');return}cmp.add(id)}$('#cN').textContent=cmp.size;$('#cbar').classList.toggle('on',cmp.size>0);renderList()}
+let popup;
+function openListing(id,fly){
+  const p=byId(id);if(!p)return;
+  if(fly)map.flyTo({center:[p.lng,p.lat],zoom:Math.max(map.getZoom(),15.5),speed:1.2,curve:1.5,essential:true});
+  popup?.remove();
+  const img=p.images[0]?`<img loading="lazy" src="${p.images[0]}" alt="${p.title}">`:icon(p.type);
+  popup=new maplibregl.Popup({offset:14,maxWidth:'260px'}).setLngLat([p.lng,p.lat]).setHTML(`<div class="pp"><div class="im">${img}${p.featured?'<span class="badge">مميز</span>':''}</div><div class="bd"><h3>${p.title}</h3><div class="pr">${priceTxt(p)}</div><div class="meta"><span>${p.type}</span><span style="direction:ltr">${fmt(p.area)} m²</span><span>${p.district||''}</span></div>
+  <div class="bt"><button class="btn" onclick="details('${p.id}')">التفاصيل</button><a class="btn wa" target="_blank" rel="noopener" href="${waLink(p)}">واتساب</a></div></div></div>`).addTo(map);
+  if(mode==='around')around([p.lng,p.lat]);
+}
+function details(id){
+  const p=byId(id),v=x=>x??'<i style="color:var(--mut)">[غير متوفر]</i>';
+  $('#dlg').innerHTML=`<button class="x" onclick="closeOv()" aria-label="إغلاق">×</button><h2>${p.title}</h2><div class="pr" style="font-size:20px">${priceTxt(p)}</div>
+  <div class="kv"><span>النوع</span><b>${p.type} — ${p.deal==='rent'?'إيجار':'بيع'}</b><span>الحي</span><b>${v(p.district)}</b><span>المساحة</span><b style="direction:ltr;text-align:right">${fmt(p.area)} m²</b>
+  ${p.rooms?`<span>الغرف</span><b>${p.rooms}</b>`:''}${p.area&&p.deal==='sale'?`<span>سعر المتر</span><b style="direction:ltr;text-align:right">${fmt(p.price/p.area)} SAR</b>`:''}</div>
+  <h4 style="color:var(--gold-d);margin-top:6px">بيانات القطعة</h4><div class="kv"><span>رقم المخطط</span><b>${v(p.plan)}</b><span>رقم القطعة</span><b>${v(p.parcel)}</b><span>الواجهة</span><b>${v(p.facade)}</b><span>عرض الشارع</span><b>${p.street?p.street+' م':v(null)}</b></div>
+  <p style="color:var(--mut);font-size:14px">${p.desc||''}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(p)}">تواصل واتساب</a><button class="btn ol" onclick="closeOv();mode='around';$('#tAround').classList.add('on');$('#pAround').classList.add('open');around([${p.lng},${p.lat}])">وش حوله؟</button><button class="btn ol" onclick="toggleFav('${p.id}');closeOv()">${favs.has(p.id)?'شيل من المفضلة':'♡ أضف للمفضلة'}</button></div>`;
+  $('#ov').classList.add('open');
+}
+const closeOv=()=>$('#ov').classList.remove('open');
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();closePops()}});
+$('#bCmp').onclick=()=>{
+  const ps=[...cmp].map(byId);if(ps.length<2){toast('اختر عرضين على الأقل');return}
+  const r=(t,f)=>`<tr><th>${t}</th>${ps.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`;
+  $('#dlg').innerHTML=`<button class="x" onclick="closeOv()">×</button><h2>مقارنة سريعة</h2><div style="overflow:auto"><table class="ct">
+  ${r('العرض',p=>p.title)}${r('السعر',p=>`<span class="pr">${priceTxt(p)}</span>`)}${r('النوع',p=>p.type+' — '+(p.deal==='rent'?'إيجار':'بيع'))}${r('المساحة',p=>fmt(p.area)+' m²')}
+  ${r('سعر المتر',p=>p.deal==='sale'&&p.area?fmt(p.price/p.area)+' SAR':'—')}${r('الغرف',p=>p.rooms??'—')}${r('الحي',p=>p.district||'—')}${r('الواجهة',p=>p.facade||'—')}${r('عرض الشارع',p=>p.street?p.street+' م':'—')}
+  ${work?r('المسافة لشغلك',p=>km(hav(work,[p.lng,p.lat]))):''}${r('',p=>`<a class="btn wa" style="padding:5px 10px" target="_blank" rel="noopener" href="${waLink(p)}">واتساب</a>`)}</table></div>`;
+  $('#ov').classList.add('open');
+};
+$('#bCmpX').onclick=()=>{cmp.clear();$('#cbar').classList.remove('on');renderList()};
+
+/* ====== الضغط على الخريطة ====== */
+map.on('click','cl',e=>{const f=e.features[0];map.getSource('ls').getClusterExpansionZoom(f.properties.cluster_id).then(z=>map.easeTo({center:f.geometry.coordinates,zoom:z+.3}))});
+map.on('click','pt',e=>{if(mode==='draw'||mode==='measure')return;e.originalEvent._h=1;openListing(e.features[0].properties.id)});
+map.on('mouseenter','pt',e=>{map.getCanvas().style.cursor='pointer';const id=e.features[0].properties.id;$$('.it.hl').forEach(x=>x.classList.remove('hl'));const c=$(`.it[data-id="${id}"]`);if(c){c.classList.add('hl');c.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+map.on('mouseleave','pt',()=>{map.getCanvas().style.cursor='';$$('.it.hl').forEach(x=>x.classList.remove('hl'))});
+['cl','hoods-t','svc'].forEach(l=>{map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')});
+map.on('click','svc',e=>{const p=e.features[0].properties;new maplibregl.Popup({offset:8}).setLngLat(e.lngLat).setHTML(`<div class="pp"><div class="bd"><h3>${p.name||'[بدون اسم في OSM]'}</h3><div class="meta">${SVC[p.k].t}</div></div></div>`).addTo(map)});
+map.on('click','hoods-t',e=>selectHood(e.features[0].properties.name));
+map.on('click','hoods-f',e=>{if(!e.originalEvent._h&&!mode)selectHood(e.features[0].properties.name)});
+map.on('click',e=>{
+  const ll=[e.lngLat.lng,e.lngLat.lat];
+  if(mode==='draw'||mode==='measure'){pts.push(ll);drawShape();return}
+  if(mode==='around'&&!e.originalEvent._h){around(ll);return}
+  if(mode==='work'){setWork(ll);setMode(null);return}
+});
+map.on('dblclick',e=>{if(mode==='draw'||mode==='measure'){e.preventDefault();finishShape()}});
+
+/* ====== الأحياء: من OSM إن توفرت حدودها، وإلا الاسم والعدد ====== */
+let hoodsLoaded=false,selHood=null;
+async function loadHoods(){
+  if(hoodsLoaded)return;hoodsLoaded=true;const [s,w,n,e]=CFG.bbox;
+  const q=`[out:json][timeout:25];(node["place"~"suburb|neighbourhood|quarter"](${s},${w},${n},${e});relation["boundary"="administrative"]["admin_level"~"9|10"](${s},${w},${n},${e});way["place"~"suburb|neighbourhood|quarter"](${s},${w},${n},${e}););out geom;`;
+  const j=await overpass(q,'hoods');if(!j){toast('ما قدرت أجيب الأحياء الحين، جرّب بعد شوي');hoodsLoaded=false;return}
+  const fs=[];
+  for(const el of j.elements){const nm=el.tags?.['name:ar']||el.tags?.name;if(!nm)continue;
+    if(el.type==='node')fs.push({type:'Feature',properties:{name:nm},geometry:{type:'Point',coordinates:[el.lon,el.lat]}});
+    else{const rings=(el.members||[{geometry:el.geometry}]).filter(m=>m.geometry&&(!m.role||m.role==='outer')).map(m=>m.geometry.map(g=>[g.lon,g.lat]));
+      const ring=rings.flat();if(ring.length>3){ring.push(ring[0]);fs.push({type:'Feature',id:fs.length+1,properties:{name:nm},geometry:{type:'Polygon',coordinates:[ring]}});
+      const c=ring.reduce((a,p)=>[a[0]+p[0]/ring.length,a[1]+p[1]/ring.length],[0,0]);fs.push({type:'Feature',properties:{name:nm},geometry:{type:'Point',coordinates:c}})}}}
+  fs.forEach((f,i)=>f.id=i+1); map.getSource('hoods').setData({type:'FeatureCollection',features:fs});
+}
+function selectHood(name){
+  const src=map.getSource('hoods'),fs=src._data?.features||[];
+  if(selHood!=null)map.setFeatureState({source:'hoods',id:selHood},{sel:false});
+  const poly=fs.find(f=>f.properties.name===name&&f.geometry.type==='Polygon');selHood=poly?poly.id:null;
+  if(poly)map.setFeatureState({source:'hoods',id:poly.id},{sel:true});
+  const mine=ALL.filter(p=>p.district&&(p.district===name||name.includes(p.district)||p.district.includes(name.replace(/^حي\s*/,''))));
+  const pts=poly?poly.geometry.coordinates[0]:mine.map(p=>[p.lng,p.lat]);
+  if(pts.length){const b=pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));map.fitBounds(b,{padding:80,maxZoom:15,duration:1400})}
+  toast(`حي ${name.replace(/^حي\s*/,'')}: ${mine.length} عرض`);
+}
+
+/* ====== الخدمات من OpenStreetMap (مجاني بدون مفتاح) ====== */
+const SVC={mosque:{t:'🕌 مسجد',q:'nwr["amenity"="place_of_worship"]'},school:{t:'🏫 مدرسة',q:'nwr["amenity"~"school|kindergarten|college|university"]'},
+ health:{t:'🏥 صحي',q:'nwr["amenity"~"hospital|clinic|doctors|pharmacy"]'},shop:{t:'🛒 تسوق',q:'nwr["shop"~"mall|supermarket|department_store"]'},park:{t:'🌳 حديقة',q:'nwr["leisure"~"park|playground"]'}};
+const svcData={},svcOn=new Set();
+async function overpass(q,key){
+  const ck='f24op:'+key;try{const c=sessionStorage.getItem(ck);if(c)return JSON.parse(c)}catch(e){}
+  try{const r=await fetch(CFG.overpass,{method:'POST',body:'data='+encodeURIComponent(q)});if(!r.ok)return null;const j=await r.json();try{sessionStorage.setItem(ck,JSON.stringify(j))}catch(e){}return j}catch(e){return null}
+}
+async function getSvc(k){
+  if(svcData[k])return svcData[k];const [s,w,n,e]=CFG.bbox;
+  const j=await overpass(`[out:json][timeout:25];${SVC[k].q}(${s},${w},${n},${e});out center 600;`,k);if(!j)return [];
+  return svcData[k]=j.elements.map(el=>({k,name:el.tags?.['name:ar']||el.tags?.name||'',ll:[el.lon??el.center?.lon,el.lat??el.center?.lat]})).filter(x=>x.ll[0]);
+}
+async function refreshSvc(){
+  const all=[];for(const k of svcOn)all.push(...await getSvc(k));
+  map.getSource('svc').setData({type:'FeatureCollection',features:all.map(x=>({type:'Feature',properties:{k:x.k,name:x.name},geometry:{type:'Point',coordinates:x.ll}}))});
+}
+
+/* ====== وش حولي ====== */
+let aroundAt=null;
+function circle(c,r){const n=64,o=[];for(let i=0;i<=n;i++){const a=i/n*2*Math.PI;o.push([c[0]+r/1000/(111.32*Math.cos(c[1]*Math.PI/180))*Math.cos(a),c[1]+r/1000/110.57*Math.sin(a)])}return{type:'Polygon',coordinates:[o]}}
+async function around(c){
+  aroundAt=c;const r=+$('#rR').value;$('#rV').textContent=(r/1000).toFixed(1)+' km';
+  map.getSource('ring').setData({type:'Feature',geometry:circle(c,r)});
+  $('#nearList').innerHTML='<div class="empty">ألحين أدوّر…</div>';
+  const res=[];for(const k of Object.keys(SVC)){const l=(await getSvc(k)).map(x=>({...x,d:hav(c,x.ll)})).filter(x=>x.d*1000<=r).sort((a,b)=>a.d-b.d);if(l[0])res.push(...l.slice(0,3))}
+  res.sort((a,b)=>a.d-b.d);
+  $('#nearList').innerHTML=res.length?res.map(x=>`<div class="row"><b>${SVC[x.k].t.split(' ')[0]} ${x.name||SVC[x.k].t.split(' ')[1]}</b><span class="dist" style="direction:ltr">${km(x.d)}</span></div>`).join(''):'<div class="empty">ما لقيت خدمات مسجلة في OSM داخل النطاق. كبّر النطاق.</div>';
+}
+$('#rR').oninput=()=>{$('#rV').textContent=(+$('#rR').value/1000).toFixed(1)+' km';if(aroundAt){clearTimeout(window._rt);window._rt=setTimeout(()=>around(aroundAt),250)}};
+
+/* ====== قريب من شغلي ====== */
+let workMk;
+function setWork(ll,silent){
+  work=ll;LS.set('f24work',ll);workMk?.remove();
+  const el=document.createElement('div');el.className='mk';el.title='شغلك';
+  workMk=new maplibregl.Marker({element:el,draggable:true}).setLngLat(ll).addTo(map);
+  workMk.on('dragend',()=>{const p=workMk.getLngLat();setWork([p.lng,p.lat])});
+  $('#sort').value='near';renderList();if(!silent)toast('رتّبت العروض حسب القرب من شغلك — تقدر تسحب العلامة');
+}
+
+/* ====== رسم منطقة + قياس ====== */
+let pts=[];
+function drawShape(){
+  const f=[...pts.map(p=>({type:'Feature',geometry:{type:'Point',coordinates:p}}))];
+  if(pts.length>1)f.push({type:'Feature',geometry:{type:'LineString',coordinates:pts}});
+  if(pts.length>2)f.push({type:'Feature',geometry:{type:'Polygon',coordinates:[[...pts,pts[0]]]}});
+  map.getSource('draw').setData({type:'FeatureCollection',features:f});
+  if(mode==='measure'){let d=0;for(let i=1;i<pts.length;i++)d+=hav(pts[i-1],pts[i]);
+    hint(`المسافة: <b style="direction:ltr;display:inline-block">${km(d)}</b>${pts.length>2?` · المساحة: <b style="direction:ltr;display:inline-block">${fmt(area(pts))} m²</b>`:''} — دبل كليك للإنهاء`)}
+  else hint(`نقطة ${pts.length} — كمّل الرسم، ودبل كليك أو «خلاص» للإنهاء`);
+}
+function area(r){const R=6378137,k=Math.PI/180;let s=0;for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];s+=(b[0]-a[0])*k*(2+Math.sin(a[1]*k)+Math.sin(b[1]*k))}return Math.abs(s*R*R/2)}
+function finishShape(){
+  if(mode==='draw'){if(pts.length>2){poly=[...pts];render();toast(`داخل المنطقة: ${SHOWN.length} عرض`)}setMode(null,true)}
+  else if(mode==='measure'){setMode(null,true)}
+}
+function inPoly(p,vs){let x=p[0],y=p[1],ins=false;for(let i=0,j=vs.length-1;i<vs.length;j=i++){const xi=vs[i][0],yi=vs[i][1],xj=vs[j][0],yj=vs[j][1];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
+
+/* ====== أوضاع الأدوات ====== */
+const hint=(t)=>{$('#hintT').innerHTML=t;$('#hint').classList.add('on')};
+function setMode(m,keep){
+  if(mode==='draw'&&m!=='draw'&&!keep&&!poly)map.getSource('draw').setData(empty);
+  if(mode==='measure'&&!keep)map.getSource('draw').setData(empty);
+  mode=m;pts=[];$$('.tb').forEach(b=>b.classList.remove('on'));$('#hint').classList.remove('on');
+  map.doubleClickZoom[m==='draw'||m==='measure'?'disable':'enable']();
+  if(m==='draw'){$('#tDraw').classList.add('on');poly=null;render();map.getSource('draw').setData(empty);hint('اضغط نقاط حول المنطقة اللي تبيها')}
+  if(m==='measure'){$('#tMeasure').classList.add('on');map.getSource('draw').setData(empty);hint('اضغط نقطتين أو أكثر للقياس')}
+  if(m==='around'){$('#tAround').classList.add('on')}
+  if(m==='work'){$('#tWork').classList.add('on');hint('اضغط على مكان شغلك أو مدرسة عيالك')}
+  if(m!=='around'){$('#pAround').classList.remove('open');map.getSource('ring')?.setData(empty);aroundAt=null}
+  if(poly&&m===null)hint(`فلتر المنطقة شغال: ${SHOWN.length} عرض <button onclick="clearPoly()" style="margin-inline-start:6px">شيل المنطقة</button>`),$('#hintB').style.display='none';else $('#hintB').style.display='';
+}
+function clearPoly(){poly=null;map.getSource('draw').setData(empty);$('#hint').classList.remove('on');render()}
+$('#hintB').onclick=()=>{if(mode==='draw'||mode==='measure')finishShape();else setMode(null)};
+function closePops(except){$$('.pop').forEach(p=>{if(p.id!==except)p.classList.remove('open')})}
+const tog=(btn,pop)=>{$(btn).onclick=()=>{const o=$(pop).classList.toggle('open');closePops(o?pop.slice(1):'');$(btn).classList.toggle('on',o)}};
+tog('#tLayers','#pLayers');
+$('#bMore').onclick=()=>{const o=$('#pMore').classList.toggle('open');closePops(o?'pMore':'')};
+$('#tDraw').onclick=()=>{closePops();setMode(mode==='draw'?null:'draw')};
+$('#tMeasure').onclick=()=>{closePops();setMode(mode==='measure'?null:'measure')};
+$('#tAround').onclick=()=>{closePops();if(mode==='around'){setMode(null);return}setMode('around');$('#pAround').classList.add('open');if(popup?.isOpen())around(popup.getLngLat().toArray())};
+$('#tWork').onclick=()=>{closePops();if(work&&mode!=='work'&&confirmWork())return;setMode(mode==='work'?null:'work')};
+function confirmWork(){/* إذا فيه موقع شغل محفوظ: الضغطة الثانية تشيله */ if($('#tWork')._w){work=null;LS.set('f24work',null);workMk?.remove();$('#tWork')._w=0;toast('انشال موقع الشغل');renderList();return true}$('#tWork')._w=1;setTimeout(()=>$('#tWork')._w=0,2500);toast('اضغط مرة ثانية لشيل موقع الشغل، أو اضغط على الخريطة لتغييره');return false}
+$('#tLoc').onclick=()=>{if(!navigator.geolocation){toast('جهازك ما يدعم تحديد الموقع');return}
+  navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.longitude,p.coords.latitude];map.flyTo({center:ll,zoom:15});const el=document.createElement('div');el.className='mk';el.style.background='#1B4A73';new maplibregl.Marker({element:el}).setLngLat(ll).addTo(map)},()=>toast('ما وصلني إذن الموقع'),{enableHighAccuracy:true,timeout:9000})};
+$('#t3d').onclick=()=>{const on=map.getLayoutProperty('b3d','visibility')!=='visible';map.setLayoutProperty('b3d','visibility',on?'visible':'none');$('#t3d').classList.toggle('on',on);map.easeTo({pitch:on?55:0,zoom:on?Math.max(map.getZoom(),15.5):map.getZoom(),duration:1200})};
+
+/* ====== الطبقات والخلفية ====== */
+$$('[data-bm]').forEach(b=>b.onclick=()=>{$$('[data-bm]').forEach(x=>x.classList.toggle('on',x===b));['streets','sat','dark'].forEach(k=>map.setLayoutProperty('bm-'+k,'visibility',k===b.dataset.bm?'visible':'none'))});
+$$('[data-l]').forEach(c=>c.onchange=async()=>{const v=c.checked?'visible':'none';
+  if(c.dataset.l==='hoods'){if(c.checked)await loadHoods();['hoods-f','hoods-l','hoods-t'].forEach(l=>map.setLayoutProperty(l,'visibility',v))}
+  else map.setLayoutProperty(c.dataset.l,'visibility',v)});
+$$('[data-s]').forEach(c=>c.onchange=()=>{c.checked?svcOn.add(c.dataset.s):svcOn.delete(c.dataset.s);refreshSvc()});
+
+/* ====== الفلاتر ====== */
+$$('[data-deal]').forEach(b=>b.onclick=()=>{F.deal=b.dataset.deal;$$('[data-deal]').forEach(x=>x.classList.toggle('on',x===b));render()});
+$$('[data-type]').forEach(b=>b.onclick=()=>{const t=b.dataset.type;F.types.has(t)?F.types.delete(t):F.types.add(t);b.classList.toggle('on');render()});
+$('#bFav').onclick=()=>{favOnly=!favOnly;$('#bFav').classList.toggle('on',favOnly);render();if(favOnly&&!favs.size)toast('المفضلة فاضية — اضغط القلب على أي عرض')};
+const num=s=>(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g,'');
+$('#bApply').onclick=()=>{F.pmin=num($('#fPmin').value);F.pmax=num($('#fPmax').value);F.amin=num($('#fAmin').value);F.amax=num($('#fAmax').value);F.rooms=$('#fRooms').value;F.hood=$('#fHood').value;
+  $('#bMore').classList.toggle('on',!!(F.pmin||F.pmax||F.amin||F.amax||F.rooms||F.hood));closePops();render();
+  if(F.hood){const m=SHOWN.map(p=>[p.lng,p.lat]);if(m.length){const b=m.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(m[0],m[0]));map.fitBounds(b,{padding:90,maxZoom:15,duration:1400})}}};
+$('#bReset').onclick=()=>{Object.assign(F,{deal:'',pmin:'',pmax:'',amin:'',amax:'',rooms:'',hood:''});F.types.clear();favOnly=false;['#fPmin','#fPmax','#fAmin','#fAmax'].forEach(s=>$(s).value='');$('#fRooms').value='';$('#fHood').value='';
+  $$('.chip').forEach(c=>c.classList.remove('on'));$$('[data-deal]').forEach((x,i)=>x.classList.toggle('on',!i));clearPoly();closePops();render()};
+$('#sort').onchange=()=>{if($('#sort').value==='near'&&!work){setMode('work');return}renderList()};
+
+/* ====== رابط المشاركة: يحفظ الفلاتر وموقع الخريطة ====== */
+let READY=false;function writeHash(){if(!READY)return;const c=map.getCenter(),h=new URLSearchParams();h.set('at',`${c.lat.toFixed(5)},${c.lng.toFixed(5)},${map.getZoom().toFixed(2)}`);
+  if(F.deal)h.set('deal',F.deal);if(F.types.size)h.set('t',[...F.types].join(','));['pmin','pmax','amin','amax','rooms','hood'].forEach(k=>F[k]&&h.set(k,F[k]));
+  history.replaceState(null,'','#'+h.toString())}
+function readHash(){const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('at')){const [la,ln,z]=h.get('at').split(',').map(Number);if(isFinite(la))map.jumpTo({center:[ln,la],zoom:z})}
+  if(h.get('deal')){F.deal=h.get('deal');$$('[data-deal]').forEach(x=>x.classList.toggle('on',x.dataset.deal===F.deal))}
+  (h.get('t')||'').split(',').filter(Boolean).forEach(t=>{F.types.add(t);$(`[data-type="${t}"]`)?.classList.add('on')});
+  ['pmin','pmax','amin','amax','rooms','hood'].forEach(k=>{if(h.get(k))F[k]=h.get(k)});
+  $('#fPmin').value=F.pmin;$('#fPmax').value=F.pmax;$('#fAmin').value=F.amin;$('#fAmax').value=F.amax;$('#fRooms').value=F.rooms;$('#fHood').value=F.hood;
+  if(h.get('id'))setTimeout(()=>openListing(h.get('id'),true),400);
+}
+$('#bShare').onclick=async()=>{writeHash();const u=location.href.replace(/[?&]embed(=[^&#]*)?/,'');
+  if(navigator.share){try{await navigator.share({title:'خريطة عقارات الخرج',url:u});return}catch(e){}}
+  try{await navigator.clipboard.writeText(u);toast('نسخت الرابط — ارسله بالواتساب')}catch(e){window.open('https://wa.me/?text='+encodeURIComponent(u))}};
+$('#bTheme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');LS.set('f24dark',d)};
+
+/* ====== القائمة السفلية القابلة للسحب على الجوال ====== */
+(()=>{const P=$('#panel'),snaps=[.16,.45,.86];let idx=0,y0,h0;const H=()=>innerHeight;
+ const set=f=>P.style.setProperty('--sh-h',Math.round(f*H())+'px');set(snaps[0]);
+ const start=e=>{if(innerWidth>860)return;y0=(e.touches?e.touches[0]:e).clientY;h0=P.getBoundingClientRect().height;P.classList.add('drag');
+   const mv=e=>{const y=(e.touches?e.touches[0]:e).clientY;P.style.setProperty('--sh-h',Math.min(H()*.92,Math.max(80,h0+y0-y))+'px')};
+   const up=e=>{P.classList.remove('drag');const f=P.getBoundingClientRect().height/H();idx=snaps.reduce((b,s,i)=>Math.abs(s-f)<Math.abs(snaps[b]-f)?i:b,0);
+     if(Math.abs(f*H()-h0)<6)idx=(idx+1)%snaps.length;set(snaps[idx]);removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+ $('#handle').addEventListener('pointerdown',start);$('#ph').addEventListener('pointerdown',e=>{if(e.target.tagName!=='SELECT')start(e)});
+ addEventListener('resize',()=>set(snaps[idx]));})();
+</script>
+</body></html>
