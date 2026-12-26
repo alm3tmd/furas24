@@ -383,12 +383,16 @@ const SVC={mosque:{t:'🕌 مسجد',q:'nwr["amenity"="place_of_worship"]'},scho
 const svcData={},svcOn=new Set();
 async function overpass(q,key){
   const ck='f24op:'+key;try{const c=sessionStorage.getItem(ck);if(c)return JSON.parse(c)}catch(e){}
-  try{const r=await fetch(CFG.overpass,{method:'POST',body:'data='+encodeURIComponent(q)});if(!r.ok)return null;const j=await r.json();try{sessionStorage.setItem(ck,JSON.stringify(j))}catch(e){}return j}catch(e){return null}
+  for(let i=0;i<3;i++){try{const r=await fetch(CFG.overpass,{method:'POST',body:'data='+encodeURIComponent(q)});if(r.status===429||r.status>=500){await new Promise(z=>setTimeout(z,2500*(i+1)));continue}if(!r.ok)return null;const j=await r.json();try{sessionStorage.setItem(ck,JSON.stringify(j))}catch(e){}return j}catch(e){return null}}return null
 }
+let svcAll=null;
+function kindOf(t){if(t.amenity==='place_of_worship')return'mosque';if(/school|kindergarten|college|university/.test(t.amenity||''))return'school';
+  if(/hospital|clinic|doctors|pharmacy/.test(t.amenity||''))return'health';if(/mall|supermarket|department_store/.test(t.shop||''))return'shop';if(/park|playground/.test(t.leisure||''))return'park'}
 async function getSvc(k){
-  if(svcData[k])return svcData[k];const [s,w,n,e]=CFG.bbox;
-  const j=await overpass(`[out:json][timeout:25];${SVC[k].q}(${s},${w},${n},${e});out center 600;`,k);if(!j)return [];
-  return svcData[k]=j.elements.map(el=>({k,name:el.tags?.['name:ar']||el.tags?.name||'',ll:[el.lon??el.center?.lon,el.lat??el.center?.lat]})).filter(x=>x.ll[0]);
+  if(!svcAll){const [s,w,n,e]=CFG.bbox,b=`(${s},${w},${n},${e})`;
+    const j=await overpass(`[out:json][timeout:40];(${Object.values(SVC).map(v=>v.q+b+';').join('')});out center 3000;`,'all');if(!j)return [];
+    svcAll=j.elements.map(el=>({k:kindOf(el.tags||{}),name:el.tags?.['name:ar']||el.tags?.name||'',ll:[el.lon??el.center?.lon,el.lat??el.center?.lat]})).filter(x=>x.k&&x.ll[0])}
+  return svcAll.filter(x=>x.k===k);
 }
 async function refreshSvc(){
   const all=[];for(const k of svcOn)all.push(...await getSvc(k));
@@ -400,7 +404,8 @@ let aroundAt=null;
 function circle(c,r){const n=64,o=[];for(let i=0;i<=n;i++){const a=i/n*2*Math.PI;o.push([c[0]+r/1000/(111.32*Math.cos(c[1]*Math.PI/180))*Math.cos(a),c[1]+r/1000/110.57*Math.sin(a)])}return{type:'Polygon',coordinates:[o]}}
 async function around(c){
   aroundAt=c;const r=+$('#rR').value;$('#rV').textContent=(r/1000).toFixed(1)+' km';
-  map.getSource('ring').setData({type:'Feature',geometry:circle(c,r)});
+  const g=circle(c,r);map.getSource('ring').setData({type:'Feature',geometry:g});popup?.remove();
+  const bb=g.coordinates[0].reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(c,c));map.fitBounds(bb,{padding:{top:120,bottom:60,left:60,right:340},duration:900});
   $('#nearList').innerHTML='<div class="empty">ألحين أدوّر…</div>';
   const res=[];for(const k of Object.keys(SVC)){const l=(await getSvc(k)).map(x=>({...x,d:hav(c,x.ll)})).filter(x=>x.d*1000<=r).sort((a,b)=>a.d-b.d);if(l[0])res.push(...l.slice(0,3))}
   res.sort((a,b)=>a.d-b.d);
