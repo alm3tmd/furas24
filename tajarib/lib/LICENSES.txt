@@ -1,0 +1,72 @@
+MIT License
+
+Copyright (c) 2023 Uiverse.io
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Uiverse.io galaxy authors (colours, text and fonts were changed for furas24.net):
+010binary, 05akalan57, 0x-Sarthak, 0x3ther, 0xnihilism, 1osm, 212004ALJI, 2Fl00rian6, 3bdel3ziz-T, A-nshuman, AHMED-MIT, AIVIIID, AKAspidey01, AKHILJITH-VN, ARUSH221617, AbanoubMagdy1, Abrar-Hussain1, ActiveIceDigital, Adamsco51, Adir-SL, Admin12121, Afacanc38, AhSiber, Ahemtan, AkashKobal, Akshdeep74644, Alanav29, Alaner-xs, Ali-Tahmazi99, Alien14k, AlimurtuzaCodes, Allyhere, AmIt-DasIT, Amerss, Ameth1208, Amikas, Amine-maker, Amir10Amir, AmruthLP12, Anas92876, AndiBumann, AndrewHeinke, Ankesh2002, AnnixArt, AnshKaushal, AnthonyPreite, AqFox, ArnavK-09, Arqui9897, Artahs, ArturCodeCraft, Aryan-81, AtharvaMistry, Avishek255874, AyuuLima, BHARGAVPATEL1244, BachWorks, Baimyrzaev, Balthasar42, Bartek1238462, Bastiennnn, Bastimans, BernardoCuevas, Bethel-nz, BlackisPlay, BlagaDavid74257, Bodyhc, Boosterrohit, Botwe-Felix5820, Brian-Pob, Brola2008, BurgiSimon, CaptainToy, Carlos-vargs, Cebucoder, Cevorob, ChRotsides, ChanduOffl, CharandeepSingh01, Charly-T, ChaudaryHammad, Cherie05, Chriskoziol, Christardev, ChristosMourgelas, Cksunandh, ClawHack1, Clemix37, Clenio21, Cobp, CodeGame2010, Codecite, Coderlab05, Codewithvinay, Cornerstone-04, Creatlydev, CristianMontoya98, Custyyyy, Cybercom682, DGtalsam, DSB2004, Dalyn-Liu, Damithkumara, DaniloMGutavo, Darlley, DarrylNoakes, Dashrath-Sharma, DavidTM96, DawidMazurek4, Dear31, DeepanshuKant, DellBee, Dennyhml, Denon761, Deri-Kurniawan, Desarrollo3HQ5, Dev-MdTuhin, DevPTG, DevVaradPatil, Df12345677, Dhananjoy43, Diox221, Donewenfu, Dyls00, EcheverriaJesus, EddyBel, ElSombrero2, ElektroRaks, EmaCoto, EmmaxPlay, ErzenXz, FWDJc, Fadhilmagass, FahadArnob52539, Fareny, Fatima-Zahrae-Acharki, Fcodingx, Flowelife, ForzDz, FoxVidaan, FrM-bot, Fujitawa, G4b413l, Galahhad, Gaurav-WebDev, Gautammsharma, Gerente-S4V1T4R, GetYourCode8605, Gianluks90, Github-Suriya, Giuxpro, Gumpack, HarryProCW, Harsha2lucky, Hashir-Ahmed123, HauNTH, HecktorViegas, HoseinParvaresh, Hysean2, HyuOniichan, ICe1BotMaker, IWhat1, Iliasman2, IndexOC, Invacui, IsaiahAltDelete, ItsEnigma143, Itskrish01, IverMisericordiaM, JOBOYA, Jaareet, Jack17432, JakkarinKr, JamesAchiver, Jamshibkl, Jarol20cb, JasonMep, Javierrocadev, JayRamoliya, JaydipPrajapati1910, Jedi-hongbin, Jerome-W-90, JesscMendesr, JesusRafaelNavaCruz, JhaveLang, JinHuynh, JkHuger, John-CFO, JohnnyCSilva, JorginoSerra, JoseIsra, JsGrisales, Juanes200122, JulanDeAlb, Jules-gitclerc, Julian956, JulioCodesSM, K2-dev21, KINGFRESS, KSAplay, Kabak, Kagamiie, KareemTolan, Kemboi-Dun, KhaledMatalkah, KhelVers, Kilian-DM, KillerRP, KingHendrie, KlaujonRuamni, Koopro, KshitijAdhikaree, Lakshay-art, Lanicet, Laurits123456, LeHuyHieu, LeonKohli, Leoodaviid, LeryLey, Li-Deheng, LightAndy1, LilaRest, Lissy2019, Lmickk2, LogariusIV, Lucaasbre, Luciifer666, LuisEgan, MRez321, Madflows, Mahalakshmiiii, Manish-Tamang, Manishtmang, Markoslc, Maximinodotpy, MazontheMoon, MbaziiraRonald, McHaXYT, Melo034, MetaBlue2000, Mhyar-nsi, MijailVillegas, Mike11jr, MikeAndrewDesigner, Mini-khamasino, MiniJohan, Minka1902, Mizohack, MohamedAboSeada, Mohammad-Rahme-576, Mohsinech, MopokD71304, Mr-Roy-alt, MrLegendGaming, Muaz-Aldalil, Muhammad-Abdullah-Zeeshan, MuhammadHasann, MusKRI, MyNameJeremy, Mythsoul, NAKAMOZ, Na3ar-17, NabeelAhmadK, Nadabasuony, Navarog21, Navs45, Nawsome, Nayzerftn, NguyenHaiNam24082000, Niranjan360, NlghtM4re, NomNomcats, NorthFishHasNa, NotReal22, Nouman64-cat, NourSafta, NouvelleTechno, OMPRABHU8125, OnCloud125252, OnlyCodeChannel, OptX71285225, ParasSalunke, Peary74, Phelix652, Philibert-JF, PhilibertGentien, Pipo-13, Piyush831, PozDevill, Praashoo7, Pradeepsaranbishnoi, PranabKumarSahoo, Pranali9922, Prince4fff, PriyanshuGupta28, Progee45, Programming-School-Pro-Coding, Pruthvirajmunde, Quezaquo, RafaM-dev, Rajan1092, Ramosspg, RashadGhzi, RaspberryBee, Ratinax, Remon125, RenouxM, RichestsoftSukhbir, RodrigoRVSN, Rodrypaladin, RoninLJY, Roopaish, RozheenNM, Rudra1725, S4tyendra, SARAN2004, SHABANA7422, SRIMANKS, Saad3092003, Sacha-PDV, SachinKumar666, Safvan-tsy, Sahana-Lakshmipathy, Saiyed-Tanvir, Salahkarrar, Salem795, SalladShooter, Samalander0, Sameer2244, Samhubby, SanjanaSogimatt, SanketSuryawanshi, Santaval, SanthoshSJ-Dev, SantiagoBoS, Sashank02, Satwinder04, SchawnnahJ, SelfMadeSystem, Sendung, Sergestra, SevenAJJY, ShYnGySYes, ShadowShahriar, Shakil-Babu, Shamaun-Nabi, Sharkotech, SharpTH, Shashvhat, Shivaraj-Kolekar, Shoh2008, Shohjahon3807, Showbizfleet, Shreyanjalipb, ShrinilDhorda, Shubh0408, SiddhantEngineer, Siyu1017, SlowLess0, Smit-Prajapati, SmookyDev, SoloResearchLab, SouravBandyopadhyay, Sourcesketch, Spacious74, SpatexDEV, StealthWorm, StefanR1901, SteveBloX, Subaashbala, Subu19, Sujanthapast0, SujitAdroja, Sujitkavaiya, SuliLevente, SyedShahzaib7, TISEPSE, TahaShameli, TamaniPhiri, TaniaDou, TanimMahbub, Tanvisharma31, TasneemHatem97, TechByElijah, TemRevil, TheAbieza, Tiagoadag, TimTrayler, Timbar09, TroyRandall, Tsiangana, Type-Delta, UNDERMAKEING, Ubaton, UmangLadha, Uncannypotato69, Uzmakh, VD232004, Vaperene, VashonG, VassoD, Victan78, VijinV, Vikikos, VinciiAtreus, VitorBaraoDias, Voxybuns, Wasim-Rana, Web-Potato, Webdevava, Wendell47, WerlynRodriguez, WhiteNervosa, WittyHydra, Wlidha09, WriestTavo, WrongCodeU, XuYeean, YUGE0, YarikZhukovDesigner, YaroslavFilipenko, Yaseen549, Yashasewi, Yashwanthnaini, Yassin6up, Yatsu68, Yaya12085, Ykingdev, Yogeshawghad0477, Z4drus, ZacharyCrespin, Zadrus, Zena4L, ZeroKaarma, ZiyadOuamna, ZstarPanda0210, aadil-01, aadium, aaronross1, aasisodiya, abbos97, abdinejad, abdulGitHb, abhayexe, abhusha08, aboalsim114, abrahamcalsin, absoluteSTrange, abuayaan01, adamgiebl, adilsarfraz02, aguerquin, ahkamboh, ahmed150up, ahmedgamal-hub, ahmedrizk101, ahmedyasserdev, ainasoa, ajithrthampi, akshat-patel28, albertofanini-prog, alessandrodesign, alexmaracinaru, alexreyes091, alexroumi, alexruix, alfoly1988, alkanoidev, amerfad, ami-hp, ammarsaa, amralashi, andretellao, andrew-demchenk0, anniekoop, anonithrax, another-kennyotsu, anushkaps, arghyaBiswasDev, arieshiphop, arshshaikh06, aryamitra06, aryansagar2405, asgardOP, ashish-yadv, aurellsoleil, ayman-ashine, aymenthedeveloper, bahnisikhadhar, bandirevanth, barisdogansutcu, bedirhan-arslan, bek_uz_time, benjimich, bernethe, bhaveshxrawat, bimbx, biswacpcode, bociKond, boryanakrasteva, btongheng, bundui, carhtube, carlosepcc, catraco, cbolson, chethan025, choudhary-usman, cjnoise, codebykay101, coding-masala, cohencoo, cosnametv, csemszepp, csozidev, cssbuttons-io, cuatrofender, cuzpq, cybrejon, d3uceY, d4niz, dalioscode, danilppzz, david-mohseni, davidhbt, deepak16375, denswastaken, devAaus, devestter, devkatyall, devkennyy, devsleonardo, dhruv465, dimasptrautmaa, dldrs, doniaskima, dvhoang2106, dvirpro, dylanharriscameron, e-coders, eduardo-amaro-maciel, eduardojsc18, edwardytb, eirikvold, ekhassan, elijahgummer, elijahwgummer-poc, emmanuelh-dev, ercnersoy, ernestnash, escannord, eslam-hany, estefaniarizzo, exyreams, fabiodevbr, fanishah, fateself, faxriddin20, fbernack, fcb4355, felipesntr, ferlagher, floki1250, flxderdev, forgingdestiny, fox-tech0, funkyjuice213, gaeliam100, gagan-gv, gamerlord295, garerim, gauravsharmadriveit, gharsh11032000, github-bishwajeet, gksckt, glisovic01, gouthamnetha02, gsperandio, guilhermeyohan, gustavofusco, hakemdamer222, hamoode-taha-04, hannahyockel, hayyangovinda, himanshu9682, hnguyentrung20, hoi-du, hoshikawamaki, howaboutsalman, hssqrshi, htwarriors108, iDamjan, iSweat-exe, iZOXVL, iammar99, iamriishav, iamrippon, ibrahimjlidi, iconicchandu, igoramos77, ilkhoeri, ilyas-hadi, imPradhyumn, innocentpice, irfnmdlptra, isfan4ik, isfandiyor132, iswearcristi, itay1313, jack0237, jamaldine-hub, jamik-dev, javadpg, javierBarroso, jeremy-deurvillier, jeremyssocial, jlutrezehue, joe-herbert, joe-watson-sbf, johnliter, jubayer-10, jyefu013, kalifpermadi, kalp-lathia, kamehame-ha, kandalgaonkarshubham, ke1221, kennyotsu, kennyotsu-monochromia, kerolos23, kevkevkevin, killiandvcz, kiru2741, kirzin, kleenpulse, kosedagyazilim, krlozCJ, krokettenkoal, kuzanaa, kyle1dev, laminelawal, learnMyHobby, lenfear23, lenin55, lesimpleliott, levxyca, linkb15, liyaxu123, lonefox-xxx, louloudev59, lukepadiachy, lumamantelli, lvloper, mRcOol7, magbanum, mahendrameghwal, marcelodolza, marcos700x, mark-edison-jim, martinval9, marwam112010, mateusneves, mawi-man, mayurd8862, meermubashar, megasteve19, menezes11, mi-series, milegelu, mininaim, misaraadel, mnikita7767, mobineshaghi, mobinkakei, mohamedkhire, mostafabazyar, mouadh-n, mowalee, mrhyddenn, mrpumps31232, mrtqzbek11, mucahit312ataman610, mvykool, mykill1, myselfvenky, myshy13, n-jaisabai, nabilbdt, naelawadallah, namecho, nanda248, nathann09, nazarbayev01, neerajbaniwal, neitt0, newbiners, newrocker2468, nhfiz, niat786, nikk7007, nima-mollazadeh, nishikalewis, njesenberger, omar-alghaish, omar49511, omriluz, original-lotfy, ossoboy, ozgeozkaraa01, pablofernz, pamtbi, pandey_saurav_, pasha43, pedertanberg, pierregirou, piolho123, pipic1, polidahiya, pradipkaityuiux, pranav0s, praveen-prasad2, pravusagar, preshpi, prince192000, r7chardgh, radwakhalil22, rahilansari261, rajanarahul93, ramdaniAli, reshades, revanth-004, reyvaxreecded, rhino-corey, rishichawda, rmdhnkhsn, rohan-krishu, roroland, roufkp, rricol, rrr63, sabbircoder07, sabin-koju, sahilxkhadka, saidbl1, sameer2malik, sandeepgopan, sans-script, sashadubovyi, satisshTechie, satyamchaudharydev, scob337, sekaiking, seyed-mohsen-mousavi, shadowfax29, shadowmurphy, shah1345, shahbaz4783, sheptalo, sherghan7, shlomo20, simontheonlyone, siraj-ha, snguem, sofiapetushok, sohoning, solanodz, somshri16, sonex-ICB, sonusng, sourabhvv, speadfreak, spj2401Dev, sssynk, suda-code, sujeet-12, sujithg444, suleymanlaarabidev, sunnyshaikh, sushma-godawari-college, syahrulnaufal, talhaabu1, tarantino421, terenceodonoghue, theleaderofenemy, themarcBlanchard, themrsami, tiagoadag1203, tilakjain123, timlmit, tofe812, tranmanhduy0810, tsd29142, tursynbek, uctteam, umairmanzoor1143, usmonovdev, vamsidevendrakumar, victoryamaykin, vikas7754, vikiWayne, vikramsinghnegi, vinodjangid07, vishal2231179, vishalparajuli, vishnu1100, vishnupprajapat, vk-uiux, vladaxnt, vnuny, wang3616359git, watchakorn-18k, wizard503, wojtek221221, wztd, xXJollyHAKERXx, xantha01, xetrov47, xopc333, xueyuantan, yaasiinaxmed, yariklnv, yaroslavas2001, yash-mishra150, youngjid, youranonone10, z1789976172, zakareaaljundi, zanina-yassine, zebra76966, zjssun, znvscripts, zohayrslileh, zombie223
+
+----
+github.com/n3r4zzurr0/svg-spinners
+The MIT License (MIT)
+
+Copyright (c) Utkarsh Verma
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+----
+github.com/tabler/tabler-icons
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
