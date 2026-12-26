@@ -405,11 +405,11 @@ function circle(c,r){const n=64,o=[];for(let i=0;i<=n;i++){const a=i/n*2*Math.PI
 async function around(c){
   aroundAt=c;const r=+$('#rR').value;$('#rV').textContent=(r/1000).toFixed(1)+' km';
   const g=circle(c,r);map.getSource('ring').setData({type:'Feature',geometry:g});popup?.remove();
-  const bb=g.coordinates[0].reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(c,c));map.fitBounds(bb,{padding:{top:120,bottom:60,left:60,right:340},duration:900});
+  const bb=g.coordinates[0].reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(c,c));map.fitBounds(bb,{padding:innerWidth>860?{top:120,bottom:60,left:60,right:340}:{top:130,bottom:40,left:30,right:30},duration:900});
   $('#nearList').innerHTML='<div class="empty">ألحين أدوّر…</div>';
-  const res=[];for(const k of Object.keys(SVC)){const l=(await getSvc(k)).map(x=>({...x,d:hav(c,x.ll)})).filter(x=>x.d*1000<=r).sort((a,b)=>a.d-b.d);if(l[0])res.push(...l.slice(0,3))}
-  res.sort((a,b)=>a.d-b.d);
-  $('#nearList').innerHTML=res.length?res.map(x=>`<div class="row"><b>${SVC[x.k].t.split(' ')[0]} ${x.name||SVC[x.k].t.split(' ')[1]}</b><span class="dist" style="direction:ltr">${km(x.d)}</span></div>`).join(''):'<div class="empty">ما لقيت خدمات مسجلة في OSM داخل النطاق. كبّر النطاق.</div>';
+  const res=[];for(const k of Object.keys(SVC)){const all=(await getSvc(k)).map(x=>({...x,d:hav(c,x.ll)})).sort((a,b)=>a.d-b.d),l=all.filter(x=>x.d*1000<=r);if(l[0])res.push(...l.slice(0,3));else if(all[0])res.push({...all[0],out:1})}
+  res.sort((a,b)=>(a.out||0)-(b.out||0)||a.d-b.d);
+  $('#nearList').innerHTML=res.length?res.map(x=>`<div class="row"><b>${SVC[x.k].t.split(' ')[0]} ${x.name||SVC[x.k].t.split(' ')[1]}${x.out?' <small style="color:var(--mut)">(أقرب واحد، برا النطاق)</small>':''}</b><span class="dist" style="direction:ltr">${km(x.d)}</span></div>${x.out?'':''}`).join(''):'<div class="empty">ما لقيت خدمات مسجلة في OSM داخل النطاق. كبّر النطاق.</div>';
 }
 $('#rR').oninput=()=>{$('#rV').textContent=(+$('#rR').value/1000).toFixed(1)+' km';if(aroundAt){clearTimeout(window._rt);window._rt=setTimeout(()=>around(aroundAt),250)}};
 
