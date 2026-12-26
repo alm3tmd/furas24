@@ -89,7 +89,8 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .mk{width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--n8);box-shadow:0 0 0 6px rgba(211,177,110,.35)}
 .toast{position:fixed;z-index:50;bottom:24px;left:50%;transform:translateX(-50%);background:var(--n9);color:#fff;padding:8px 16px;border-radius:12px;border:1px solid var(--gold);display:none}.toast.on{display:block;animation:fi .2s}
 .maplibregl-ctrl-attrib{font-size:10px}
-.embed .top,.embed .demo{display:none}.embed #map,.embed .panel{top:0}.embed .filters{top:8px}.embed .tools{top:58px}.embed .pop{top:58px}
+body.hasdemo #map,body.hasdemo .panel{top:82px}body.hasdemo .filters{top:90px}body.hasdemo .tools,body.hasdemo .pop{top:140px}
+.embed .top,.embed .demo{display:none!important}.embed #map,.embed .panel{top:0!important}.embed .filters{top:8px!important}.embed .tools,.embed .pop{top:58px!important}.embed #map,.embed .panel{top:0}.embed .filters{top:8px}.embed .tools{top:58px}.embed .pop{top:58px}
 @media (max-width:860px){
 .demo .lg{display:none}
 #map{inset-inline-end:0;bottom:0}
@@ -199,8 +200,8 @@ const map=new maplibregl.Map({container:'map',center:CFG.center,zoom:CFG.zoom,ma
  cooperativeGestures:document.body.classList.contains('embed'),
  style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
   sources:{
-   streets:ras(['https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png','https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png'],'© OpenStreetMap © CARTO'),
-   dark:ras(['https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png','https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png'],'© OpenStreetMap © CARTO'),
+   streets:ras(['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'],'© Esri, HERE, OpenStreetMap'),
+   dark:ras(['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],'© Esri'),
    sat:ras(['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],'Imagery © Esri')},
   layers:[{id:'bm-streets',type:'raster',source:'streets'},{id:'bm-dark',type:'raster',source:'dark',layout:{visibility:'none'}},{id:'bm-sat',type:'raster',source:'sat',layout:{visibility:'none'}}]}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-left');
@@ -247,7 +248,7 @@ map.on('load',async()=>{
 async function loadData(){
   for(const u of CFG.data){try{const j=await (await fetch(u,{cache:'no-cache'})).json();const it=(j.items||j.features||[]).map(norm).filter(p=>p&&isFinite(p.lat));
     if(it.length){ALL=it;DEMO=/demo/.test(u);break}}catch(e){}}
-  $('#demo').style.display=DEMO?'':'none';
+  $('#demo').style.display=DEMO?'':'none';document.body.classList.toggle('hasdemo',DEMO);
   const hs=[...new Set(ALL.map(p=>p.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
   $('#fHood').insertAdjacentHTML('beforeend',hs.map(h=>`<option>${h}</option>`).join(''));
 }
