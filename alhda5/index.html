@@ -22,6 +22,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .pl:hover{stroke:#fff;stroke-width:6}
 .pl.sel{stroke:#fff;stroke-width:10;stroke-dasharray:22 10;animation:ants 1s linear infinite}
 @keyframes ants{to{stroke-dashoffset:-32}}
+#stage{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2270%20-30%20860%201060%22%3E%3Cpath%20d%3D%22M233.4%20594.5A330%20330%200%201%201%20766.6%20594.5L500%20960Z%22%20fill%3D%22%23D3B16E%22/%3E%3Cpath%20d%3D%22M500%20108a292%20292%200%201%200%200.01%200Z%22%20fill%3D%22none%22%20stroke%3D%22%230F2A44%22%20stroke-width%3D%2212%22/%3E%3Cpath%20d%3D%22M405%20270%20500%20201.6%20595%20270%22%20fill%3D%22none%22%20stroke%3D%22%230F2A44%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20fill%3D%22%230F2A44%22%20transform%3D%22translate%28344.2%20500%29%22%3E%3Cpath%20transform%3D%22scale%28.25%20-.25%29%22%20d%3D%22M70%20162Q168%20243%20224.5%20295.0Q281%20347%20320.0%20404.0Q359%20461%20359%20515Q359%20556%20340.0%20579.0Q321%20602%20283%20602Q245%20602%20223.5%20573.5Q202%20545%20202%20493H37Q39%20578%2073.5%20635.0Q108%20692%20164.5%20719.0Q221%20746%20290%20746Q409%20746%20469.5%20685.0Q530%20624%20530%20526Q530%20419%20457.0%20327.5Q384%20236%20271%20149H541V10H39V137Q73%20164%2070%20162Z%22/%3E%3Cpath%20transform%3D%22translate%28142.75%200%29%20scale%28.25%20-.25%29%22%20d%3D%22M49%20130V268L365%20720H556V278H638V130H556V0H385V130ZM397%20532%20229%20278H397Z%22/%3E%3C/g%3E%3C/svg%3E") no-repeat left -60px bottom -80px/420px auto,radial-gradient(1200px 700px at 60% 20%,rgba(211,177,110,.13),transparent 60%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23D3B16E%22%20stroke-width%3D%221%22%20opacity%3D%22.55%22%3E%3Cpath%20d%3D%22M0%2040h90v60H0M110%200v70h110M130%2090h90v50h-90zM0%20120h60v100M80%20120h30v100M130%20160h40v60M190%20160h30%22/%3E%3Cpath%20d%3D%22M0%20110h220M100%200v220M120%2080v140%22%20stroke-width%3D%222.2%22%20opacity%3D%22.6%22/%3E%3C/g%3E%3C/svg%3E") 0 0/220px 220px,linear-gradient(160deg,#16395C 0%,#0F2A44 45%,#0A1C2E 100%)!important;background-blend-mode:normal}
+#stage::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(15,42,68,.82),rgba(10,28,46,.9));pointer-events:none}
+#stage::after{content:"";position:absolute;inset:10px;border:1px solid rgba(211,177,110,.35);border-radius:18px;pointer-events:none}
+.bm{position:absolute;bottom:18px;right:22px;z-index:3;display:flex;align-items:center;gap:9px;color:#fff;pointer-events:none}
+.bm img{width:30px;height:37px}.bm b{display:block;font-size:16px;font-weight:800;line-height:1.1}.bm small{display:block;font-size:11.5px;color:#E8D3A2}
+#map{z-index:1}
 #boxr{position:absolute;border:2px dashed var(--gold);background:rgba(211,177,110,.15);display:none;pointer-events:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--gs);font-weight:700}
 .zoom{position:absolute;bottom:16px;left:16px;display:flex;flex-direction:column;gap:6px;z-index:3}
@@ -37,6 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <div class="load" id="load">جاري تحميل المخطط…</div>
   <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
   <div id="boxr"></div>
+  <div class="bm"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2270%20-30%20860%201060%22%3E%3Cpath%20d%3D%22M233.4%20594.5A330%20330%200%201%201%20766.6%20594.5L500%20960Z%22%20fill%3D%22%23D3B16E%22/%3E%3Cpath%20d%3D%22M500%20108a292%20292%200%201%200%200.01%200Z%22%20fill%3D%22none%22%20stroke%3D%22%230F2A44%22%20stroke-width%3D%2212%22/%3E%3Cpath%20d%3D%22M405%20270%20500%20201.6%20595%20270%22%20fill%3D%22none%22%20stroke%3D%22%230F2A44%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20fill%3D%22%230F2A44%22%20transform%3D%22translate%28344.2%20500%29%22%3E%3Cpath%20transform%3D%22scale%28.25%20-.25%29%22%20d%3D%22M70%20162Q168%20243%20224.5%20295.0Q281%20347%20320.0%20404.0Q359%20461%20359%20515Q359%20556%20340.0%20579.0Q321%20602%20283%20602Q245%20602%20223.5%20573.5Q202%20545%20202%20493H37Q39%20578%2073.5%20635.0Q108%20692%20164.5%20719.0Q221%20746%20290%20746Q409%20746%20469.5%20685.0Q530%20624%20530%20526Q530%20419%20457.0%20327.5Q384%20236%20271%20149H541V10H39V137Q73%20164%2070%20162Z%22/%3E%3Cpath%20transform%3D%22translate%28142.75%200%29%20scale%28.25%20-.25%29%22%20d%3D%22M49%20130V268L365%20720H556V278H638V130H556V0H385V130ZM397%20532%20229%20278H397Z%22/%3E%3C/g%3E%3C/svg%3E"><span><b>فرص عقارية</b><small>الخرج بعيون عقارية 24</small></span></div>
   <div class="tip" id="tip"></div>
   <div class="tools">
     <button class="tool" id="tMulti" aria-pressed="false">تحديد متعدد</button>
@@ -109,7 +116,7 @@ const fmt=n=>n?Number(n).toLocaleString('en-US'):'';
 const num=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g,'');
 const map=$('#map'),stage=$('#stage');
 map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.setAttribute('width',W);map.setAttribute('height',H);
-const img=document.createElementNS(NS,'image');img.setAttribute('href','plan.jpg');img.setAttribute('width',W);img.setAttribute('height',H);map.appendChild(img);
+const img=document.createElementNS(NS,'image');img.setAttribute('href','plan.webp');img.setAttribute('width',W);img.setAttribute('height',H);map.appendChild(img);
 img.addEventListener('load',()=>$('#load').remove());
 const gP=document.createElementNS(NS,'g'),gPin=document.createElementNS(NS,'g');map.append(gP,gPin);
 const el={},cen={};
