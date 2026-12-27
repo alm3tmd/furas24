@@ -132,7 +132,7 @@ body.day #ground{fill:#5d6b78}body.day #stars{opacity:0}
 .call{margin-top:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#C9D3DE}
 .call b{direction:ltr;unicode-bidi:isolate;color:#fff;font-size:15px}
 .call button{border:1px solid rgba(211,177,110,.5);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700}
-.dim{position:fixed;inset:0;z-index:11;background:rgba(3,10,18,.22);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);opacity:0;pointer-events:none;transition:.25s}
+.dim{position:fixed;inset:0;z-index:11;background:rgba(3,10,18,.08);opacity:0;pointer-events:none;transition:.25s}
 .dim.on{opacity:1;pointer-events:auto}
 .toast{position:fixed;z-index:20;bottom:80px;left:50%;transform:translateX(-50%);padding:8px 16px;display:none;font-weight:700;font-size:13px}.toast.on{display:block}
 .load{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#061523;transition:opacity .6s}
@@ -190,7 +190,7 @@ body.night #svg{filter:brightness(.55) saturate(.85) hue-rotate(-8deg)}
  .ctl{bottom:auto;top:10px;right:10px;gap:5px}.ib{width:38px;height:38px}.ib svg{width:19px;height:19px}#compass{width:44px;height:44px}.zoomg{display:none}
  .pane{right:56px;bottom:auto;top:10px;width:230px}
  .time{bottom:132px}
- .card{top:auto;bottom:8px;right:8px;left:8px;width:auto;transform:translateY(20px);max-height:70vh;overflow:auto}.card.open{transform:none}}
+ .card{top:auto;bottom:8px;right:8px;left:8px;width:auto;transform:translateY(20px);max-height:50vh;overflow:auto}.card.open{transform:none}}
 </style></head><body>
 <div class="load" id="load"><img src="/brand/classic-icon-color.svg" alt=""></div>
 <div id="sky"></div><canvas id="stars"></canvas><div class="grid" id="grid"></div>
@@ -432,10 +432,13 @@ function sideInfo(n){const o=P[n],a=o.pts,m=a.length/2,L=(ST[n]&&ST[n].sides)||n
   const mx=(x1+x2)/2,my=(y1+y2)/2;if((mx-o.x)*nx+(my-o.y)*ny<0){nx=-nx;ny=-ny}
   const ang=Math.atan2(ny,nx),di=DIRS[((Math.round(ang/(Math.PI/2))%4)+4)%4];
   out.push({i,di,len,real:L&&L[i]!=null?L[i]:null,nb:s,x1,y1,x2,y2,nx,ny})}
- return out}
+ const same=(a,b)=>a.nb[0]===b.nb[0]&&a.nb[1]===b.nb[1];
+ for(let it=0;it<2&&out.length>1;it++)for(let i=out.length-1;i>=0&&out.length>1;i--){const j=(i+1)%out.length;if(i!==j&&same(out[i],out[j])){const a=out[i],b=out[j];a.x2=b.x2;a.y2=b.y2;out.splice(j,1);}}
+ out.forEach(s=>{s.len=Math.hypot(s.x2-s.x1,s.y2-s.y1);let nx=(s.y2-s.y1)/s.len,ny=-(s.x2-s.x1)/s.len;const mx=(s.x1+s.x2)/2,my=(s.y1+s.y2)/2;if((mx-o.x)*nx+(my-o.y)*ny<0){nx=-nx;ny=-ny}s.nx=nx;s.ny=ny;s.di=DIRS[((Math.round(Math.atan2(ny,nx)/(Math.PI/2))%4)+4)%4]});
+ return out.filter(s=>s.len>o.sz*.12)}
 function nbTxt(s){return s.nb[0]==='p'?`قطعة ${s.nb[1]}`:(s.nb[1]?`شارع عرض ${s.nb[1]}م`:'شارع')}
 function openP(n,fly){const o=P[n];if(!o)return;act();selDraw(n);
- if(fly){const z=Math.max(cam.s,fitS()*7);const mob=innerWidth<760;go(center(o.x+(mob?0:(innerWidth*.2)/z),o.y+(mob?innerHeight*.2/z:0),z,0),900)}
+ if(fly){const z=Math.max(cam.s,fitS()*7);const mob=innerWidth<760;go(center(o.x+(mob?0:(innerWidth*.2)/z),o.y+(mob?innerHeight*.27/z:0),z,0),900)}
  const f=isFac(n),s=stOf(n),d=ST[n]||{},kind=f?FAC[o.t]:(o.t==='g'?'قطعة تجارية':'قطعة سكنية'),url=`${location.origin}/alhda5/?p=${n}`,col=f?COL[o.t][1]:(s==='a'?COL[key(n)][1]:STAT[s].c);
  const msg=`السلام عليكم، أبي أستفسر عن ${kind} رقم ${n} — مخطط صفوة الهدا الخرج\n${url}`,NA='<em>غير متوفر</em>';
  const SI=sideInfo(n),streets=SI.filter(x=>x.nb[0]==='s'),ws=[...new Set(streets.map(x=>x.nb[1]).filter(Boolean))].sort((a,b)=>b-a);
