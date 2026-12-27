@@ -14,14 +14,16 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 <style>
 .app{display:grid;grid-template-columns:340px minmax(0,1fr);height:100vh}
-#stage{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#16395C,#0A1C2E 75%);touch-action:none;cursor:grab}
+#stage{position:relative;overflow:hidden;background:#FDFCF8;touch-action:none;cursor:grab}
 #stage.pan{cursor:grabbing}#stage.box{cursor:crosshair}
 #map{position:absolute;left:0;top:0;transform-origin:0 0}
 #map image{image-rendering:auto}
-.pl{fill:transparent;stroke:transparent;stroke-width:4;cursor:pointer;transition:fill .15s}
-.pl:hover{stroke:#fff;stroke-width:6}
-.pl.sel{stroke:#fff;stroke-width:10;stroke-dasharray:22 10;animation:ants 1s linear infinite}
-@keyframes ants{to{stroke-dashoffset:-32}}
+.pl{fill:#F7F7F7;stroke:#B5B5B5;stroke-width:calc(.7px / var(--k,1));cursor:pointer;transition:fill .15s}
+.pl.g{fill:#EDDED1;stroke:#BFA68F}.pl.mq{fill:#D6D6D6;stroke:#A9A9A9}.pl.pk{fill:#CFE0BE;stroke:#9DB585}.pl.ed{fill:#DCEBF0;stroke:#9FC0CA}.pl.mu{fill:#E6DFEA;stroke:#B4A6BF}
+.pl:hover{stroke:#0F2A44;stroke-width:calc(2px / var(--k,1))}
+.pl.sel{stroke:#0F2A44;stroke-width:calc(2.5px / var(--k,1));stroke-dasharray:calc(6px / var(--k,1)) calc(4px / var(--k,1));animation:ants 1s linear infinite}
+.lb{font:700 1px Tajawal,sans-serif;fill:#4A5866;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+@keyframes ants{to{stroke-dashoffset:calc(-10px / var(--k,1))}}
 #boxr{position:absolute;border:2px dashed var(--gold);background:rgba(211,177,110,.15);display:none;pointer-events:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--gs);font-weight:700}
 .zoom{position:absolute;bottom:16px;left:16px;display:flex;flex-direction:column;gap:6px;z-index:3}
@@ -101,7 +103,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 const $=s=>document.querySelector(s);
 const STAT=[['متاح',''],['محجوز','#B7791F'],['مباع','#C2463E'],['عرض','#D3B16E']];
 const SW=['#D3B16E','#0F2A44','#2B6CB0','#2F8F5B','#C2463E','#B7791F','#6B5BA8','#8A94A3','#FFFFFF'];
-const W=5658,H=8000,NS='http://www.w3.org/2000/svg';
+const W=1623,H=898,NS='http://www.w3.org/2000/svg';
 let P={},S={},sel=new Set(),multi=false,boxMode=false,db=null,hist=[],view={x:0,y:0,k:.1};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -109,22 +111,22 @@ const fmt=n=>n?Number(n).toLocaleString('en-US'):'';
 const num=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g,'');
 const map=$('#map'),stage=$('#stage');
 map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.setAttribute('width',W);map.setAttribute('height',H);
-const img=document.createElementNS(NS,'image');img.setAttribute('href','plan.jpg');img.setAttribute('width',W);img.setAttribute('height',H);map.appendChild(img);
+const img=document.createElementNS(NS,'image');img.setAttribute('href','map.png');img.setAttribute('width',W);img.setAttribute('height',H);map.appendChild(img);
 img.addEventListener('load',()=>$('#load').remove());
-const gP=document.createElementNS(NS,'g'),gPin=document.createElementNS(NS,'g');map.append(gP,gPin);
+const gP=document.createElementNS(NS,'g'),gL=document.createElementNS(NS,'g'),gPin=document.createElementNS(NS,'g');map.append(gP,gL,gPin);
 const el={},cen={};
 
-function apply(){map.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`}
+function apply(){map.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;map.style.setProperty('--k',view.k)}
 function fit(){const r=stage.getBoundingClientRect();view.k=Math.min(r.width/W,r.height/H)*.96;view.x=(r.width-W*view.k)/2;view.y=(r.height-H*view.k)/2;apply()}
-function zoomAt(f,cx,cy){const k=Math.min(2.5,Math.max(.05,view.k*f));view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;apply()}
+function zoomAt(f,cx,cy){const k=Math.min(60,Math.max(.3,view.k*f));view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;apply()}
 function flyTo(ns){if(!ns.length)return;let a=[1e9,1e9,-1e9,-1e9];ns.forEach(n=>P[n].p.forEach(([x,y])=>{a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.max(a[2],x);a[3]=Math.max(a[3],y)}));
- const r=stage.getBoundingClientRect(),pad=300,w=a[2]-a[0]+pad*2,h=a[3]-a[1]+pad*2;view.k=Math.min(1.2,Math.min(r.width/w,r.height/h));view.x=r.width/2-(a[0]+a[2])/2*view.k;view.y=r.height/2-(a[1]+a[3])/2*view.k;apply()}
+ const r=stage.getBoundingClientRect(),pad=25,w=a[2]-a[0]+pad*2,h=a[3]-a[1]+pad*2;view.k=Math.min(14,Math.min(r.width/w,r.height/h));view.x=r.width/2-(a[0]+a[2])/2*view.k;view.y=r.height/2-(a[1]+a[3])/2*view.k;apply()}
 
 function paint(n){const s=S[n]||{},e=el[n];const st=STAT.find(x=>x[0]===s.st);const c=s.c||(st&&st[1])||'';
- e.style.fill=c?c+'99':'transparent';e.classList.toggle('sel',sel.has(n));
+ e.style.fill=c||'';e.classList.toggle('sel',sel.has(n));
  let pin=gPin.querySelector(`[data-n="${n}"]`);
  if(s.st==='عرض'){if(!pin){pin=document.createElementNS(NS,'g');pin.dataset.n=n;const [x,y]=cen[n];
-   pin.setAttribute('transform',`translate(${x} ${y-10}) scale(.7)`);pin.innerHTML='<path d="M0 0c-14-20-30-34-30-52a30 30 0 0 1 60 0c0 18-16 32-30 52z" fill="#D3B16E" stroke="#0A1C2E" stroke-width="5"/><circle cy="-52" r="11" fill="#0A1C2E"/>';pin.style.pointerEvents='none';gPin.appendChild(pin)}}
+   pin.setAttribute('transform',`translate(${x} ${y}) scale(.09)`);pin.innerHTML='<path d="M0 0c-14-20-30-34-30-52a30 30 0 0 1 60 0c0 18-16 32-30 52z" fill="#D3B16E" stroke="#0A1C2E" stroke-width="5"/><circle cy="-52" r="11" fill="#0A1C2E"/>';pin.style.pointerEvents='none';gPin.appendChild(pin)}}
  else pin?.remove()}
 function paintAll(){Object.keys(P).forEach(paint);legend()}
 
@@ -177,9 +179,12 @@ addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='E
 addEventListener('resize',fit);
 
 /* تحميل */
-fetch('plots.json').then(r=>r.json()).then(async d=>{P=d;
+fetch('plots_map.json').then(r=>r.json()).then(async d=>{P=d;
  gP.innerHTML=Object.entries(P).map(([n,v])=>`<polygon class="pl" data-n="${n}" points="${v.p.map(q=>q.join(',')).join(' ')}"/>`).join('');
  gP.querySelectorAll('.pl').forEach(e=>{const n=e.dataset.n;el[n]=e;let sx=0,sy=0;P[n].p.forEach(([x,y])=>{sx+=x;sy+=y});cen[n]=[sx/P[n].p.length,sy/P[n].p.length]});
+ const cls=n=>{n=+n;return n<=71?'g':n>=649&&n<=655?'mq':n>=657?'pk':n>=646&&n<=648?'ed':n===656?'mu':''};
+ let lbl='';Object.keys(P).forEach(n=>{const c=cls(n);if(c)el[n].classList.add(c);const p=P[n].p;let a=0;for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length];a+=p[i][0]*q[1]-q[0]*p[i][1]}const fs=Math.max(1.6,Math.min(+n>=646||+n===1?9:5,Math.sqrt(Math.abs(a)/2)*.38));
+  lbl+=`<text class="lb" x="${cen[n][0].toFixed(1)}" y="${cen[n][1].toFixed(1)}" style="font-size:${fs.toFixed(1)}px">${n}</text>`});gL.innerHTML=lbl;
  fit();paintAll();
  try{S=await (await fetch('status.json',{cache:'no-cache'})).json()}catch(e){S={}}
  paintAll();selUI();
