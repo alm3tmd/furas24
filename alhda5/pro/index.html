@@ -388,15 +388,15 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
  const fy=H-196;gr=g.createLinearGradient(80,0,W-80,0);gr.addColorStop(0,'rgba(211,177,110,0)');gr.addColorStop(.5,'rgba(211,177,110,.95)');gr.addColorStop(1,'rgba(211,177,110,0)');g.fillStyle=gr;g.fillRect(80,fy,W-160,2);
  g.fillStyle=GD;g.beginPath();g.moveTo(W/2,fy-6);g.lineTo(W/2+6,fy+1);g.lineTo(W/2,fy+8);g.lineTo(W/2-6,fy+1);g.fill();
  /* الباركود يفتح المخطط برقم القطعة، فما ينحط في وضع التسويق */
- {const url='https://wa.me/966502809902',qr=qrcode(0,'H');qr.addData(url);qr.make();const m=qr.getModuleCount(),QS=132,QX=84,QY=fy+16,cs=QS/m,pd=12;
+ {qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const url=['BEGIN:VCARD','VERSION:3.0','N:;فرص المعتمد للعقارات','TEL;TYPE=WORK:0555101212','TEL;TYPE=CELL:0502809902','END:VCARD'].join('\n'),qr=qrcode(0,'Q');qr.addData(url,'Byte');qr.make();const m=qr.getModuleCount(),QS=126,QX=88,QY=fy+20,cs=QS/m,pd=11;
   /* بطاقة كريمية بإطار ذهبي وزوايا */
   g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=22;g.shadowOffsetY=6;g.fillStyle='#F8F1E0';g.beginPath();g.roundRect(QX-pd,QY-pd,QS+pd*2,QS+pd*2,18);g.fill();g.restore();
   const qg=g.createLinearGradient(QX,QY-pd,QX,QY+QS+pd);qg.addColorStop(0,'#F3E3B5');qg.addColorStop(.5,'#D2AE62');qg.addColorStop(1,'#9C7428');g.strokeStyle=qg;g.lineWidth=2.5;g.beginPath();g.roundRect(QX-pd,QY-pd,QS+pd*2,QS+pd*2,18);g.stroke();
   const fnd=(r,c)=>(r<7&&c<7)||(r<7&&c>=m-7)||(r>=m-7&&c<7),mid=(r,c)=>Math.abs(r-(m-1)/2)<=3.2&&Math.abs(c-(m-1)/2)<=3.2;
-  g.fillStyle=NV;for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(qr.isDark(r,c)&&!fnd(r,c)&&!mid(r,c)){g.beginPath();g.arc(QX+(c+.5)*cs,QY+(r+.5)*cs,cs*.46,0,7);g.fill()}
+  g.fillStyle=NV;for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(qr.isDark(r,c)&&!fnd(r,c)&&!mid(r,c)){g.beginPath();g.arc(QX+(c+.5)*cs,QY+(r+.5)*cs,cs*.5,0,7);g.fill()}
   for(const[r,c]of[[0,0],[0,m-7],[m-7,0]]){const X=QX+c*cs,Y=QY+r*cs;g.fillStyle=NV;g.beginPath();g.roundRect(X,Y,7*cs,7*cs,cs*2.2);g.fill();g.fillStyle='#F8F1E0';g.beginPath();g.roundRect(X+cs,Y+cs,5*cs,5*cs,cs*1.5);g.fill();g.fillStyle='#8E6722';g.beginPath();g.roundRect(X+2*cs,Y+2*cs,3*cs,3*cs,cs*1.1);g.fill()}
   if(logo){const L2=cs*7.6;g.fillStyle=NV;g.beginPath();g.roundRect(QX+QS/2-L2/2,QY+QS/2-L2/2,L2,L2,L2*.24);g.fill();g.strokeStyle='#D2AE62';g.lineWidth=1.4;g.stroke();const k=L2*.78/310;g.drawImage(logo,145,115,310,290,QX+QS/2-155*k,QY+QS/2-145*k,310*k,290*k)}
-  g.direction='rtl';g.textAlign='right';g.font='800 19px Tajawal';g.fillStyle=GD;g.fillText('امسح وكلّمنا واتساب',QX+QS+pd+232,QY+QS*.42);g.font='600 15px Tajawal';g.fillStyle='rgba(255,255,255,.6)';g.fillText('مستشارك العقاري بانتظارك',QX+QS+pd+232,QY+QS*.42+26)}
+  g.direction='rtl';g.textAlign='right';g.font='800 19px Tajawal';g.fillStyle=GD;g.fillText('امسح واحفظ أرقامنا',QX+QS+pd+222,QY+QS*.42);g.font='600 15px Tajawal';g.fillStyle='rgba(255,255,255,.6)';g.fillText('الجوال والواتس في جهازك',QX+QS+pd+222,QY+QS*.42+26)}
  g.direction='rtl';g.textAlign='right';const RX=W-74;g.font='700 20px Tajawal';g.fillStyle='rgba(255,255,255,.7)';g.fillText('للتواصل والاستفسار',RX,fy+56);
  g.direction='ltr';g.font='800 46px Tajawal';const ph='0555101212',pw=g.measureText(ph).width;gr=g.createLinearGradient(0,fy+70,0,fy+116);gr.addColorStop(0,'#F3E3B5');gr.addColorStop(.5,'#D2AE62');gr.addColorStop(1,'#9C7428');g.fillStyle=gr;g.textAlign='left';g.fillText(ph,RX-pw,fy+112);
  g.direction='rtl';g.textAlign='right';g.font='500 15px Tajawal';g.fillStyle='rgba(255,255,255,.5)';g.fillText('© 2026 جميع الحقوق محفوظة لشركة فرص المعتمد للعقارات',RX,fy+150);
