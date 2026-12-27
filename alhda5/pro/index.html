@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خريطة صفوة الهدا بالأطوال — مخطط 1780 الخرج | فرص عقارية</title>
+<meta name="description" content="مخطط صفوة الهدا في الخرج على صورة القمر الصناعي: حدود كل قطعة وأطوالها ومساحتها والشوارع اللي عليها، مع البحث برقم القطعة.">
+<link rel="canonical" href="https://furas24.net/alhda5/"><meta name="robots" content="noindex"><meta name="theme-color" content="#0A1C2E"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="خريطة صفوة الهدا بالأطوال | فرص عقارية"><meta property="og:image" content="https://furas24.net/alhda5/cover.jpg">
+<link rel="stylesheet" href="../map/maplibre-gl.css">
+<style>
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(/fonts/tajawal-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FE70-FEFF,U+FB50-FDFF}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(/fonts/tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FE70-FEFF,U+FB50-FDFF}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(/fonts/tajawal-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FE70-FEFF,U+FB50-FDFF}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(/fonts/tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(/fonts/tajawal-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--gold:#D3B16E;--gs:#E8D3A2;--gg:linear-gradient(135deg,#F3E3B5,#D2AE62 55%,#9C7428);--navy:#0F2A44;--deep:#0A1C2E}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--deep);color:#fff;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gs);outline-offset:2px}
+#map,#lab{position:fixed;inset:0}#map{width:100%;height:100%;font-family:inherit}#lab{pointer-events:none;z-index:2;width:100%;height:100%}
+.maplibregl-canvas{outline:none}.maplibregl-ctrl-attrib{direction:ltr;font-size:10px!important}
+.gl{background:rgba(10,28,46,.97);border:1px solid rgba(211,177,110,.35);border-radius:14px;box-shadow:0 10px 28px -12px rgba(0,0,0,.8)}
+.brand{position:fixed;z-index:5;top:14px;right:14px;display:flex;align-items:center;gap:10px;padding:9px 14px;color:#fff;text-decoration:none}
+.brand h1{font-size:16px;font-weight:800;line-height:1.3}.brand small{display:block;font-size:12px;color:var(--gs);font-weight:700}
+.top{position:fixed;z-index:5;top:14px;left:14px;width:300px;padding:11px}
+.sr{display:flex;gap:7px}.sr input{flex:1;min-width:0;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);padding:9px 11px;font-size:15px;font-weight:700}
+.sr input::placeholder{color:#B4C1CE}
+.sr button{padding:0 16px;border-radius:10px;background:var(--gg);color:var(--deep);font-weight:800}
+.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+.lg button{border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);padding:5px 2px;text-align:center;font-size:12px;font-weight:700;color:#D5DEE7;white-space:nowrap}
+.lg b{display:block;font-size:17px;font-weight:800;color:#fff;line-height:1.2}.lg i{display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--c);margin-inline-end:3px}
+.lg button[aria-pressed=true]{border-color:var(--c);background:rgba(255,255,255,.14)}
+.tb{position:fixed;z-index:5;right:14px;bottom:30px;display:flex;flex-direction:column;gap:7px}
+.tb button{height:42px;min-width:42px;border-radius:12px;padding:0 11px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.tb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tb button[aria-pressed=true]{background:var(--gg);color:var(--deep)}
+.hint{position:fixed;z-index:4;bottom:30px;left:50%;transform:translateX(-50%);padding:8px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;transition:opacity .4s}
+.card{position:fixed;z-index:6;left:14px;top:152px;width:300px;padding:14px;max-height:calc(100vh - 185px);overflow:auto;display:none}
+.card.on{display:block;animation:up .28s ease-out}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.hd small{font-size:12.5px;color:var(--gs);font-weight:700}.hd strong{display:block;font-size:34px;font-weight:800;line-height:1.05}
+.hd .x{font-size:24px;line-height:1;width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.08)}
+.pill{display:inline-block;margin-top:5px;padding:3px 11px;border-radius:20px;font-size:12.5px;font-weight:800;color:var(--deep);background:var(--c)}
+.ar{display:flex;justify-content:space-between;align-items:baseline;margin-top:11px;padding:9px 12px;border-radius:11px;background:rgba(211,177,110,.14);font-weight:700;font-size:14px}.ar b{font-size:21px;font-weight:800;color:#F3E3B5}
+table{width:100%;border-collapse:collapse;margin-top:9px;font-size:13.5px}td{padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:700}td:nth-child(2){color:#F3E3B5;font-weight:800;white-space:nowrap}td:last-child{color:#CBD6E0;text-align:left}tr:last-child td{border:0}
+.fx{display:flex;justify-content:space-between;gap:10px;padding:7px 2px 0;font-size:13.5px;font-weight:700}.fx b{color:#F3E3B5;font-weight:800;text-align:left}
+.act{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.act>*{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 2px;text-align:center;font-weight:800;font-size:12.5px;color:#fff;text-decoration:none;background:rgba(255,255,255,.05)}
+.act .wa{background:#157a3f;border-color:#157a3f}
+.src{margin-top:9px;font-size:11.5px;color:#B4C1CE;line-height:1.6}
+.toast{position:fixed;z-index:20;bottom:84px;left:50%;transform:translateX(-50%);padding:9px 17px;font-weight:700;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s}.toast.on{opacity:1}
+.ld{position:fixed;inset:0;z-index:30;background:var(--deep);display:grid;place-items:center;transition:opacity .7s;pointer-events:none}.ld img{width:56px;animation:p 1.2s ease-in-out infinite}@keyframes p{50%{transform:translateY(-6px);opacity:.6}}
+.time{position:fixed;z-index:6;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,calc(100vw - 250px));padding:12px 16px;display:none}.time.on{display:block}
+.time h2{font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}.time h2 button{font-size:22px;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);line-height:1}
+.time input{width:100%;margin:8px 0 2px;accent-color:#D3B16E;direction:ltr;height:26px}.yr{display:flex;justify-content:space-between;direction:ltr;font-size:12px;font-weight:700;color:#CBD6E0}.yr b{color:#F3E3B5;font-weight:800}.time p{font-size:11.5px;color:#B4C1CE;margin-top:6px;line-height:1.6}
+.veil{position:fixed;inset:0;z-index:40;background:#0A1C2E;display:none;place-items:center;font-weight:800;font-size:17px}.veil.on{display:grid}
+.maplibregl-ctrl-scale{background:rgba(10,28,46,.85);color:#fff;border-color:#D3B16E;font-family:Tajawal;font-weight:700}
+.nd{transition:transform .1s linear}
+@media(max-width:760px){
+ .brand{top:calc(8px + env(safe-area-inset-top));right:8px;left:8px;padding:7px 11px}.brand h1{font-size:14.5px}.brand small{font-size:11.5px}
+ .top{top:calc(66px + env(safe-area-inset-top));left:8px;right:8px;width:auto;padding:8px}.lg{margin-top:7px}.lg b{font-size:15px}.lg button{padding:3px 2px}
+ .tb{right:8px;bottom:34px;gap:6px}.tb span{display:none}.tb button{padding:0;justify-content:center;height:40px;min-width:40px}
+ .time{left:8px;right:56px;width:auto;transform:none;bottom:34px;padding:10px 12px}
+ .hint{bottom:34px;left:8px;right:56px;transform:none;white-space:normal;text-align:center;font-size:13px}
+ .card{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:46vh;padding:12px}.hd strong{font-size:28px}.card table{margin-top:6px}td{padding:4px 2px}
+ body.op .tb,body.op .hint,body.op .time{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="ld" id="ld"><img src="/brand/classic-icon-color.svg" alt="جاري التحميل"></div>
+<div id="map" aria-label="خريطة مخطط صفوة الهدا"></div><canvas id="lab"></canvas>
+<a class="brand gl" href="/alhda5/pro/" title="اعرض الخريطة كاملة"><img src="/brand/classic-icon-color.svg" width="28" alt=""><div><h1>مخطط صفوة الهدا بالأطوال</h1><small>مخطط رقم 1780 في الخرج، فرص عقارية</small></div></a>
+<section class="top gl"><form class="sr" id="sf"><input id="q" inputmode="numeric" placeholder="اكتب رقم القطعة" aria-label="رقم القطعة"><button>بحث</button></form><div class="lg" id="lg"></div></section>
+<div class="tb">
+ <button class="gl" id="bN" aria-label="الشمال"><svg class="nd" id="nd" viewBox="0 0 24 24"><path d="M12 2l4.5 10h-9z" fill="#E0705F" stroke="none"/><path d="M12 22l-4.5-10h9z" fill="#fff" stroke="none"/></svg><span>الشمال</span></button>
+ <button class="gl" id="bL" aria-pressed="true" aria-label="الأطوال"><svg viewBox="0 0 24 24"><path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l3 3M13 5l2 2"/></svg><span>الأطوال</span></button>
+ <button class="gl" id="bS" aria-pressed="true" aria-label="القمر الصناعي"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>القمر الصناعي</span></button>
+ <button class="gl" id="b3" aria-pressed="false" aria-label="منظر مائل"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>منظر مائل</span></button>
+ <button class="gl" id="bT" aria-pressed="false" aria-label="جولة درون"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg><span>جولة درون</span></button>
+ <button class="gl" id="bG" aria-pressed="true" aria-label="ليل أو نهار"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>وضع الليل</span></button>
+ <button class="gl" id="bH" aria-pressed="false" aria-label="صور السنين"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg><span>صور السنين</span></button>
+ <button class="gl" id="bK" aria-label="نزّل صورة 4K"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>صورة 4K</span></button>
+ <button class="gl" id="bF" aria-label="المخطط كامل"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>المخطط كامل</span></button>
+</div>
+<div class="hint gl" id="hint">اضغط أي قطعة يطلع شعاعها وبياناتها، أو ابحث برقمها</div>
+<section class="time gl" id="time"><h2><span>المخطط قبل والحين</span><button aria-label="إغلاق">×</button></h2><input type="range" id="yr" min="0" max="0" step="1" aria-label="السنة"><div class="yr" id="yl"></div><p>السنة هي سنة نشر الصورة في أرشيف Esri، والتصوير نفسه ممكن يكون أقدم منها.</p></section>
+<div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
+<script src="../map/maplibre-gl.js"></script>
+<script src="scene.js"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),WA='966502809902',TEL='0555101212';
+const STAT={a:['متاحة','#4FC3D9'],o:['معروضة','#E3BE73'],r:['محجوزة','#F0913A'],s:['مباعة','#A8453A']};
+const FAC={mq:['مسجد','#C9D3DC'],pk:['حديقة عامة','#4FB27F'],ed:['مرفق تعليمي','#7F9BE0'],mu:['مرفق بلدي','#9A8CC4']};
+const COM='#3F8FD0',DIR={'ش':'الشمال','ج':'الجنوب','ق':'الشرق','غ':'الغرب'};
+const [G,ST]=await Promise.all([fetch('../map/plots.json').then(r=>r.json()),fetch('../status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
+const P={};for(const n in G.plots){const[t,p,c,a,s,x]=G.plots[n];P[n]={n:+n,t,p,c,a,s,x,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
+const L=Object.values(P),colr=o=>o.f?FAC[o.t][1]:o.st==='a'&&o.t==='g'?COM:STAT[o.st][1];
+const feat=(o,g,x={})=>({type:'Feature',id:o.n,properties:{n:o.n,c:colr(o),st:o.st||'f',...x},geometry:g});
+const FC=f=>({type:'FeatureCollection',features:f}),ring=p=>({type:'Polygon',coordinates:[[...p,p[0]]]});
+let lo0=1e9,la0=1e9,lo1=-1e9,la1=-1e9;L.forEach(o=>o.p.forEach(([x,y])=>{lo0=Math.min(lo0,x);lo1=Math.max(lo1,x);la0=Math.min(la0,y);la1=Math.max(la1,y)}));
+const MID=[(lo0+lo1)/2,(la0+la1)/2],mob=()=>innerWidth<=760,BEAR=()=>innerWidth<innerHeight?68:-22;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const geo={maxzoom:22,tolerance:0,buffer:64};
+const map=new maplibregl.Map({container:'map',center:MID,zoom:still?14:4.2,bearing:still?BEAR():0,maxZoom:22,minZoom:3,maxPitch:76,attributionControl:false,antialias:true,fadeDuration:0,
+ style:{version:8,sky:{'sky-color':'#071a33','horizon-color':'#2a4468','fog-color':'#13294a','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75},sources:{nt:{type:'geojson',data:FC([{type:'Feature',properties:{},geometry:ring([[46,23],[48.6,23],[48.6,25.2],[46,25.2]])}])},sat:{type:'raster',tileSize:256,maxzoom:SATMAX(),tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},
+  gr:{type:'geojson',data:FC([{type:'Feature',properties:{},geometry:ring(G.outline)}]),...geo},pl:{type:'geojson',data:FC(L.map(o=>feat(o,ring(o.p)))),...geo},
+  sp:{type:'geojson',data:FC(L.filter(o=>o.x).map(o=>feat(o,{type:'LineString',coordinates:o.x}))),...geo},sel:{type:'geojson',data:FC([]),...geo}},
+ layers:[{id:'bg',type:'background',paint:{'background-color':'#10233A'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-saturation':-.12,'raster-contrast':.06}},
+  {id:'nt',type:'fill',source:'nt',paint:{'fill-color':'#0A2145','fill-opacity':.36,'fill-antialias':false}},{id:'gr',type:'fill',source:'gr',paint:{'fill-color':'#0A1C2E','fill-opacity':['interpolate',['linear'],['zoom'],14,.38,18,.2],'fill-antialias':false}},
+  {id:'pf',type:'fill',source:'pl',paint:{'fill-color':['get','c'],'fill-antialias':false,'fill-opacity':['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]}},
+  {id:'sp',type:'line',source:'sp',minzoom:16.5,paint:{'line-color':'#fff','line-opacity':.55,'line-width':1,'line-dasharray':[4,4]}},
+  {id:'pi',type:'line',source:'pl',paint:{'line-color':['get','c'],'line-width':LW(3.4),'line-offset':LW(3.4,.5),'line-opacity':.95,'line-blur':LW(1.2)}},
+  {id:'pw',type:'line',source:'pl',paint:{'line-color':'#fff','line-width':LW(1),'line-offset':LW(1,.5)}},
+  {id:'sf',type:'fill',source:'sel',paint:{'fill-color':'#7A4A12','fill-opacity':.42,'fill-antialias':false}},
+  {id:'sl',type:'line',source:'sel',paint:{'line-color':'#F3E3B5','line-width':4,'line-offset':2}}]}});
+/* الخط دايماً لجوّا القطعة: الإزاحة = نص العرض، فما يطلع شي على الشارع */
+function LW(k,f=1){return['interpolate',['exponential',1.4],['zoom'],14,.35*k*f,16,.7*k*f,18,1.3*k*f,21,2.2*k*f]}
+function SATMAX(){return 19}
+map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left');
+map.dragRotate.enable();map.touchZoomRotate.enableRotation();
+const fitCam=()=>{const b=BEAR(),c=map.cameraForBounds([[lo0,la0],[lo1,la1]],{bearing:b});/* إطار المخطط بعد الدوران */
+ const r=b*Math.PI/180,k=Math.cos(MID[1]*Math.PI/180);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;G.outline.forEach(([x,y])=>{const e=(x-MID[0])*k,n=y-MID[1],u=e*Math.cos(r)-n*Math.sin(r),v=e*Math.sin(r)+n*Math.cos(r);x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v)});
+ const m=mob(),pw=innerWidth-(m?70:210),ph=innerHeight-(m?210:200),deg=Math.max((x1-x0)/k/pw,(y1-y0)/k/ph),u=(x0+x1)/2,v=(y0+y1)/2,e=u*Math.cos(r)+v*Math.sin(r),n=-u*Math.sin(r)+v*Math.cos(r);
+ return{center:[MID[0]+e/k,MID[1]+n],zoom:Math.log2(360/512/deg),bearing:b,pitch:0,padding:m?{top:150,bottom:20,left:0,right:0}:{top:60,bottom:0,left:0,right:120}}};
+/* الأسماء والأطوال */
+const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;let dims=true,sel=null,focus=null,dpr=1,VW=innerWidth,VH=innerHeight;const D3=Hada3D.create(maplibregl,MID,L);
+const size=()=>{VW=innerWidth;VH=innerHeight;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};size();addEventListener('resize',()=>{size();draw()});
+const H=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function txt(s,x,y,f,ang,fill,st=.26,w=800){cx.save();cx.translate(x,y);if(ang)cx.rotate(ang);cx.font=`${w} ${f}px Tajawal,sans-serif`;cx.lineWidth=f*st;cx.strokeStyle='rgba(6,20,34,.92)';cx.strokeText(s,0,0);cx.fillStyle=fill;cx.fillText(s,0,0);cx.restore()}
+const up=a=>{while(a>Math.PI/2)a-=Math.PI;while(a<=-Math.PI/2)a+=Math.PI;return a};
+function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,VH);cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
+ const z=map.getZoom();if(z<13)return;/* في المنظر المائل الأسماء البعيدة تختفي */const far=map.getPitch()>35?VH*.2:-1e9;const pr=c=>{const q=map.project(c);return[q.x,q.y]},W=VW,Hh=VH,big=z>14.6;
+ if(z>15.3)for(const[t,a,b,w]of G.streets){const p=pr(a),q=pr(b),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(m[0]<-60||m[1]<-60||m[0]>W+60||m[1]>Hh+60)continue;const mpp=H(p,q)/24,f=Math.min(19,w*mpp*.3);if(f<(map.getPitch()>35?11:8)||m[1]<far)continue;txt(t,m[0],m[1],f,up(Math.atan2(q[1]-p[1],q[0]-p[0])),'#F3E3B5',.24,700)}
+ for(const o of L){const c=pr(o.c);if(c[0]<-400||c[1]<-400||c[0]>W+400||c[1]>Hh+400)continue;const v=o.p.map(pr),k=v.length;let mn=1e9;for(let i=0;i<k;i++)mn=Math.min(mn,o.s[i][0]<13?1e9:H(v[i],v[(i+1)%k]));
+  const S=sel===o.n;if(focus&&o.st!==focus&&!S)continue;if(c[1]<far)continue;if(mn<19&&!S)continue;
+  const name=o.f?FAC[o.t][0]:String(o.n),nf=o.f?Math.min(17,mn*1.5/name.length):Math.max(9.5,Math.min(26,mn*.27)),full=mn>58;if(o.f&&nf<8)continue;
+  if(c[0]>-50&&c[1]>-50&&c[0]<W+50&&c[1]<Hh+50){if(!(S&&map.getPitch()>20)){txt(name,c[0],c[1]-(full?nf*.42:0),nf,0,'#fff');if(full)txt(o.a.toLocaleString('en-US')+' م²',c[0],c[1]+nf*.62,Math.max(9,nf*.58),0,'#F3E3B5')}}
+  if(!dims&&!S)continue;
+  for(let i=0;i<k;i++){const a=v[i],b=v[(i+1)%k],l=H(a,b),s=o.s[i][0]+' م';let f=S?Math.max(12,Math.min(18,mn*.15)):Math.min(14,mn*.135);if(f<8.6)continue;f=Math.min(f,l/ (s.length*.62));if(f<8.2)continue;
+   const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(m[0]<-30||m[1]<-30||m[0]>W+30||m[1]>Hh+30)continue;let nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;if((c[0]-m[0])*nx+(c[1]-m[1])*ny<0){nx=-nx;ny=-ny}
+   txt(s,m[0]+nx*f*.95,m[1]+ny*f*.95,f,up(Math.atan2(b[1]-a[1],b[0]-a[0])),S?'#FFE9AE':'#fff',.24)}}
+}
+map.on('move',draw);map.on('resize',draw);map.on('load',draw);map.on('rotate',()=>$('#nd').style.transform=`rotate(${-map.getBearing()}deg)`);
+/* عدادات وفلترة */
+const cnt=()=>{const c={a:0,o:0,r:0,s:0};L.forEach(o=>o.st&&c[o.st]++);$('#lg').innerHTML=Object.entries(STAT).map(([k,v])=>`<button data-k="${k}" style="--c:${v[1]}" aria-pressed="${focus===k}"><b>${c[k]}</b><i></i>${v[0]}</button>`).join('')};cnt();
+$('#lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;focus=focus===b.dataset.k?null:b.dataset.k;cnt();const fl=focus?['==',['get','st'],focus]:null;['pf','pi','pw'].forEach(i=>map.setFilter(i,fl));draw()};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2300)};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast(t)}};
+function open(n,fly=true){const o=P[n];if(!o)return toast('ما فيه قطعة بهالرقم، الأرقام من 1 إلى 660');stop();sel=o.n;map.getSource('sel').setData(FC([feat(o,ring(o.p))]));
+ const D=ST[n]||{},kind=o.f?FAC[o.t][0]:o.t==='g'?'قطعة تجارية':'قطعة سكنية',url=`${location.origin}/alhda5/pro/?p=${n}`,area=(o.a).toLocaleString('en-US');
+ const face=s=>s[2]?(s[2].length>1?'القطعتين ':P[s[2][0]].f?'':'القطعة ')+s[2].map(x=>P[x].f?FAC[P[x].t][0]:x).join(' و'):s[3]<=10?`ممر ${s[3]} م`:`شارع ${s[3]} م`;
+ const ord='شجقغ',rows=[...o.s].sort((a,b)=>ord.indexOf(a[1])-ord.indexOf(b[1]));
+ const tx=`${kind} رقم ${n}، مخطط صفوة الهدا 1780 بالخرج\nالمساحة: ${area} م²\n${rows.map(s=>`${DIR[s[1]]}: ${s[0]} م على ${face(s)}`).join('\n')}\n${url}`;
+ const el=$('#card');el.innerHTML=`<div class="hd"><div><small>${kind}</small><strong>${n}</strong>${o.st?`<span class="pill" style="--c:${STAT[o.st][1]}">${STAT[o.st][0]}</span>`:''}</div><button class="x" aria-label="إغلاق">×</button></div>
+ <div class="ar"><span>المساحة</span><b>${area} م²</b></div>${D.price?`<div class="ar"><span>السعر</span><b>${Number(D.price).toLocaleString('en-US')} ريال</b></div>`:''}
+ <div class="fx"><span>الواجهة</span><b>${rows.filter(s=>s[3]>10).map(s=>DIR[s[1]]+' '+s[3]+' م').join('، ')||'غير متوفر'}</b></div><div class="fx"><span>المنسوب التقريبي</span><b id="ev">...</b></div>
+ <table>${rows.map(s=>`<tr><td>${DIR[s[1]]}</td><td>${s[0]} م</td><td>${face(s)}</td></tr>`).join('')}</table>
+ <div class="act"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أبي أستفسر عن '+tx)}">واتساب</a><a href="tel:${TEL}">اتصال</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${o.c[1]},${o.c[0]}">الموقع</a><button id="cp">نسخ</button></div>
+ <p class="src">${o.x?'هذي القطعة ظاهرة مجزأة نصفين في خريطة بلدي. ':''}الأطوال مقاسة من خريطة بلدي الرسمية، والمرجع النهائي الصك.${o.f?' شكل المبنى تصوّر، مو تصميم معتمد.':' المبنى الذهبي تصوّر جمالي فقط.'}</p>`;
+ el.classList.add('on');document.body.classList.add('op');$('#hint').style.opacity=0;el.querySelector('.x').onclick=close;$('#cp').onclick=()=>copy(tx,'نسخت بيانات القطعة');history.replaceState(null,'','?p='+n);
+ clearTimeout(open.t);D3.select(null);
+ const fire=()=>{if(sel===o.n){D3.select(o);draw()}};
+ let d=0;o.p.forEach(q=>d=Math.max(d,Math.abs(q[0]-o.c[0])*.913,Math.abs(q[1]-o.c[1])));const px=Math.min(VW*(mob()?.5:.3),VH*(mob()?.24:.34)),zz=Math.min(19.4,Math.log2(px*360/512/(d*2/.913))),pad=mob()?{top:170,bottom:VH*.4,left:0,right:0}:{left:290,top:150,bottom:0,right:0};
+ if(fly==='orbit'&&!still){el.classList.remove('on');document.body.classList.remove('op');const id=tour=Date.now();map.flyTo({center:o.c,zoom:zz,bearing:BEAR()-30,pitch:60,padding:pad,duration:3000,curve:1.35});
+  map.once('moveend',()=>{if(tour!==id)return finish();const b0=map.getBearing(),t0=performance.now();(function sp(n){if(tour!==id)return finish();const k=Math.min(1,(n-t0)/6500),e=k<.5?4*k*k*k:1-(-2*k+2)**3/2;map.setBearing(b0+360*e);k<1?requestAnimationFrame(sp):(tour=0,finish())})(t0)});
+  function finish(){if(sel!==o.n)return;el.classList.add('on');document.body.classList.add('op');fire()}}
+ else if(fly){map.flyTo({center:o.c,zoom:zz,bearing:map.getZoom()<16?BEAR()-24:map.getBearing()+14,pitch:60,padding:pad,duration:still?0:2300,curve:1.25});open.t=setTimeout(fire,still?0:1150)}else fire();
+ elev(o.c).then(v=>{const c=$('#ev');if(c&&sel===o.n)c.textContent=v==null?'غير متوفر':v+' م فوق سطح البحر'});draw()}
+function close(){sel=null;clearTimeout(open.t);D3.select(null);map.getSource('sel').setData(FC([]));$('#card').classList.remove('on');document.body.classList.remove('op');history.replaceState(null,'',location.pathname);draw()}
+map.on('click','pf',e=>{const n=e.features[0].properties.n;n!==sel&&open(n,true)});map.on('mouseenter','pf',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pf',()=>map.getCanvas().style.cursor='');
+$('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();$('#q').blur();v&&open(+v,'orbit')};
+const tg=(b,on)=>$(b).setAttribute('aria-pressed',on);
+$('#bN').onclick=()=>map.easeTo({bearing:0,pitch:0,duration:700});
+$('#bL').onclick=()=>{dims=!dims;tg('#bL',dims);draw()};
+let sat=true;$('#bS').onclick=()=>{sat=!sat;tg('#bS',sat);map.setLayoutProperty('sat','visibility',sat?'visible':'none')};
+$('#b3').onclick=()=>{const on=map.getPitch()<20;map.easeTo({pitch:on?60:0,duration:900})};map.on('pitchend',()=>tg('#b3',map.getPitch()>=20));
+const full=(d=1600)=>map.flyTo({...fitCam(),duration:still?0:d});$('#bF').onclick=()=>{stop();close();full()};
+/* أيقونة الاسم: تطلّع الخريطة المعتمدة كاملة من أي وضع */
+$('.brand').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();stop();close();$('#q').value='';if(focus){focus=null;cnt();['pf','pi','pw'].forEach(i=>map.setFilter(i,null))}if(!sat)$('#bS').click();if(!dims)$('#bL').click();full(2000)};
+let tour=0;function stop(){if(!tour)return;tour=0;tg('#bT',false);map.stop()}
+$('#bT').onclick=async()=>{if(tour)return stop();close();const id=tour=Date.now();tg('#bT',true);$('#hint').style.opacity=0;
+ for(const[n,b]of[[1,-60],[659,-10],[647,40],[36,80],[108,-30],[60,-22]]){if(tour!==id)return;map.easeTo({center:P[n].c,zoom:mob()?16.3:17,pitch:60,bearing:b,padding:{top:0,bottom:0,left:0,right:0},duration:4200,easing:t=>t<.5?2*t*t:1-(-2*t+2)**2/2});await new Promise(r=>setTimeout(r,4500))}
+ if(tour===id){stop();full(2200)}};
+['mousedown','touchstart','wheel'].forEach(k=>map.getCanvas().addEventListener(k,()=>stop(),{passive:true}));
+document.fonts&&document.fonts.load('800 14px Tajawal','م 1').then(draw);
+let go=false;const start=()=>{if(go)return;go=true;$('#ld').style.opacity=0;setTimeout(()=>$('#ld').remove(),800);const q=+new URLSearchParams(location.search).get('p');
+ if(q&&P[q]){map.jumpTo({...fitCam()});open(q,'orbit')}else if(still)map.jumpTo(fitCam());else map.flyTo({...fitCam(),duration:4200,curve:1.5});setTimeout(()=>{$('#hint').style.opacity=0},14000)};
+map.once('load',start);setTimeout(start,3500);
+/* المنسوب: من بلاطات الارتفاع المفتوحة Terrarium */
+async function elev([x,y]){try{const z=13,n=2**z,fx=(x+180)/360*n,r=y*Math.PI/180,fy=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,i=new Image();i.crossOrigin='anonymous';i.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${Math.floor(fx)}/${Math.floor(fy)}.png`;await i.decode();const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(Math.floor(fx%1*256),Math.floor(fy%1*256),1,1).data;return Math.round(d[0]*256+d[1]+d[2]/256-32768)}catch(e){return null}}
+/* الليل والنهار */
+let night=true;function mood(){tg('#bG',night);const S=(l,k,v)=>map.setPaintProperty(l,k,v);S('sat','raster-brightness-max',night?.6:1);S('sat','raster-saturation',night?-.28:-.06);S('sat','raster-contrast',night?.16:.08);S('nt','fill-opacity',night?.36:0);S('pf','fill-opacity',night?['interpolate',['linear'],['zoom'],14,.5,17,.34,20,.24]:['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]);
+ if(map.setSky)map.setSky(night?{'sky-color':'#071a33','horizon-color':'#2a4468','fog-color':'#13294a','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75}:{'sky-color':'#7db4e0','horizon-color':'#e8eef2','fog-color':'#dfe6ea','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.8});D3.setNight(night)}
+$('#bG').onclick=()=>{night=!night;mood()};
+map.on('style.load',()=>{map.addLayer(D3.layer);D3.setPins(L.filter(o=>o.st&&o.st!=='a').map(o=>[o,STAT[o.st][1]]));mood()});
+map.addControl(new maplibregl.ScaleControl({maxWidth:110,unit:'metric'}),'bottom-left');
+/* الصور التاريخية: أرشيف Esri Wayback */
+let WB=null;async function hist(on){tg('#bH',on);$('#time').classList.toggle('on',on);$('#hint').style.opacity=0;
+ if(!on){if(map.getLayer('wb')){map.removeLayer('wb');map.removeSource('wb')}return}
+ if(!WB){try{const j=await fetch('https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json').then(r=>r.json()),y={};for(const i in j){const d=(j[i].itemTitle.match(/\d{4}-\d\d-\d\d/)||[])[0];if(d&&(!y[d.slice(0,4)]||y[d.slice(0,4)][0]<d))y[d.slice(0,4)]=[d,i]}WB=Object.entries(y).sort().map(([k,v])=>[k,v[1]])}catch(e){toast('أرشيف الصور ما يرد الحين');return hist(false)}}
+ const r=$('#yr');r.max=WB.length-1;if(!hist.set){r.value=0;hist.set=1}year()}
+function year(){const v=+$('#yr').value,[y,id]=WB[v];$('#yl').innerHTML=`<span>${WB[0][0]}</span><b>${y}</b><span>${WB[WB.length-1][0]}</span>`;if(map.getLayer('wb')){map.removeLayer('wb');map.removeSource('wb')}
+ map.addSource('wb',{type:'raster',tileSize:256,maxzoom:18,tiles:[`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${id}/{z}/{y}/{x}`],attribution:'Esri World Imagery Wayback'});map.addLayer({id:'wb',type:'raster',source:'wb'},'nt')}
+let yt;$('#yr').oninput=()=>{$('#yl b').textContent=WB[+$('#yr').value][0];clearTimeout(yt);yt=setTimeout(year,220)};$('#bH').onclick=()=>hist(!$('#time').classList.contains('on'));$('#time button').onclick=()=>hist(false);
+/* صورة 4K للمنظر الحالي */
+async function shot(){const port=VH>VW,W=port?1080:1920,Hh=port?1920:1080,box=$('#map'),keep={center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch(),padding:map.getPadding()},k=Math.min(W/VW,Hh/VH),pr=map.getPixelRatio();$('#veil').classList.add('on');stop();
+ try{box.style.cssText=`width:${W}px;height:${Hh}px;inset:auto;top:0;left:0`;map.setPixelRatio(2);map.resize();const q=keep.padding;map.jumpTo({...keep,zoom:keep.zoom+Math.log2(k),padding:{top:q.top*k*.5,bottom:0,left:0,right:0}});
+  const t0=Date.now();do{await new Promise(r=>setTimeout(r,400))}while(Date.now()-t0<12000&&(!map.areTilesLoaded()||Date.now()-t0<2600));
+  const out=document.createElement('canvas');out.width=W*2;out.height=Hh*2;const g=out.getContext('2d');
+  await new Promise(r=>{map.once('render',()=>{g.drawImage(map.getCanvas(),0,0,W*2,Hh*2);r()});map.triggerRepaint()});
+  const o=[VW,VH,dpr];VW=W;VH=Hh;dpr=2;cx=g;draw();cx=cx0;[VW,VH,dpr]=o;
+  const im=new Image();im.src='/brand/classic-icon-color.svg';await im.decode().catch(()=>{});g.setTransform(2,0,0,2,0,0);g.fillStyle='rgba(10,28,46,.94)';g.beginPath();g.roundRect(W-392,28,364,78,16);g.fill();g.strokeStyle='rgba(211,177,110,.6)';g.stroke();try{g.drawImage(im,W-76,44,36,46)}catch(e){}
+  g.textAlign='right';g.textBaseline='middle';g.direction='rtl';g.fillStyle='#fff';g.font='800 24px Tajawal';g.fillText('مخطط صفوة الهدا بالأطوال',W-88,56);g.fillStyle='#E8D3A2';g.font='700 16px Tajawal';g.fillText('مخطط رقم 1780 في الخرج، فرص عقارية',W-88,84);
+  g.direction='ltr';g.textAlign='left';g.font='500 12px Tajawal';g.fillStyle='rgba(255,255,255,.8)';g.fillText('Imagery © Esri, Maxar, Earthstar Geographics',16,Hh-16);
+  const b=await new Promise(r=>out.toBlob(r,'image/png'));window.__shot=b;if(!shot.dry){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`safwat-alhada-4K${sel?'-'+sel:''}.png`;a.click();toast('نزلت صورة 4K')}}
+ catch(e){console.error(e);toast('ما قدرنا نجهّز الصورة على هالجهاز')}
+ box.style.cssText='';map.setPixelRatio(pr);map.resize();map.jumpTo(keep);draw();$('#veil').classList.remove('on')}
+$('#bK').onclick=()=>shot();window.__shotTest=()=>{shot.dry=1;return shot()};
+window.__m=map;window.__o=open;window.__d=D3;
+})();
+</script></body></html>
