@@ -294,7 +294,7 @@ const ldI=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=
 function plotDim(n){const L=(P[n].s||[]).map(v=>+v[0]).filter(v=>v>2);if(L.length<3)return'';const f=v=>(Math.round(v*10)/10).toString(),a=Math.min(...L),b=Math.max(...L);return Math.abs(b-a)<.5?f(b)+' × '+f(b):f(a)+' × '+f(b)}
 async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');await document.fonts.load('700 20px Tajawal');
  const NV='#0A1C2E',GD='#D3B16E',l=picked(),one=l.length===1,o=P[l[0]],all=t=>l.every(n=>(P[n].t==='g')===t),kd=all(true)?'تجارية':all(false)?'سكنية':'',A=one?o.a:sumA();
- const [logo,tag]=await Promise.all([ldI('/brand/furas-shine-520.png'),ldI('/brand/furas-tagline.png')]);
+ const [logo,tag]=await Promise.all([ldI('/brand/furas-logo-600.png'),ldI('/brand/furas-tagline.png')]);
  /* سماء علوية وأرضية سفلية */
  let gr=g.createLinearGradient(0,0,0,H*.4);gr.addColorStop(0,'rgba(6,17,31,1)');gr.addColorStop(.55,'rgba(8,22,40,.88)');gr.addColorStop(1,'rgba(8,22,40,0)');g.fillStyle=gr;g.fillRect(0,0,W,H*.4);
  gr=g.createLinearGradient(0,H*.66,0,H);gr.addColorStop(0,'rgba(6,17,31,0)');gr.addColorStop(.38,'rgba(6,17,31,.9)');gr.addColorStop(1,'rgba(5,14,26,1)');g.fillStyle=gr;g.fillRect(0,H*.66,W,H*.34);
@@ -303,8 +303,8 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
  const corner=(x,y,sx,sy)=>{g.strokeStyle=GD;g.lineWidth=2.4;g.beginPath();g.moveTo(x,y+sy*46);g.lineTo(x,y);g.lineTo(x+sx*46,y);g.stroke();g.fillStyle=GD;g.beginPath();g.arc(x+sx*58,y,2.6,0,7);g.arc(x,y+sy*58,2.6,0,7);g.fill()};
  corner(30,30,1,1);corner(W-30,30,-1,1);corner(30,H-30,1,-1);corner(W-30,H-30,-1,-1);
  /* الشعار + حيث تُصنع الفرص */
- const LS=150;if(logo){g.save();g.shadowColor='rgba(211,177,110,.35)';g.shadowBlur=40;g.drawImage(logo,W/2-LS/2,62,LS,LS);g.restore()}
- if(tag){const tw=300,th=tw*tag.height/tag.width;g.drawImage(tag,W/2-tw/2,226,tw,th)}
+ const LS=172;if(logo){g.save();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=26;g.shadowOffsetY=8;g.drawImage(logo,W/2-LS/2,50,LS,LS);g.restore()}
+ if(tag){const tw=300,th=tw*tag.height/tag.width;g.drawImage(tag,W/2-tw/2,236,tw,th)}
  /* العنوان */
  const ttl=one?(V.no?'قطعة '+kd+' رقم '+o.n:'أرض '+kd):cntAr(l.length)+(kd&&l.length>2?' '+kd:'');
  g.direction='rtl';g.textAlign='center';g.textBaseline='alphabetic';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=20;g.fillStyle='#fff';g.font='800 74px Tajawal';g.fillText(ttl,W/2,354);g.shadowBlur=0;
@@ -313,14 +313,21 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
  g.font='700 22px Tajawal';g.fillStyle='rgba(232,211,162,.85)';g.fillText(V.nm&&V.no?'مخطط صفوة الهدا · الخرج':'الخرج',W/2,486);
  /* الدبوس الأنيق */
  /* إذا القطع عليها دبابيسها ما نكرر فوقها */
- if(pin&&!l.some(n=>pinOf(P[n]))){const x=pin.x,y=pin.y;g.save();for(const[r,a]of[[78,.18],[54,.32],[30,.6]]){g.strokeStyle=`rgba(243,227,181,${a})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,r,r*.42,0,0,7);g.stroke()}
-  g.fillStyle='rgba(211,177,110,.35)';g.beginPath();g.ellipse(x,y,12,5,0,0,7);g.fill();
-  const hy=y-150,R0=40;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=24;g.shadowOffsetY=10;
-  const pg=g.createLinearGradient(x-R0,hy-R0,x+R0,hy+R0);pg.addColorStop(0,'#F3E3B5');pg.addColorStop(.5,'#D2AE62');pg.addColorStop(1,'#9C7428');g.fillStyle=pg;
-  g.beginPath();g.arc(x,hy,R0,Math.PI*.78,Math.PI*.22,false);g.quadraticCurveTo(x+R0*.55,hy+R0*1.6,x,y-6);g.quadraticCurveTo(x-R0*.55,hy+R0*1.6,x+R0*Math.cos(Math.PI*.78),hy+R0*Math.sin(Math.PI*.78));g.fill();
-  g.shadowColor='transparent';g.strokeStyle='rgba(255,247,222,.8)';g.lineWidth=1.5;g.stroke();
-  g.fillStyle=NV;g.beginPath();g.arc(x,hy,R0*.64,0,7);g.fill();
-  if(logo){g.save();g.beginPath();g.arc(x,hy,R0*.58,0,7);g.clip();const s2=R0*1.36;g.drawImage(logo,x-s2/2,hy-s2/2,s2,s2);g.restore()}
+ if(pin&&!l.some(n=>pinOf(P[n]))){const x=pin.x,y=pin.y,R0=44,hy=y-150,dd=y-hy,ph=Math.acos(R0/dd);g.save();
+  /* ظل وحلقات على الأرض */
+  g.filter='blur(6px)';g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.ellipse(x,y+2,26,9,0,0,7);g.fill();g.filter='none';
+  for(const[r,a]of[[96,.16],[68,.3],[40,.55]]){g.strokeStyle=`rgba(243,227,181,${a})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,r,r*.38,0,0,7);g.stroke()}
+  g.fillStyle='#F3E3B5';g.beginPath();g.ellipse(x,y,5,2.2,0,0,7);g.fill();
+  /* جسم الدبوس: دائرة ومماسين لرأس مدبب */
+  const body=()=>{g.beginPath();g.moveTo(x,y);g.lineTo(x+R0*Math.cos(Math.PI/2-ph),hy+R0*Math.sin(Math.PI/2-ph));g.arc(x,hy,R0,Math.PI/2-ph,Math.PI/2+ph,true);g.closePath()};
+  g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=30;g.shadowOffsetY=14;
+  const pg=g.createLinearGradient(x-R0,0,x+R0,0);pg.addColorStop(0,'#F7E9C0');pg.addColorStop(.42,'#D9B66C');pg.addColorStop(1,'#8E6722');g.fillStyle=pg;body();g.fill();
+  g.shadowColor='transparent';g.lineWidth=1.6;g.strokeStyle='rgba(255,246,220,.9)';g.stroke();
+  /* لمعة جانبية ناعمة */
+  g.save();body();g.clip();const sh=g.createLinearGradient(x-R0,hy-R0,x,hy+R0);sh.addColorStop(0,'rgba(255,255,255,.55)');sh.addColorStop(.45,'rgba(255,255,255,0)');g.fillStyle=sh;g.fillRect(x-R0,hy-R0,R0*2,dd+R0);g.restore();
+  /* الرأس: دائرة كحلي بإطار ذهبي وحرف الشعار */
+  g.fillStyle=NV;g.beginPath();g.arc(x,hy,R0*.72,0,7);g.fill();g.strokeStyle='#F3E3B5';g.lineWidth=2;g.stroke();
+  if(logo){g.save();g.beginPath();g.arc(x,hy,R0*.68,0,7);g.clip();const k=R0*1.3/310,sx=145,sy=115,sw=310,sh2=290;g.drawImage(logo,sx,sy,sw,sh2,x-sw*k/2,hy-sh2*k/2+1,sw*k,sh2*k);g.restore()}
   g.restore()}
  /* بطاقة تفاصيل القطع */
  const cardY=H-450,cw=W-120,cx=60;g.fillStyle='rgba(10,28,46,.82)';g.beginPath();g.roundRect(cx,cardY,cw,230,22);g.fill();g.strokeStyle='rgba(211,177,110,.55)';g.lineWidth=1.3;g.stroke();
@@ -336,9 +343,15 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
  const fy=H-196;gr=g.createLinearGradient(80,0,W-80,0);gr.addColorStop(0,'rgba(211,177,110,0)');gr.addColorStop(.5,'rgba(211,177,110,.95)');gr.addColorStop(1,'rgba(211,177,110,0)');g.fillStyle=gr;g.fillRect(80,fy,W-160,2);
  g.fillStyle=GD;g.beginPath();g.moveTo(W/2,fy-6);g.lineTo(W/2+6,fy+1);g.lineTo(W/2,fy+8);g.lineTo(W/2-6,fy+1);g.fill();
  /* الباركود يفتح المخطط برقم القطعة، فما ينحط في وضع التسويق */
- if(V.no&&V.nm){const url=location.origin+location.pathname+(one?'?p='+o.n:''),qr=qrcode(0,'M');qr.addData(url);qr.make();const m=qr.getModuleCount(),QS=128,QX=70,QY=fy+26,cs=QS/m;
- g.fillStyle='#fff';g.beginPath();g.roundRect(QX-8,QY-8,QS+16,QS+16,12);g.fill();g.fillStyle=NV;for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(qr.isDark(r,c))g.fillRect(QX+c*cs,QY+r*cs,cs+.3,cs+.3);
- g.textAlign='left';g.direction='ltr';g.font='700 15px Tajawal';g.fillStyle='rgba(232,211,162,.8)';g.fillText('امسح للمخطط',QX+QS+24,QY+QS-4)}
+ if(V.no&&V.nm){const url=location.origin+location.pathname+(one?'?p='+o.n:''),qr=qrcode(0,'H');qr.addData(url);qr.make();const m=qr.getModuleCount(),QS=132,QX=84,QY=fy+16,cs=QS/m,pd=12;
+  /* بطاقة كريمية بإطار ذهبي وزوايا */
+  g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=22;g.shadowOffsetY=6;g.fillStyle='#F8F1E0';g.beginPath();g.roundRect(QX-pd,QY-pd,QS+pd*2,QS+pd*2,18);g.fill();g.restore();
+  const qg=g.createLinearGradient(QX,QY-pd,QX,QY+QS+pd);qg.addColorStop(0,'#F3E3B5');qg.addColorStop(.5,'#D2AE62');qg.addColorStop(1,'#9C7428');g.strokeStyle=qg;g.lineWidth=2.5;g.beginPath();g.roundRect(QX-pd,QY-pd,QS+pd*2,QS+pd*2,18);g.stroke();
+  const fnd=(r,c)=>(r<7&&c<7)||(r<7&&c>=m-7)||(r>=m-7&&c<7),mid=(r,c)=>Math.abs(r-(m-1)/2)<=3.2&&Math.abs(c-(m-1)/2)<=3.2;
+  g.fillStyle=NV;for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(qr.isDark(r,c)&&!fnd(r,c)&&!mid(r,c)){g.beginPath();g.arc(QX+(c+.5)*cs,QY+(r+.5)*cs,cs*.46,0,7);g.fill()}
+  for(const[r,c]of[[0,0],[0,m-7],[m-7,0]]){const X=QX+c*cs,Y=QY+r*cs;g.fillStyle=NV;g.beginPath();g.roundRect(X,Y,7*cs,7*cs,cs*2.2);g.fill();g.fillStyle='#F8F1E0';g.beginPath();g.roundRect(X+cs,Y+cs,5*cs,5*cs,cs*1.5);g.fill();g.fillStyle='#8E6722';g.beginPath();g.roundRect(X+2*cs,Y+2*cs,3*cs,3*cs,cs*1.1);g.fill()}
+  if(logo){const L2=cs*7.6;g.fillStyle=NV;g.beginPath();g.roundRect(QX+QS/2-L2/2,QY+QS/2-L2/2,L2,L2,L2*.24);g.fill();g.strokeStyle='#D2AE62';g.lineWidth=1.4;g.stroke();const k=L2*.78/310;g.drawImage(logo,145,115,310,290,QX+QS/2-155*k,QY+QS/2-145*k,310*k,290*k)}
+  g.direction='rtl';g.textAlign='right';g.font='800 19px Tajawal';g.fillStyle=GD;g.fillText('امسح الباركود',QX+QS+pd+232,QY+QS*.42);g.font='600 15px Tajawal';g.fillStyle='rgba(255,255,255,.6)';g.fillText(one?'وافتح القطعة على المخطط':'وافتح المخطط التفاعلي',QX+QS+pd+232,QY+QS*.42+26)}
  g.direction='rtl';g.textAlign='right';const RX=W-74;g.font='700 20px Tajawal';g.fillStyle='rgba(255,255,255,.7)';g.fillText('للتواصل والاستفسار',RX,fy+56);
  g.direction='ltr';g.font='800 46px Tajawal';const ph='0555101212',pw=g.measureText(ph).width;gr=g.createLinearGradient(0,fy+70,0,fy+116);gr.addColorStop(0,'#F3E3B5');gr.addColorStop(.5,'#D2AE62');gr.addColorStop(1,'#9C7428');g.fillStyle=gr;g.textAlign='left';g.fillText(ph,RX-pw,fy+112);
  g.direction='rtl';g.textAlign='right';g.font='500 15px Tajawal';g.fillStyle='rgba(255,255,255,.5)';g.fillText('© 2026 جميع الحقوق محفوظة لشركة فرص المعتمد للعقارات',RX,fy+150);
