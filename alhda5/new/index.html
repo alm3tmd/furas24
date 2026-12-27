@@ -200,6 +200,7 @@ body.night #svg{filter:brightness(.55) saturate(.85) hue-rotate(-8deg)}
  <button class="ib gl" id="favB" data-tip="مفضلتي" aria-label="مفضلتي"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
  <button class="ib gl" id="bDay" data-tip="ليل / نهار" aria-label="ليل أو نهار"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
  <button class="ib gl" id="bFull" data-tip="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ <a class="ib gl" id="locB" data-tip="موقع المخطط على الخريطة" aria-label="موقع المخطط" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=24.087013690270883,47.27927509355585"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
  <button class="ib gl" id="fitB" data-tip="المخطط كامل" aria-label="المخطط كامل"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
  <div class="zoomg gl"><button id="zIn" aria-label="تكبير">+</button><button id="zOut" aria-label="تصغير">−</button></div>
 </div>
@@ -314,8 +315,8 @@ const rot=(x,y,d)=>{const a=d*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[x*c
 function fitS(){return Math.min(innerWidth/BW,innerHeight/BH)*(innerWidth<760?.92:.86)}
 function center(px,py,s,r=cam.r){const v=rot(px*s,py*s,r);return{x:innerWidth/2-v[0],y:innerHeight/2-v[1],s,r}}
 function s2w(p,c=cam){const v=rot(p[0]-c.x,p[1]-c.y,-c.r);return[v[0]/c.s,v[1]/c.s]}
-function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) rotate(${cam.r}deg) scale(${cam.s})`;const z=cam.s/fitS();vp.classList.toggle('z0',z>1.35);vp.classList.toggle('z1',z>2.4);vp.classList.toggle('z2',z>4.5);$('#needle').style.transform=`rotate(${cam.r}deg)`;
- $('#coords').textContent=`الاتجاه ${((360-((cam.r%360)+360)%360)%360).toFixed(0)}° · تكبير ${z.toFixed(1)}× · ميلان ${tilt}°`}
+function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) rotate(${cam.r}deg) scale(${cam.s})`;const z=cam.s/fitS();vp.classList.toggle('z0',z>1.35);vp.classList.toggle('z1',z>2.4);vp.classList.toggle('z2',z>4.5);$('#needle').style.transform=`rotate(${cam.r+90}deg)`;
+ $('#coords').textContent=`الاتجاه ${((360-(((cam.r+90)%360)+360)%360)%360).toFixed(0)}° · تكبير ${z.toFixed(1)}× · ميلان ${tilt}°`}
 function setTilt(t,ms){tilt=t;$('#tilt').style.transitionDuration=(ms??900)+'ms';$('#tilt').style.transform=`rotateX(${t}deg)`;$('#b3d').classList.toggle('on',t>0);apply()}
 let anim=null;const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,ein=t=>t*t*t*t,eback=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 function go(to,ms=900,cb,ease=eio){const from={...cam},C=[innerWidth/2,innerHeight/2],fc=s2w(C,from),tc=s2w(C,to),t0=performance.now();
@@ -366,7 +367,7 @@ function clamp(){const w=s2w([innerWidth/2,innerHeight/2]),m=120,cx=Math.max(bx0
 const zb=k=>{act();const c=[innerWidth/2,innerHeight/2],t={...cam};zoomAt(t,k,c,c);const to={...cam};cam=t;go(to,350)};
 $('#zIn').onclick=()=>zb(1.6);$('#zOut').onclick=()=>zb(1/1.6);
 $('#fitB').onclick=()=>{act();closeCard();setTilt(0);fit()};
-$('#compass').onclick=()=>{act();go({...center(...s2w([innerWidth/2,innerHeight/2]),cam.s,0)},700);setTilt(0)};
+$('#compass').onclick=()=>{act();const r=Math.abs(cam.r+90)<1?0:-90,w=s2w([innerWidth/2,innerHeight/2]);go(center(w[0],w[1],r?Math.min(innerWidth/BH,innerHeight/BW)*.9:fitS(),r),800);setTilt(0)};
 $('#b3d').onclick=()=>{act();setTilt(tilt?0:52)};
 $('#droneB').onclick=()=>{drone=!drone;$('#droneB').classList.toggle('on',drone);lastAct=0};
 $('#bDay').onclick=()=>{document.body.classList.toggle('night');$('#bDay').classList.toggle('on')};
@@ -402,7 +403,7 @@ let fi=0;$('#favB').onclick=()=>{if(!FAV.length)return toast('ما عندك قط
 let cardOpen=false;const fmt=v=>Number(v).toLocaleString('en-US');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast(t)}}
-const DIRS=['شرق','جنوب','غرب','شمال'];
+const DIRS=['شمال','شرق','جنوب','غرب'];
 function sideInfo(n){const o=P[n],a=o.pts,m=a.length/2,L=(ST[n]&&ST[n].sides)||null,out=[];
  for(let i=0;i<m;i++){const x1=a[2*i],y1=a[2*i+1],x2=a[(2*i+2)%(2*m)],y2=a[(2*i+3)%(2*m)],len=Math.hypot(x2-x1,y2-y1);const s=o.sides[i];if(!s)continue;
   let nx=(y2-y1)/len,ny=-(x2-x1)/len;if((x1+x2)/2+nx*2-o.x<0===((x1+x2)/2-o.x>0)){}
