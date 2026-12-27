@@ -120,9 +120,13 @@ export function create(maplibregl,mid,plots){
   const sp=(x,y,z,s,c,o)=>{const q=new T.Sprite(new T.SpriteMaterial({map:spot,color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));q.material.userData={o};mats.push(q.material);q.position.set(x*W,y*D,z);q.scale.setScalar(s);q.renderOrder=5;g.add(q)};
   sp(-.02,-.42,z0+1.2,W*.62,0xFFB55A,.62);sp(0,-.55,1,W*1.1,0xFFA23C,.28);
   g.userData={lines:[back,sharp,halo],mats,top};return g}
+ /* ساعة المشهد: عادية في التصفح، ومضبوطة إطار بإطار وقت تصوير الفيديو */
+ let CK=null,past=false,facOn=true;function clk(){return CK===null?performance.now():CK}
+ /* تحكم الشعاع: القوة وإضاءة الأرض والارتفاع والعرض، وطريقة الدخول والثبات والخروج */
+ const FX={beam:1,floor:1,h:1,w:1,enter:'grow',loop:'steady',exit:'fade'};let DR=null;
  let beams=new Map(),old=[];const beamG=new T.Group();scene.add(beamG);
  /* الشعاع بلون الأرض: فاتح عند الأرض، ويتدرج لونها، ويذوب في السما */
- function makeBeam(o,opt){const F=frame(o),side=Math.min(F.w,F.d),K=opt.multi?.8:1,H=Math.max(58,Math.min(125,side*2.3))*(opt.multi?.7:1),g=new T.Group(),C=new T.Color(opt.color),Li=C.clone().lerp(new T.Color(0xffffff),.55),De=C.clone().multiplyScalar(.62),vec=c=>({value:new T.Vector3(...(c=>[c.r,c.g,c.b])(c.clone().convertLinearToSRGB()))}),un={c:vec(C),li:vec(Li),de:vec(De)};
+ function makeBeam(o,opt){const F=frame(o),side=Math.min(F.w,F.d),K=opt.multi?.8:1,H=Math.max(58,Math.min(125,side*2.3))*(opt.multi?.7:1)*(opt.big||1),g=new T.Group(),C=new T.Color(opt.color),Li=C.clone().lerp(new T.Color(0xffffff),.55),De=C.clone().multiplyScalar(.62),vec=c=>({value:new T.Vector3(...(c=>[c.r,c.g,c.b])(c.clone().convertLinearToSRGB()))}),un={c:vec(C),li:vec(Li),de:vec(De),inv:{value:0}};
   g.position.set(F.ctr[0],F.ctr[1],.35);g.rotation.z=F.a;const u=[],add=q=>(g.add(q),q),B=!!opt.building,Au=B||!!opt.gold;
   /* الأرضية: لون الأرض عند الحد، وذهبي في الوسط إذا طلع المبنى */
   const flo=sh(`uniform vec2 s;uniform vec3 c;void main(){float r=length(p.xy/s);float k=exp(-r*r*${Au?'2.2':'4.5'});vec3 m=mix(c,vec3(1.,.66,.22),${B?'smoothstep(1.25,.35,r)':Au?'1.':'0.'});gl_FragColor=vec4(m*(${B?'.20+.50':Au?'.22+.34':'.12+.24'}*k)*g*a,1.);}`,{s:{value:new T.Vector2(F.w*.62,F.d*.62)},...un});add(new T.Mesh(new T.ShapeGeometry(shape(F.L.map(v=>[v[0]*.985,v[1]*.985]))),flo));u.push(flo);
@@ -131,10 +135,10 @@ export function create(maplibregl,mid,plots){
   /* المبنى */
   let v=null,base=.5,bw=side*.34,bx=0,by=0;if(B){const e=opt.front,q=((e%4)+4)%4,fw=q%2?F.d:F.w,fd=q%2?F.w:F.d,com=o.t==='g';const bW=Math.min(fw*.56,com?40:19),bD=Math.min(fd*.46,com?28:16),off=Math.max(0,fd*.43-bD*.56);v=building(bW,bD,com,opt.color);v.rotation.z=q*Math.PI/2;bx=-Math.sin(q*Math.PI/2)*off;by=Math.cos(q*Math.PI/2)*off;v.position.set(bx,by,0);add(v);base=v.userData.top+.2;bw=Math.min(Math.min(bW,bD)*.62,14)}
   /* عمود نور ناعم: لبّ خفيف وأربع خيوط رفيعة، بدون جدران ولا حواف */
-  const beamOn=opt.beam!==false,cw=B?bw*.8:Math.min(side*.3,10),bb=[];
+  const beamOn=opt.beam!==false,cw=(B?bw*.8:Math.min(side*.3,10))*(opt.big||1),bb=[];
   if(beamOn){const pl=(x,y,w,k,m,ro)=>{const q=new T.PlaneGeometry(w,H*k);q.rotateX(Math.PI/2);q.translate(0,0,H*k/2);const n=new T.Mesh(q,m);n.position.set(bx+x,by+y,base);n.frustumCulled=false;n.renderOrder=ro;bb.push(n);add(n)};
-   const col=sh(`uniform float h;uniform vec3 c,li;void main(){float z=u.y;float x=abs(u.x-.5)*2.;float top=smoothstep(g,g-.35,z);float f=${(.52*K).toFixed(3)}*exp(-x*x*4.2)*(1.-smoothstep(.75,1.,x))*pow(1.-z,1.35)*top;gl_FragColor=vec4(mix(li,c,smoothstep(0.,.3,z))*f*a,1.);}`,{h:{value:H},...un});u.push(col);pl(0,0,cw*1.7,1,col,6);
-   const ray=sh(`uniform float h;uniform vec3 c,li;void main(){float z=u.y;float x=abs(u.x-.5)*2.;float top=smoothstep(g,g-.25,z);float f=${(.8*K).toFixed(3)}*pow(1.-x,3.)*pow(1.-z,1.5)*top;gl_FragColor=vec4(mix(li,c,min(1.,z*1.6))*f*a,1.);}`,{h:{value:H},...un});u.push(ray);
+   const col=sh(`uniform float h,inv;uniform vec3 c,li;void main(){float z=u.y;float x=abs(u.x-.5)*2.;float top=mix(1.-smoothstep(g-.35,g,z),smoothstep(1.-g,1.35-g,z),inv);float f=${(.52*K).toFixed(3)}*exp(-x*x*4.2)*(1.-smoothstep(.75,1.,x))*pow(1.-z,1.35)*top;gl_FragColor=vec4(mix(li,c,smoothstep(0.,.3,z))*f*a,1.);}`,{h:{value:H},...un});u.push(col);pl(0,0,cw*1.7,1,col,6);
+   const ray=sh(`uniform float h,inv;uniform vec3 c,li;void main(){float z=u.y;float x=abs(u.x-.5)*2.;float top=mix(1.-smoothstep(g-.25,g,z),smoothstep(1.-g,1.25-g,z),inv);float f=${(.8*K).toFixed(3)}*pow(1.-x,3.)*pow(1.-z,1.5)*top;gl_FragColor=vec4(mix(li,c,min(1.,z*1.6))*f*a,1.);}`,{h:{value:H},...un});u.push(ray);
    [[0,0,.62,1],[-.3,-.2,.3,.55],[.32,.1,.3,.7],[-.14,.3,.26,.42],[.15,-.32,.26,.5]].forEach(q=>pl(q[0]*cw,q[1]*cw,q[2],q[3],ray,7))}
   const N=beamOn?(opt.multi?60:170):0,pp=new Float32Array(N*3),ph=new Float32Array(N);for(let i=0;i<N;i++){const r=Math.pow(Math.random(),.7)*.56,an=Math.random()*6.283;pp[i*3]=Math.cos(an)*r*cw;pp[i*3+1]=Math.sin(an)*r*cw;ph[i]=Math.random()}
   const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('ph',new T.BufferAttribute(ph,1));
@@ -142,12 +146,28 @@ export function create(maplibregl,mid,plots){
   if(N){const pt=add(new T.Points(pg,pm));pt.position.set(bx,by,base);pt.frustumCulled=false;pt.renderOrder=8;u.push(pm)}
   if(!B&&beamOn){const rr=side*.36,rg=sh('uniform float r;uniform vec3 c,li;void main(){float d=length(p.xy)/r;float w=0.;for(int i=0;i<3;i++){float k=fract(t*.2+float(i)/3.);w+=smoothstep(.02,0.,abs(d-k))*(1.-k);}float an=atan(p.y,p.x);w+=smoothstep(.014,0.,abs(d-.62))*step(.35,fract(an*9.))*.7+smoothstep(.014,0.,abs(d-.96))*step(.35,fract(an*13.))*.6;gl_FragColor=vec4(mix(c,li,.5)*w*.6*g*a,1.);}',{r:{value:rr},...un});const q=add(new T.Mesh(new T.CircleGeometry(rr*1.04,80),rg));q.position.z=.2;u.push(rg)}
   const src=new T.Sprite(new T.SpriteMaterial({map:spot,color:Li,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));src.position.set(bx,by,base+.4);src.userData.s=beamOn?Math.max(4.5,cw*.75)*(opt.multi?.85:1):.001;src.renderOrder=9;add(src);
-  beamG.add(g);return{g,u,ln,v,src,bb,at:[F.ctr[0]+bx*Math.cos(F.a)-by*Math.sin(F.a),F.ctr[1]+bx*Math.sin(F.a)+by*Math.cos(F.a),base],Fa:F.a,t0:performance.now(),out:0,n:o.n}}
+  if(opt.bare){ln.forEach(l=>l.visible=false)}beamG.add(g);return{g,u,ln,v,src,bb,un,base,bare:opt.bare,pts:N?g.children.find(q=>q.type==='Points'):null,col:C,R:Math.max(34,Math.min(130,side*2.1)),at:[F.ctr[0]+bx*Math.cos(F.a)-by*Math.sin(F.a),F.ctr[1]+bx*Math.sin(F.a)+by*Math.cos(F.a),base],Fa:F.a,t0:clk(),out:0,n:o.n}}
  function drop(b){beamG.remove(b.g);b.g.traverse(q=>{q.geometry&&q.type!=='Sprite'&&q.geometry.dispose();q.material&&q.material.dispose();const i=lineMats.indexOf(q.material);i>=0&&lineMats.splice(i,1)})}
- function stepBeam(b,now){const t=(now-b.t0)/1000,k=ease(t/1.5),a=b.out?1-Math.min(1,(now-b.out)/650):1;b.u.forEach(m=>{m.uniforms.t.value=t;m.uniforms.a.value=a;m.uniforms.g.value=m.uniforms.h?ease((t-(b.v?.7:.2))/1.7)*1.3:k;if(m.uniforms.px)m.uniforms.px.value=pxm});
-  b.ln.forEach(l=>{l.material.opacity=l.userData.o*a*k});b.ln[2].material.dashOffset=-t*1.1;
-  if(b.v){const q=ease((t-.15)/1.25),U=b.v.userData;b.v.scale.set(1,1,Math.max(.001,q));U.lines.forEach(l=>l.material.opacity=l.userData.o*a);U.mats.forEach(m=>m.opacity=m.userData.o*a*q)}
-  const p=1+.12*Math.sin(t*3);b.src.scale.setScalar(b.src.userData.s*p*ease((t-.4)/.8)+.001);b.src.material.opacity=a*.7;const br=map.getBearing()*Math.PI/180;b.bb.forEach(m=>m.rotation.z=-br-b.Fa);return b.out&&a<=0}
+ /* انفجار النور: موجة على الأرض وشرار يتناثر ووميض */
+ const boomV='attribute vec3 d;attribute float k;uniform float q,R,px;varying float f;void main(){float e=1.-pow(1.-q,2.6);vec3 p=d*R*(.35+.65*k)*e;p.z=d.z*R*(.3+.7*k)*e-R*.42*q*q*k;p.z=max(p.z,.2);f=pow(1.-q,1.5)*smoothstep(0.,.04,q)*(.55+.45*sin(k*90.+q*34.));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);gl_PointSize=clamp(px*(.5+1.5*k*k)/gl_Position.w,1.5,20.);}';
+ function boomOf(b){if(b.bm)return b.bm;const N=520,d=new Float32Array(N*3),k=new Float32Array(N);for(let i=0;i<N;i++){const a=Math.random()*6.2832,z=Math.pow(Math.random(),1.4)*.95,r=Math.sqrt(1-z*z);d.set([Math.cos(a)*r,Math.sin(a)*r,z],i*3);k[i]=Math.random()}
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));G.setAttribute('d',new T.BufferAttribute(d,3));G.setAttribute('k',new T.BufferAttribute(k,1));
+  const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,...LB,uniforms:{q:{value:0},R:{value:b.R},px:{value:1},c:b.un.c,li:b.un.li},vertexShader:boomV,fragmentShader:'uniform vec3 c,li;varying float f;void main(){float r=length(gl_PointCoord-.5)*2.;float k=pow(max(0.,1.-r),1.4)*f;gl_FragColor=vec4(mix(c,li,.55)*k*1.6,1.);'+LA});
+  const wv=sh('uniform vec3 c,li;uniform float q;void main(){float r=length(p.xy);float e=1.-pow(1.-q,2.2);float o=pow(1.-q,1.6);float w=exp(-pow((r-e)*(9.+14.*(1.-q)),2.))*o;w+=exp(-pow((r-e*.72)*18.,2.))*o*.45;w+=smoothstep(e,e*.2,r)*o*.22;w+=exp(-r*r*26.)*pow(1.-q,3.)*1.5;gl_FragColor=vec4(mix(c,li,.4)*w*smoothstep(1.,.92,r)*a,1.);}',{q:{value:0},c:b.un.c,li:b.un.li});
+  const g=new T.Group(),m=new T.Mesh(new T.CircleGeometry(1,96),wv),pt=new T.Points(G,pm),fl=new T.Sprite(new T.SpriteMaterial({map:spot,color:b.col.clone().lerp(new T.Color(0xffffff),.7),transparent:true,blending:T.AdditiveBlending,depthWrite:false}));m.scale.set(b.R,b.R,1);m.position.z=.4;m.renderOrder=10;pt.frustumCulled=false;pt.renderOrder=11;fl.renderOrder=12;fl.position.z=2;g.add(m,pt,fl);b.g.add(g);
+  return b.bm={g,set(q){const on=q>0&&q<1;g.visible=on;if(!on)return;wv.uniforms.q.value=pm.uniforms.q.value=q;wv.uniforms.a.value=1;pm.uniforms.px.value=pxm;const f=Math.pow(1-Math.min(1,q*2.6),2);fl.material.opacity=f*.8;fl.scale.setScalar(b.R*(.5+1.3*f)+.01)}}}
+ /* حالة الشعاع في لحظة معينة */
+ const EXIT={fade:650,up:1100,boom:1500};
+ function phase(b,now){if(DR)return DR;const t=(now-b.t0)/1000,d=b.v?.7:.2,o={g:ease((t-d)/1.7)*1.4,a:1,f:ease(t/1.5),inv:0,boom:-1,v:ease((t-.15)/1.25),s:1,src:ease((t-.4)/.8)};
+  if(FX.enter==='sky'){o.inv=1;o.g=ease((t-d)/1.3)*1.4;o.f=ease((t-d-.75)/.9)}else if(FX.enter==='boom'){o.boom=(t-.15)/1.7;o.g=ease((t-.4)/1.3)*1.4}else if(FX.enter==='fade'){o.g=1.4;o.a=ease((t-d)/1.6)}
+  if(FX.loop==='pulse')o.a*=.72+.28*Math.sin(t*2.6);
+  if(b.out){const q=(now-b.out)/(EXIT[FX.exit]||650);if(FX.exit==='up'){o.inv=1;o.g=1.4*(1-ease(q));o.f*=1-ease(q)}else if(FX.exit==='boom'){o.boom=q;const k=Math.max(0,1-q*3.2);o.a*=k*1.6;o.f*=Math.max(0,1-q*1.6)}else{o.a*=Math.max(0,1-q);o.f*=Math.max(0,1-q)}o.src*=Math.max(0,1-q*1.5);o.v*=FX.exit==='fade'?1:Math.max(0,1-q);o.done=q>=1}return o}
+ function stepBeam(b,now){const t=(now-b.t0)/1000,o=phase(b,now),bare=b.bare?0:1;b.un.inv.value=o.inv;b.u.forEach(m=>{const U=m.uniforms,hi=!!U.h;U.t.value=t;U.a.value=hi?o.a*FX.beam:bare*FX.floor;U.g.value=hi?o.g:o.f;if(U.px)U.px.value=pxm});
+  b.ln.forEach(l=>{l.material.opacity=Math.min(1,l.userData.o*o.f*Math.min(1,FX.floor))});b.ln[2].material.dashOffset=-t*1.1;
+  const fade=b.out&&FX.exit==='fade'?o.a:1;if(b.v){const U=b.v.userData;b.v.scale.set(1,1,Math.max(.001,o.v));U.lines.forEach(l=>l.material.opacity=l.userData.o*fade);U.mats.forEach(m=>m.opacity=m.userData.o*fade*o.v)}
+  const z=b.v?.5+(b.base-.5)*o.v:b.base,p=1+.12*Math.sin(t*3),br=map.getBearing()*Math.PI/180;b.src.position.z=z+.4;b.src.scale.setScalar(b.src.userData.s*p*o.src*o.s*Math.sqrt(FX.w)+.001);b.src.material.opacity=Math.min(1,o.a*.7*FX.beam);
+  b.bb.forEach(m=>{m.rotation.z=-br-b.Fa;m.position.z=z;m.scale.set(FX.w*o.s,1,FX.h*o.s)});if(b.pts){b.pts.position.z=z;b.pts.scale.set(FX.w,FX.w,FX.h)}
+  if(o.boom>0||b.bm)boomOf(b).set(o.boom);return !!o.done}
  /* ===== دبابيس العروض والمباع: ارتداد ونبض وحلقات ===== */
  /* ===== الدبابيس: زجاج مضيء (أزرق) وأكريليك لامع (أحمر، ذهبي) ===== */
  const pins=[],pinG=new T.Group();scene.add(pinG);
@@ -191,9 +211,9 @@ export function create(maplibregl,mid,plots){
  const api={
   layer:{id:'t3',type:'custom',renderingMode:'3d',
    onAdd(m,gl){map=m;R=new T.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});R.autoClear=false;R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NoToneMapping;api.setNight(night)},
-   render(gl,a){const now=performance.now(),m=a&&a.defaultProjectionData?a.defaultProjectionData.mainMatrix:a;cam.projectionMatrix.fromArray(m).multiply(L0);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+   render(gl,a){const now=clk(),m=a&&a.defaultProjectionData?a.defaultProjectionData.mainMatrix:a;cam.projectionMatrix.fromArray(m).multiply(L0);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     size=[gl.drawingBufferWidth,gl.drawingBufferHeight];pxm=size[1]*1.35;const dp=size[0]/map.getContainer().clientWidth;const z=map.getZoom(),lw=Math.min(1.25,Math.max(.32,.32+(z-16.6)*.36));lineMats.forEach(l=>{l.resolution.set(size[0]/dp,size[1]/dp);l.linewidth=(l.userData.w||(l.userData.w=l.linewidth))*lw});
-    const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;
+    const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;lp.visible=night&&z>14.6&&!past;facG.visible=facOn&&!past;
     beams.forEach(b=>stepBeam(b,now));old=old.filter(b=>{if(stepBeam(b,now)){drop(b);return false}return true});
     const br=map.getBearing()*Math.PI/180;const ph=map.getPitch()*Math.PI/180,th=(Math.PI/2-ph)*.82,mpp=71456/Math.pow(2,z);vu.v.value.set(0,-Math.sin(ph+th),Math.cos(ph+th));pins.forEach((p,i)=>{const t=now/1000,k=p.s*Math.max(1,Math.min(7,46*mpp/(p.s*2.85))),B=beams.get(p.n);p.q.ring.uniforms.t.value=t;p.b.scale.setScalar(k);p.b.rotation.set(-th,0,-br);
      const up=B&&B.v;p.g.position.set(up?B.at[0]:p.c[0],up?B.at[1]:p.c[1],up?B.at[2]*B.v.scale.z:.3);p.b.position.z=k*(.05+.045*Math.sin(t*1.7+i));p.rg.visible=!up;p.rg.scale.setScalar(k*1.42)});
@@ -201,8 +221,10 @@ export function create(maplibregl,mid,plots){
   pinsInView(){const b=map.getBounds();return map.getZoom()>15.2&&pins.some(p=>b.contains(p.o.c))},
   select(o,opt){api.show(o&&opt?[[o,opt]]:[])},
   /* عدة أراضي: يبني الجديد ويطفي اللي انشال، والباقي ما يتحرك */
-  show(list){const w=new Map(list.map(([o,p])=>[o.n,[o,p,JSON.stringify(p)]]));beams.forEach((b,n)=>{const x=w.get(n);if(!x||x[2]!==b.key){b.out=performance.now();old.push(b);beams.delete(n)}});w.forEach(([o,p,k],n)=>{if(!beams.has(n)){const b=makeBeam(o,p);b.key=k;beams.set(n,b)}});map&&map.triggerRepaint()},
+  show(list){const w=new Map(list.map(([o,p])=>[o.n,[o,p,JSON.stringify(p)]]));beams.forEach((b,n)=>{const x=w.get(n);if(!x||x[2]!==b.key){b.out=clk();old.push(b);beams.delete(n)}});w.forEach(([o,p,k],n)=>{if(!beams.has(n)){const b=makeBeam(o,p);b.key=k;beams.set(n,b)}});map&&map.triggerRepaint()},
   setPins,frame,
+  /* للمخرج: تحكم الشعاع والساعة */
+  fx(o){Object.assign(FX,o);map&&map.triggerRepaint()},replay(){beams.forEach(b=>b.t0=clk());map&&map.triggerRepaint()},clock(t){CK=t},drive(o){DR=o},clear(){beams.forEach(drop);old.forEach(drop);beams.clear();old=[]},
   setNight(v){night=v;hemi.intensity=v?1.15:1.9;hemi.color.set(v?0xb4c2dc:0xffffff);sun.intensity=v?.9:2.1;sun.color.set(v?0xaec6ee:0xfff2dc);winMats.forEach(m=>m.emissiveIntensity=v?1.25:0);glows.forEach(g=>g.visible=v);if(scene.userData.lamps)scene.userData.lamps.visible=v;map&&map.triggerRepaint()},
-  showFac(v){facG.visible=v;map&&map.triggerRepaint()}
+  past(v){past=v;map&&map.triggerRepaint()},showFac(v){facOn=v;map&&map.triggerRepaint()}
  };return api}

@@ -62,7 +62,19 @@ body.nn .brand{display:none}
 .ld{position:fixed;inset:0;z-index:30;background:var(--deep);display:grid;place-items:center;transition:opacity .7s;pointer-events:none}.ld img{width:56px;animation:p 1.2s ease-in-out infinite}@keyframes p{50%{transform:translateY(-6px);opacity:.6}}
 .time{position:fixed;z-index:6;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,calc(100vw - 250px));padding:12px 16px;display:none}.time.on{display:block}
 .time h2{font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}.time h2 button{font-size:22px;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);line-height:1}
-.time input{width:100%;margin:8px 0 2px;accent-color:#D3B16E;direction:ltr;height:26px}.yr{display:flex;justify-content:space-between;direction:ltr;font-size:12px;font-weight:700;color:#CBD6E0}.yr b{color:#F3E3B5;font-weight:800}.time p{font-size:11.5px;color:#B4C1CE;margin-top:6px;line-height:1.6}
+.time p{font-size:11.5px;color:#B4C1CE;margin-top:6px;line-height:1.6}
+.time .tr{position:relative;height:46px;margin:10px 14px 0;direction:ltr;touch-action:none;cursor:pointer}.time .tr:before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:4px;background:rgba(255,255,255,.2)}.time .fl{position:absolute;left:0;top:13px;height:4px;border-radius:4px;background:#D2AE62}
+.time .tk{position:absolute;top:8px;width:3px;height:14px;margin-left:-1px;border-radius:2px;background:#F3E3B5}.time .yl{position:absolute;top:28px;transform:translateX(-50%);font-size:12px;font-weight:700;color:#CBD6E0}.time .kn{position:absolute;top:4px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--gg);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.5);transition:left .25s}.time .kn.dr{transition:none}
+.time .nv{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;direction:ltr}.time .nv button{height:38px;min-width:40px;border-radius:11px;background:rgba(255,255,255,.09);display:grid;place-items:center}.time .nv button:disabled{opacity:.35}.time .nv svg{width:18px;height:18px;fill:currentColor;stroke:none}.time .nv #yp{background:var(--gg);color:var(--deep)}
+.time .dt{min-width:172px;text-align:center;direction:rtl}.time .dt b{display:block;font-size:22px;font-weight:800;color:#fff;line-height:1.15;direction:ltr}.time .dt small{font-size:12px;font-weight:700;color:#F3E3B5}
+.time .op{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;justify-content:center}.time .op button,.time .op a{font-size:12.5px;font-weight:800;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:7px 11px;color:#fff;text-decoration:none}.time .op button[aria-pressed=true]{background:var(--gg);color:var(--deep);border-color:transparent}
+#cmp{position:absolute;inset:0;z-index:1;pointer-events:none;display:none}#cmp.on{display:block}#cmh{position:fixed;z-index:4;top:0;bottom:0;width:44px;margin-left:-22px;display:none;cursor:ew-resize;touch-action:none}#cmh.on{display:block}#cmh:before{content:"";position:absolute;left:20.5px;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6)}#cmh i{position:absolute;left:2px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--gg);border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.5)}#cmh i:after{content:"⇆";position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--deep);font-size:18px}
+#cmh span{position:absolute;top:50%;margin-top:34px;white-space:nowrap;background:rgba(10,28,46,.9);border-radius:8px;padding:4px 10px;font-weight:800;font-size:13px;direction:ltr}#cmh span:nth-of-type(1){right:34px}#cmh span:nth-of-type(2){left:34px}
+.dz{position:fixed;z-index:8;right:168px;bottom:30px;width:318px;padding:14px;display:none;max-height:calc(100vh - 60px)}.dz.on{display:flex;flex-direction:column;animation:up .22s ease-out}.dz h2{font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}.dz h2 button{font-size:22px;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);line-height:1}.dz .bd{overflow:auto;min-height:0;flex:1;padding-left:2px}
+.dz h3{font-size:12.5px;font-weight:800;color:var(--gs);margin:11px 0 5px}.dz p{font-size:12.5px;line-height:1.7;color:#CBD6E0;margin-top:6px}.ch{display:grid;gap:5px}.ch button{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 3px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.05)}.ch button[aria-pressed=true]{background:var(--gg);color:var(--deep);border-color:transparent}
+.rg{display:block;margin-top:11px}.rg span,.tf span{display:flex;justify-content:space-between;font-size:13px;font-weight:800}.rg b{color:#F3E3B5;direction:ltr}.rg input{width:100%;height:26px;accent-color:#D3B16E}.tf{display:block;margin-top:10px}.tf input{width:100%;height:42px;margin-top:5px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;font:700 14px Tajawal;padding:0 11px}.tf input::placeholder{color:#93A3B4}.rs{width:100%;margin-top:13px;padding:9px;border-radius:10px;border:1px solid rgba(211,177,110,.5);color:#F3E3B5;font-weight:800;font-size:13px}.dz .go{background:var(--gg);color:var(--deep)!important;border-color:transparent!important}
+#fv{position:fixed;inset:0;z-index:40;background:#0A1C2E;display:none;place-items:center}#fv.on{display:grid}.fb{padding:18px;display:grid;gap:11px;justify-items:center;width:min(430px,calc(100vw - 24px))}.fb>b{font-size:19px;font-weight:800}.fb canvas{border-radius:12px;max-height:52vh}.fb video{max-width:100%;max-height:60vh;border-radius:12px;background:#000}.fb span{font-size:13.5px;font-weight:700;color:#D5DEE7}.fb .pg{width:100%;height:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.fb .pg i{display:block;height:100%;width:0;background:var(--gg)}.fb>button{padding:9px 26px;border-radius:10px;border:1px solid rgba(255,255,255,.25);font-weight:800}.fb .act{width:100%}
+#fs{position:fixed;z-index:12;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 22px;font-weight:800;display:none}body.fm #fs{display:block}body.fm .brand,body.fm .top,body.fm .tb,body.fm .card,body.fm .fz,body.fm .dz,body.fm .time,body.fm .hint,body.fm .maplibregl-control-container{display:none!important}
 .veil{position:fixed;inset:0;z-index:40;background:#0A1C2E;display:none;place-items:center;font-weight:800;font-size:17px}.veil.on{display:grid}
 .maplibregl-ctrl-scale{background:rgba(10,28,46,.85);color:#fff;border-color:#D3B16E;font-family:Tajawal;font-weight:700}
 .nd{transition:transform .1s linear}
@@ -72,6 +84,7 @@ body.nn .brand{display:none}
  .tb{right:8px;bottom:34px;gap:6px}.tb span{display:none}.tb button{padding:0;justify-content:center;height:40px;min-width:40px}
  .time{left:8px;right:56px;width:auto;transform:none;bottom:34px;padding:10px 12px}
  .pn button{padding:6px 2px}
+ .dz{right:8px;left:8px;bottom:8px;width:auto;max-height:68vh}.time .dt{min-width:128px}.time .dt b{font-size:18px}.time .op button,.time .op a{padding:6px 8px;font-size:12px}
  .fz{right:8px;left:8px;bottom:8px;width:auto;max-height:62vh}.ms{max-height:20vh}
  body.mu .card{max-height:44vh}
  .hint{bottom:34px;left:8px;right:56px;transform:none;white-space:normal;text-align:center;font-size:13px}
@@ -80,7 +93,7 @@ body.nn .brand{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="ld" id="ld"><img src="/brand/classic-icon-color.svg" alt="جاري التحميل"></div>
-<div id="map" aria-label="خريطة مخطط صفوة الهدا"></div><canvas id="lab"></canvas>
+<div id="map" aria-label="خريطة مخطط صفوة الهدا"></div><div id="cmp"></div><canvas id="lab"></canvas>
 <a class="brand gl" href="/alhda5/pro/" title="اعرض الخريطة كاملة"><img src="/brand/classic-icon-color.svg" width="28" alt=""><div><h1>مخطط صفوة الهدا بالأطوال</h1><small>مخطط رقم 1780 في الخرج، فرص عقارية</small></div></a>
 <section class="top gl"><form class="sr" id="sf"><input id="q" inputmode="numeric" placeholder="اكتب رقم القطعة" aria-label="رقم القطعة"><button>بحث</button></form><div class="lg" id="lg"></div></section>
 <div class="tb">
@@ -90,17 +103,19 @@ body.nn .brand{display:none}
  <button class="gl" id="bL" aria-pressed="true" aria-label="الأطوال"><svg viewBox="0 0 24 24"><path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l3 3M13 5l2 2"/></svg><span>الأطوال</span></button>
  <button class="gl" id="bS" aria-pressed="true" aria-label="القمر الصناعي"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>القمر الصناعي</span></button>
  <button class="gl" id="b3" aria-pressed="false" aria-label="منظر مائل"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>منظر مائل</span></button>
- <button class="gl" id="bT" aria-pressed="false" aria-label="جولة درون"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg><span>جولة درون</span></button>
+ <button class="gl" id="bT" aria-pressed="false" aria-label="تصوير درون"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg><span>تصوير درون</span></button>
  <button class="gl" id="bG" aria-pressed="true" aria-label="ليل أو نهار"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>وضع الليل</span></button>
  <button class="gl" id="bH" aria-pressed="false" aria-label="صور السنين"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg><span>صور السنين</span></button>
  <button class="gl" id="bK" aria-label="نزّل صورة 4K"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>صورة 4K</span></button>
  <button class="gl" id="bF" aria-label="المخطط كامل"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>المخطط كامل</span></button>
 </div>
 <div class="hint gl" id="hint">زر الماوس اليسار: الحدود والشعاع، واليمين: المبنى</div>
-<section class="time gl" id="time"><h2><span>المخطط قبل والحين</span><button aria-label="إغلاق">×</button></h2><input type="range" id="yr" min="0" max="0" step="1" aria-label="السنة"><div class="yr" id="yl"></div><p>السنة هي سنة نشر الصورة في أرشيف Esri، والتصوير نفسه ممكن يكون أقدم منها.</p></section>
+<section class="time gl" id="time" aria-label="صور السنين"><h2><span>صور السنين</span><button aria-label="إغلاق">×</button></h2><div class="nv"><button id="yb" aria-label="الصورة اللي قبل"><svg viewBox="0 0 24 24"><path d="M16 4v16L5 12z"/></svg></button><div class="dt"><b id="yd"></b><small id="yo"></small></div><button id="yf" aria-label="الصورة اللي بعد"><svg viewBox="0 0 24 24"><path d="M8 4v16l11-8z"/></svg></button><button id="yp" aria-label="شغّل السنين"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button></div><div class="tr" id="tr" role="slider" tabindex="0" aria-label="تاريخ الصورة"></div><div class="op"><button id="yl" aria-pressed="true">حدود الأراضي</button><button id="yc" aria-pressed="false">قارنها بأحدث صورة</button><a id="yg" target="_blank" rel="noopener">افتحها في قوقل إيرث</a></div></section>
+<section class="dz gl" id="dz" aria-label="تصوير درون"></section><div id="fv"></div><button class="gl" id="fs">إيقاف</button><div id="cmh"><i></i><span></span><span></span></div>
 <section class="fz gl" id="fz" aria-label="التسويق والفرز"></section><div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
 <script src="../map/maplibre-gl.js"></script>
-<script src="scene.js?v=8"></script>
+<script src="scene.js?v=13"></script>
+<script src="film.js?v=13"></script>
 <script src="qr.js"></script>
 <script>
 (async()=>{
@@ -157,23 +172,23 @@ const fitCam=()=>{const b=BEAR(),c=map.cameraForBounds([[lo0,la0],[lo1,la1]],{be
 /* الأسماء والأطوال */
 const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;/* الدبابيس: اللي يحطها المستخدم تنحفظ على جهازه، وحالات القطع لها دبابيسها */
 const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['g','معروضة'],r:['o','محجوزة'],s:['s','مباعة'],e:['b','إيجار']},U=new Map();try{JSON.parse(localStorage.getItem('hada-pins')||'[]').forEach(([n,q])=>P[n]&&PINS[q.c]&&U.set(n,q))}catch(e){}
-const pinOf=o=>!V.pn?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
+const pinOf=o=>!V.pn||filming&&!filming.pin?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
 function syncPins(){D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
 function savePins(){try{localStorage.setItem('hada-pins',JSON.stringify([...U]))}catch(e){}syncPins()}
 /* وش يظهر على الخريطة */
-const V={no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1,bm:1,pn:1};let multi=false;const ms=new Map(),isS=n=>multi?ms.has(n):sel===n,picked=()=>multi?[...ms.keys()]:sel?[sel]:[],gotB=n=>multi?!!(ms.get(n)||{}).b:bld;
-let only=false,sel=null,focus=null,dpr=1,VW=innerWidth,VH=innerHeight;const D3=Hada3D.create(maplibregl,MID,L);
+const V={no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1,bm:1,pn:1};let multi=false,FS=null,filming=false,histOn=false;const ms=new Map(),isS=n=>FS?FS.has(n):multi?ms.has(n):sel===n,picked=()=>multi?[...ms.keys()]:sel?[sel]:[],gotB=n=>multi?!!(ms.get(n)||{}).b:bld;
+let film=null,HL=false;let only=false,sel=null,focus=null,dpr=1,VW=innerWidth,VH=innerHeight;const D3=Hada3D.create(maplibregl,MID,L);
 const size=()=>{VW=innerWidth;VH=innerHeight;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};size();addEventListener('resize',()=>{size();draw()});
 const H=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function txt(s,x,y,f,ang,fill,st=.26,w=800){cx.save();cx.translate(x,y);if(ang)cx.rotate(ang);cx.font=`${w} ${f}px Tajawal,sans-serif`;cx.lineWidth=f*st;cx.strokeStyle='rgba(6,20,34,.92)';cx.strokeText(s,0,0);cx.fillStyle=fill;cx.fillText(s,0,0);cx.restore()}
 const up=a=>{while(a>Math.PI/2)a-=Math.PI;while(a<=-Math.PI/2)a+=Math.PI;return a};
 function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,VH);cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
- const z=map.getZoom();if(z<13)return;/* في المنظر المائل الأسماء البعيدة تختفي */const far=map.getPitch()>35?VH*.2:-1e9;const pr=c=>{const q=map.project(c);return[q.x,q.y]},W=VW,Hh=VH,big=z>14.6;
+ const z=map.getZoom();if(z<13||histOn&&!HL)return;/* في المنظر المائل الأسماء البعيدة تختفي */const far=map.getPitch()>35?VH*.2:-1e9;const pr=c=>{const q=map.project(c);return[q.x,q.y]},W=VW,Hh=VH,big=z>14.6;
  const BX=picked().filter(n=>gotB(n)&&!P[n].f).map(n=>{const q=P[n].p.map(pr),x=q.map(v=>v[0]),y=q.map(v=>v[1]),w=Math.max(...x)-Math.min(...x);return[Math.min(...x)+w*.12,Math.max(...x)-w*.12,Math.min(...y)-w*.62,Math.max(...y)]});
  /* ولا كتابة تطلع فوق راس الدبوس */
  L.forEach(o=>{const q=!o.f&&pinOf(o);if(!q)return;const v=o.p.map(pr),m=Math.min(H(v[0],v[1]),H(v[1],v[2]));const c=pr(o.c);if(c[0]<-200||c[0]>W+200||c[1]<-50||c[1]>Hh+400)return;const h=Math.max(46,Math.max(4.2,Math.min(9,Math.min(o.s[0][0],o.s[1][0])*.21))*2.85*Math.pow(2,z)/71456),u=gotB(o.n)&&isS(o.n)?m*.9:0;BX.push([c[0]-h*.42,c[0]+h*.42,c[1]-u-h*(q[1]?1.42:1.08),c[1]-u-h*.3])});
  const hid=(x,y)=>BX.some(B=>x>B[0]&&x<B[1]&&y>B[2]&&y<B[3]);
- if(z>15.3&&!only&&V.st)for(const[t,a,b,w]of G.streets){const p=pr(a),q=pr(b),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(m[0]<-60||m[1]<-60||m[0]>W+60||m[1]>Hh+60)continue;const mpp=H(p,q)/24,f=Math.min(19,w*mpp*.3);if(f<(map.getPitch()>35?11:8)||m[1]<far||hid(m[0],m[1]))continue;txt(t,m[0],m[1],f,up(Math.atan2(q[1]-p[1],q[0]-p[0])),'#F3E3B5',.24,700)}
+ if(z>15.3&&!only&&V.st&&!histOn)for(const[t,a,b,w]of G.streets){const p=pr(a),q=pr(b),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(m[0]<-60||m[1]<-60||m[0]>W+60||m[1]>Hh+60)continue;const mpp=H(p,q)/24,f=Math.min(19,w*mpp*.3);if(f<(map.getPitch()>35?11:8)||m[1]<far||hid(m[0],m[1]))continue;txt(t,m[0],m[1],f,up(Math.atan2(q[1]-p[1],q[0]-p[0])),'#F3E3B5',.24,700)}
  for(const o of L){const c=pr(o.c);if(c[0]<-400||c[1]<-400||c[0]>W+400||c[1]>Hh+400)continue;const v=o.p.map(pr),k=v.length;let mn=1e9;for(let i=0;i<k;i++)mn=Math.min(mn,o.s[i][0]<13?1e9:H(v[i],v[(i+1)%k]));
   const S=isS(o.n);if(only&&!S)continue;if(focus&&o.st!==focus&&!S)continue;if(c[1]<far)continue;if(mn<19&&!S)continue;if(!S&&hid(c[0],c[1]))continue;
   const name=o.f?FAC[o.t][0]:String(o.n),nf=o.f?Math.min(17,mn*1.5/name.length):Math.max(9.5,Math.min(26,mn*.27)),full=mn>58;if(o.f&&nf<8)continue;
@@ -186,7 +201,7 @@ function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,V
    const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(m[0]<-30||m[1]<-30||m[0]>W+30||m[1]>Hh+30)continue;let nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;if(!S&&hid(m[0],m[1]))continue;if(S&&gotB(o.n)&&m[1]<c[1])continue;if((c[0]-m[0])*nx+(c[1]-m[1])*ny<0){nx=-nx;ny=-ny}
    txt(s,m[0]+nx*f*.95,m[1]+ny*f*.95,f,up(Math.atan2(b[1]-a[1],b[0]-a[0])),S?'#FFE9AE':'#fff',.24)}}
 }
-map.on('move',draw);map.on('resize',draw);map.on('load',draw);map.on('rotate',()=>$('#nd').style.transform=`rotate(${-map.getBearing()}deg)`);
+map.on('move',()=>filming||draw());map.on('resize',draw);map.on('load',draw);map.on('rotate',()=>$('#nd').style.transform=`rotate(${-map.getBearing()}deg)`);
 /* عدادات وفلترة */
 const cnt=()=>{const c={a:0,o:0,r:0,s:0,e:0};L.forEach(o=>o.st&&c[o.st]++);$('#lg').innerHTML=Object.entries(STAT).filter(([k])=>k!=='e'||c.e).map(([k,v])=>`<button data-k="${k}" style="--c:${v[1]}" aria-pressed="${focus===k}"><b>${c[k]}</b><i></i>${v[0]}</button>`).join('')};cnt();
 $('#lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;focus=focus===b.dataset.k?null:b.dataset.k;cnt();const fl=focus?['==',['get','st'],focus]:null;PL.forEach(i=>map.setFilter(i,fl));draw()};
@@ -198,32 +213,32 @@ const isRed=o=>o.t==='g'||o.st==='s';let bld=false;
 /* جهة الواجهة: أعرض شارع على القطعة */
 function front(o){const F=D3.frame(o);let b=null;o.s.forEach((s,i)=>{if(s[3]>10&&(!b||s[3]>b[0]))b=[s[3],i]});const i=b?b[1]:0,a=F.L[i],c=F.L[(i+1)%F.L.length],m=[(a[0]+c[0])/2,(a[1]+c[1])/2],q=Math.abs(m[0])/F.w>Math.abs(m[1])/F.d?(m[0]>0?1:3):(m[1]>0?2:0),az=90-(F.a+(q-1)*Math.PI/2)*180/Math.PI;return{q,az}}
 const paint=(o,b,g)=>({g:b||g||o.st==='o'||o.st==='r'?'#7A4E16':isRed(o)?'#6A1A13':'#0B5A78',e:b||g?'#F3D79C':isRed(o)?'#FF9A8C':'#A9ECFF'});
-function light(o){if(o.f)return D3.select(null);requestAnimationFrame(draw);D3.select(o,{color:beamCol(o),building:bld,front:front(o).q,beam:!!V.bm&&!pinOf(o)});map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o,bld))]))}
+function light(o){if(o.f)return D3.select(null);requestAnimationFrame(draw);D3.select(o,{color:film?film.color(o):beamCol(o),building:bld,front:front(o).q,beam:!!V.bm&&!pinOf(o)});map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o,bld))]))}
 /* ===== تحديد عدة أراضي ===== */
 const cntAr=n=>n===1?'أرض وحدة':n===2?'أرضين':n<11?n+' أراضي':n+' أرض',sumA=()=>Math.round([...ms.keys()].reduce((a,n)=>a+P[n].a,0)*10)/10;
 /* صف اختيار الدبوس: لون وكلمة */
 const pinRow=ns=>{const same=f=>{const a=ns.map(n=>U.has(n)?f(U.get(n)):null);return a.every(x=>x===a[0])?a[0]:undefined},c=same(q=>q.c),w=same(q=>q.w);return`<div class="pn"><span>${ns.length>1?'دبوس للكل':'الدبوس'}</span><div>${Object.entries(PINS).map(([k,v])=>`<button data-c="${k}" aria-pressed="${c===k}" style="--c:${v[1]}"><svg viewBox="0 0 20 28"><path fill-rule="evenodd" d="M10 27.5C7.5 22 1 16.500 1 10a9 9 0 0 1 18 0c0 6.500-6.500 12-9 17.500zM10 15.300a5.300 5.300 0 1 0 0-10.600 5.300 5.300 0 0 0 0 10.600z"/></svg>${v[0]}</button>`).join('')}<button data-c="" aria-pressed="${c===null}">بدون</button></div><div>${[['إيجار','إيجار'],['بيع','بيع'],['','بدون كلمة']].map(([k,t])=>`<button data-w="${k}" aria-pressed="${w===k}">${t}</button>`).join('')}</div></div>`};
 function pinBind(el,ns,re){const r=el.querySelector('.pn');if(!r)return;r.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('c'in b.dataset)ns.forEach(n=>b.dataset.c?U.set(n,{c:b.dataset.c,w:(U.get(n)||{}).w||''}):U.delete(n));else ns.forEach(n=>U.set(n,{c:(U.get(n)||{}).c||(b.dataset.w==='بيع'?'r':'b'),w:b.dataset.w}));savePins();re()}}
-function lightAll(){const l=[...ms].map(([n,q])=>[P[n],q]);D3.show(l.map(([o,q])=>[o,{color:beamCol(o),building:!!q.b,gold:!!q.g,front:front(o).q,beam:!!V.bm&&!pinOf(o),multi:true}]));map.getSource('sel').setData(FC(l.map(([o,q])=>feat(o,ring(o.p),paint(o,q.b,q.g)))));requestAnimationFrame(draw)}
+function lightAll(){const l=[...ms].map(([n,q])=>[P[n],q]);D3.show(l.map(([o,q])=>[o,{color:film?film.color(o):beamCol(o),building:!!q.b,gold:!!q.g,front:front(o).q,beam:!!V.bm&&!pinOf(o),multi:true}]));map.getSource('sel').setData(FC(l.map(([o,q])=>feat(o,ring(o.p),paint(o,q.b,q.g)))));requestAnimationFrame(draw)}
 function setMulti(on,keep){if(on===multi)return;if(on){const s=sel,b=bld;close();multi=true;if(s&&!P[s].f)ms.set(s,{b})}else{multi=false;ms.clear();D3.show([]);map.getSource('sel').setData(FC([]));$('#card').classList.remove('on');document.body.classList.remove('op')}
  document.body.classList.toggle('mu',on);tg('#bM',on);const q=$('#q');q.value='';q.inputMode=on?'text':'numeric';q.placeholder=on?'أرقام، مثل \u2066347 349-353\u2069':'اكتب رقم القطعة';if(on){$('#hint').style.opacity=0;lightAll();mcard()}draw()}
 function pick(n,right){const o=P[n];if(!o)return;if(o.f)return toast('المرافق ما تنحدد، اختر قطع أراضي');const q=ms.get(n);if(right){q?q.b=!q.b:ms.set(n,{b:true})}else q?ms.delete(n):ms.set(n,{});lightAll();mcard()}
 function mcard(){const el=$('#card'),l=[...ms];el.classList.add('on');document.body.classList.add('op');
  el.innerHTML=`<div class="hd"><div><small>التحديد</small><strong style="font-size:25px">${l.length?cntAr(l.length):'اختر الأراضي'}</strong></div><button class="x" aria-label="إنهاء التحديد">×</button></div>
  ${l.length?`<div class="ar"><span>مجموع المساحات</span><b>${sumA().toLocaleString('en-US')} م²</b></div><div class="ms">${l.map(([n,q],i)=>`<div class="mr" data-n="${n}"><div>${V.no?n:'أرض '+(i+1)}<small>${P[n].t==='g'?'تجارية':'سكنية'}، ${P[n].a.toLocaleString('en-US')} م²</small></div><button data-k="p" title="لون الدبوس" aria-label="لون الدبوس" style="--c:${U.has(n)?PINS[U.get(n).c][1]:'#7F91A3'};padding:0 6px"><svg viewBox="0 0 20 28"><path fill-rule="evenodd" d="M10 27.5C7.5 22 1 16.500 1 10a9 9 0 0 1 18 0c0 6.500-6.500 12-9 17.500zM10 15.300a5.300 5.300 0 1 0 0-10.600 5.300 5.300 0 0 0 0 10.600z"/></svg></button><button data-k="g" aria-pressed="${!!q.g}">ذهبي</button><button data-k="b" aria-pressed="${!!q.b}">مبنى</button><button data-k="x" aria-label="شيل هالأرض">×</button></div>`).join('')}</div>
- <div class="act two"><button id="mG">${l.every(q=>q[1].g)?'الكل بلونها':'الكل ذهبي'}</button><button id="mV">قرّب عليها</button><button id="mC">امسح التحديد</button><button id="mS">احفظها للتصميم</button><button id="mZ" class="wd">تسويق وفرز</button></div>${pinRow(l.map(q=>q[0]))}`:`<p class="em">اضغط على الأراضي وحدة وحدة. الزر اليسار يحدد ويشيل، واليمين يطلع المبنى. وتقدر تكتب الأرقام في البحث، مثل <bdi dir="ltr">347 349-353</bdi></p><div class="act two"><button id="mZ" class="wd">تسويق وفرز</button></div>`}`;
+ <div class="act two"><button id="mG">${l.every(q=>q[1].g)?'الكل بلونها':'الكل ذهبي'}</button><button id="mV">قرّب عليها</button><button id="mC">امسح التحديد</button><button id="mS">احفظها للتصميم</button><button id="mD">تصوير درون</button><button id="mZ">تسويق وفرز</button></div>${pinRow(l.map(q=>q[0]))}`:`<p class="em">اضغط على الأراضي وحدة وحدة. الزر اليسار يحدد ويشيل، واليمين يطلع المبنى. وتقدر تكتب الأرقام في البحث، مثل <bdi dir="ltr">347 349-353</bdi></p><div class="act two"><button id="mZ" class="wd">تسويق وفرز</button></div>`}`;
  el.querySelector('.x').onclick=()=>setMulti(false);$('#mZ').onclick=()=>panel();if(!l.length)return;pinBind(el,l.map(q=>q[0]),()=>{const t=el.scrollTop;lightAll();mcard();el.scrollTop=t});
  el.querySelector('.ms').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.closest('.mr').dataset.n,k=b.dataset.k,t=el.querySelector('.ms').scrollTop;if(k==='p'){const c=(U.get(n)||{}).c,x={undefined:'b',b:'r',r:'g'}[c];x?U.set(n,{c:x,w:(U.get(n)||{}).w||''}):U.delete(n);savePins()}else if(k==='x')ms.delete(n);else ms.get(n)[k]=!ms.get(n)[k];lightAll();mcard();const m=el.querySelector('.ms');if(m)m.scrollTop=t};
- $('#mG').onclick=()=>{const all=l.every(q=>q[1].g);l.forEach(q=>q[1].g=!all);lightAll();mcard()};$('#mC').onclick=()=>{ms.clear();lightAll();mcard()};$('#mS').onclick=()=>shot(true);$('#mV').onclick=()=>{const f=span();map.flyTo({center:f.c,zoom:Math.min(19.4,f.z(Math.min(mob()?VW*.8:VW-($('#fz').classList.contains('on')?830:520),VH*(mob()?.4:.62)))),pitch:mob()?48:56,padding:mob()?{top:150,bottom:VH*.42,left:0,right:0}:{left:320,top:120,bottom:0,right:$('#fz').classList.contains('on')?470:150},duration:still?0:1700})}}
+ $('#mG').onclick=()=>{const all=l.every(q=>q[1].g);l.forEach(q=>q[1].g=!all);lightAll();mcard()};$('#mD').onclick=()=>film.panel(true);$('#mC').onclick=()=>{ms.clear();lightAll();mcard()};$('#mS').onclick=()=>shot(true);$('#mV').onclick=()=>{const f=span();map.flyTo({center:f.c,zoom:Math.min(19.4,f.z(Math.min(mob()?VW*.8:VW-($('#fz').classList.contains('on')?830:520),VH*(mob()?.4:.62)))),pitch:mob()?48:56,padding:mob()?{top:150,bottom:VH*.42,left:0,right:0}:{left:320,top:120,bottom:0,right:$('#fz').classList.contains('on')?470:150},duration:still?0:1700})}}
 /* إطار يضم كل المحدد */
 function span(){const p=picked().flatMap(n=>P[n].p),k=Math.cos(MID[1]*Math.PI/180),x=p.map(v=>v[0]),y=p.map(v=>v[1]),c=[(Math.min(...x)+Math.max(...x))/2,(Math.min(...y)+Math.max(...y))/2];const d=2*Math.max(...p.map(v=>Math.hypot((v[0]-c[0])*k,v[1]-c[1])));return{c,z:px=>Math.log2(px*360/512/(d/k))}}
 /* ===== التسويق والفرز ===== */
 const OPT=[['no','أرقام الأراضي المحددة'],['ar','المساحات'],['on','أرقام الأراضي الثانية'],['od','أطوال الأراضي الثانية'],['st','أسماء الشوارع'],['fc','المرافق وأسماؤها'],['nm','اسم المخطط'],['bm','الشعاع'],['pn','الدبابيس']];
 const PRE={all:{no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1},one:{no:1,ar:1,on:0,od:0,st:1,fc:1,nm:1},mk:{no:0,ar:1,on:0,od:0,st:0,fc:0,nm:0}};
-function panel(on=!$('#fz').classList.contains('on')){const el=$('#fz');el.classList.toggle('on',on);tg('#bZ',on);const mv=$('#mV');if(on&&!panel.o&&mv)setTimeout(()=>$('#mV')&&$('#mV').click());panel.o=on;if(!on)return;const is=k=>Object.entries(PRE[k]).every(([a,b])=>V[a]===b);
+function panel(on=!$('#fz').classList.contains('on')){const el=$('#fz');el.classList.toggle('on',on);tg('#bZ',on);const mv=$('#mV');if(on&&!panel.o&&mv)setTimeout(()=>$('#mV')&&$('#mV').click());panel.o=on;if(!on)return;film&&film.panel(false);const is=k=>Object.entries(PRE[k]).every(([a,b])=>V[a]===b);
  el.innerHTML=`<h2><span>وش يظهر على الخريطة</span><button aria-label="إغلاق">×</button></h2><div class="ps">${[['all','كل شي'],['one','المحدد فقط'],['mk','تسويق']].map(([k,t])=>`<button data-p="${k}" aria-pressed="${is(k)}">${t}</button>`).join('')}</div>${OPT.map(([k,t])=>`<button class="sw" role="switch" data-v="${k}" aria-checked="${!!V[k]}"><span>${t}</span><i></i></button>`).join('')}`;
  el.querySelector('h2 button').onclick=()=>panel(false);el.onclick=e=>{const b=e.target.closest('[data-p],[data-v]');if(!b)return;if(b.dataset.p)Object.assign(V,PRE[b.dataset.p]);else V[b.dataset.v]=V[b.dataset.v]?0:1;setV();if(b.dataset.p==='mk'&&!picked().length)toast('الحين اضغط الأرض اللي تبي تسوّقها')}}
-function setV(){syncPins();tg('#bL',!!V.od);document.body.classList.toggle('nn',!V.nm);D3.showFac(!!V.fc&&!$('#time').classList.contains('on'));if($('#fz').classList.contains('on')){const t=$('#fz').scrollTop;panel(true);$('#fz').scrollTop=t}if(multi){lightAll();mcard()}else if(sel){info(sel);if(!P[sel].f)light(P[sel])}if(!V.no&&!multi)$('#q').value='';draw()}
+function setV(){syncPins();tg('#bL',!!V.od);document.body.classList.toggle('nn',!V.nm);D3.showFac(!!V.fc);if($('#fz').classList.contains('on')){const t=$('#fz').scrollTop;panel(true);$('#fz').scrollTop=t}if(multi){lightAll();mcard()}else if(sel){info(sel);if(!P[sel].f)light(P[sel])}if(!V.no&&!multi)$('#q').value='';draw()}
 $('#bM').onclick=()=>setMulti(!multi);$('#bZ').onclick=()=>panel();
 function info(n){const o=P[n];
  const D=ST[n]||{},kind=o.f?FAC[o.t][0]:o.t==='g'?'قطعة تجارية':'قطعة سكنية',url=`${location.origin}/alhda5/pro/?p=${n}`,hn=!V.no,area=(o.a).toLocaleString('en-US');
@@ -235,9 +250,9 @@ function info(n){const o=P[n];
  <div class="fx"><span>الواجهة</span><b>${rows.filter(s=>s[3]>10).map(s=>DIR[s[1]]+' '+s[3]+' م').join('، ')||'غير متوفر'}</b></div><div class="fx"><span>المنسوب التقريبي</span><b id="ev">...</b></div>
  <table>${rows.map(s=>`<tr><td>${DIR[s[1]]}</td><td>${s[0]} م</td><td>${face(s)}</td></tr>`).join('')}</table>
  <div class="act"${hn?' style="grid-template-columns:repeat(3,1fr)"':''}><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أبي أستفسر عن '+tx)}">واتساب</a><a href="tel:${TEL}">اتصال</a>${hn?'':`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${o.c[1]},${o.c[0]}">الموقع</a>`}<button id="cp">نسخ</button></div>
- ${o.f?"":`<div class="act two"><button id="cB">اعرض المبنى</button><button id="cS">احفظها للتصميم</button><button id="cZ" class="wd">تسويق وفرز</button></div>`+pinRow([n])}
+ ${o.f?"":`<div class="act two"><button id="cB">اعرض المبنى</button><button id="cS">احفظها للتصميم</button><button id="cD">تصوير درون</button><button id="cZ">تسويق وفرز</button></div>`+pinRow([n])}
  <p class="src">${o.x?'هذي القطعة ظاهرة مجزأة نصفين في خريطة بلدي. ':''}الأطوال مقاسة من خريطة بلدي الرسمية، والمرجع النهائي الصك.${o.f?' شكل المبنى تصوّر، مو تصميم معتمد.':' المبنى تصوّر جمالي فقط.'}</p>`;
- el.classList.add('on');document.body.classList.add('op');$('#hint').style.opacity=0;el.querySelector('.x').onclick=close;if(!o.f){$('#cB').onclick=()=>build(n);$('#cS').onclick=()=>shot(true);btn();$('#cZ').onclick=()=>panel();pinBind(el,[n],()=>{const t=el.scrollTop;info(n);el.scrollTop=t;light(o)})}$('#cp').onclick=()=>copy(tx,'نسخت بيانات القطعة');history.replaceState(null,'',hn?location.pathname:'?p='+n);elev(o.c).then(v=>{const c=$('#ev');if(c&&sel===o.n)c.textContent=v==null?'غير متوفر':v+' م فوق سطح البحر'})}
+ el.classList.add('on');document.body.classList.add('op');$('#hint').style.opacity=0;el.querySelector('.x').onclick=close;if(!o.f){$('#cB').onclick=()=>build(n);$('#cS').onclick=()=>shot(true);btn();$('#cZ').onclick=()=>panel();$('#cD').onclick=()=>film.panel(true);pinBind(el,[n],()=>{const t=el.scrollTop;info(n);el.scrollTop=t;light(o)})}$('#cp').onclick=()=>copy(tx,'نسخت بيانات القطعة');history.replaceState(null,'',hn?location.pathname:'?p='+n);elev(o.c).then(v=>{const c=$('#ev');if(c&&sel===o.n)c.textContent=v==null?'غير متوفر':v+' م فوق سطح البحر'})}
 function open(n,fly=true,withB=false){const o=P[n];if(!o)return toast('ما فيه قطعة بهالرقم، الأرقام من 1 إلى 660');if(multi)setMulti(false);bld=withB;stop();sel=o.n;map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o))]));info(n);const el=$('#card');
  clearTimeout(open.t);D3.select(null);
  const fire=()=>{if(sel===o.n){light(o);draw()}};
@@ -264,10 +279,8 @@ $('#b3').onclick=()=>{const on=map.getPitch()<20;map.easeTo({pitch:on?60:0,durat
 const full=(d=1600)=>map.flyTo({...fitCam(),duration:still?0:d});$('#bF').onclick=()=>{stop();multi||close();full()};
 /* أيقونة الاسم: تطلّع الخريطة المعتمدة كاملة من أي وضع */
 $('.brand').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();stop();close();$('#q').value='';if(focus){focus=null;cnt();PL.forEach(i=>map.setFilter(i,null))}if(!sat)$('#bS').click();Object.assign(V,PRE.all,{bm:1,pn:1});setV();full(2000)};
-let tour=0;function stop(){if(!tour)return;tour=0;tg('#bT',false);map.stop()}
-$('#bT').onclick=async()=>{if(tour)return stop();close();const id=tour=Date.now();tg('#bT',true);$('#hint').style.opacity=0;
- for(const[n,b]of[[1,-60],[659,-10],[647,40],[36,80],[108,-30],[60,-22]]){if(tour!==id)return;map.easeTo({center:P[n].c,zoom:mob()?16.3:17,pitch:60,bearing:b,padding:{top:0,bottom:0,left:0,right:0},duration:4200,easing:t=>t<.5?2*t*t:1-(-2*t+2)**2/2});await new Promise(r=>setTimeout(r,4500))}
- if(tour===id){stop();full(2200)}};
+let tour=0;function stop(){film&&film.stop();if(tour){tour=0;map.stop()}}
+$('#bT').onclick=()=>film.panel();$('#fs').onclick=()=>stop();
 ['mousedown','touchstart','wheel'].forEach(k=>map.getCanvas().addEventListener(k,()=>stop(),{passive:true}));
 document.fonts&&document.fonts.load('800 14px Tajawal','م 1').then(draw);
 let go=false;const start=()=>{if(go)return;go=true;$('#ld').style.opacity=0;setTimeout(()=>$('#ld').remove(),800);const q=+new URLSearchParams(location.search).get('p');
@@ -276,19 +289,41 @@ map.once('load',start);setTimeout(start,3500);
 /* المنسوب: من بلاطات الارتفاع المفتوحة Terrarium */
 async function elev([x,y]){try{const z=13,n=2**z,fx=(x+180)/360*n,r=y*Math.PI/180,fy=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,i=new Image();i.crossOrigin='anonymous';i.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${Math.floor(fx)}/${Math.floor(fy)}.png`;await i.decode();const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(Math.floor(fx%1*256),Math.floor(fy%1*256),1,1).data;return Math.round(d[0]*256+d[1]+d[2]/256-32768)}catch(e){return null}}
 /* الليل والنهار */
-let night=true;function mood(){tg('#bG',night);const S=(l,k,v)=>map.setPaintProperty(l,k,v);S('sat','raster-brightness-max',night?.74:1);S('sat','raster-saturation',night?-.2:.04);S('sat','raster-contrast',night?.16:.08);S('nt','fill-opacity',night?.32:0);S('pf','fill-opacity',night?['interpolate',['linear'],['zoom'],14,.62,17,.44,20,.34]:['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]);
- if(map.setSky)map.setSky(night?{'sky-color':'#071a33','horizon-color':'#2a4468','fog-color':'#13294a','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75}:{'sky-color':'#7db4e0','horizon-color':'#e8eef2','fog-color':'#dfe6ea','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.8});D3.setNight(night)}
-$('#bG').onclick=()=>{night=!night;mood()};
+let night=true,TOD=null;function mood(k){if(k!==undefined)TOD=k;const S=(l,k,v)=>map.setPaintProperty(l,k,v);if(!TOD)tg('#bG',night);
+ /* e: صور السنين بألوانها الأصلية، s: غروب */
+ if(TOD==='e'||TOD==='s'){const w=TOD==='s';S('sat','raster-brightness-max',w?.86:1);S('sat','raster-saturation',w?.12:0);S('sat','raster-contrast',w?.14:0);S('nt','fill-color',w?'#5A2C12':'#0A2145');S('nt','fill-opacity',w?.24:0);S('pf','fill-opacity',['interpolate',['linear'],['zoom'],14,.58,17,.44,20,.32]);if(map.setSky)map.setSky(w?{'sky-color':'#27406e','horizon-color':'#f0a35e','fog-color':'#a8694a','sky-horizon-blend':.85,'horizon-fog-blend':.7,'fog-ground-blend':.7}:{'sky-color':'#7db4e0','horizon-color':'#e8eef2','fog-color':'#dfe6ea','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.9});D3.setNight(w);return}
+ const nn=TOD?TOD==='n':night;S('nt','fill-color','#0A2145');S('sat','raster-brightness-max',nn?.74:1);S('sat','raster-saturation',nn?-.2:.04);S('sat','raster-contrast',nn?.16:.08);S('nt','fill-opacity',nn?.32:0);S('pf','fill-opacity',nn?['interpolate',['linear'],['zoom'],14,.62,17,.44,20,.34]:['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]);
+ if(map.setSky)map.setSky(nn?{'sky-color':'#071a33','horizon-color':'#2a4468','fog-color':'#13294a','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75}:{'sky-color':'#7db4e0','horizon-color':'#e8eef2','fog-color':'#dfe6ea','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.8});D3.setNight(nn)}
+$('#bG').onclick=()=>{if(histOn)return toast('صور السنين تطلع بألوانها الأصلية');night=!night;mood()};
 map.on('style.load',()=>{map.addLayer(D3.layer);syncPins();mood()});
 map.addControl(new maplibregl.ScaleControl({maxWidth:110,unit:'metric'}),'bottom-left');
-/* الصور التاريخية: أرشيف Esri Wayback */
-let WB=null;async function hist(on){tg('#bH',on);$('#time').classList.toggle('on',on);$('#hint').style.opacity=0;D3.showFac(!on&&!!V.fc);
- if(!on){if(map.getLayer('wb')){map.removeLayer('wb');map.removeSource('wb')}return}
- if(!WB){try{const j=await fetch('https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json').then(r=>r.json()),y={};for(const i in j){const d=(j[i].itemTitle.match(/\d{4}-\d\d-\d\d/)||[])[0];if(d&&(!y[d.slice(0,4)]||y[d.slice(0,4)][0]<d))y[d.slice(0,4)]=[d,i]}WB=Object.entries(y).sort().map(([k,v])=>[k,v[1]])}catch(e){toast('أرشيف الصور ما يرد الحين');return hist(false)}}
- const r=$('#yr');r.max=WB.length-1;if(!hist.set){r.value=0;hist.set=1}year()}
-function year(){const v=+$('#yr').value,[y,id]=WB[v];$('#yl').innerHTML=`<span>${WB[0][0]}</span><b>${y}</b><span>${WB[WB.length-1][0]}</span>`;if(map.getLayer('wb')){map.removeLayer('wb');map.removeSource('wb')}
- map.addSource('wb',{type:'raster',tileSize:256,maxzoom:18,tiles:[`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${id}/{z}/{y}/{x}`],attribution:'Esri World Imagery Wayback'});map.addLayer({id:'wb',type:'raster',source:'wb'},'nt')}
-let yt;$('#yr').oninput=()=>{$('#yl b').textContent=WB[+$('#yr').value][0];clearTimeout(yt);yt=setTimeout(year,220)};$('#bH').onclick=()=>hist(!$('#time').classList.contains('on'));$('#time button').onclick=()=>hist(false);
+/* ===== صور السنين: كل صورة مختلفة في أرشيف Esri بتاريخ تصويرها الحقيقي (من بيانات الأرشيف نفسه للموقع هذا، 27/12/2026) ===== */
+const YRS=[['2011-12-05',10,17],['2012-09-18',4222,17],['2014-09-27',1052,19],['2017-02-07',13067,19],['2017-09-09',8495,19],['2019-07-01',16062,19],['2020-05-23',1049,19],['2021-05-27',10312,19],['2022-06-16',7110,19],['2023-03-04',12457,19],['2024-01-20',22252,19]];
+const wbT=id=>[`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${id}/{z}/{y}/{x}`],dm=d=>d.split('-').reverse().join('/'),DEC=d=>{const[y,m,q]=d.split('-').map(Number);return y+(m-1)/12+q/365},Y0=2011.5,Y1=2024.6;let yi=YRS.length-1,yplay=0;
+/* الطبقات مرتبة من القديم للجديد: التنقل يكشف أو يغطي، فما يصير وميض */
+function yAdd(i){if(!YRS[i]||map.getSource('y'+i))return;map.addSource('y'+i,{type:'raster',tileSize:256,maxzoom:YRS[i][2],tiles:wbT(YRS[i][1]),attribution:'Esri World Imagery Wayback'});let up='nt';for(let k=i+1;k<YRS.length;k++)if(map.getLayer('y'+k)){up='y'+k;break}map.addLayer({id:'y'+i,type:'raster',source:'y'+i,paint:{'raster-opacity':0,'raster-fade-duration':0,'raster-opacity-transition':{duration:650}}},up)}
+function yDrop(){YRS.forEach((_,i)=>{if(map.getLayer('y'+i)){map.removeLayer('y'+i);map.removeSource('y'+i)}})}
+function yShow(i){yi=Math.max(0,Math.min(YRS.length-1,i));[yi,yi-1,yi+1].forEach(yAdd);YRS.forEach((_,k)=>map.getLayer('y'+k)&&map.setPaintProperty('y'+k,'raster-opacity',k<=yi?1:0));yUi()}
+const YX=d=>100*(DEC(d)-Y0)/(Y1-Y0);
+function yUi(){const d=YRS[yi][0];$('#yd').textContent=dm(d);$('#yo').textContent=`الصورة ${yi+1} من ${YRS.length}`;$('#tr .kn').style.left=$('#tr .fl').style.width=YX(d)+'%';$('#yb').disabled=!yi;$('#yf').disabled=yi===YRS.length-1;$('#tr').setAttribute('aria-valuetext',dm(d));$('#yp svg path').setAttribute('d',yplay?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');$('#cmh span').textContent=dm(d);const c=map.getCenter(),z=map.getZoom();$('#yg').href=`https://earth.google.com/web/@${c.lat.toFixed(6)},${c.lng.toFixed(6)},430a,${Math.round(1500*71456/2**z)}d,35y,${map.getBearing().toFixed(0)}h,${map.getPitch().toFixed(0)}t,0r`}
+$('#tr').innerHTML='<div class="fl"></div>'+[2012,2014,2016,2018,2020,2022,2024].map(y=>`<span class="yl" style="left:${100*(y-Y0)/(Y1-Y0)}%">${y}</span>`).join('')+YRS.map(y=>`<i class="tk" style="left:${YX(y[0])}%"></i>`).join('')+'<div class="kn"></div>';
+const HIDE=['pf','gr','pi','pw','k0','k3','k4','t3','so','sp'];
+function hlSet(on){on=!!on;HL=on;tg('#yl',on);map.setLayoutProperty('hl','visibility',on&&histOn?'visible':'none');draw()}
+function yStop(){if(yplay){clearInterval(yplay);yplay=0;yUi()}}
+function hist(on){if(on===histOn)return;histOn=on;tg('#bH',on);$('#time').classList.toggle('on',on);$('#hint').style.opacity=0;HIDE.forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',on?'none':'visible'));
+ if(!map.getLayer('hl'))map.addLayer({id:'hl',type:'line',source:'pl',layout:{'line-join':'miter'},paint:{'line-color':'#fff','line-opacity':.85,'line-width':LW(1),'line-offset':LW(1,.5)}});
+ if(on){close();panel(false);film.panel(false);mood('e');yShow(yi)}else{yStop();cmp(false);yDrop();mood(null)}hlSet(HL||(on&&!hist.u&&(hist.u=1)))}
+$('#bH').onclick=()=>hist(!histOn);$('#time h2 button').onclick=()=>hist(false);$('#yb').onclick=()=>{yStop();yShow(yi-1)};$('#yf').onclick=()=>{yStop();yShow(yi+1)};$('#yl').onclick=()=>hlSet(!HL);
+$('#yp').onclick=()=>{if(yplay)return yStop();YRS.forEach((_,i)=>yAdd(i));if(yi===YRS.length-1)yShow(0);let w=0;yplay=setInterval(()=>{/* ينتظر الصورة الجاية تكتمل قبل ما ينتقل */if(!map.areTilesLoaded()&&w++<14)return;if(Date.now()-(hist.t||0)<1500)return;hist.t=Date.now();w=0;yi<YRS.length-1?yShow(yi+1):yStop()},250);hist.t=Date.now();yUi()};
+{const t=$('#tr'),kn=t.querySelector('.kn');let dr=false;const at=e=>{const b=t.getBoundingClientRect(),x=100*(e.clientX-b.left)/b.width;let k=0,m=1e9;YRS.forEach((y,i)=>{const d=Math.abs(YX(y[0])-x);if(d<m){m=d;k=i}});if(k!==yi)yShow(k)};
+ t.onpointerdown=e=>{yStop();dr=true;t.setPointerCapture(e.pointerId);at(e)};t.onpointermove=e=>dr&&at(e);t.onpointerup=t.onpointercancel=()=>dr=false;t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();yStop();yShow(yi+(e.key==='ArrowLeft'?-1:1))}}}
+/* المقارنة: خريطة ثانية بأحدث صورة، مقصوصة عند الخط */
+let M2=null,cX=.5;function cSync(){if(!M2)return;M2.jumpTo({center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch(),padding:map.getPadding()})}
+function cCut(){const x=cX*VW;$('#cmp').style.clipPath=`inset(0 0 0 ${x}px)`;$('#cmh').style.left=x+'px'}
+function cmp(on){tg('#yc',on);$('#cmp').classList.toggle('on',on);$('#cmh').classList.toggle('on',on);if(!on){map.off('move',cSync);if(M2){M2.remove();M2=null}return}
+ const l=YRS[YRS.length-1];$('#cmh span:nth-of-type(2)').textContent=dm(l[0]);M2=new maplibregl.Map({container:'cmp',interactive:false,attributionControl:false,maxPitch:76,fadeDuration:0,style:{version:8,sources:{a:{type:'raster',tileSize:256,maxzoom:l[2],tiles:wbT(l[1])},pl:{type:'geojson',data:FC(L.map(o=>feat(o,ring(o.p)))),...geo}},layers:[{id:'a',type:'raster',source:'a',paint:{'raster-fade-duration':0}},{id:'hl',type:'line',source:'pl',paint:{'line-color':'#fff','line-opacity':.85,'line-width':LW(1),'line-offset':LW(1,.5)}}]}});
+ cSync();map.on('move',cSync);cCut();if(yi===YRS.length-1)yShow(0)}
+$('#yc').onclick=()=>cmp(!M2);{const h=$('#cmh');let d=false;h.onpointerdown=e=>{d=true;h.setPointerCapture(e.pointerId)};h.onpointermove=e=>{if(d){cX=Math.max(.04,Math.min(.96,e.clientX/VW));cCut()}};h.onpointerup=h.onpointercancel=()=>d=false}addEventListener('resize',()=>M2&&cCut());map.on('moveend',()=>histOn&&yUi());
 /* إطار صورة التصميم بهوية فرص */
 const ldI=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 function plotDim(n){const L=(P[n].s||[]).map(v=>+v[0]).filter(v=>v>2);if(L.length<3)return'';const f=v=>(Math.round(v*10)/10).toString(),a=Math.min(...L),b=Math.max(...L);return Math.abs(b-a)<.5?f(b)+' × '+f(b):f(a)+' × '+f(b)}
@@ -377,6 +412,15 @@ async function shot(design){if(design&&!picked().length)return;const port=design
  catch(e){only=false;cx=cx0;console.error(e);toast('ما قدرنا نجهّز الصورة على هالجهاز')}
  box.style.cssText='';map.setPixelRatio(pr);map.resize();map.jumpTo(keep);draw();$('#veil').classList.remove('on')}
 $('#bK').onclick=()=>shot();window.__shotTest=d=>{shot.dry=1;return shot(d).finally(()=>shot.dry=0)};
-window.__pin=(n,c,w)=>{c?U.set(n,{c,w:w||''}):U.delete(n);savePins();draw()};window.__pick=pick;window.__multi=setMulti;window.__V=o=>{Object.assign(V,o);setV()};window.__PRE=PRE;window.__m=map;window.__o=open;window.__d=D3;
+/* ===== مخرج الدرون ===== */
+film=HadaFilm.create({map,D3,P,L,V,$,toast,copy,tg,BK,MID,DIR,FAC,YRS,FC,feat,ring,front,paint,beamCol,plotDim,mood,picked,
+ itemOf:n=>multi?ms.get(n)||{}:{b:bld},deal:ns=>ns.every(n=>P[n].st==='e'||(U.get(n)||{}).w==='إيجار')?'للإيجار':'للبيع',
+ film(set,pin){if(set===false){filming=false;FS=null}else{if(histOn)hist(false);FS=set||new Set();filming={pin}}map.setPaintProperty('sat','raster-fade-duration',set===false?300:0);syncPins();draw()},
+ draw(g,W,H,R,a){const o=[VW,VH,dpr,only];only=true;if(g){VW=W;VH=H;dpr=R;cx=g;g.direction='rtl'}if(a>.02||!g){cx.globalAlpha=a;if(a<=.02)cx.clearRect(0,0,cv.width,cv.height);else draw();cx.globalAlpha=1}cx=cx0;[VW,VH,dpr,only]=o},
+ yearsOn(){YRS.forEach((_,i)=>{yAdd(i);map.setPaintProperty('y'+i,'raster-opacity-transition',{duration:0})})},yearsOff(){D3.past(false);if(!histOn)yDrop();PL.concat('gr').forEach(l=>map.setLayoutProperty(l,'visibility','visible'))},
+ years(i,f,k){YRS.forEach((_,j)=>map.getLayer('y'+j)&&map.setPaintProperty('y'+j,'raster-opacity',k*(j<i?1:j===i?f:0)));const v=k<.5?'visible':'none';D3.past(k>=.5);PL.concat('gr').forEach(l=>map.getLayoutProperty(l,'visibility')!==v&&map.setLayoutProperty(l,'visibility',v))},
+ closeOthers(){panel(false);if(histOn)hist(false)},relight(all){if(multi)lightAll();else if(sel)light(P[sel]);else map.getSource('sel').setData(FC([]));draw()},
+ exitDemo(){if(!picked().length)return;D3.show([]);setTimeout(()=>{multi?lightAll():sel&&light(P[sel])},1700)}});
+window.__film=film;window.__hist=hist;window.__y=yShow;window.__cmp=cmp;window.__pin=(n,c,w)=>{c?U.set(n,{c,w:w||''}):U.delete(n);savePins();draw()};window.__pick=pick;window.__multi=setMulti;window.__V=o=>{Object.assign(V,o);setV()};window.__PRE=PRE;window.__m=map;window.__o=open;window.__d=D3;
 })();
 </script></body></html>
