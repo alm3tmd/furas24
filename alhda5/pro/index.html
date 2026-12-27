@@ -114,8 +114,8 @@ body.nn .brand{display:none}
 <section class="dz gl" id="dz" aria-label="تصوير درون"></section><div id="fv"></div><button class="gl" id="fs">إيقاف</button><div id="cmh"><i></i><span></span><span></span></div>
 <section class="fz gl" id="fz" aria-label="التسويق والفرز"></section><div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
 <script src="../map/maplibre-gl.js"></script>
-<script src="scene.js?v=16"></script>
-<script src="film.js?v=16"></script>
+<script src="scene.js?v=17"></script>
+<script src="film.js?v=17"></script>
 <script src="qr.js"></script>
 <script>
 (async()=>{
@@ -172,7 +172,7 @@ const fitCam=()=>{const b=BEAR(),c=map.cameraForBounds([[lo0,la0],[lo1,la1]],{be
 /* الأسماء والأطوال */
 const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;/* الدبابيس: اللي يحطها المستخدم تنحفظ على جهازه، وحالات القطع لها دبابيسها */
 const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['g','معروضة'],r:['o','محجوزة'],s:['s','مباعة'],e:['b','إيجار']},U=new Map();try{JSON.parse(localStorage.getItem('hada-pins')||'[]').forEach(([n,q])=>P[n]&&PINS[q.c]&&U.set(n,q))}catch(e){}
-const pinOf=o=>!V.pn||filming&&!filming.pin?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
+const pinOf=o=>!V.pn||filming&&(!filming.pin||!filming.all&&!FS.has(o.n))?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
 function syncPins(){D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
 function savePins(){try{localStorage.setItem('hada-pins',JSON.stringify([...U]))}catch(e){}syncPins()}
 /* وش يظهر على الخريطة */
@@ -419,7 +419,7 @@ $('#bK').onclick=()=>shot();window.__shotTest=d=>{shot.dry=1;return shot(d).fina
 /* ===== مخرج الدرون ===== */
 film=HadaFilm.create({map,D3,P,L,V,$,toast,copy,tg,BK,MID,DIR,FAC,YRS,FC,feat,ring,front,paint,beamCol,plotDim,mood,picked,
  itemOf:n=>multi?ms.get(n)||{}:{b:bld},deal:ns=>ns.every(n=>P[n].st==='e'||(U.get(n)||{}).w==='إيجار')?'للإيجار':'للبيع',
- film(set,pin){if(set===false){filming=false;FS=null}else{if(histOn)hist(false);FS=set||new Set();filming={pin}}map.setPaintProperty('sat','raster-fade-duration',set===false?300:0);syncPins();draw()},
+ film(set,pin){if(set===false){filming=false;FS=null}else{if(histOn)hist(false);FS=set||new Set();filming={pin,all:!set}}map.setPaintProperty('sat','raster-fade-duration',set===false?300:0);syncPins();draw()},
  draw(g,W,H,R,a){const o=[VW,VH,dpr,only];only=true;if(g){VW=W;VH=H;dpr=R;cx=g;g.direction='rtl'}if(a>.02||!g){cx.globalAlpha=a;if(a<=.02)cx.clearRect(0,0,cv.width,cv.height);else draw();cx.globalAlpha=1}cx=cx0;[VW,VH,dpr,only]=o},
  yearsOn(){YRS.forEach((_,i)=>{yAdd(i);map.setPaintProperty('y'+i,'raster-opacity-transition',{duration:0})})},yearsOff(){D3.past(false);if(!histOn)yDrop();PL.concat('gr').forEach(l=>map.setLayoutProperty(l,'visibility','visible'))},
  years(i,f,k){YRS.forEach((_,j)=>map.getLayer('y'+j)&&map.setPaintProperty('y'+j,'raster-opacity',k*(j<i?1:j===i?f:0)));const v=k<.5?'visible':'none';D3.past(k>=.5);PL.concat('gr').forEach(l=>map.getLayoutProperty(l,'visibility')!==v&&map.setLayoutProperty(l,'visibility',v))},
