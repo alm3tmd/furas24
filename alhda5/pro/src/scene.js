@@ -30,7 +30,7 @@ export function create(maplibregl,mid,plots){
  const glow=(g,x,y,z,s,c=0xffb765,o=.8)=>{const q=new T.Sprite(new T.SpriteMaterial({map:spot,color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));q.position.set(x,y,z);q.scale.setScalar(s);q.userData.o=o;glows.push(q);g.add(q)};
  /* أشجار ونخيل بالتكرار (خفيفة على الجوال) */
  const trees=[],palms=[];
- function flushTrees(){const D=new T.Object3D(),mk=(geo,m,list,f)=>{const I=new T.InstancedMesh(geo,m,list.length);list.forEach((t,i)=>{D.rotation.set(0,0,0);D.scale.setScalar(1);f(D,t);D.updateMatrix();I.setMatrixAt(i,D.matrix)});I.frustumCulled=false;scene.add(I)};
+ function flushTrees(){const D=new T.Object3D(),mk=(geo,m,list,f)=>{const I=new T.InstancedMesh(geo,m,list.length);list.forEach((t,i)=>{D.rotation.set(0,0,0);D.scale.setScalar(1);f(D,t);D.updateMatrix();I.setMatrixAt(i,D.matrix)});I.frustumCulled=false;facG.add(I)};
   const up=g=>g.rotateX(Math.PI/2);
   if(trees.length){mk(up(new T.CylinderGeometry(.18,.28,2.4,6)),mat.trunk,trees,(D,t)=>D.position.set(t[0],t[1],1.2));mk(new T.IcosahedronGeometry(2.1,1),mat.leaf,trees,(D,t)=>{D.position.set(t[0],t[1],3.6*t[2]);D.scale.set(t[2],t[2],t[2]*1.05);D.rotation.z=t[0]})}
   if(palms.length){mk(up(new T.CylinderGeometry(.2,.34,7.5,7)),mat.trunk,palms,(D,t)=>D.position.set(t[0],t[1],3.75));
@@ -122,7 +122,7 @@ export function create(maplibregl,mid,plots){
    onAdd(m,gl){map=m;R=new T.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});R.autoClear=false;R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NoToneMapping;api.setNight(night)},
    render(gl,a){const now=performance.now(),m=a&&a.defaultProjectionData?a.defaultProjectionData.mainMatrix:a;cam.projectionMatrix.fromArray(m).multiply(L0);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     size=[gl.drawingBufferWidth,gl.drawingBufferHeight];pxm=size[1]*1.35;const dp=size[0]/map.getContainer().clientWidth;const z=map.getZoom(),lw=Math.min(1.25,Math.max(.32,.32+(z-16.6)*.36));lineMats.forEach(l=>{l.resolution.set(size[0]/dp,size[1]/dp);l.linewidth=(l.userData.w||(l.userData.w=l.linewidth))*lw});
-    facG.visible=true;const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;
+    const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;
     if(beam)stepBeam(beam,now);old=old.filter(b=>{if(stepBeam(b,now)){drop(b);return false}return true});
     const br=map.getBearing()*Math.PI/180;pins.forEach((p,i)=>{const t=now/1000+i*.7;p.rm.uniforms.t.value=t;p.b.position.z=Math.abs(Math.sin(t*2.1))*p.b.scale.x*.16;p.b.rotation.z=-br;p.g.visible=!(beam&&beam.n===p.n)});
     R.resetState();R.render(scene,cam);if(beam||old.length||(pins.length&&api.pinsInView()))map.triggerRepaint()}},
@@ -130,5 +130,5 @@ export function create(maplibregl,mid,plots){
   select(o){if(beam){beam.out=performance.now();old.push(beam)}beam=o?makeBeam(o):null;map&&map.triggerRepaint()},
   setPins,frame,
   setNight(v){night=v;hemi.intensity=v?1.15:1.9;hemi.color.set(v?0xb4c2dc:0xffffff);sun.intensity=v?.9:2.1;sun.color.set(v?0xaec6ee:0xfff2dc);winMats.forEach(m=>m.emissiveIntensity=v?1.25:0);glows.forEach(g=>g.visible=v);if(scene.userData.lamps)scene.userData.lamps.visible=v;map&&map.triggerRepaint()},
-  showFac(v){facG.visible=v}
+  showFac(v){facG.visible=v;map&&map.triggerRepaint()}
  };return api}

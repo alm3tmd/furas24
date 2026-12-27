@@ -186,13 +186,13 @@ map.once('load',start);setTimeout(start,3500);
 /* المنسوب: من بلاطات الارتفاع المفتوحة Terrarium */
 async function elev([x,y]){try{const z=13,n=2**z,fx=(x+180)/360*n,r=y*Math.PI/180,fy=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,i=new Image();i.crossOrigin='anonymous';i.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${Math.floor(fx)}/${Math.floor(fy)}.png`;await i.decode();const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(Math.floor(fx%1*256),Math.floor(fy%1*256),1,1).data;return Math.round(d[0]*256+d[1]+d[2]/256-32768)}catch(e){return null}}
 /* الليل والنهار */
-let night=true;function mood(){tg('#bG',night);const S=(l,k,v)=>map.setPaintProperty(l,k,v);S('sat','raster-brightness-max',night?.6:1);S('sat','raster-saturation',night?-.28:-.06);S('sat','raster-contrast',night?.16:.08);S('nt','fill-opacity',night?.36:0);S('pf','fill-opacity',night?['interpolate',['linear'],['zoom'],14,.5,17,.34,20,.24]:['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]);
+let night=true;function mood(){tg('#bG',night);const S=(l,k,v)=>map.setPaintProperty(l,k,v);S('sat','raster-brightness-max',night?.7:1);S('sat','raster-saturation',night?-.28:-.06);S('sat','raster-contrast',night?.16:.08);S('nt','fill-opacity',night?.32:0);S('pf','fill-opacity',night?['interpolate',['linear'],['zoom'],14,.5,17,.34,20,.24]:['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]);
  if(map.setSky)map.setSky(night?{'sky-color':'#071a33','horizon-color':'#2a4468','fog-color':'#13294a','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75}:{'sky-color':'#7db4e0','horizon-color':'#e8eef2','fog-color':'#dfe6ea','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.8});D3.setNight(night)}
 $('#bG').onclick=()=>{night=!night;mood()};
 map.on('style.load',()=>{map.addLayer(D3.layer);D3.setPins(L.filter(o=>o.st&&o.st!=='a').map(o=>[o,STAT[o.st][1]]));mood()});
 map.addControl(new maplibregl.ScaleControl({maxWidth:110,unit:'metric'}),'bottom-left');
 /* الصور التاريخية: أرشيف Esri Wayback */
-let WB=null;async function hist(on){tg('#bH',on);$('#time').classList.toggle('on',on);$('#hint').style.opacity=0;
+let WB=null;async function hist(on){tg('#bH',on);$('#time').classList.toggle('on',on);$('#hint').style.opacity=0;D3.showFac(!on);
  if(!on){if(map.getLayer('wb')){map.removeLayer('wb');map.removeSource('wb')}return}
  if(!WB){try{const j=await fetch('https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json').then(r=>r.json()),y={};for(const i in j){const d=(j[i].itemTitle.match(/\d{4}-\d\d-\d\d/)||[])[0];if(d&&(!y[d.slice(0,4)]||y[d.slice(0,4)][0]<d))y[d.slice(0,4)]=[d,i]}WB=Object.entries(y).sort().map(([k,v])=>[k,v[1]])}catch(e){toast('أرشيف الصور ما يرد الحين');return hist(false)}}
  const r=$('#yr');r.max=WB.length-1;if(!hist.set){r.value=0;hist.set=1}year()}
@@ -205,10 +205,10 @@ async function shot(){const port=VH>VW,W=port?1080:1920,Hh=port?1920:1080,box=$(
   const t0=Date.now();do{await new Promise(r=>setTimeout(r,400))}while(Date.now()-t0<12000&&(!map.areTilesLoaded()||Date.now()-t0<2600));
   const out=document.createElement('canvas');out.width=W*2;out.height=Hh*2;const g=out.getContext('2d');
   await new Promise(r=>{map.once('render',()=>{g.drawImage(map.getCanvas(),0,0,W*2,Hh*2);r()});map.triggerRepaint()});
-  const o=[VW,VH,dpr];VW=W;VH=Hh;dpr=2;cx=g;draw();cx=cx0;[VW,VH,dpr]=o;
-  const im=new Image();im.src='/brand/classic-icon-color.svg';await im.decode().catch(()=>{});g.setTransform(2,0,0,2,0,0);g.fillStyle='rgba(10,28,46,.94)';g.beginPath();g.roundRect(W-392,28,364,78,16);g.fill();g.strokeStyle='rgba(211,177,110,.6)';g.stroke();try{g.drawImage(im,W-76,44,36,46)}catch(e){}
+  const o=[VW,VH,dpr];VW=W;VH=Hh;dpr=2;g.direction='rtl';cx=g;draw();cx=cx0;[VW,VH,dpr]=o;
+  const im=new Image();im.src='/brand/classic-icon-color.svg';await im.decode().catch(()=>{});g.setTransform(2,0,0,2,0,0);g.fillStyle='rgba(10,28,46,.94)';g.beginPath();g.roundRect(W-424,28,396,78,16);g.fill();g.strokeStyle='rgba(211,177,110,.6)';g.stroke();try{g.drawImage(im,W-76,44,36,46)}catch(e){}
   g.textAlign='right';g.textBaseline='middle';g.direction='rtl';g.fillStyle='#fff';g.font='800 24px Tajawal';g.fillText('مخطط صفوة الهدا بالأطوال',W-88,56);g.fillStyle='#E8D3A2';g.font='700 16px Tajawal';g.fillText('مخطط رقم 1780 في الخرج، فرص عقارية',W-88,84);
-  g.direction='ltr';g.textAlign='left';g.font='500 12px Tajawal';g.fillStyle='rgba(255,255,255,.8)';g.fillText('Imagery © Esri, Maxar, Earthstar Geographics',16,Hh-16);
+  g.direction='ltr';g.textAlign='left';g.font='700 12px Tajawal';g.fillStyle='rgba(255,255,255,.8)';g.fillText('Imagery © Esri, Maxar, Earthstar Geographics',16,Hh-16);
   const b=await new Promise(r=>out.toBlob(r,'image/png'));window.__shot=b;if(!shot.dry){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`safwat-alhada-4K${sel?'-'+sel:''}.png`;a.click();toast('نزلت صورة 4K')}}
  catch(e){console.error(e);toast('ما قدرنا نجهّز الصورة على هالجهاز')}
  box.style.cssText='';map.setPixelRatio(pr);map.resize();map.jumpTo(keep);draw();$('#veil').classList.remove('on')}
