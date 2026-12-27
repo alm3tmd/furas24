@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:13.5px}td{pad
 </style></head><body>
 <div class="ld" id="ld"><img src="/brand/classic-icon-color.svg" alt="جاري التحميل"></div>
 <div id="map" aria-label="خريطة مخطط صفوة الهدا"></div><canvas id="lab"></canvas>
-<a class="brand gl" href="/alhda5/"><img src="/brand/classic-icon-color.svg" width="28" alt=""><div><h1>مخطط صفوة الهدا بالأطوال</h1><small>مخطط رقم 1780 في الخرج، فرص عقارية</small></div></a>
+<a class="brand gl" href="/alhda5/" title="اعرض الخريطة كاملة"><img src="/brand/classic-icon-color.svg" width="28" alt=""><div><h1>مخطط صفوة الهدا بالأطوال</h1><small>مخطط رقم 1780 في الخرج، فرص عقارية</small></div></a>
 <section class="top gl"><form class="sr" id="sf"><input id="q" inputmode="numeric" placeholder="اكتب رقم القطعة" aria-label="رقم القطعة"><button>بحث</button></form><div class="lg" id="lg"></div></section>
 <div class="tb">
  <button class="gl" id="bN" aria-label="الشمال"><svg class="nd" id="nd" viewBox="0 0 24 24"><path d="M12 2l4.5 10h-9z" fill="#E0705F" stroke="none"/><path d="M12 22l-4.5-10h9z" fill="#fff" stroke="none"/></svg><span>الشمال</span></button>
@@ -152,6 +152,8 @@ $('#bL').onclick=()=>{dims=!dims;tg('#bL',dims);draw()};
 let sat=true;$('#bS').onclick=()=>{sat=!sat;tg('#bS',sat);map.setLayoutProperty('sat','visibility',sat?'visible':'none')};
 $('#b3').onclick=()=>{const on=map.getPitch()<20;map.easeTo({pitch:on?58:0,duration:900})};map.on('pitchend',()=>tg('#b3',map.getPitch()>=20));
 const full=(d=1600)=>map.flyTo({...fitCam(),duration:still?0:d});$('#bF').onclick=()=>{stop();close();full()};
+/* أيقونة الاسم: تطلّع الخريطة المعتمدة كاملة من أي وضع */
+$('.brand').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();stop();close();$('#q').value='';if(focus){focus=null;cnt();['pf','pi','pw'].forEach(i=>map.setFilter(i,null))}if(!sat)$('#bS').click();if(!dims)$('#bL').click();full(2000)};
 let tour=0;function stop(){if(!tour)return;tour=0;tg('#bT',false);map.stop()}
 $('#bT').onclick=async()=>{if(tour)return stop();close();const id=tour=Date.now();tg('#bT',true);$('#hint').style.opacity=0;
  for(const[n,b]of[[1,-60],[659,-10],[647,40],[36,80],[108,-30],[60,-22]]){if(tour!==id)return;map.easeTo({center:P[n].c,zoom:mob()?16.3:17,pitch:60,bearing:b,padding:{top:0,bottom:0,left:0,right:0},duration:4200,easing:t=>t<.5?2*t*t:1-(-2*t+2)**2/2});await new Promise(r=>setTimeout(r,4500))}
