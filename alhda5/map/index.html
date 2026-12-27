@@ -77,7 +77,7 @@ const $=s=>document.querySelector(s),WA='966502809902',TEL='0555101212';
 const STAT={a:['متاحة','#4FC3D9'],o:['معروضة','#E3BE73'],r:['محجوزة','#F0913A'],s:['مباعة','#A8453A']};
 const FAC={mq:['مسجد','#C9D3DC'],pk:['حديقة عامة','#4FB27F'],ed:['مرفق تعليمي','#7F9BE0'],mu:['مرفق بلدي','#9A8CC4']};
 const COM='#3F8FD0',DIR={'ش':'الشمال','ج':'الجنوب','ق':'الشرق','غ':'الغرب'};
-const [G,ST]=await Promise.all([fetch('plots.json').then(r=>r.json()),fetch('../status.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]);
+const [G,ST]=await Promise.all([fetch('plots.json').then(r=>r.json()),fetch('../status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
 const P={};for(const n in G.plots){const[t,p,c,a,s,x]=G.plots[n];P[n]={n:+n,t,p,c,a,s,x,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
 const L=Object.values(P),colr=o=>o.f?FAC[o.t][1]:o.st==='a'&&o.t==='g'?COM:STAT[o.st][1];
 const feat=(o,g,x={})=>({type:'Feature',id:o.n,properties:{n:o.n,c:colr(o),st:o.st||'f',...x},geometry:g});
@@ -121,7 +121,7 @@ function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,inn
   const name=o.f?FAC[o.t][0]:String(o.n),nf=o.f?Math.min(17,mn*1.5/name.length):Math.max(9.5,Math.min(26,mn*.27)),full=mn>58;if(o.f&&nf<8)continue;
   if(c[0]>-50&&c[1]>-50&&c[0]<W+50&&c[1]<Hh+50){txt(name,c[0],c[1]-(full?nf*.42:0),nf,0,'#fff');if(full)txt(o.a.toLocaleString('en-US')+' م²',c[0],c[1]+nf*.62,Math.max(9,nf*.58),0,'#F3E3B5')}
   if(!dims&&!S)continue;
-  for(let i=0;i<k;i++){const a=v[i],b=v[(i+1)%k],l=H(a,b),s=o.s[i][0]+' م';let f=S?Math.max(12,Math.min(18,mn*.15)):Math.min(14,mn*.135);if(f<8.6)continue;f=Math.min(f,l/ (s.length*.62));if(f<7)continue;
+  for(let i=0;i<k;i++){const a=v[i],b=v[(i+1)%k],l=H(a,b),s=o.s[i][0]+' م';let f=S?Math.max(12,Math.min(18,mn*.15)):Math.min(14,mn*.135);if(f<8.6)continue;f=Math.min(f,l/ (s.length*.62));if(f<8.2)continue;
    const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(m[0]<-30||m[1]<-30||m[0]>W+30||m[1]>Hh+30)continue;let nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;if((c[0]-m[0])*nx+(c[1]-m[1])*ny<0){nx=-nx;ny=-ny}
    txt(s,m[0]+nx*f*.95,m[1]+ny*f*.95,f,up(Math.atan2(b[1]-a[1],b[0]-a[0])),S?'#FFE9AE':'#fff',.24)}}
 }
