@@ -310,9 +310,10 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
  g.direction='rtl';g.textAlign='center';g.textBaseline='alphabetic';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=20;g.fillStyle='#fff';g.font='800 74px Tajawal';g.fillText(ttl,W/2,354);g.shadowBlur=0;
  if(V.ar){const tx=(one?'المساحة ':'مجموع المساحات ')+A.toLocaleString('en-US')+' م²';g.font='800 40px Tajawal';const w=g.measureText(tx).width+70;g.fillStyle='rgba(10,28,46,.78)';g.beginPath();g.roundRect(W/2-w/2,382,w,64,32);g.fill();g.strokeStyle='rgba(211,177,110,.7)';g.lineWidth=1.5;g.stroke();
   const gt=g.createLinearGradient(0,390,0,440);gt.addColorStop(0,'#F3E3B5');gt.addColorStop(.5,'#D2AE62');gt.addColorStop(1,'#9C7428');g.fillStyle=gt;g.fillText(tx,W/2,428)}
- g.font='700 22px Tajawal';g.fillStyle='rgba(232,211,162,.85)';g.fillText('مخطط صفوة الهدا · الخرج',W/2,486);
+ g.font='700 22px Tajawal';g.fillStyle='rgba(232,211,162,.85)';g.fillText(V.nm&&V.no?'مخطط صفوة الهدا · الخرج':'الخرج',W/2,486);
  /* الدبوس الأنيق */
- if(pin){const x=pin.x,y=pin.y;g.save();for(const[r,a]of[[78,.18],[54,.32],[30,.6]]){g.strokeStyle=`rgba(243,227,181,${a})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,r,r*.42,0,0,7);g.stroke()}
+ /* إذا القطع عليها دبابيسها ما نكرر فوقها */
+ if(pin&&!l.some(n=>pinOf(P[n]))){const x=pin.x,y=pin.y;g.save();for(const[r,a]of[[78,.18],[54,.32],[30,.6]]){g.strokeStyle=`rgba(243,227,181,${a})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,r,r*.42,0,0,7);g.stroke()}
   g.fillStyle='rgba(211,177,110,.35)';g.beginPath();g.ellipse(x,y,12,5,0,0,7);g.fill();
   const hy=y-150,R0=40;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=24;g.shadowOffsetY=10;
   const pg=g.createLinearGradient(x-R0,hy-R0,x+R0,hy+R0);pg.addColorStop(0,'#F3E3B5');pg.addColorStop(.5,'#D2AE62');pg.addColorStop(1,'#9C7428');g.fillStyle=pg;
@@ -334,9 +335,10 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
  /* الفوتر: خط ذهبي + رقم + باركود + حقوق */
  const fy=H-196;gr=g.createLinearGradient(80,0,W-80,0);gr.addColorStop(0,'rgba(211,177,110,0)');gr.addColorStop(.5,'rgba(211,177,110,.95)');gr.addColorStop(1,'rgba(211,177,110,0)');g.fillStyle=gr;g.fillRect(80,fy,W-160,2);
  g.fillStyle=GD;g.beginPath();g.moveTo(W/2,fy-6);g.lineTo(W/2+6,fy+1);g.lineTo(W/2,fy+8);g.lineTo(W/2-6,fy+1);g.fill();
- const url=location.origin+location.pathname+(one?'?p='+o.n:''),qr=qrcode(0,'M');qr.addData(url);qr.make();const m=qr.getModuleCount(),QS=128,QX=70,QY=fy+26,cs=QS/m;
+ /* الباركود يفتح المخطط برقم القطعة، فما ينحط في وضع التسويق */
+ if(V.no&&V.nm){const url=location.origin+location.pathname+(one?'?p='+o.n:''),qr=qrcode(0,'M');qr.addData(url);qr.make();const m=qr.getModuleCount(),QS=128,QX=70,QY=fy+26,cs=QS/m;
  g.fillStyle='#fff';g.beginPath();g.roundRect(QX-8,QY-8,QS+16,QS+16,12);g.fill();g.fillStyle=NV;for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(qr.isDark(r,c))g.fillRect(QX+c*cs,QY+r*cs,cs+.3,cs+.3);
- g.textAlign='left';g.direction='ltr';g.font='700 15px Tajawal';g.fillStyle='rgba(232,211,162,.8)';g.fillText('امسح للمخطط',QX+QS+24,QY+QS-4);
+ g.textAlign='left';g.direction='ltr';g.font='700 15px Tajawal';g.fillStyle='rgba(232,211,162,.8)';g.fillText('امسح للمخطط',QX+QS+24,QY+QS-4)}
  g.direction='rtl';g.textAlign='right';const RX=W-74;g.font='700 20px Tajawal';g.fillStyle='rgba(255,255,255,.7)';g.fillText('للتواصل والاستفسار',RX,fy+56);
  g.direction='ltr';g.font='800 46px Tajawal';const ph='0555101212',pw=g.measureText(ph).width;gr=g.createLinearGradient(0,fy+70,0,fy+116);gr.addColorStop(0,'#F3E3B5');gr.addColorStop(.5,'#D2AE62');gr.addColorStop(1,'#9C7428');g.fillStyle=gr;g.textAlign='left';g.fillText(ph,RX-pw,fy+112);
  g.direction='rtl';g.textAlign='right';g.font='500 15px Tajawal';g.fillStyle='rgba(255,255,255,.5)';g.fillText('© 2026 جميع الحقوق محفوظة لشركة فرص المعتمد للعقارات',RX,fy+150);
