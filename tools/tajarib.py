@@ -3,7 +3,7 @@
 python3 tools/tajarib.py del 512 77 2040      حذف نهائي: الملف نفسه ينمسح والرقم ما يتكرر
 python3 tools/tajarib.py add 300 512          من المكتبة إلى المختارة"""
 import json,re,sys,pathlib
-R=pathlib.Path(__file__).resolve().parent.parent/'tajarib';J=R/'data.js';FROM=141
+R=pathlib.Path(__file__).resolve().parent.parent/'tajarib';J=R/'data.js';FROM=141;NEW=5141
 dump=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
 s=J.read_text('utf8')
 arr=lambda k:json.loads(re.search(r'window\.%s=(\[.*\]);'%k,s)[1])
@@ -27,19 +27,19 @@ def spans():
             if d==0:break
         elif d==3 and s.startswith('null',i):out.append((i,i+4))
         i+=1
-    assert len(out)==FROM-1,len(out)
+    assert len(out)>=FROM-1,len(out)
     return out
 op,nums=sys.argv[1],[int(x) for x in sys.argv[2:]]
 for n in nums:
     if op=='del':
         if n in gone:continue
-        if n<FROM:
-            a,b=spans()[n-1];print('حذف',n,s[a:b]);s=s[:a]+'null'+s[b:]
+        if n<FROM or n>=NEW:
+            a,b=spans()[n-1 if n<FROM else FROM-1+n-NEW];print('حذف',n,s[a:b]);s=s[:a]+'null'+s[b:]
         else:
             k=n-FROM;f=R/f'lib/{k//50}.json';L=json.loads(f.read_text('utf8'));L[k%50]=None;f.write_text(dump(L),'utf8')
             print('حذف',n,idx['names'][k]);idx['names'][k]=''
         gone.append(n);added=[a for a in added if a[0]!=n]
-    elif op=='add' and n>=FROM and n not in gone and all(a[0]!=n for a in added):
+    elif op=='add' and FROM<=n<NEW and n not in gone and all(a[0]!=n for a in added):
         k=n-FROM;j=k
         for c,m in idx['cats']:
             if j<m:break
