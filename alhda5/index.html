@@ -107,7 +107,7 @@ const WA='966502809902',TEL='0555101212';
 const STAT={a:{t:'متاحة',c:'#4FC3D9'},o:{t:'معروضة',c:'#D3B16E'},r:{t:'محجوزة',c:'#E8862E'},s:{t:'مباعة',c:'#B5473D'}};
 const FAC={mq:'مسجد',pk:'حديقة عامة',ed:'مرفق تعليمي',mu:'مرفق بلدي'};
 let PL=[],ST={};
-try{[PL,ST]=await Promise.all([fetch('img-plots.json').then(r=>r.json()),fetch('status.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))])}catch(e){}
+try{[PL,ST]=await Promise.all([fetch('plots-night.json').then(r=>r.json()),fetch('status.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))])}catch(e){}
 const P={};PL.forEach(([n,t,pts,x,y,sz])=>P[n]={n,t,pts,x,y,sz});
 const isFac=n=>P[n].t in FAC,stOf=n=>isFac(n)?null:(ST[n]&&ST[n].st)||'a';
 /* svg */
