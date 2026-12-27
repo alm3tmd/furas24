@@ -23,19 +23,15 @@ button{cursor:pointer;background:none;border:0}
 #world{position:absolute;left:0;top:0;width:1512px;height:2688px;transform-origin:0 0;will-change:transform}
 #world img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 #world svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pl{cursor:pointer;transition:filter .2s}
-.pl:hover{filter:brightness(1.35)}
-.pl.fav{stroke:#F3E3B5;stroke-width:2}
-.sel-glow{fill:none;stroke:#F3E3B5;stroke-width:7;stroke-opacity:.35;filter:blur(2px)}
-.sel-run{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14 86;animation:run 1.8s linear infinite;filter:drop-shadow(0 0 3px #F3E3B5)}
-.sel-run.b{stroke:#F3E3B5;stroke-dasharray:6 94;animation-delay:-.9s}
-@keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-.sel-top{animation:lift .5s ease-out forwards}
-@keyframes lift{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-.dim-l{stroke:#F3E3B5;stroke-width:.8;stroke-dasharray:2 2}
-.dim-t{font:800 8px Tajawal,sans-serif;fill:#FFF3D6;paint-order:stroke;stroke:#061523;stroke-width:2.4px;text-anchor:middle;dominant-baseline:central}
+.pl{fill:transparent;stroke:rgba(255,236,190,.0);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:fill .2s,stroke .2s;cursor:pointer}
+.z2 .pl{stroke:rgba(255,236,190,.38)}
+.pl:hover{stroke:#F3E3B5;fill:rgba(211,177,110,.18)}
+.pl.st-o{fill:rgba(211,177,110,.42)}.pl.st-r{fill:rgba(232,134,46,.5)}.pl.st-s{fill:rgba(181,71,61,.62)}
+.pl.hit{stroke:#fff;stroke-width:2.6;fill:rgba(243,227,181,.35);animation:blink 1s ease-in-out 3}
+.pl.fav{stroke:#D3B16E;stroke-width:2}
+@keyframes blink{50%{fill:rgba(243,227,181,.7)}}
 .nm{font:800 11px Tajawal,sans-serif;fill:#fff;paint-order:stroke;stroke:#061523;stroke-width:3px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:0;transition:opacity .3s}
-.nm.big,.z1 .nm{opacity:1}
+.z1 .nm.big,.z2 .nm{opacity:1}
 .nm.fac{fill:#E8D3A2}
 /* intro */
 #vp.intro #world{transition:none}
@@ -100,7 +96,7 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;transition:border-colo
 <a class="brand gl" href="map/" title="افتح الخريطة بالأطوال"><img src="/brand/classic-icon-color.svg" width="28" alt=""><div><h2>مخطط صفوة الهدا</h2><small>فرص عقارية · الخرج بعيون عقارية 24</small></div></a>
 <section class="stats gl" aria-label="بيانات المخطط"><div class="cnts" id="cnts"></div>
  <form class="srch" id="sf"><input id="q" inputmode="numeric" placeholder="رقم القطعة" aria-label="بحث برقم القطعة"><button>بحث</button></form></section>
-<div class="legend gl"><span><i style="--c:#4FC3D9"></i>متاحة</span><span><i style="--c:#B5473D"></i>واجهات متاحة</span><span><i style="--c:#D3B16E"></i>معروضة</span><span><i style="--c:#E8862E"></i>محجوزة</span><span><i style="--c:#55231F;background:repeating-linear-gradient(45deg,#55231F 0 3px,#c4625a 3px 4px)"></i>مباعة</span></div>
+<div class="legend gl"><span><i style="--c:#4FC3D9"></i>متاحة</span><span><i style="--c:#D3B16E"></i>معروضة</span><span><i style="--c:#E8862E"></i>محجوزة</span><span><i style="--c:#B5473D"></i>مباعة</span></div>
 <div class="ctl"><button class="gl on" id="droneB" title="حركة درون" aria-label="حركة درون">⟲</button><button class="gl" id="zIn" aria-label="تكبير">+</button><button class="gl" id="zOut" aria-label="تصغير">−</button><button class="gl" id="favB" aria-label="مفضلتي">♥</button><button class="gl" id="fitB" aria-label="عرض كامل"><small>كامل</small></button></div>
 <div class="note gl">كبّر الصورة عشان تطلع أرقام القطع، واضغط على أي قطعة</div>
 <div class="dim" id="dim"></div><div class="card gl" id="card" role="dialog" aria-label="تفاصيل القطعة"></div><div class="toast gl" id="toast"></div>
@@ -108,29 +104,16 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;transition:border-colo
 (async function(){
 const $=s=>document.querySelector(s);
 const WA='966502809902',TEL='0555101212';
-const STAT={a:{t:'متاحة',c:'#4FC3D9'},o:{t:'معروضة',c:'#D3B16E'},r:{t:'محجوزة',c:'#E8862E'},s:{t:'مباعة',c:'#C4625A'}};
+const STAT={a:{t:'متاحة',c:'#4FC3D9'},o:{t:'معروضة',c:'#D3B16E'},r:{t:'محجوزة',c:'#E8862E'},s:{t:'مباعة',c:'#B5473D'}};
 const FAC={mq:'مسجد',pk:'حديقة عامة',ed:'مرفق تعليمي',mu:'مرفق بلدي'};
 let PL=[],ST={};
-let MASK=[];try{let J;[J,ST]=await Promise.all([fetch('img-plots.json').then(r=>r.json()),fetch('status.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]);PL=J.plots;MASK=J.mask}catch(e){}
+try{[PL,ST]=await Promise.all([fetch('img-plots.json').then(r=>r.json()),fetch('status.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))])}catch(e){}
 const P={};PL.forEach(([n,t,pts,x,y,sz])=>P[n]={n,t,pts,x,y,sz});
 const isFac=n=>P[n].t in FAC,stOf=n=>isFac(n)?null:(ST[n]&&ST[n].st)||'a';
 /* svg */
-const svg=$('#svg');let h='';
-const COL={a:['#7FE3F2','#2E9DB5','#1B5E70','#BFF6FF'],g:['#D9705F','#B5473D','#6E2620','#F2A796'],o:['#F3E3B5','#D3B16E','#7C6236','#FFF1C9'],r:['#F5B06A','#E8862E','#83461A','#FFD3A3'],s:['#7A3A35','#55231F','#2C1210','#C4625A'],mq:['#B8C6D4','#7F93A8','#3F4D5C','#E2EAF2'],pk:['#6FCB98','#3E9C6E','#1F5238','#B5F0CF'],ed:['#8FB2F5','#5B8DEF','#2B4C8F','#CFE0FF'],mu:['#BFAEEA','#9C86D8','#55457F','#E4DBFF']};
-const key=n=>{const o=P[n];if(isFac(n))return o.t;const s=stOf(n);return s==='a'?(o.t==='g'?'g':'a'):s};
-h+='<defs>'+Object.entries(COL).map(([k,c])=>`<linearGradient id="g${k}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${c[0]}" stop-opacity=".92"/><stop offset=".55" stop-color="${c[1]}" stop-opacity=".82"/><stop offset="1" stop-color="${c[2]}" stop-opacity=".9"/></linearGradient>`).join('')+
- '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,210,200,.55)" stroke-width="1.4"/></pattern></defs>';
-const dP=a=>{let d='M';for(let i=0;i<a.length;i+=2)d+=(i?'L':'')+a[i].toFixed(1)+' '+a[i+1].toFixed(1);return d+'Z'};
-const inset=(pts,x,y,k)=>pts.map((v,i)=>i%2?y+(v-y)*k:x+(v-x)*k);
-MASK.forEach(m=>{h+=`<path d="${dP(m)}" fill="#0a1622" stroke="#24384b" stroke-width="2.5"/>`});
-const DEP=3.2;let side='',top='',hi='',tx='';
-PL.forEach(([n,t,pts,x,y,sz])=>{const k=key(n),c=COL[k],sh=pts.map((v,i)=>i%2?v+DEP:v);
- side+=`<path d="${dP(sh)}" fill="${c[2]}"/>`;
- top+=`<path class="pl" data-n="${n}" d="${dP(pts)}" fill="url(#g${k})" stroke="${c[3]}" stroke-width=".9" stroke-opacity=".9"/>`;
- if(k==='s')top+=`<path d="${dP(pts)}" fill="url(#hatch)" pointer-events="none"/>`;
- hi+=`<path d="${dP(inset(pts,x,y,.8))}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".7"/>`;
- const f=t in FAC,fs=f?Math.min(15,sz*.2):Math.max(5,Math.min(14,sz*.3));tx+=`<text class="nm${f?' fac':''}${sz>40?' big':''}" x="${x}" y="${y}" style="font-size:${fs.toFixed(1)}px;stroke-width:${(fs/4.5).toFixed(2)}px">${f?FAC[t]:n}</text>`});
-h+=`<g>${side}</g><g>${top}</g><g pointer-events="none">${hi}</g><g id="selG" pointer-events="none"></g><g>${tx}</g>`;
+const svg=$('#svg'),NS='http://www.w3.org/2000/svg';let h='';
+PL.forEach(([n,t,pts,x,y,sz])=>{let d='M';for(let i=0;i<pts.length;i+=2)d+=(i?'L':'')+pts[i]+' '+pts[i+1];const s=stOf(n);h+=`<path class="pl${s&&s!=='a'?' st-'+s:''}" data-n="${n}" d="${d}Z"/>`});
+PL.forEach(([n,t,pts,x,y,sz])=>{const f=t in FAC,fs=f?Math.min(16,sz*.22):Math.max(5,Math.min(15,sz*.34));h+=`<text class="nm${f?' fac':''}${sz>40?' big':''}" x="${x}" y="${y}" style="font-size:${fs.toFixed(1)}px;stroke-width:${(fs/4).toFixed(1)}px">${f?FAC[t]:n}</text>`});
 svg.innerHTML=h;
 /* counts */
 function counts(){const c={a:0,o:0,r:0,s:0};PL.forEach(p=>{const s=stOf(p[0]);if(s)c[s]++});$('#cnts').innerHTML=Object.entries(STAT).map(([k,v])=>`<div class="cnt" style="--c:${v.c}"><b>${c[k]}</b><span>${v.t}</span></div>`).join('')}counts();
@@ -171,7 +154,7 @@ vp.addEventListener('pointermove',e=>{if(!down||!pts.has(e.pointerId))return;pts
  const dx=e.clientX-down.x,dy=e.clientY-down.y;moved=Math.max(moved,Math.hypot(dx,dy));cam.x=down.cam.x+dx;cam.y=down.cam.y+dy;clamp();apply()});
 function up(e){pts.delete(e.pointerId);if(pts.size===0){vp.classList.remove('drag');if(moved<6&&down){const t=document.elementFromPoint(e.clientX,e.clientY);const pl=t&&t.closest&&t.closest('.pl');if(pl)openP(+pl.dataset.n)}down=null}else{const p=[...pts.values()][0];down={x:p[0],y:p[1],cam:{...cam},d:0,m:p}}}
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
-function zoomAt(base,k,m0,m1){const s=Math.max(fitS()*.6,Math.min(fitS()*16,base.s*k));const wx=(m0[0]-base.x)/base.s,wy=(m0[1]-base.y)/base.s;cam.s=s;cam.x=m1[0]-wx*s;cam.y=m1[1]-wy*s;clamp();apply()}
+function zoomAt(base,k,m0,m1){const s=Math.max(fitS()*.6,Math.min(fitS()*9,base.s*k));const wx=(m0[0]-base.x)/base.s,wy=(m0[1]-base.y)/base.s;cam.s=s;cam.x=m1[0]-wx*s;cam.y=m1[1]-wy*s;clamp();apply()}
 vp.addEventListener('wheel',e=>{e.preventDefault();anim=null;act();zoomAt({...cam},Math.exp(-e.deltaY*.0018),[e.clientX,e.clientY],[e.clientX,e.clientY])},{passive:false});
 function clamp(){const w=IW*cam.s,hh=IH*cam.s,m=120;cam.x=Math.min(innerWidth-m,Math.max(m-w,cam.x));cam.y=Math.min(innerHeight-m,Math.max(m-hh,cam.y))}
 $('#zIn').onclick=()=>{act();const c=[innerWidth/2,innerHeight/2],t={...cam};zoomAt(t,1.6,c,c);const to={...cam};cam=t;go(to,350)};
@@ -189,13 +172,13 @@ let fi=0;$('#favB').onclick=()=>{if(!FAV.length)return toast('ما عندك قط
 let cardOpen=false;const fmt=v=>Number(v).toLocaleString('en-US');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast(t)}}
-function openP(n,fly){const o=P[n];if(!o)return;act();selDraw(n);
- if(fly){const z=Math.max(cam.s,fitS()*9);const mob=innerWidth<760;go(center(o.x+(mob?0:(innerWidth*.2)/z),o.y+(mob?innerHeight*.18/z:0),z),900)}
+function openP(n,fly){const o=P[n];if(!o)return;act();svg.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));const el=svg.querySelector(`[data-n="${n}"]`);el&&el.classList.add('hit');
+ if(fly){const z=Math.max(cam.s,fitS()*4.2);const mob=innerWidth<760;go(center(o.x+(mob?0:-(innerWidth*.16)/z),o.y+(mob?innerHeight*.18/z:0),z),900)}
  const f=isFac(n),s=stOf(n),d=ST[n]||{},col=f?'#9AA8B6':STAT[s].c,kind=f?FAC[o.t]:'قطعة',url=`${location.origin}/alhda5/?p=${n}`;
  const msg=`السلام عليكم، أبي أستفسر عن ${kind} رقم ${n} — مخطط صفوة الهدا الخرج\n${url}`,NA='<em>غير متوفر</em>';
  const k=$('#card');k.style.setProperty('--c',col);
  k.innerHTML=`<button class="x" id="cx" aria-label="إغلاق">×</button><div class="hd"><div><small>${kind}</small><div class="no">${n}</div></div>${s?`<span class="st">${STAT[s].t}</span>`:''}</div>
- <div class="kv">${f?`<span>النوع</span><b>${kind}</b>`:`<span>الأطوال</span>${d.sides?`<b>${d.sides.join(' × ')} م</b>`:NA}<span>المساحة</span>${d.area?`<b>${fmt(d.area)} م²</b>`:NA}<span>السعر</span>${d.price?`<b>${fmt(d.price)} ريال</b>`:NA}<span>سعر المتر</span>${d.price&&d.area?`<b>${fmt(Math.round(d.price/d.area))} ريال</b>`:NA}`}</div>
+ <div class="kv">${f?`<span>النوع</span><b>${kind}</b>`:`<span>المساحة</span>${d.area?`<b>${fmt(d.area)} م²</b>`:NA}<span>السعر</span>${d.price?`<b>${fmt(d.price)} ريال</b>`:NA}<span>سعر المتر</span>${d.price&&d.area?`<b>${fmt(Math.round(d.price/d.area))} ريال</b>`:NA}`}</div>
  <div class="acts"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>واتساب</a>
  <a href="tel:${TEL}"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>اتصال</a>
  <button id="bSh"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button>
@@ -209,13 +192,7 @@ function openP(n,fly){const o=P[n];if(!o)return;act();selDraw(n);
  $('#bCp').onclick=()=>copy(`${kind} ${n} — مخطط صفوة الهدا الخرج\n${s?'الحالة: '+STAT[s].t+'\n':''}المساحة: ${d.area?d.area+' م²':'غير متوفر'}\nالسعر: ${d.price?fmt(d.price)+' ريال':'غير متوفر'}\n${url}`,'نسخت البيانات');
  $('#bFv').onclick=()=>{const i=FAV.indexOf(n);i<0?FAV.push(n):FAV.splice(i,1);saveFav();openP(n)};
  $('#bGo').onclick=()=>go(center(o.x,o.y,fitS()*6.5),800)}
-
-function selDraw(n){const o=P[n],k=key(n),c=COL[k],d=dP(o.pts),sd=(ST[n]&&ST[n].sides)||null;let g=`<path class="sel-glow" d="${d}"/><path class="sel-top" d="${d}" fill="url(#g${k})" stroke="#fff" stroke-width="1.4" style="filter:brightness(1.3)"/><path class="sel-run" pathLength="100" d="${d}"/><path class="sel-run b" pathLength="100" d="${d}"/>`;
- const m=o.pts.length/2;for(let i=0;i<m;i++){const x1=o.pts[2*i],y1=o.pts[2*i+1],x2=o.pts[(2*i+2)%(2*m)],y2=o.pts[(2*i+3)%(2*m)],L=Math.hypot(x2-x1,y2-y1);if(L<o.sz*.25)continue;
-  let nx=-(y2-y1)/L,ny=(x2-x1)/L;const mx=(x1+x2)/2,my=(y1+y2)/2;if((mx-o.x)*nx+(my-o.y)*ny<0){nx=-nx;ny=-ny}const off=Math.max(5,o.sz*.12),fs=Math.max(4.5,Math.min(9,o.sz*.16));
-  const v=sd&&sd[i]!=null?sd[i]+' م':'—';g+=`<line class="dim-l" x1="${(x1+nx*off*.55).toFixed(1)}" y1="${(y1+ny*off*.55).toFixed(1)}" x2="${(x2+nx*off*.55).toFixed(1)}" y2="${(y2+ny*off*.55).toFixed(1)}"/><text class="dim-t" style="font-size:${fs.toFixed(1)}px" x="${(mx+nx*off*1.15).toFixed(1)}" y="${(my+ny*off*1.15).toFixed(1)}">${v}</text>`}
- $('#selG').innerHTML=g}
-function closeCard(){cardOpen=false;$('#card').classList.remove('open');$('#dim').classList.remove('on');$('#selG').innerHTML='';history.replaceState(null,'',location.pathname)}
+function closeCard(){cardOpen=false;$('#card').classList.remove('open');$('#dim').classList.remove('on');svg.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));history.replaceState(null,'',location.pathname)}
 $('#dim').onclick=closeCard;addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
 })();
 </script>
