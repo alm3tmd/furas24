@@ -114,8 +114,8 @@ body.nn .brand{display:none}
 <section class="dz gl" id="dz" aria-label="تصوير درون"></section><div id="fv"></div><button class="gl" id="fs">إيقاف</button><div id="cmh"><i></i><span></span><span></span></div>
 <section class="fz gl" id="fz" aria-label="التسويق والفرز"></section><div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
 <script src="../map/maplibre-gl.js"></script>
-<script src="scene.js?v=15"></script>
-<script src="film.js?v=15"></script>
+<script src="scene.js?v=16"></script>
+<script src="film.js?v=16"></script>
 <script src="qr.js"></script>
 <script>
 (async()=>{
@@ -192,11 +192,11 @@ function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,V
  for(const o of L){const c=pr(o.c);if(c[0]<-400||c[1]<-400||c[0]>W+400||c[1]>Hh+400)continue;const v=o.p.map(pr),k=v.length;let mn=1e9;for(let i=0;i<k;i++)mn=Math.min(mn,o.s[i][0]<13?1e9:H(v[i],v[(i+1)%k]));
   const S=isS(o.n);if(only&&!S)continue;if(focus&&o.st!==focus&&!S)continue;if(c[1]<far)continue;if(mn<19&&!S)continue;if(!S&&hid(c[0],c[1]))continue;
   const name=o.f?FAC[o.t][0]:String(o.n),nf=o.f?Math.min(17,mn*1.5/name.length):Math.max(9.5,Math.min(26,mn*.27)),full=mn>58;if(o.f&&nf<8)continue;
-  if(c[0]>-50&&c[1]>-50&&c[0]<W+50&&c[1]<Hh+50){const N=o.f?V.fc:S?V.no:V.on,A=V.ar&&(S||(o.f?V.fc:V.on));let x=c[0],y=c[1];
+  if(c[0]>-50&&c[1]>-50&&c[0]<W+50&&c[1]<Hh+50&&!(filming&&mn<30)){const N=o.f?V.fc:S?V.no:V.on,A=V.ar&&(S||(o.f?V.fc:V.on));let x=c[0],y=c[1];
    /* المحددة في المنظر المائل: الاسم على الأرض قدّام النور أو المبنى */
    const pn=!o.f&&pinOf(o);if(pn||S&&!o.f&&map.getPitch()>20){let b=null;for(let i=0;i<k;i++){const q=v[(i+1)%k],e=[(v[i][0]+q[0])/2,(v[i][1]+q[1])/2];if(!b||e[1]>b[1])b=e}const t=gotB(o.n)?.5:pn?.34:0;x+=(b[0]-x)*t;y+=(b[1]-y)*t}
    const gb=pn||S&&gotB(o.n)&&map.getPitch()>20,two=N&&A&&!gb&&(full||S&&mn>34),sz=S?Math.min(only?44:nf,mn*(gb?.14:.18)*(only?1.15:1)):nf;if(S&&mn<44){if(N)txt(name,x,y,Math.max(9.5,sz),0,'#FFE9AE');}else{if(N)txt(name,x,y-(two?sz*.42:0),sz,0,S?'#FFE9AE':'#fff');if(A&&!(gb&&(N||only&&multi))&&(full||S&&mn>34))txt(o.a.toLocaleString('en-US')+' م²',x,y+(N?sz*.62:0),Math.max(9,sz*(N?.58:.72)),0,'#F3E3B5')}}
-  if(!S&&!V.od)continue;
+  if(!S&&!V.od||filming&&mn<64)continue;
   for(let i=0;i<k;i++){const a=v[i],b=v[(i+1)%k],l=H(a,b),s=o.s[i][0]+' م';let f=S?only?Math.max(12,Math.min(30,mn*.135)):Math.max(mn<60?9:12,Math.min(18,mn*.15)):Math.min(14,mn*.135);if(f<8.6)continue;f=Math.min(f,l/ (s.length*.62));if(f<8.2)continue;
    const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(m[0]<-30||m[1]<-30||m[0]>W+30||m[1]>Hh+30)continue;let nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;if(!S&&hid(m[0],m[1]))continue;if(S&&gotB(o.n)&&m[1]<c[1])continue;if((c[0]-m[0])*nx+(c[1]-m[1])*ny<0){nx=-nx;ny=-ny}
    txt(s,m[0]+nx*f*.95,m[1]+ny*f*.95,f,up(Math.atan2(b[1]-a[1],b[0]-a[0])),S?'#FFE9AE':'#fff',.24)}}

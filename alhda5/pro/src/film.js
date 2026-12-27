@@ -23,7 +23,7 @@ export function create(X){const{map,D3,P,L,V,$,toast,BK,MID,DIR,YRS}=X,S={...DEF
   D3.show([[o,{color:color(T.o),big:pl?3:1.7,bare:pl}]]);sg.setData(X.FC(pl?[]:[{type:'Feature',properties:X.paint(T.o,0,1),geometry:X.ring(p)}]))}
  /* ===== خط سير الدرون ===== */
  const FR=/* نسبة الإطار */{v:[1080,1920],h:[1920,1080],s:[1080,1080]};
- function plan(T,W,H){const D=+S.sec,fit=px=>Math.log2(71456*px/(2*T.r)),big=T.r>250,zN=Math.min(20.1,fit(Math.min(W*.74,H*.5))),zO=Math.min(20,fit(Math.min(W*.76,H*.47))),zH=12.5,b=T.az,mode=S.mode,PM=big?58:64;let z,p,r,e={},st;
+ function plan(T,W,H){const D=+S.sec,fit=px=>Math.log2(71456*px/(2*T.r)),big=T.r>250,zN=Math.min(20.1,fit(Math.min(W*.74,H*.5))),zO=Math.min(20,fit(T.kind==='block'?Math.min(W*1.12,H*.62):Math.min(W*.76,H*.47))),zH=12.5,b=T.az,mode=S.mode,PM=big?58:64;let z,p,r,e={},st;
   if(mode==='drop'){z=[[0,zH],[.05,zH+.12],[.15,zH+(zN-zH)*.36],[.255,zN-.12],[.29,zN],[.385,zN+.1],[.5,zO],[.86,zO+.08],[1,zO-1.35]];p=[[0,0],[.375,0],[.5,PM],[.86,PM],[1,PM-8]];r=[[0,b-170],[.27,b-24],[.385,b],[.47,b+22],[.89,b+360],[1,b+384]];e={land:.275,in:.275,floor:.29,build:.44,out:.885,logo:.9};
    st=[['سقوط من فوق',0,.29],['كشف الأرض',.29,.385],['ميلان ونزول',.385,.5],['برمة كاملة',.5,.88],['صعود والشعار',.88,1]]}
   else if(mode==='ad'){z=[[0,zH+.2],[.1,zH+.55],[.28,zN-.35],[.33,zN],[.41,zN+.08],[.52,zO+.12],[.8,zO+.12],[.9,zO-1.15],[1,zO-1.5]];p=[[0,44],[.12,46],[.24,38],[.32,0],[.405,0],[.52,PM+2],[.8,PM+2],[.9,54],[1,52]];r=[[0,b-62],[.3,b-8],[.41,b],[.5,b+18],[.81,b+360],[.9,b+380],[1,b+388]];e={land:.32,in:.02,floor:.33,build:.45,out:.955,logo:.9};
