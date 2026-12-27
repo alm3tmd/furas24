@@ -114,8 +114,8 @@ body.nn .brand{display:none}
 <section class="dz gl" id="dz" aria-label="تصوير درون"></section><div id="fv"></div><button class="gl" id="fs">إيقاف</button><div id="cmh"><i></i><span></span><span></span></div>
 <section class="fz gl" id="fz" aria-label="التسويق والفرز"></section><div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
 <script src="../map/maplibre-gl.js"></script>
-<script src="scene.js?v=13"></script>
-<script src="film.js?v=13"></script>
+<script src="scene.js?v=14"></script>
+<script src="film.js?v=14"></script>
 <script src="qr.js"></script>
 <script>
 (async()=>{
@@ -298,12 +298,16 @@ $('#bG').onclick=()=>{if(histOn)return toast('صور السنين تطلع بأ�
 map.on('style.load',()=>{map.addLayer(D3.layer);syncPins();mood()});
 map.addControl(new maplibregl.ScaleControl({maxWidth:110,unit:'metric'}),'bottom-left');
 /* ===== صور السنين: كل صورة مختلفة في أرشيف Esri بتاريخ تصويرها الحقيقي (من بيانات الأرشيف نفسه للموقع هذا، 27/12/2026) ===== */
-const YRS=[['2011-12-05',10,17],['2012-09-18',4222,17],['2014-09-27',1052,19],['2017-02-07',13067,19],['2017-09-09',8495,19],['2019-07-01',16062,19],['2020-05-23',1049,19],['2021-05-27',10312,19],['2022-06-16',7110,19],['2023-03-04',12457,19],['2024-01-20',22252,19]];
-const wbT=id=>[`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${id}/{z}/{y}/{x}`],dm=d=>d.split('-').reverse().join('/'),DEC=d=>{const[y,m,q]=d.split('-').map(Number);return y+(m-1)/12+q/365},Y0=2011.5,Y1=2024.6;let yi=YRS.length-1,yplay=0;
+const YRS=[['2011-12-05',10,17],['2012-09-18',13770,17],['2014-09-27',1052,19],['2017-02-07',10768,19],['2017-09-09',12576,19],['2019-07-01',16062,19],['2020-05-23',29260,19],['2021-05-27',48624,19],['2022-06-16',7110,19],['2023-03-04',12457,19],['2024-01-20',0,19]];
+/* الأحدث هي نفسها صورة الخريطة الحالية */
+const wbT=id=>[!id?'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}':`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${id}/{z}/{y}/{x}`],dm=d=>d.split('-').reverse().join('/'),DEC=d=>{const[y,m,q]=d.split('-').map(Number);return y+(m-1)/12+q/365},Y0=2011.5,Y1=2024.6;let yi=YRS.length-1,yplay=0;
 /* الطبقات مرتبة من القديم للجديد: التنقل يكشف أو يغطي، فما يصير وميض */
 function yAdd(i){if(!YRS[i]||map.getSource('y'+i))return;map.addSource('y'+i,{type:'raster',tileSize:256,maxzoom:YRS[i][2],tiles:wbT(YRS[i][1]),attribution:'Esri World Imagery Wayback'});let up='nt';for(let k=i+1;k<YRS.length;k++)if(map.getLayer('y'+k)){up='y'+k;break}map.addLayer({id:'y'+i,type:'raster',source:'y'+i,paint:{'raster-opacity':0,'raster-fade-duration':0,'raster-opacity-transition':{duration:650}}},up)}
 function yDrop(){YRS.forEach((_,i)=>{if(map.getLayer('y'+i)){map.removeLayer('y'+i);map.removeSource('y'+i)}})}
-function yShow(i){yi=Math.max(0,Math.min(YRS.length-1,i));[yi,yi-1,yi+1].forEach(yAdd);YRS.forEach((_,k)=>map.getLayer('y'+k)&&map.setPaintProperty('y'+k,'raster-opacity',k<=yi?1:0));yUi()}
+function yShow(i){yi=Math.max(0,Math.min(YRS.length-1,i));yAdd(yi);YRS.forEach((_,k)=>map.getLayer('y'+k)&&map.setPaintProperty('y'+k,'raster-opacity',k<=yi?1:0));yUi();yLoad();clearTimeout(yShow.t);yShow.t=setTimeout(yTidy,900)}
+/* الجيران يتحمّلون بعد ما تكتمل الصورة الحالية، والبعيدة تنشال */
+function yTidy(){if(!histOn)return;if(!map.areTilesLoaded()){yShow.t=setTimeout(yTidy,300);return}YRS.forEach((_,k)=>{if(Math.abs(k-yi)>2&&map.getLayer('y'+k)){map.removeLayer('y'+k);map.removeSource('y'+k)}});yAdd(yi+1);if(!yplay)yAdd(yi-1)}
+function yLoad(){clearInterval(yLoad.t);const f=()=>{const w=histOn&&!map.areTilesLoaded();$('#yo').textContent=w?'نحمّل الصورة':`الصورة ${yi+1} من ${YRS.length}`;if(!w)clearInterval(yLoad.t)};yLoad.t=setInterval(f,250)}
 const YX=d=>100*(DEC(d)-Y0)/(Y1-Y0);
 function yUi(){const d=YRS[yi][0];$('#yd').textContent=dm(d);$('#yo').textContent=`الصورة ${yi+1} من ${YRS.length}`;$('#tr .kn').style.left=$('#tr .fl').style.width=YX(d)+'%';$('#yb').disabled=!yi;$('#yf').disabled=yi===YRS.length-1;$('#tr').setAttribute('aria-valuetext',dm(d));$('#yp svg path').setAttribute('d',yplay?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');$('#cmh span').textContent=dm(d);const c=map.getCenter(),z=map.getZoom();$('#yg').href=`https://earth.google.com/web/@${c.lat.toFixed(6)},${c.lng.toFixed(6)},430a,${Math.round(1500*71456/2**z)}d,35y,${map.getBearing().toFixed(0)}h,${map.getPitch().toFixed(0)}t,0r`}
 $('#tr').innerHTML='<div class="fl"></div>'+[2012,2014,2016,2018,2020,2022,2024].map(y=>`<span class="yl" style="left:${100*(y-Y0)/(Y1-Y0)}%">${y}</span>`).join('')+YRS.map(y=>`<i class="tk" style="left:${YX(y[0])}%"></i>`).join('')+'<div class="kn"></div>';
@@ -314,7 +318,7 @@ function hist(on){if(on===histOn)return;histOn=on;tg('#bH',on);$('#time').classL
  if(!map.getLayer('hl'))map.addLayer({id:'hl',type:'line',source:'pl',layout:{'line-join':'miter'},paint:{'line-color':'#fff','line-opacity':.85,'line-width':LW(1),'line-offset':LW(1,.5)}});
  if(on){close();panel(false);film.panel(false);mood('e');yShow(yi)}else{yStop();cmp(false);yDrop();mood(null)}hlSet(HL||(on&&!hist.u&&(hist.u=1)))}
 $('#bH').onclick=()=>hist(!histOn);$('#time h2 button').onclick=()=>hist(false);$('#yb').onclick=()=>{yStop();yShow(yi-1)};$('#yf').onclick=()=>{yStop();yShow(yi+1)};$('#yl').onclick=()=>hlSet(!HL);
-$('#yp').onclick=()=>{if(yplay)return yStop();YRS.forEach((_,i)=>yAdd(i));if(yi===YRS.length-1)yShow(0);let w=0;yplay=setInterval(()=>{/* ينتظر الصورة الجاية تكتمل قبل ما ينتقل */if(!map.areTilesLoaded()&&w++<14)return;if(Date.now()-(hist.t||0)<1500)return;hist.t=Date.now();w=0;yi<YRS.length-1?yShow(yi+1):yStop()},250);hist.t=Date.now();yUi()};
+$('#yp').onclick=()=>{if(yplay)return yStop();if(yi===YRS.length-1)yShow(0);let w=0;yplay=setInterval(()=>{/* ينتظر الصورة الجاية تكتمل قبل ما ينتقل */if(!map.areTilesLoaded()&&w++<40)return;if(Date.now()-(hist.t||0)<1500)return;hist.t=Date.now();w=0;yi<YRS.length-1?yShow(yi+1):yStop()},250);hist.t=Date.now();yUi()};
 {const t=$('#tr'),kn=t.querySelector('.kn');let dr=false;const at=e=>{const b=t.getBoundingClientRect(),x=100*(e.clientX-b.left)/b.width;let k=0,m=1e9;YRS.forEach((y,i)=>{const d=Math.abs(YX(y[0])-x);if(d<m){m=d;k=i}});if(k!==yi)yShow(k)};
  t.onpointerdown=e=>{yStop();dr=true;t.setPointerCapture(e.pointerId);at(e)};t.onpointermove=e=>dr&&at(e);t.onpointerup=t.onpointercancel=()=>dr=false;t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();yStop();yShow(yi+(e.key==='ArrowLeft'?-1:1))}}}
 /* المقارنة: خريطة ثانية بأحدث صورة، مقصوصة عند الخط */
