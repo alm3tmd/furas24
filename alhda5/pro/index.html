@@ -313,21 +313,27 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
  g.font='700 22px Tajawal';g.fillStyle='rgba(232,211,162,.85)';g.fillText(V.nm&&V.no?'مخطط صفوة الهدا · الخرج':'الخرج',W/2,486);
  /* الدبوس الأنيق */
  /* إذا القطع عليها دبابيسها ما نكرر فوقها */
- if(pin&&!l.some(n=>pinOf(P[n]))){const x=pin.x,y=pin.y,R0=44,hy=y-150,dd=y-hy,ph=Math.acos(R0/dd);g.save();
-  /* ظل وحلقات على الأرض */
-  g.filter='blur(6px)';g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.ellipse(x,y+2,26,9,0,0,7);g.fill();g.filter='none';
-  for(const[r,a]of[[96,.16],[68,.3],[40,.55]]){g.strokeStyle=`rgba(243,227,181,${a})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,r,r*.38,0,0,7);g.stroke()}
-  g.fillStyle='#F3E3B5';g.beginPath();g.ellipse(x,y,5,2.2,0,0,7);g.fill();
-  /* جسم الدبوس: دائرة ومماسين لرأس مدبب */
-  const body=()=>{g.beginPath();g.moveTo(x,y);g.lineTo(x+R0*Math.cos(Math.PI/2-ph),hy+R0*Math.sin(Math.PI/2-ph));g.arc(x,hy,R0,Math.PI/2-ph,Math.PI/2+ph,true);g.closePath()};
-  g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=30;g.shadowOffsetY=14;
-  const pg=g.createLinearGradient(x-R0,0,x+R0,0);pg.addColorStop(0,'#F7E9C0');pg.addColorStop(.42,'#D9B66C');pg.addColorStop(1,'#8E6722');g.fillStyle=pg;body();g.fill();
-  g.shadowColor='transparent';g.lineWidth=1.6;g.strokeStyle='rgba(255,246,220,.9)';g.stroke();
-  /* لمعة جانبية ناعمة */
-  g.save();body();g.clip();const sh=g.createLinearGradient(x-R0,hy-R0,x,hy+R0);sh.addColorStop(0,'rgba(255,255,255,.55)');sh.addColorStop(.45,'rgba(255,255,255,0)');g.fillStyle=sh;g.fillRect(x-R0,hy-R0,R0*2,dd+R0);g.restore();
-  /* الرأس: دائرة كحلي بإطار ذهبي وحرف الشعار */
-  g.fillStyle=NV;g.beginPath();g.arc(x,hy,R0*.72,0,7);g.fill();g.strokeStyle='#F3E3B5';g.lineWidth=2;g.stroke();
-  if(logo){g.save();g.beginPath();g.arc(x,hy,R0*.68,0,7);g.clip();const k=R0*1.3/310,sx=145,sy=115,sw=310,sh2=290;g.drawImage(logo,sx,sy,sw,sh2,x-sw*k/2,hy-sh2*k/2+1,sw*k,sh2*k);g.restore()}
+ if(pin&&!l.some(n=>pinOf(P[n]))){const x=pin.x,y=pin.y,R0=50,cy=y-178;g.save();
+  /* نقطة مضيئة وحلقات على الأرض */
+  let rg=g.createRadialGradient(x,y,0,x,y,70);rg.addColorStop(0,'rgba(243,227,181,.55)');rg.addColorStop(1,'rgba(243,227,181,0)');g.fillStyle=rg;g.beginPath();g.ellipse(x,y,70,26,0,0,7);g.fill();
+  for(const[r,a,w]of[[104,.14,1.5],[74,.28,1.8],[46,.5,2]]){g.strokeStyle=`rgba(232,201,135,${a})`;g.lineWidth=w;g.beginPath();g.ellipse(x,y,r,r*.36,0,0,7);g.stroke()}
+  g.fillStyle='#FFF4D6';g.shadowColor='#F3E3B5';g.shadowBlur=14;g.beginPath();g.ellipse(x,y,6,2.6,0,0,7);g.fill();g.shadowBlur=0;
+  /* شعاع ذهبي رفيع من الأرض للوسام */
+  const bm=g.createLinearGradient(0,cy+R0,0,y);bm.addColorStop(0,'rgba(243,227,181,.95)');bm.addColorStop(1,'rgba(243,227,181,.05)');g.fillStyle=bm;g.beginPath();g.moveTo(x-2.2,cy+R0+10);g.lineTo(x+2.2,cy+R0+10);g.lineTo(x+.6,y);g.lineTo(x-.6,y);g.fill();
+  const hb=g.createLinearGradient(0,cy+R0,0,y);hb.addColorStop(0,'rgba(211,177,110,.22)');hb.addColorStop(1,'rgba(211,177,110,0)');g.fillStyle=hb;g.fillRect(x-14,cy+R0,28,y-cy-R0);
+  /* هالة خلف الوسام */
+  rg=g.createRadialGradient(x,cy,R0*.6,x,cy,R0*2.1);rg.addColorStop(0,'rgba(211,177,110,.35)');rg.addColorStop(1,'rgba(211,177,110,0)');g.fillStyle=rg;g.beginPath();g.arc(x,cy,R0*2.1,0,7);g.fill();
+  /* سهم صغير تحت الوسام */
+  const gg=g.createLinearGradient(0,cy-R0,0,cy+R0+18);gg.addColorStop(0,'#F7E9C0');gg.addColorStop(.5,'#D6B064');gg.addColorStop(1,'#946C26');
+  g.fillStyle=gg;g.beginPath();g.moveTo(x-15,cy+R0-6);g.lineTo(x+15,cy+R0-6);g.lineTo(x,cy+R0+16);g.closePath();g.fill();
+  /* الوسام: حلقة ذهبية مزدوجة وداخلها كحلي والشعار */
+  g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=26;g.shadowOffsetY=10;g.fillStyle=gg;g.beginPath();g.arc(x,cy,R0,0,7);g.fill();g.shadowColor='transparent';
+  g.strokeStyle='rgba(255,248,226,.9)';g.lineWidth=1.4;g.beginPath();g.arc(x,cy,R0-.7,0,7);g.stroke();
+  const nv=g.createRadialGradient(x-R0*.3,cy-R0*.4,2,x,cy,R0*.86);nv.addColorStop(0,'#1B3A5C');nv.addColorStop(1,'#071526');g.fillStyle=nv;g.beginPath();g.arc(x,cy,R0*.84,0,7);g.fill();
+  g.strokeStyle='rgba(211,177,110,.75)';g.lineWidth=1;g.beginPath();g.arc(x,cy,R0*.76,0,7);g.stroke();
+  if(logo){g.save();g.beginPath();g.arc(x,cy,R0*.74,0,7);g.clip();const k=R0*1.12/310;g.drawImage(logo,145,115,310,290,x-155*k,cy-145*k,310*k,290*k);g.restore()}
+  /* لمعة زجاجية خفيفة أعلى الوسام */
+  g.save();g.beginPath();g.arc(x,cy,R0*.84,0,7);g.clip();const gl=g.createLinearGradient(0,cy-R0,0,cy);gl.addColorStop(0,'rgba(255,255,255,.16)');gl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gl;g.beginPath();g.ellipse(x,cy-R0*.42,R0*.7,R0*.4,0,0,7);g.fill();g.restore();
   g.restore()}
  /* بطاقة تفاصيل القطع */
  const cardY=H-450,cw=W-120,cx=60;g.fillStyle='rgba(10,28,46,.82)';g.beginPath();g.roundRect(cx,cardY,cw,230,22);g.fill();g.strokeStyle='rgba(211,177,110,.55)';g.lineWidth=1.3;g.stroke();
@@ -343,7 +349,7 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
  const fy=H-196;gr=g.createLinearGradient(80,0,W-80,0);gr.addColorStop(0,'rgba(211,177,110,0)');gr.addColorStop(.5,'rgba(211,177,110,.95)');gr.addColorStop(1,'rgba(211,177,110,0)');g.fillStyle=gr;g.fillRect(80,fy,W-160,2);
  g.fillStyle=GD;g.beginPath();g.moveTo(W/2,fy-6);g.lineTo(W/2+6,fy+1);g.lineTo(W/2,fy+8);g.lineTo(W/2-6,fy+1);g.fill();
  /* الباركود يفتح المخطط برقم القطعة، فما ينحط في وضع التسويق */
- if(V.no&&V.nm){const url=location.origin+location.pathname+(one?'?p='+o.n:''),qr=qrcode(0,'H');qr.addData(url);qr.make();const m=qr.getModuleCount(),QS=132,QX=84,QY=fy+16,cs=QS/m,pd=12;
+ {const url='https://wa.me/966502809902',qr=qrcode(0,'H');qr.addData(url);qr.make();const m=qr.getModuleCount(),QS=132,QX=84,QY=fy+16,cs=QS/m,pd=12;
   /* بطاقة كريمية بإطار ذهبي وزوايا */
   g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=22;g.shadowOffsetY=6;g.fillStyle='#F8F1E0';g.beginPath();g.roundRect(QX-pd,QY-pd,QS+pd*2,QS+pd*2,18);g.fill();g.restore();
   const qg=g.createLinearGradient(QX,QY-pd,QX,QY+QS+pd);qg.addColorStop(0,'#F3E3B5');qg.addColorStop(.5,'#D2AE62');qg.addColorStop(1,'#9C7428');g.strokeStyle=qg;g.lineWidth=2.5;g.beginPath();g.roundRect(QX-pd,QY-pd,QS+pd*2,QS+pd*2,18);g.stroke();
@@ -351,7 +357,7 @@ async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');aw
   g.fillStyle=NV;for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(qr.isDark(r,c)&&!fnd(r,c)&&!mid(r,c)){g.beginPath();g.arc(QX+(c+.5)*cs,QY+(r+.5)*cs,cs*.46,0,7);g.fill()}
   for(const[r,c]of[[0,0],[0,m-7],[m-7,0]]){const X=QX+c*cs,Y=QY+r*cs;g.fillStyle=NV;g.beginPath();g.roundRect(X,Y,7*cs,7*cs,cs*2.2);g.fill();g.fillStyle='#F8F1E0';g.beginPath();g.roundRect(X+cs,Y+cs,5*cs,5*cs,cs*1.5);g.fill();g.fillStyle='#8E6722';g.beginPath();g.roundRect(X+2*cs,Y+2*cs,3*cs,3*cs,cs*1.1);g.fill()}
   if(logo){const L2=cs*7.6;g.fillStyle=NV;g.beginPath();g.roundRect(QX+QS/2-L2/2,QY+QS/2-L2/2,L2,L2,L2*.24);g.fill();g.strokeStyle='#D2AE62';g.lineWidth=1.4;g.stroke();const k=L2*.78/310;g.drawImage(logo,145,115,310,290,QX+QS/2-155*k,QY+QS/2-145*k,310*k,290*k)}
-  g.direction='rtl';g.textAlign='right';g.font='800 19px Tajawal';g.fillStyle=GD;g.fillText('امسح الباركود',QX+QS+pd+232,QY+QS*.42);g.font='600 15px Tajawal';g.fillStyle='rgba(255,255,255,.6)';g.fillText(one?'وافتح القطعة على المخطط':'وافتح المخطط التفاعلي',QX+QS+pd+232,QY+QS*.42+26)}
+  g.direction='rtl';g.textAlign='right';g.font='800 19px Tajawal';g.fillStyle=GD;g.fillText('امسح وكلّمنا واتساب',QX+QS+pd+232,QY+QS*.42);g.font='600 15px Tajawal';g.fillStyle='rgba(255,255,255,.6)';g.fillText('مستشارك العقاري بانتظارك',QX+QS+pd+232,QY+QS*.42+26)}
  g.direction='rtl';g.textAlign='right';const RX=W-74;g.font='700 20px Tajawal';g.fillStyle='rgba(255,255,255,.7)';g.fillText('للتواصل والاستفسار',RX,fy+56);
  g.direction='ltr';g.font='800 46px Tajawal';const ph='0555101212',pw=g.measureText(ph).width;gr=g.createLinearGradient(0,fy+70,0,fy+116);gr.addColorStop(0,'#F3E3B5');gr.addColorStop(.5,'#D2AE62');gr.addColorStop(1,'#9C7428');g.fillStyle=gr;g.textAlign='left';g.fillText(ph,RX-pw,fy+112);
  g.direction='rtl';g.textAlign='right';g.font='500 15px Tajawal';g.fillStyle='rgba(255,255,255,.5)';g.fillText('© 2026 جميع الحقوق محفوظة لشركة فرص المعتمد للعقارات',RX,fy+150);
