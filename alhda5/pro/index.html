@@ -169,7 +169,10 @@ function txt(s,x,y,f,ang,fill,st=.26,w=800){cx.save();cx.translate(x,y);if(ang)c
 const up=a=>{while(a>Math.PI/2)a-=Math.PI;while(a<=-Math.PI/2)a+=Math.PI;return a};
 function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,VH);cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
  const z=map.getZoom();if(z<13)return;/* في المنظر المائل الأسماء البعيدة تختفي */const far=map.getPitch()>35?VH*.2:-1e9;const pr=c=>{const q=map.project(c);return[q.x,q.y]},W=VW,Hh=VH,big=z>14.6;
- const BX=picked().filter(n=>gotB(n)&&!P[n].f).map(n=>{const q=P[n].p.map(pr),x=q.map(v=>v[0]),y=q.map(v=>v[1]),w=Math.max(...x)-Math.min(...x);return[Math.min(...x)+w*.12,Math.max(...x)-w*.12,Math.min(...y)-w*.62,Math.max(...y)]}),hid=(x,y)=>BX.some(B=>x>B[0]&&x<B[1]&&y>B[2]&&y<B[3]);
+ const BX=picked().filter(n=>gotB(n)&&!P[n].f).map(n=>{const q=P[n].p.map(pr),x=q.map(v=>v[0]),y=q.map(v=>v[1]),w=Math.max(...x)-Math.min(...x);return[Math.min(...x)+w*.12,Math.max(...x)-w*.12,Math.min(...y)-w*.62,Math.max(...y)]});
+ /* ولا كتابة تطلع فوق راس الدبوس */
+ L.forEach(o=>{const q=!o.f&&pinOf(o);if(!q)return;const v=o.p.map(pr),m=Math.min(H(v[0],v[1]),H(v[1],v[2]));const c=pr(o.c);if(c[0]<-200||c[0]>W+200||c[1]<-50||c[1]>Hh+400)return;const h=Math.max(46,Math.max(4.2,Math.min(9,Math.min(o.s[0][0],o.s[1][0])*.21))*2.85*Math.pow(2,z)/71456),u=gotB(o.n)&&isS(o.n)?m*.9:0;BX.push([c[0]-h*.42,c[0]+h*.42,c[1]-u-h*(q[1]?1.42:1.08),c[1]-u-h*.3])});
+ const hid=(x,y)=>BX.some(B=>x>B[0]&&x<B[1]&&y>B[2]&&y<B[3]);
  if(z>15.3&&!only&&V.st)for(const[t,a,b,w]of G.streets){const p=pr(a),q=pr(b),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(m[0]<-60||m[1]<-60||m[0]>W+60||m[1]>Hh+60)continue;const mpp=H(p,q)/24,f=Math.min(19,w*mpp*.3);if(f<(map.getPitch()>35?11:8)||m[1]<far||hid(m[0],m[1]))continue;txt(t,m[0],m[1],f,up(Math.atan2(q[1]-p[1],q[0]-p[0])),'#F3E3B5',.24,700)}
  for(const o of L){const c=pr(o.c);if(c[0]<-400||c[1]<-400||c[0]>W+400||c[1]>Hh+400)continue;const v=o.p.map(pr),k=v.length;let mn=1e9;for(let i=0;i<k;i++)mn=Math.min(mn,o.s[i][0]<13?1e9:H(v[i],v[(i+1)%k]));
   const S=isS(o.n);if(only&&!S)continue;if(focus&&o.st!==focus&&!S)continue;if(c[1]<far)continue;if(mn<19&&!S)continue;if(!S&&hid(c[0],c[1]))continue;
