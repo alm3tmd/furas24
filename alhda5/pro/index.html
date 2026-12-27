@@ -101,6 +101,7 @@ body.nn .brand{display:none}
 <section class="fz gl" id="fz" aria-label="التسويق والفرز"></section><div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
 <script src="../map/maplibre-gl.js"></script>
 <script src="scene.js?v=8"></script>
+<script src="qr.js"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),WA='966502809902',TEL='0555101212';
@@ -285,17 +286,69 @@ let WB=null;async function hist(on){tg('#bH',on);$('#time').classList.toggle('on
 function year(){const v=+$('#yr').value,[y,id]=WB[v];$('#yl').innerHTML=`<span>${WB[0][0]}</span><b>${y}</b><span>${WB[WB.length-1][0]}</span>`;if(map.getLayer('wb')){map.removeLayer('wb');map.removeSource('wb')}
  map.addSource('wb',{type:'raster',tileSize:256,maxzoom:18,tiles:[`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${id}/{z}/{y}/{x}`],attribution:'Esri World Imagery Wayback'});map.addLayer({id:'wb',type:'raster',source:'wb'},'nt')}
 let yt;$('#yr').oninput=()=>{$('#yl b').textContent=WB[+$('#yr').value][0];clearTimeout(yt);yt=setTimeout(year,220)};$('#bH').onclick=()=>hist(!$('#time').classList.contains('on'));$('#time button').onclick=()=>hist(false);
+/* إطار صورة التصميم بهوية فرص */
+const ldI=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+function plotDim(n){const L=(P[n].s||[]).map(v=>+v[0]).filter(v=>v>2);if(L.length<3)return'';const f=v=>(Math.round(v*10)/10).toString(),a=Math.min(...L),b=Math.max(...L);return Math.abs(b-a)<.5?f(b)+' × '+f(b):f(a)+' × '+f(b)}
+async function frame(g,W,H,pin){await document.fonts.load('800 40px Tajawal');await document.fonts.load('700 20px Tajawal');
+ const NV='#0A1C2E',GD='#D3B16E',l=picked(),one=l.length===1,o=P[l[0]],all=t=>l.every(n=>(P[n].t==='g')===t),kd=all(true)?'تجارية':all(false)?'سكنية':'',A=one?o.a:sumA();
+ const [logo,tag]=await Promise.all([ldI('/brand/furas-shine-520.png'),ldI('/brand/furas-tagline.png')]);
+ /* سماء علوية وأرضية سفلية */
+ let gr=g.createLinearGradient(0,0,0,H*.4);gr.addColorStop(0,'rgba(6,17,31,1)');gr.addColorStop(.55,'rgba(8,22,40,.88)');gr.addColorStop(1,'rgba(8,22,40,0)');g.fillStyle=gr;g.fillRect(0,0,W,H*.4);
+ gr=g.createLinearGradient(0,H*.66,0,H);gr.addColorStop(0,'rgba(6,17,31,0)');gr.addColorStop(.38,'rgba(6,17,31,.9)');gr.addColorStop(1,'rgba(5,14,26,1)');g.fillStyle=gr;g.fillRect(0,H*.66,W,H*.34);
+ /* حواف داخلية ذهبية رفيعة */
+ g.strokeStyle='rgba(211,177,110,.35)';g.lineWidth=1.2;g.beginPath();g.roundRect(18,18,W-36,H-36,26);g.stroke();
+ const corner=(x,y,sx,sy)=>{g.strokeStyle=GD;g.lineWidth=2.4;g.beginPath();g.moveTo(x,y+sy*46);g.lineTo(x,y);g.lineTo(x+sx*46,y);g.stroke();g.fillStyle=GD;g.beginPath();g.arc(x+sx*58,y,2.6,0,7);g.arc(x,y+sy*58,2.6,0,7);g.fill()};
+ corner(30,30,1,1);corner(W-30,30,-1,1);corner(30,H-30,1,-1);corner(W-30,H-30,-1,-1);
+ /* الشعار + حيث تُصنع الفرص */
+ const LS=150;if(logo){g.save();g.shadowColor='rgba(211,177,110,.35)';g.shadowBlur=40;g.drawImage(logo,W/2-LS/2,62,LS,LS);g.restore()}
+ if(tag){const tw=300,th=tw*tag.height/tag.width;g.drawImage(tag,W/2-tw/2,226,tw,th)}
+ /* العنوان */
+ const ttl=one?(V.no?'قطعة '+kd+' رقم '+o.n:'أرض '+kd):cntAr(l.length)+(kd&&l.length>2?' '+kd:'');
+ g.direction='rtl';g.textAlign='center';g.textBaseline='alphabetic';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=20;g.fillStyle='#fff';g.font='800 74px Tajawal';g.fillText(ttl,W/2,354);g.shadowBlur=0;
+ if(V.ar){const tx=(one?'المساحة ':'مجموع المساحات ')+A.toLocaleString('en-US')+' م²';g.font='800 40px Tajawal';const w=g.measureText(tx).width+70;g.fillStyle='rgba(10,28,46,.78)';g.beginPath();g.roundRect(W/2-w/2,382,w,64,32);g.fill();g.strokeStyle='rgba(211,177,110,.7)';g.lineWidth=1.5;g.stroke();
+  const gt=g.createLinearGradient(0,390,0,440);gt.addColorStop(0,'#F3E3B5');gt.addColorStop(.5,'#D2AE62');gt.addColorStop(1,'#9C7428');g.fillStyle=gt;g.fillText(tx,W/2,428)}
+ g.font='700 22px Tajawal';g.fillStyle='rgba(232,211,162,.85)';g.fillText('مخطط صفوة الهدا · الخرج',W/2,486);
+ /* الدبوس الأنيق */
+ if(pin){const x=pin.x,y=pin.y;g.save();for(const[r,a]of[[78,.18],[54,.32],[30,.6]]){g.strokeStyle=`rgba(243,227,181,${a})`;g.lineWidth=2;g.beginPath();g.ellipse(x,y,r,r*.42,0,0,7);g.stroke()}
+  g.fillStyle='rgba(211,177,110,.35)';g.beginPath();g.ellipse(x,y,12,5,0,0,7);g.fill();
+  const hy=y-150,R0=40;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=24;g.shadowOffsetY=10;
+  const pg=g.createLinearGradient(x-R0,hy-R0,x+R0,hy+R0);pg.addColorStop(0,'#F3E3B5');pg.addColorStop(.5,'#D2AE62');pg.addColorStop(1,'#9C7428');g.fillStyle=pg;
+  g.beginPath();g.arc(x,hy,R0,Math.PI*.78,Math.PI*.22,false);g.quadraticCurveTo(x+R0*.55,hy+R0*1.6,x,y-6);g.quadraticCurveTo(x-R0*.55,hy+R0*1.6,x+R0*Math.cos(Math.PI*.78),hy+R0*Math.sin(Math.PI*.78));g.fill();
+  g.shadowColor='transparent';g.strokeStyle='rgba(255,247,222,.8)';g.lineWidth=1.5;g.stroke();
+  g.fillStyle=NV;g.beginPath();g.arc(x,hy,R0*.64,0,7);g.fill();
+  if(logo){g.save();g.beginPath();g.arc(x,hy,R0*.58,0,7);g.clip();const s2=R0*1.36;g.drawImage(logo,x-s2/2,hy-s2/2,s2,s2);g.restore()}
+  g.restore()}
+ /* بطاقة تفاصيل القطع */
+ const cardY=H-450,cw=W-120,cx=60;g.fillStyle='rgba(10,28,46,.82)';g.beginPath();g.roundRect(cx,cardY,cw,230,22);g.fill();g.strokeStyle='rgba(211,177,110,.55)';g.lineWidth=1.3;g.stroke();
+ g.font='800 26px Tajawal';g.fillStyle=GD;g.textAlign='right';g.fillText(one?'حدود وأطوال '+(V.no?'القطعة '+o.n:'الأرض'):'تفاصيل القطع',W-cx-26,cardY+44);if(one){const d=plotDim(o.n);g.textAlign='left';g.direction='ltr';g.font='700 20px Tajawal';g.fillStyle='rgba(232,211,162,.85)';if(d)g.fillText(d+' m',cx+26,cardY+44);g.direction='rtl'}
+ 
+ g.strokeStyle='rgba(211,177,110,.25)';g.beginPath();g.moveTo(cx+24,cardY+62);g.lineTo(W-cx-24,cardY+62);g.stroke();
+ const cols=l.length>2?3:l.length,show=l.slice(0,9),gw=(cw-48)/cols,rh=l.length>6?44:l.length>3?66:132;
+ if(one){const sd=(o.s||[]).filter(v=>+v[0]>2).slice(0,4),gw2=(cw-48)/2;sd.forEach((v,i)=>{const c=i%2,r=Math.floor(i/2),X=W-cx-24-c*gw2,Y=cardY+78+r*68,mid=Y+37;g.fillStyle='rgba(255,255,255,.05)';g.beginPath();g.roundRect(X-gw2+8,Y,gw2-8,60,12);g.fill();g.textAlign='right';g.fillStyle='#fff';g.font='800 22px Tajawal';g.fillText(DIR[v[1]]||v[1],X-16,mid);g.fillStyle='#E8C987';g.font='800 22px Tajawal';g.fillText((Math.round(v[0]*10)/10)+' م',X-120,mid);g.textAlign='left';g.fillStyle='rgba(255,255,255,.6)';g.font='700 18px Tajawal';g.fillText(v[3]?'شارع '+v[3]+' م':'جار',X-gw2+24,mid)})}else show.forEach((n,i)=>{const c=i%cols,r=Math.floor(i/cols),X=W-cx-24-c*gw,Y=cardY+78+r*rh,d=plotDim(n);g.fillStyle='rgba(255,255,255,.05)';g.beginPath();g.roundRect(X-gw+8,Y,gw-8,rh-8,12);g.fill();
+  g.textAlign='right';g.fillStyle='#fff';g.font=`800 ${rh>60?24:20}px Tajawal`;const lb=V.no?'قطعة '+n:'أرض '+(i+1);const mid=Y+(rh-8)/2+7;
+  g.fillText(lb,X-16,mid);const fz=rh>60?20:17;g.fillStyle='#E8C987';g.font=`800 ${fz}px Tajawal`;g.fillText(P[n].a.toLocaleString('en-US')+' م²',X-(rh>60?150:122),mid);if(d){g.direction='ltr';g.textAlign='left';g.fillStyle='rgba(255,255,255,.62)';g.font=`700 ${fz-2}px Tajawal`;g.fillText(d+' m',X-gw+24,mid);g.direction='rtl'}});
+ if(l.length>9){g.textAlign='center';g.fillStyle='rgba(255,255,255,.6)';g.font='700 18px Tajawal';g.fillText('+ '+(l.length-9)+(l.length-9>1?' قطع أخرى':' قطعة أخرى'),W/2,cardY+212)}
+ /* الفوتر: خط ذهبي + رقم + باركود + حقوق */
+ const fy=H-196;gr=g.createLinearGradient(80,0,W-80,0);gr.addColorStop(0,'rgba(211,177,110,0)');gr.addColorStop(.5,'rgba(211,177,110,.95)');gr.addColorStop(1,'rgba(211,177,110,0)');g.fillStyle=gr;g.fillRect(80,fy,W-160,2);
+ g.fillStyle=GD;g.beginPath();g.moveTo(W/2,fy-6);g.lineTo(W/2+6,fy+1);g.lineTo(W/2,fy+8);g.lineTo(W/2-6,fy+1);g.fill();
+ const url=location.origin+location.pathname+(one?'?p='+o.n:''),qr=qrcode(0,'M');qr.addData(url);qr.make();const m=qr.getModuleCount(),QS=128,QX=70,QY=fy+26,cs=QS/m;
+ g.fillStyle='#fff';g.beginPath();g.roundRect(QX-8,QY-8,QS+16,QS+16,12);g.fill();g.fillStyle=NV;for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(qr.isDark(r,c))g.fillRect(QX+c*cs,QY+r*cs,cs+.3,cs+.3);
+ g.textAlign='left';g.direction='ltr';g.font='700 15px Tajawal';g.fillStyle='rgba(232,211,162,.8)';g.fillText('امسح للمخطط',QX+QS+24,QY+QS-4);
+ g.direction='rtl';g.textAlign='right';const RX=W-74;g.font='700 20px Tajawal';g.fillStyle='rgba(255,255,255,.7)';g.fillText('للتواصل والاستفسار',RX,fy+56);
+ g.direction='ltr';g.font='800 46px Tajawal';const ph='0555101212',pw=g.measureText(ph).width;gr=g.createLinearGradient(0,fy+70,0,fy+116);gr.addColorStop(0,'#F3E3B5');gr.addColorStop(.5,'#D2AE62');gr.addColorStop(1,'#9C7428');g.fillStyle=gr;g.textAlign='left';g.fillText(ph,RX-pw,fy+112);
+ g.direction='rtl';g.textAlign='right';g.font='500 15px Tajawal';g.fillStyle='rgba(255,255,255,.5)';g.fillText('© 2026 جميع الحقوق محفوظة لشركة فرص المعتمد للعقارات',RX,fy+150);
+ g.textAlign='right';g.direction='rtl'}
 /* صورة 4K للمنظر الحالي */
 async function shot(design){if(design&&!picked().length)return;const port=design||VH>VW,W=port?1080:1920,Hh=port?1920:1080,box=$('#map'),keep={center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch(),padding:map.getPadding()},k=Math.min(W/VW,Hh/VH),pr=map.getPixelRatio();$('#veil').classList.add('on');stop();
- try{box.style.cssText=`width:${W}px;height:${Hh}px;inset:auto;top:0;left:0`;map.setPixelRatio(2);map.resize();const q=keep.padding;map.jumpTo(design?{center:span().c,bearing:keep.bearing,pitch:multi&&ms.size>1?60:70,zoom:Math.min(20.2,span().z(multi&&ms.size>1?800:660)),padding:{top:Hh*.30,bottom:0,left:0,right:0}}:{...keep,zoom:keep.zoom+Math.log2(k),padding:{top:q.top*k*.5,bottom:0,left:0,right:0}});only=!!design;
+ try{box.style.cssText=`width:${W}px;height:${Hh}px;inset:auto;top:0;left:0`;map.setPixelRatio(2);map.resize();const q=keep.padding;map.jumpTo(design?{center:span().c,bearing:keep.bearing,pitch:multi&&ms.size>1?60:70,zoom:Math.min(20.2,span().z(multi&&ms.size>1?720:600)),padding:{top:Hh*.27,bottom:Hh*.25,left:0,right:0}}:{...keep,zoom:keep.zoom+Math.log2(k),padding:{top:q.top*k*.5,bottom:0,left:0,right:0}});only=!!design;
   const t0=Date.now();do{await new Promise(r=>setTimeout(r,400))}while(Date.now()-t0<12000&&(!map.areTilesLoaded()||Date.now()-t0<2600));
   const out=document.createElement('canvas');out.width=W*2;out.height=Hh*2;const g=out.getContext('2d');
   await new Promise(r=>{map.once('render',()=>{g.drawImage(map.getCanvas(),0,0,W*2,Hh*2);r()});map.triggerRepaint()});
-  const o=[VW,VH,dpr];VW=W;VH=Hh;dpr=2;g.direction='rtl';cx=g;draw();cx=cx0;only=false;[VW,VH,dpr]=o;
-  const im=new Image();im.src='/brand/classic-icon-color.svg';await im.decode().catch(()=>{});g.setTransform(2,0,0,2,0,0);if(design){const sk=g.createLinearGradient(0,0,0,Hh*.36);sk.addColorStop(0,'rgba(7,19,36,1)');sk.addColorStop(.45,'rgba(9,24,44,.86)');sk.addColorStop(1,'rgba(9,24,44,0)');g.globalCompositeOperation='source-over';g.fillStyle=sk;g.fillRect(0,0,W,Hh*.36);}const nm=V.nm,bw=nm?396:224;g.fillStyle='rgba(10,28,46,.94)';g.beginPath();g.roundRect(W-28-bw,28,bw,78,16);g.fill();g.strokeStyle='rgba(211,177,110,.6)';g.stroke();try{g.drawImage(im,W-76,44,36,46)}catch(e){}
-  g.textAlign='right';g.textBaseline='middle';g.direction='rtl';g.fillStyle='#fff';g.font='800 24px Tajawal';g.fillText(nm?'مخطط صفوة الهدا بالأطوال':'فرص عقارية',W-88,nm?56:68);g.fillStyle='#E8D3A2';g.font='700 16px Tajawal';if(nm)g.fillText('مخطط رقم 1780 في الخرج، فرص عقارية',W-88,84);
-  g.direction='ltr';g.textAlign='left';g.font='700 12px Tajawal';g.fillStyle='rgba(255,255,255,.8)';if(design){const l=picked(),o=P[l[0]],one=l.length===1,all=t=>l.every(n=>(P[n].t==='g')===t),kd=all(true)?'تجارية':all(false)?'سكنية':'',ttl=one?(V.no?'قطعة '+kd+' '+o.n:'أرض '+kd):cntAr(l.length)+(kd&&l.length>2?' '+kd:''),A=one?o.a:sumA();g.direction='rtl';g.textAlign='center';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=18;g.fillStyle='#fff';g.font='800 76px Tajawal';g.fillText(ttl,W/2,232);g.fillStyle='#E8C987';g.font='800 46px Tajawal';if(V.ar)g.fillText((one?'المساحة ':'مجموع المساحات ')+A.toLocaleString('en-US')+' م²',W/2,308);g.shadowBlur=0;g.direction='ltr';g.textAlign='left';g.font='700 12px Tajawal';g.fillStyle='rgba(255,255,255,.8)'}
-  g.fillText('Imagery © Esri, Maxar, Earthstar Geographics',16,Hh-16);
+  const pin=design?map.project(span().c):null;const o=[VW,VH,dpr];VW=W;VH=Hh;dpr=2;g.direction='rtl';cx=g;draw();cx=cx0;only=false;[VW,VH,dpr]=o;
+  const im=new Image();im.src='/brand/classic-icon-color.svg';await im.decode().catch(()=>{});g.setTransform(2,0,0,2,0,0);if(design)await frame(g,W,Hh,pin);else{const nm=V.nm,bw=nm?396:224;g.fillStyle='rgba(10,28,46,.94)';g.beginPath();g.roundRect(W-28-bw,28,bw,78,16);g.fill();g.strokeStyle='rgba(211,177,110,.6)';g.stroke();try{g.drawImage(im,W-76,44,36,46)}catch(e){}
+  g.textAlign='right';g.textBaseline='middle';g.direction='rtl';g.fillStyle='#fff';g.font='800 24px Tajawal';g.fillText(nm?'مخطط صفوة الهدا بالأطوال':'فرص عقارية',W-88,nm?56:68);g.fillStyle='#E8D3A2';g.font='700 16px Tajawal';if(nm)g.fillText('مخطط رقم 1780 في الخرج، فرص عقارية',W-88,84);}
+  g.setTransform(2,0,0,2,0,0);g.direction='ltr';g.textAlign='left';g.textBaseline='alphabetic';g.font='500 11px Tajawal';g.fillStyle='rgba(255,255,255,.45)';
+  g.fillText('Imagery © Esri, Maxar, Earthstar Geographics',16,design?Hh-6:Hh-16);
   const b=await new Promise(r=>out.toBlob(r,'image/png'));window.__shot=b;if(!shot.dry){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=V.no&&V.nm?`safwat-alhada-4K${picked().length?'-'+picked().slice(0,8).join('-'):''}.png`:'furas-land-4K.png';a.click();toast('نزلت صورة 4K')}}
  catch(e){only=false;cx=cx0;console.error(e);toast('ما قدرنا نجهّز الصورة على هالجهاز')}
  box.style.cssText='';map.setPixelRatio(pr);map.resize();map.jumpTo(keep);draw();$('#veil').classList.remove('on')}
