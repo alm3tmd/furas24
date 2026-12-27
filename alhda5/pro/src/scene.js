@@ -4,6 +4,7 @@ import * as T from 'three';
 import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+import {mergeVertices,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 const GOLD=0xF2C36B,CYAN=0x5FE3FF,RED=0xE0483A;
 const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
 export function create(maplibregl,mid,plots){
@@ -141,20 +142,51 @@ export function create(maplibregl,mid,plots){
   if(N){const pt=add(new T.Points(pg,pm));pt.position.set(bx,by,base);pt.frustumCulled=false;pt.renderOrder=8;u.push(pm)}
   if(!B&&beamOn){const rr=side*.36,rg=sh('uniform float r;uniform vec3 c,li;void main(){float d=length(p.xy)/r;float w=0.;for(int i=0;i<3;i++){float k=fract(t*.2+float(i)/3.);w+=smoothstep(.02,0.,abs(d-k))*(1.-k);}float an=atan(p.y,p.x);w+=smoothstep(.014,0.,abs(d-.62))*step(.35,fract(an*9.))*.7+smoothstep(.014,0.,abs(d-.96))*step(.35,fract(an*13.))*.6;gl_FragColor=vec4(mix(c,li,.5)*w*.6*g*a,1.);}',{r:{value:rr},...un});const q=add(new T.Mesh(new T.CircleGeometry(rr*1.04,80),rg));q.position.z=.2;u.push(rg)}
   const src=new T.Sprite(new T.SpriteMaterial({map:spot,color:Li,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));src.position.set(bx,by,base+.4);src.userData.s=beamOn?Math.max(4.5,cw*.75)*(opt.multi?.85:1):.001;src.renderOrder=9;add(src);
-  beamG.add(g);return{g,u,ln,v,src,bb,Fa:F.a,t0:performance.now(),out:0,n:o.n}}
+  beamG.add(g);return{g,u,ln,v,src,bb,at:[F.ctr[0]+bx*Math.cos(F.a)-by*Math.sin(F.a),F.ctr[1]+bx*Math.sin(F.a)+by*Math.cos(F.a),base],Fa:F.a,t0:performance.now(),out:0,n:o.n}}
  function drop(b){beamG.remove(b.g);b.g.traverse(q=>{q.geometry&&q.type!=='Sprite'&&q.geometry.dispose();q.material&&q.material.dispose();const i=lineMats.indexOf(q.material);i>=0&&lineMats.splice(i,1)})}
  function stepBeam(b,now){const t=(now-b.t0)/1000,k=ease(t/1.5),a=b.out?1-Math.min(1,(now-b.out)/650):1;b.u.forEach(m=>{m.uniforms.t.value=t;m.uniforms.a.value=a;m.uniforms.g.value=m.uniforms.h?ease((t-(b.v?.7:.2))/1.7)*1.3:k;if(m.uniforms.px)m.uniforms.px.value=pxm});
   b.ln.forEach(l=>{l.material.opacity=l.userData.o*a*k});b.ln[2].material.dashOffset=-t*1.1;
   if(b.v){const q=ease((t-.15)/1.25),U=b.v.userData;b.v.scale.set(1,1,Math.max(.001,q));U.lines.forEach(l=>l.material.opacity=l.userData.o*a);U.mats.forEach(m=>m.opacity=m.userData.o*a*q)}
   const p=1+.12*Math.sin(t*3);b.src.scale.setScalar(b.src.userData.s*p*ease((t-.4)/.8)+.001);b.src.material.opacity=a*.7;const br=map.getBearing()*Math.PI/180;b.bb.forEach(m=>m.rotation.z=-br-b.Fa);return b.out&&a<=0}
  /* ===== دبابيس العروض والمباع: ارتداد ونبض وحلقات ===== */
+ /* ===== الدبابيس: زجاج مضيء (أزرق) وأكريليك لامع (أحمر، ذهبي) ===== */
  const pins=[],pinG=new T.Group();scene.add(pinG);
- function pin(o,c){const F=frame(o),g=new T.Group(),s=Math.max(9,Math.min(20,Math.min(F.w,F.d)*.5));g.position.set(F.ctr[0],F.ctr[1],.5);
-  const sp=new T.Shape();sp.moveTo(0,0);sp.bezierCurveTo(-.12,.42,-.5,.72,-.5,1.12);sp.absarc(0,1.12,.5,Math.PI,0,true);sp.bezierCurveTo(.5,.72,.12,.42,0,0);const ho=new T.Path();ho.absarc(0,1.13,.22,0,Math.PI*2);sp.holes.push(ho);
-  const ge=new T.ExtrudeGeometry(sp,{depth:.16,bevelEnabled:true,bevelSize:.05,bevelThickness:.06,bevelSegments:4,curveSegments:24});ge.translate(0,0,-.08);ge.rotateX(Math.PI/2);
-  const b=new T.Mesh(ge,new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35,roughness:.25,metalness:.25}));b.scale.setScalar(s);g.add(b);
-  const rm=sh('uniform vec3 c;uniform float r;void main(){float d=length(p.xy)/r;float w=0.;for(int i=0;i<3;i++){float k=fract(t*.4+float(i)/3.);w+=smoothstep(.03,0.,abs(d-k))*(1.-k);}gl_FragColor=vec4(c*w*1.3,1.);}',{c:{value:new T.Color(c)},r:{value:s*.95}});const q=new T.Mesh(new T.CircleGeometry(s*.95,48),rm);g.add(q);pinG.add(g);pins.push({g,b,rm,n:o.n,o,x:F.ctr[0]})}
- function setPins(list){pins.splice(0).forEach(p=>pinG.remove(p.g));list.forEach(([o,c])=>pin(o,c))}
+ const drop2=(R,c,tip,hole)=>{const S=new T.Shape(),k=Math.asin(R/(c-tip)),n=72;for(let i=0;i<=n;i++){const a=-k+(Math.PI+2*k)*i/n;S[i?'lineTo':'moveTo'](Math.cos(a)*R,c+Math.sin(a)*R)}S.lineTo(0,tip);S.closePath();const h=new T.Path();h.absarc(0,c,hole,0,Math.PI*2,true);S.holes.push(h);return S};
+ const solid=(S,o)=>{let g=new T.ExtrudeGeometry(S,{curveSegments:64,bevelEnabled:true,...o});g.translate(0,0,-o.depth/2);g.rotateX(Math.PI/2);g.deleteAttribute('uv');g.deleteAttribute('normal');g=mergeVertices(g,1e-3);return toCreasedNormals(g,.75)};
+ const gGloss=solid(drop2(.80,1.85,.37,.76),{depth:.10,bevelSize:.2,bevelThickness:.24,bevelSegments:12}),gGlass=solid(drop2(.97,1.85,.056,.63),{depth:.40,bevelSize:.03,bevelThickness:.03,bevelSegments:3});
+ const vu={v:{value:new T.Vector3(0,-1,0)}};
+ const PV='uniform vec3 v;varying vec3 n,p;void main(){p=position;vec3 q=normalize(normal);n=vec3(q.x,dot(q,vec3(0.,v.z,-v.y)),dot(q,v));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+ /* لمعة الأكريليك: ضوء ناعم من فوق يسار، شباك إضاءة، وحافة فاتحة، والرأس ينوّر من تحت */
+ const gloss=(c,d,h)=>new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...vu,c:{value:new T.Vector3(...c)},d:{value:new T.Vector3(...d)},h:{value:new T.Vector3(...h)}},vertexShader:PV,fragmentShader:`uniform vec3 c,d,h;varying vec3 n,p;void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;float l=dot(N,normalize(vec3(-.45,.65,.62)));vec3 m=mix(d,c,smoothstep(-.35,.75,l));
+  float fr=pow(1.-N.z,3.);m+=h*fr*.42;vec3 R=reflect(vec3(0.,0.,-1.),N);float s1=pow(max(dot(R,normalize(vec3(-.5,.72,.5))),0.),26.);float s2=pow(max(dot(R,normalize(vec3(.8,.15,.55))),0.),60.);m+=vec3(1.,.97,.95)*(s1*.62+s2*.35);
+  float band=smoothstep(.30,.42,R.y)*smoothstep(.70,.55,R.y)*smoothstep(.2,-.5,R.x);m+=h*band*.22;m=mix(m,h*1.05,exp(-max(p.z,0.)*3.6)*.62);gl_FragColor=vec4(m,1.);}`});
+ const glassM=(c,h,side,k)=>new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{...vu,c:{value:new T.Vector3(...c)},h:{value:new T.Vector3(...h)}},vertexShader:PV,fragmentShader:`uniform vec3 c,h;varying vec3 n,p;void main(){vec3 N=normalize(n);float f=pow(1.-abs(N.z),1.5);float z=p.z/2.85;vec3 m=mix(c,h,.22+.35*smoothstep(.45,1.,z));float sh=smoothstep(.10,.0,abs(p.x*.75+p.z-2.45))*.16;m+=h*(f*.55+sh);float a=.50+.30*f+.10*smoothstep(.6,0.,z);float g=exp(-max(p.z,0.)*2.6);m=mix(m,h,g*.6);gl_FragColor=vec4(m,a);}`});
+ const KIND={
+  b:{glass:1,c:[.16,.55,.86],h:[.74,.97,1],ring:[.36,.90,1],hex:0xC9F8FF,css:'#7FEBFF'},
+  r:{c:[.90,.09,.12],d:[.42,.02,.05],h:[1,.66,.62],ring:[1,.66,.45],css:'#FF8478'},
+  g:{c:[.93,.68,.24],d:[.47,.28,.06],h:[1,.93,.70],ring:[1,.82,.46],css:'#F3D79C'},
+  s:{c:[.50,.10,.09],d:[.20,.03,.03],h:[.86,.52,.48],ring:[.80,.36,.30],css:'#D98A80'},
+  o:{c:[.96,.52,.14],d:[.50,.20,.03],h:[1,.84,.62],ring:[1,.68,.34],css:'#FFC58A'}};
+ const kit={};function kitOf(k){if(kit[k])return kit[k];const K=KIND[k],o={ring:sh(`uniform vec3 c;float arc(float d,float r,float w,float an,float n,float duty,float sp){return smoothstep(w,0.,abs(d-r))*smoothstep(0.,.03,duty-fract(an*n/6.28318+t*sp));}
+   void main(){float d=length(p.xy);float an=atan(p.y,p.x);float w=exp(-d*d*9.)*.95+exp(-d*d*2.6)*.20;w+=smoothstep(.022,0.,abs(d-.50))*.95+smoothstep(.10,0.,abs(d-.50))*.22;w+=smoothstep(.011,0.,abs(d-.60))*.5;
+   w+=arc(d,.73,.017,an,3.,.62,.10)*.85+arc(d,.86,.022,an,4.,.34,-.07)*.95+smoothstep(.008,0.,abs(d-.86))*.22+arc(d,.97,.012,an,3.,.5,.05)*.6;float k=fract(t*.32);w+=smoothstep(.035,0.,abs(d-k))*(1.-k)*.55;gl_FragColor=vec4(c*w*smoothstep(1.,.96,d),1.);}`,{c:{value:new T.Vector3(...K.ring)}})};o.ring.uniforms.a.value=1;
+  if(K.glass){o.m=glassM(K.c,K.h);
+   /* حافة مضيئة متصلة: شريط ناعم على محيط الدبوس ومحيط الفتحة */
+   const S=drop2(1,1.85,0,.6),W=.17,pos=[],uv=[],idx=[],rib=(q,out)=>{const n=q.length,b=pos.length/3;for(let i=0;i<=n;i++){const a=q[(i-1+n)%n],c=q[i%n],d=q[(i+1)%n];let x=c.y-a.y+d.y-c.y,y=-(c.x-a.x+d.x-c.x);const l=Math.hypot(x,y)||1;x/=l;y/=l;for(const e of[-1,1]){pos.push(c.x+x*W*e,0,c.y+y*W*e);uv.push(i/n,e)}if(i<n){const k=b+i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}}};
+   const o1=S.getPoints(),h1=S.holes[0].getPoints(96);const cl=q=>q.filter((v,i)=>{const a=q[(i+1)%q.length];return Math.hypot(v.x-a.x,v.y-a.y)>1e-4});rib(cl(o1));rib(cl(h1));
+   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(pos,3));G.setAttribute('uv',new T.Float32BufferAttribute(uv,2));G.setIndex(idx);
+   const E=(k,g)=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:V,uniforms:{h:{value:new T.Vector3(...K.h)},c:{value:new T.Vector3(...K.ring)}},fragmentShader:`uniform vec3 h,c;varying vec2 u;void main(){float d=abs(u.y);float w=fwidth(u.y);float k=smoothstep(.17+w,.17-w,d);float g=exp(-d*d*9.)*(1.-smoothstep(.8,1.,d));gl_FragColor=vec4(mix(c,h,max(k,g*.4)),${k}*max(k,g*${g}));}`});
+   o.l=[[G,E('.42','.35'),.232,12.5],[G,E('1.','.5'),-.233,13]]}
+  else o.m=gloss(K.c,K.d,K.h);return kit[k]=o}
+ /* لوحة الكلمة فوق الدبوس */
+ const tags={};function tagOf(w,k){const id=w+k;if(tags[id])return tags[id];const c=document.createElement('canvas');c.width=640;c.height=256;const x=new T.CanvasTexture(c);x.anisotropy=8;x.colorSpace=T.SRGBColorSpace;const pt=()=>{const g=c.getContext('2d');g.clearRect(0,0,640,256);g.font='800 118px Tajawal,sans-serif';g.direction='rtl';g.textAlign='center';g.textBaseline='middle';const tw=Math.max(250,g.measureText(w).width+130),l=320-tw/2;g.shadowColor=KIND[k].css;g.shadowBlur=26;g.fillStyle='#0A1C2E';g.beginPath();g.roundRect(l,44,tw,160,80);g.fill();g.shadowBlur=0;g.lineWidth=7;g.strokeStyle=KIND[k].css;g.stroke();g.fillStyle='#fff';g.fillText(w,320,132);x.needsUpdate=true;map&&map.triggerRepaint()};pt();document.fonts&&document.fonts.load('800 118px Tajawal',w).then(pt);
+  const m=new T.Mesh(new T.PlaneGeometry(2.7,1.08).rotateX(Math.PI/2),new T.MeshBasicMaterial({map:x,transparent:true,depthWrite:false,side:T.DoubleSide}));return tags[id]=m}
+ const ringG=new T.CircleGeometry(1,96);
+ function pin(o,k,w){const F=frame(o),s=Math.max(4.2,Math.min(9,Math.min(F.w,F.d)*.21)),q=kitOf(k),g=new T.Group(),b=new T.Group();g.position.set(F.ctr[0],F.ctr[1],.3);const rg=new T.Mesh(ringG,q.ring);rg.renderOrder=10;rg.position.z=.12;g.add(rg);b.rotation.order='ZYX';
+  if(q.l){const back=new T.Mesh(gGlass,q.m);back.renderOrder=12;b.add(back);q.l.forEach(([G,M,y,ro])=>{const c=new T.Mesh(G,M);c.position.y=y;c.renderOrder=ro;b.add(c)})}else{const m=new T.Mesh(gGloss,q.m);m.renderOrder=12;b.add(m)}
+  if(w){const t0=tagOf(w,k),t=new T.Mesh(t0.geometry,t0.material);t.position.z=3.42;t.renderOrder=16;b.add(t)}
+  g.add(b);pinG.add(g);pins.push({g,b,rg,s,q,n:o.n,o,c:F.ctr})}
+ function setPins(list){pins.splice(0).forEach(p=>pinG.remove(p.g));list.forEach(([o,k,w])=>pin(o,k,w));map&&map.triggerRepaint()}
  let pxm=1;const mtx=new T.Matrix4(),L0=new T.Matrix4().makeTranslation(O.x,O.y,0).scale(new T.Vector3(S,-S,S));
  const api={
   layer:{id:'t3',type:'custom',renderingMode:'3d',
@@ -163,7 +195,8 @@ export function create(maplibregl,mid,plots){
     size=[gl.drawingBufferWidth,gl.drawingBufferHeight];pxm=size[1]*1.35;const dp=size[0]/map.getContainer().clientWidth;const z=map.getZoom(),lw=Math.min(1.25,Math.max(.32,.32+(z-16.6)*.36));lineMats.forEach(l=>{l.resolution.set(size[0]/dp,size[1]/dp);l.linewidth=(l.userData.w||(l.userData.w=l.linewidth))*lw});
     const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;
     beams.forEach(b=>stepBeam(b,now));old=old.filter(b=>{if(stepBeam(b,now)){drop(b);return false}return true});
-    const br=map.getBearing()*Math.PI/180;pins.forEach((p,i)=>{const t=now/1000+i*.7;p.rm.uniforms.t.value=t;p.b.position.z=Math.abs(Math.sin(t*2.1))*p.b.scale.x*.16;p.b.rotation.z=-br;p.g.visible=!beams.has(p.n)});
+    const br=map.getBearing()*Math.PI/180;const ph=map.getPitch()*Math.PI/180,th=(Math.PI/2-ph)*.82,mpp=71456/Math.pow(2,z);vu.v.value.set(0,-Math.sin(ph+th),Math.cos(ph+th));pins.forEach((p,i)=>{const t=now/1000,k=p.s*Math.max(1,Math.min(7,46*mpp/(p.s*2.85))),B=beams.get(p.n);p.q.ring.uniforms.t.value=t;p.b.scale.setScalar(k);p.b.rotation.set(-th,0,-br);
+     const up=B&&B.v;p.g.position.set(up?B.at[0]:p.c[0],up?B.at[1]:p.c[1],up?B.at[2]*B.v.scale.z:.3);p.b.position.z=k*(.05+.045*Math.sin(t*1.7+i));p.rg.visible=!up;p.rg.scale.setScalar(k*1.42)});
     R.resetState();R.render(scene,cam);if(beams.size||old.length||(pins.length&&api.pinsInView()))map.triggerRepaint()}},
   pinsInView(){const b=map.getBounds();return map.getZoom()>15.2&&pins.some(p=>b.contains(p.o.c))},
   select(o,opt){api.show(o&&opt?[[o,opt]]:[])},
