@@ -22,7 +22,28 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 .load i{display:block;width:180px;height:3px;margin:12px auto 0;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}.load i b{display:block;height:100%;width:0;background:var(--gg);transition:width .3s}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .gl{background:var(--glass);border:1px solid rgba(211,177,110,.42);border-radius:18px;backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 40px rgba(0,0,0,.45)}
+
+.cover{position:fixed;inset:0;z-index:9999;background:#061523 url(cover.webp) center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 22px 9vh;transition:opacity .7s,transform .7s}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,21,35,.55) 0%,rgba(6,21,35,0) 30%,rgba(6,21,35,0) 50%,rgba(6,21,35,.92) 100%)}
+.cover>*{position:relative}
+.cover .brand{position:absolute;top:22px;inset-inline-start:22px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.cover .brand small{display:block;font-size:11.5px;color:var(--gs);font-weight:700}
+.cover h1{font-size:clamp(30px,6vw,56px);font-weight:800;line-height:1.15;text-align:center;margin:0;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.cover p{margin:10px 0 0;font-size:clamp(14px,2.2vw,18px);color:#E6EDF4;font-weight:700;text-align:center}
+.cover .lg{display:flex;gap:14px;margin-top:16px;font-size:13px;font-weight:700;color:#DCE4EC}
+.cover .lg i{display:inline-block;width:14px;height:9px;border-radius:3px;margin-inline-end:6px;vertical-align:middle;box-shadow:0 0 8px var(--c);background:var(--c)}
+.cover button{margin-top:22px;padding:15px 38px;border:0;border-radius:16px;background:var(--gg);color:#071523;font:800 18px Tajawal,system-ui;cursor:pointer;box-shadow:0 10px 30px -8px rgba(211,177,110,.7);transition:transform .2s}
+.cover button:hover{transform:translateY(-2px) scale(1.03)}
+.cover.go{opacity:0;transform:scale(1.06);pointer-events:none}
 </style></head><body>
+<div class="cover" id="cover" role="dialog" aria-label="مخطط صفوة الهدا الخرج">
+ <div class="brand"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M17 1C8 1 1 8 1 17c0 11 16 22 16 22s16-11 16-22C33 8 26 1 17 1z" fill="#0F2A44" stroke="#D3B16E" stroke-width="2"/><text x="17" y="22" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="12" fill="#D3B16E">24</text></svg><div>فرص عقارية<small>الخرج بعيون عقارية 24</small></div></div>
+ <h1>مخطط صفوة الهدا</h1>
+ <p>الخرج · شوف القطع وحالاتها بالثلاثي الأبعاد</p>
+ <div class="lg"><span><i style="--c:#4FC3D9"></i>متاحة</span><span><i style="--c:#D3B16E"></i>معروضة</span><span><i style="--c:#B5473D"></i>مباعة</span></div>
+ <button id="coverGo">ادخل المخطط</button>
+</div>
+
 <div class="load" id="load"><div><img src="/brand/classic-icon-color.svg" alt=""><p>نجهز مخطط صفوة الهدا…</p><i><b id="lbar"></b></i></div></div>
 <canvas id="gl" aria-label="مخطط صفوة الهدا ثلاثي الأبعاد"></canvas>
 
@@ -378,4 +399,5 @@ requestAnimationFrame(loop);
 setTimeout(()=>{$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),700)},250);
 const q=new URLSearchParams(location.search).get('p');if(q&&P[+q])setTimeout(()=>open(+q),1900);
 </script>
+<script>(function(){var c=document.getElementById('cover');if(/[?&]p=/.test(location.search)){c.remove();return}document.getElementById('coverGo').onclick=function(){c.classList.add('go');setTimeout(function(){c.remove()},750)}})()</script>
 </body></html>
