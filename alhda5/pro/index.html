@@ -120,8 +120,8 @@ body.nn .brand .bx{display:none}body.nn .brand{grid-template-columns:auto;justif
 <section class="dz gl" id="dz" aria-label="تصوير درون"></section><div id="fv"></div><button class="gl" id="fs">إيقاف</button><div id="cmh"><i></i><span></span><span></span></div>
 <section class="fz gl" id="fz" aria-label="التسويق والفرز"></section><div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
 <script src="../map/maplibre-gl.js"></script>
-<script src="scene.js?v=20"></script>
-<script src="film.js?v=20"></script>
+<script src="scene.js?v=21"></script>
+<script src="film.js?v=21"></script>
 <script src="qr.js"></script>
 <script>
 (async()=>{
@@ -369,9 +369,9 @@ function ground(g,W,H,by){const tilt=map.getPitch()>30,top=Math.max(by+46,H*.66)
  if(open&&!busy){const gy=y+s*1.0;g.globalCompositeOperation='screen';let q=g.createRadialGradient(0,0,0,0,0,s*1.5);q.addColorStop(0,'rgba(224,190,119,.34)');q.addColorStop(.5,'rgba(211,177,110,.10)');q.addColorStop(1,'rgba(211,177,110,0)');g.save();g.translate(x,gy);g.scale(1,.2);g.fillStyle=q;g.beginPath();g.arc(0,0,s*1.5,0,7);g.fill();for(const[r,o]of[[.66,.42],[.92,.26],[1.22,.14]]){g.strokeStyle=`rgba(240,214,150,${o})`;g.lineWidth=3;g.beginPath();g.arc(0,0,s*r,0,7);g.stroke()}g.restore();g.globalCompositeOperation='source-over'}
  kit.mark(g,x-s/2,y,s,a);g.restore()}
 /* ===== حفظ الحقوق: الشعار جزء من الأرض نفسها. HQ: 0 الحالي، 1 ختم حولها، 2 مطبوع على الأرض، 3 لوحة واقفة، 4 داخل الشعاع، 5 على كل الأراضي ===== */
-const QP=new URLSearchParams(location.search),HQ=+(QP.get('haq')||0),TJ=f=>`800 ${f}px Tajawal,sans-serif`;let hqS=HQ;
-function hqPut(st){const ns=picked();if(!ns.length)st=st?5:0;if(![1,2,5].includes(st))return null;const pts=ns.flatMap(n=>P[n].p),c=ns.length?span().c:map.getCenter().toArray(),kx=111320*Math.cos(c[1]*Math.PI/180),ky=110574,R=ns.length?Math.max(...pts.map(q=>Math.hypot((q[0]-c[0])*kx,(q[1]-c[1])*ky))):60,b=map.getBearing()*Math.PI/180;
- const h=st===1?R*1.72:st===2?Math.max(R*1.3,20):Math.max(170,R*4),dv=st===2?-R*1.02:0,N=st===5?3600:2000,a=document.createElement('canvas');a.width=a.height=N;const g=a.getContext('2d'),m=N/2,lg=kit.logo();g.imageSmoothingQuality='high';
+const QP=new URLSearchParams(location.search),HQ=+(QP.get('haq')||2)/* المعتمد 28/12/2026 */,TJ=f=>`800 ${f}px Tajawal,sans-serif`;let hqS=HQ;
+function hqPut(st){const ns=picked();if(!ns.length&&st!==5)return null;if(![1,2,5].includes(st))return null;const pts=ns.flatMap(n=>P[n].p),c=ns.length?span().c:map.getCenter().toArray(),kx=111320*Math.cos(c[1]*Math.PI/180),ky=110574,R=ns.length?Math.max(...pts.map(q=>Math.hypot((q[0]-c[0])*kx,(q[1]-c[1])*ky))):60,b=map.getBearing()*Math.PI/180;
+ let h=st===1?R*1.72:st===2?ns.length>1?Math.max(R*.95,22):Math.max(R*1.3,20):Math.max(170,R*4),N=st===5?3600:2000,a=document.createElement('canvas');a.width=a.height=N;const g=a.getContext('2d'),m=N/2,lg=kit.logo();g.imageSmoothingQuality='high';
  if(st===1){/* النص ينكتب على شريط مستقيم وبعدها ينثني حول الأرض، فتبقى الحروف متصلة */
   const ro=m*.97,ri=m*.76,rm=(ro+ri)/2,g0=(t,r,w,al)=>{g.strokeStyle=t;g.lineWidth=w;g.globalAlpha=al;g.beginPath();g.arc(m,m,r,0,7);g.stroke();g.globalAlpha=1};g.fillStyle='rgba(8,22,40,.66)';g.beginPath();g.arc(m,m,ro,0,7);g.arc(m,m,ri,0,7,true);g.fill();g0('#E4C37C',ro-4,9,1);g0('#E4C37C',ri+4,7,1);
   const ang=Math.PI*2-.98,w=Math.round(rm*ang),H0=ro-ri,s=document.createElement('canvas');s.width=w;s.height=H0;const q=s.getContext('2d'),f=H0*.5;q.direction='rtl';q.font=TJ(f);q.textBaseline='middle';q.textAlign='center';q.fillStyle='#F6E2AE';const T=[kit.CO,kit.LINK,'حيث تُصنع الفرص'],W3=T.map(t=>q.measureText(t).width),sp=(w-W3.reduce((x,y)=>x+y,0))/4;let x=w-sp;T.forEach((t,i)=>{q.fillText(t,x-W3[i]/2,H0*.54);x-=W3[i];if(i<2){q.save();q.translate(x-sp/2,H0/2);q.rotate(Math.PI/4);q.fillRect(-f*.14,-f*.14,f*.28,f*.28);q.restore()}x-=sp});
@@ -379,7 +379,10 @@ function hqPut(st){const ns=picked();if(!ns.length)st=st?5:0;if(![1,2,5].include
   const L=m*.42;g.drawImage(lg,m-L/2,m+rm-L/2-m*.02,L,L)}
  else if(st===2){g.globalAlpha=.62;g.drawImage(lg,0,0,N,N)}
  else{const L=N/(2*h)*19,G=N/(2*h)*38;g.globalAlpha=.22;for(let j=-9;j<10;j++)for(let i=-9;i<10;i++){const x=m+(i+(j&1?.5:0))*G,y=m+j*G*.86;if(x>-L&&y>-L&&x<N+L&&y<N+L)g.drawImage(lg,x-L/2,y-L/2,L,L)}g.globalCompositeOperation='destination-in';g.globalAlpha=1;const q=g.createRadialGradient(m,m,m*.55,m,m,m);q.addColorStop(0,'#000');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,N,N)}
- const at=(u,v)=>{v+=dv;return[c[0]+(u*Math.cos(b)+v*Math.sin(b))/kx,c[1]+(-u*Math.sin(b)+v*Math.cos(b))/ky]};
+ /* عمق الأراضي من جهة المصوّر: مع عدة أراضي يدخل طرف الشعار فقط، واسمه وأرقام القطع ما يتلامسون */const vv=pts.map(q=>(q[0]-c[0])*kx*Math.sin(b)+(q[1]-c[1])*ky*Math.cos(b)),vF=-Math.min(...vv),vB=Math.max(...vv);let dv=st===2?ns.length>1?-(vF+h*.7):-R*1.02:0;const at=(u,v)=>{v+=dv;return[c[0]+(u*Math.cos(b)+v*Math.sin(b))/kx,c[1]+(-u*Math.sin(b)+v*Math.cos(b))/ky]};
+ /* يدوّر أنسب مكان لاصق في الأرض: داخل الصورة كامل، وما يغطيه مبنى مرفق. قدّام الأرض أول، ثم وراها، ويصغر شوي إذا ضاق المكان */
+ if(st===2){const h0=h,one=ns.length===1,HH=map.getContainer().clientHeight,WW=map.getContainer().clientWidth,inn=(q,p)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>q[1])!==(p[j][1]>q[1])&&q[0]<(p[j][0]-p[i][0])*(q[1]-p[i][1])/(p[j][1]-p[i][1])+p[i][0])r=!r;return r},FA=L.filter(o=>o.f),set=(f,k)=>{h=h0*k;dv=f?one?-Math.max(R*1.02,vF+h*.22):-(vF+h*.7):vB+h*.76},ok=()=>{for(const u of[-.9,-.45,0,.45,.9])for(const v of[-.9,-.45,0,.45,.9]){const q=at(u*h,v*h),m=map.project(q);if(m.y>HH-14||m.x<8||m.x>WW-8||m.y<8||FA.some(o=>inn(q,o.p)))return false}return true};
+  let hit=false;for(const[f,k]of[[1,1],[1,.8],[1,.65],[0,1],[0,.8],[0,.65],[1,.5],[0,.5],[1,.38],[0,.38]]){set(f,k);if(hit=ok())break}if(!hit)set(1,.65)}
  map.addSource('hq',{type:'canvas',canvas:a,animate:false,coordinates:[at(-h,h),at(h,h),at(h,-h),at(-h,-h)]});map.addLayer({id:'hq',type:'raster',source:'hq',paint:{'raster-fade-duration':0}},map.getLayer(D3.layer.id)?D3.layer.id:undefined);const off=()=>{map.removeLayer('hq');map.removeSource('hq')};off.box=()=>{const o=[];if(st===1){for(let i=0;i<40;i++){const t=i/40*Math.PI*2,r=h*.865;o.push([at(Math.sin(t)*r,Math.cos(t)*r),at(Math.sin(t)*r+h*.1,Math.cos(t)*r)])}o.push([at(0,-h*.88),at(h*.24,-h*.88)])}else if(st===2)for(const x of[-.7,-.35,0,.35,.7])for(const y of[-.7,-.35,0,.35,.7])o.push([at(x*h,y*h),at((x+.2)*h,y*h)]);return o};return off}
 /* اللوحة الواقفة والشعار داخل الشعاع: ينرسمون فوق المنظر مباشرة، ويرجع مكانهم عشان الكتابات تبعد عنهم */
 function hqDraw(g,W,H,st){const ns=picked();if(!ns.length||st!==3&&st!==4)return[];const v=ns.flatMap(n=>P[n].p.map(q=>map.project(q))),X=v.map(q=>q.x),Y=v.map(q=>q.y),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),c=map.project(span().c),lg=kit.logo(),rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};g.save();g.imageSmoothingQuality='high';
@@ -397,7 +400,7 @@ kit.lots=(g,cx,y,W,k,st,ns)=>{ns=ns.slice().sort((a,b)=>a-b);const F=f=>TJ(f),NV
  const mx=20,A=ns.length>mx?[...ns.slice(0,mx-1),'+'+(ns.length-mx+1)]:ns,n=A.length,cols=n<5?n:n===6?3:n===8?4:5,rows=Math.ceil(n/cols),cw=(st===2?116:118)*k,ch=(st===2?64:66)*k,gp=st===2?0:12*k,w=cols*cw+(cols-1)*gp,pd=st===2?20*k:0,tp=st===2?30*k:0,h=rows*ch+(rows-1)*gp;
  if(st===2){rr(cx-w/2-pd,y+22*k,w+pd*2,h+tp+pd*.8,24*k);g.fillStyle=NV;g.fill();g.strokeStyle=GD;g.lineWidth=2.4*k;g.stroke();const tw=190*k,th=44*k,q=g.createLinearGradient(0,y,0,y+th);q.addColorStop(0,'#F7E9C0');q.addColorStop(1,'#C79E50');g.fillStyle=q;rr(cx-tw/2,y,tw,th,th/2);g.fill();g.font=F(25*k);g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillStyle='#0A1C2E';g.fillText('أرقام القطع',cx,y+th/2+2*k)}
  A.forEach((t,i)=>{const r=Math.floor(i/cols),c=i%cols,m=r===rows-1?n-r*cols:cols,rw=m*cw+(m-1)*gp,x=cx+rw/2-c*(cw+gp)-cw,yy=y+(st===2?22*k+tp:0)+r*(ch+gp);if(st===2){g.fillStyle='rgba(224,190,119,.34)';if(c<m-1)g.fillRect(x-.8*k,yy+15*k,1.6*k,ch-30*k);if(r<rows-1&&!c)g.fillRect(cx-w/2+8*k,yy+ch-.8*k,w-16*k,1.6*k)}else{const q=g.createLinearGradient(0,yy,0,yy+ch);q.addColorStop(0,'rgba(27,56,84,.95)');q.addColorStop(1,'rgba(10,28,46,.95)');rr(x,yy,cw,ch,15*k);g.fillStyle=q;g.fill();g.strokeStyle=GD;g.lineWidth=2.2*k;g.stroke()}num(t,x+cw/2,yy+ch/2,36*k)});g.restore();return h+(st===2?22*k+tp+pd*.8:0)};
-kit.MR=+(QP.get('mrb')||0);
+kit.MR=+(QP.get('mrb')||2);
 /* قياسات إطار التصميم: كل جزء له مكانه، والكتابات على الخريطة ما تدخل عليه */
 function frameLay(H){const n=picked().length,one=n===1,show=Math.min(n,18),sd=one?P[picked()[0]].s.filter(v=>+v[0]>2).length:0,cols=one?2:n<3?n:n<5||n===10?2:3,rows=Math.max(1,Math.ceil((one?sd:show)/cols)),rh=rows<3?66:rows<5?52:44,ch=86+rows*rh+18,fy=H-250;return{one,show,cols,rows,rh,ch,fy,cy:fy-34-ch,hd:V.ar?640:530}}
 function frameBoxes(W,H,pin){const q=frameLay(H),b=[[0,0,W,q.hd],[0,q.cy-24,W,H]];if(pin&&!picked().some(n=>pinOf(P[n])))b.push([pin.x-66,pin.y-238,pin.x+66,pin.y+8]);return b}
@@ -430,7 +433,7 @@ async function shot(design){if(design&&!picked().length)return;const port=design
   const out=document.createElement('canvas');out.width=W*2;out.height=Hh*2;const g=out.getContext('2d');
   await new Promise(r=>{map.once('render',()=>{g.drawImage(map.getCanvas(),0,0,W*2,Hh*2);r()});map.triggerRepaint()});if(off)off();
   const pts=picked().flatMap(n=>P[n].p.map(q=>map.project(q))),by=pts.length?Math.max(...pts.map(q=>q.y)):0;let pin=null;if(design){const c=map.project(span().c),t=pts.reduce((a,q)=>q.y<a.y?q:a);pin={x:c.x,y:t.y-10}}
-  g.setTransform(2,0,0,2,0,0);RS=design?frameBoxes(W,Hh,pin):[kit.titleBox(null,W-28,28,V.nm)];if(!design){if(hqS){RS.push(...hqDraw(g,W,Hh,hqS));RN=off?off.box().map(q=>{const a=map.project(q[0]),b=map.project(q[1]);return[a.x,a.y,Math.hypot(a.x-b.x,a.y-b.y)]}):[]}else ground(g,W,Hh,by)}
+  g.setTransform(2,0,0,2,0,0);RS=design?frameBoxes(W,Hh,pin):[kit.titleBox(null,W-28,28,V.nm)];if(!design){if(hqS&&(picked().length||hqS===5)){RS.push(...hqDraw(g,W,Hh,hqS));RN=off?off.box().map(q=>{const a=map.project(q[0]),b=map.project(q[1]);return[a.x,a.y,Math.hypot(a.x-b.x,a.y-b.y)]}):[]}else ground(g,W,Hh,by)}
   const o=[VW,VH,dpr];VW=W;VH=Hh;dpr=2;EX=true;g.direction='rtl';cx=g;draw();cx=cx0;only=false;EX=false;RS=[];RN=[];[VW,VH,dpr]=o;
   g.setTransform(2,0,0,2,0,0);if(design)await frame(g,W,Hh,pin);else kit.titleBox(g,W-28,28,V.nm);
   g.setTransform(2,0,0,2,0,0);g.direction='ltr';g.textAlign='left';g.textBaseline='alphabetic';g.font='700 10px Tajawal';g.fillStyle='rgba(255,255,255,.45)';
