@@ -2,4 +2,4 @@
 - geo.json: 56 حي و279 مخطط مقروءة من واجهة البوابة المكانية لأمانة منطقة الرياض. بيانات عامة.
 - base.json: قاعدة العروض مشفّرة AES-256. المفتاح في صفحة «قاعدة خريطة الخرج» الخاصة فقط، ولا ينحط هنا أبداً. وما ينزل هنا اسم مالك ولا جوال ولو مشفّر.
 - التحديث «حدّث خريطة الخرج»: python3 tools/kharj.py
-- scene.js مبني من src/scene.js بـ three 0.170 وesbuild. القطع والحالات من alhda5/map/plots.json وalhda5/status.json.
+- scene.js مبني من src/scene.js بـ three 0.170 وesbuild. القطع والحالات من raed/plots.json وraed/status.json (صفحة صفوة الهدا الوحيدة الآن furas24.net/raed).

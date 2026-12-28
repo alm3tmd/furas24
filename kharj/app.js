@@ -8,7 +8,7 @@ const num=n=>n==null||n===''?'غير متوفر':(+n).toLocaleString('en-US',{ma
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const mob=()=>innerWidth<=760,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const J=(u,o)=>fetch(u,o).then(r=>r.ok?r.json():Promise.reject(r.status));
-const [G,HD,ST,ENC]=await Promise.all([J('geo.json?v=1'),J('../alhda5/map/plots.json').catch(()=>null),J('../alhda5/status.json',{cache:'no-cache'}).catch(()=>({})),J('base.json',{cache:'no-cache'}).catch(()=>null)]);
+const [G,HD,ST,ENC]=await Promise.all([J('geo.json?v=1'),J('../raed/plots.json').catch(()=>null),J('../raed/status.json',{cache:'no-cache'}).catch(()=>({})),J('base.json',{cache:'no-cache'}).catch(()=>null)]);
 /* ===== الألوان ===== */
 const COL={b:['أزرق','#19B4CB','#6FF2FF'],g:['ذهبي','#DDA944','#FFE0A0'],n:['أخضر','#2FA96B','#86F0B8'],o:['برتقالي','#F0913A','#FFC48A'],r:['أحمر','#D0463A','#FF9384'],s:['طوبي','#8A342C','#D98A80'],v:['بنفسجي','#6C63D6','#B9B4FF'],w:['أبيض','#C9D2DC','#FFFFFF']};
 const CAT={sale:'بيع',rent:'إيجار',amlak:'إدارة الأملاك',sold:'مباع'};
