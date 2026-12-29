@@ -316,13 +316,24 @@ let night=true,TOD=null;function mood(k){if(k!==undefined)TOD=k;const S=(l,k,v)=
 $('#bG').onclick=()=>{if(histOn)return toast('صور السنين تطلع بألوانها الأصلية');night=!night;mood()};
 map.on('style.load',()=>{map.addLayer(D3.layer);ofrLayer();syncPins();mood()});
 /* العروض اللي عليها دبوس: خط ذهبي خفيف يمشي على حدود الأرض، والدبوس يطلع بس لما تنضغط */
-function ofrLayer(){const F=L.filter(o=>!o.f&&ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n].st!=='s').map(o=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[...o.p,o.p[0]]}}));if(!F.length||map.getSource('ofr'))return;
- map.addSource('ofr',{type:'geojson',data:{type:'FeatureCollection',features:F}});
- map.addLayer({id:'ofg',type:'line',source:'ofr',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#F3D27A','line-opacity':.35,'line-blur':3,'line-width':['interpolate',['linear'],['zoom'],14,2,18,6]}});
- map.addLayer({id:'ofl',type:'line',source:'ofr',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#FFE39A','line-opacity':.95,'line-width':['interpolate',['linear'],['zoom'],14,1,18,2.6],'line-dasharray':[0,4,3]}});
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const seq=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];let k=-1,t0=0;
- const step=t=>{if(t-t0>90){t0=t;const n=(k+1)%seq.length;if(n!==k&&map.getLayer('ofl')){map.setPaintProperty('ofl','line-dasharray',seq[n]);k=n}}requestAnimationFrame(step)};requestAnimationFrame(step)}
+function ofrLayer(){const F=L.filter(o=>!o.f&&ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n].st!=='s');if(!F.length||map.getSource('ofr'))return;
+ const ln=F.map(o=>{const q=o.p,i=q.reduce((m,v,j)=>v[1]>q[m][1]?j:m,0);const r=[...q.slice(i),...q.slice(0,i)];return {type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[...r,r[0]]}}});
+ map.addSource('ofr',{type:'geojson',lineMetrics:true,data:{type:'FeatureCollection',features:ln}});
+ map.addSource('ofp',{type:'geojson',data:{type:'FeatureCollection',features:F.map(o=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[...o.p,o.p[0]]]}}))}});
+ /* لمعة ذهبية هادئة على أرض العرض */
+ map.addLayer({id:'ofx',type:'fill',source:'ofp',paint:{'fill-color':'#E9C46A','fill-opacity':.12,'fill-opacity-transition':{duration:0}}});
+ /* إطار ذهبي ثابت ناعم */
+ map.addLayer({id:'ofb',type:'line',source:'ofr',layout:{'line-join':'round'},paint:{'line-color':'#E8C77A','line-opacity':.8,'line-width':['interpolate',['linear'],['zoom'],14,1,18,2.4]}});
+ /* شعاع ضوء يلف على الحدود: هالة + خط حاد */
+ map.addLayer({id:'ofg',type:'line',source:'ofr',layout:{'line-join':'round','line-cap':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],14,8,18,26],'line-blur':['interpolate',['linear'],['zoom'],14,5,18,14],'line-gradient':'rgba(0,0,0,0)'}});
+ map.addLayer({id:'ofl',type:'line',source:'ofr',layout:{'line-join':'round','line-cap':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],14,2.4,18,6],'line-gradient':'rgba(0,0,0,0)'}});
+ const W=.3,N=60;
+ const grad=(p,rgb,amax)=>{const xs=new Set();for(let i=0;i<=N;i++)xs.add(+(i/N).toFixed(4));xs.add(+p.toFixed(4));const al=x=>{let m=0;for(const k of[-1,0,1]){const d=x-p+k;let v=0;if(d<=0&&d>=-W)v=Math.pow(1+d/W,2.2);else if(d>0&&d<.012)v=1-d/.012;m=Math.max(m,v)}return m};
+  const e=['interpolate',['linear'],['line-progress']];[...xs].sort((a,b)=>a-b).forEach(x=>{e.push(x,`rgba(${rgb},${(al(x)*amax).toFixed(3)})`)});return e};
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){map.setPaintProperty('ofl','line-gradient',grad(.5,'255,236,170',1));return}
+ let last=0;const T=4200;
+ const step=t=>{if(t-last>33&&map.getLayer('ofl')){last=t;const p=(t%T)/T;map.setPaintProperty('ofl','line-gradient',grad(p,'255,240,190',1));map.setPaintProperty('ofg','line-gradient',grad(p,'240,196,96',1));map.setPaintProperty('ofx','fill-opacity',.08+.08*(.5+.5*Math.sin(t/900)))}requestAnimationFrame(step)};requestAnimationFrame(step)}
 map.addControl(new maplibregl.ScaleControl({maxWidth:110,unit:'metric'}),'bottom-left');
 /* ===== صور السنين: كل صورة مختلفة في أرشيف Esri بتاريخ تصويرها الحقيقي (من بيانات الأرشيف نفسه للموقع هذا، 27/12/2026) ===== */
 const YRS=[['2011-12-05',10,17],['2012-09-18',13770,17],['2014-09-27',1052,19],['2017-02-07',10768,19],['2017-09-09',12576,19],['2019-07-01',16062,19],['2020-05-23',29260,19],['2021-05-27',48624,19],['2022-06-16',7110,19],['2023-03-04',12457,19],['2024-01-20',0,19]];
