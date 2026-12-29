@@ -178,7 +178,7 @@ const fitCam=()=>{const b=BEAR(),c=map.cameraForBounds([[lo0,la0],[lo1,la1]],{be
 /* الأسماء والأطوال */
 const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;/* الدبابيس: اللي يحطها المستخدم تنحفظ على جهازه، وحالات القطع لها دبابيسها */
 const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['g','معروضة'],r:['o','محجوزة'],s:['s','مباعة'],e:['b','إيجار']},U=new Map();try{JSON.parse(localStorage.getItem('hada-pins')||'[]').forEach(([n,q])=>P[n]&&PINS[q.c]&&U.set(n,q))}catch(e){}
-const pinOf=o=>!V.pn||filming&&(!filming.pin||!filming.all&&!FS.has(o.n))?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:ST[o.n]&&PINS[ST[o.n].pc]?[ST[o.n].pc,ST[o.n].pw||'']:PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
+const pinOf=o=>!V.pn||filming&&(!filming.pin||!filming.all&&!FS.has(o.n))?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n].st!=='s'?(isS(o.n)?[ST[o.n].pc,ST[o.n].pw||'']:null):PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
 function syncPins(){D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
 function savePins(){try{localStorage.setItem('hada-pins',JSON.stringify([...U]))}catch(e){}syncPins()}
 /* وش يظهر على الخريطة */
@@ -272,7 +272,7 @@ function info(n){const o=P[n];
  ${o.f?"":`<div class="act two"><button id="cB">اعرض المبنى</button><button id="cS">احفظها للتصميم</button><button id="cD">تصوير درون</button><button id="cZ">تسويق وفرز</button></div>`+pinRow([n])}
  <p class="src">${o.x?'هذي القطعة ظاهرة مجزأة نصفين في خريطة بلدي. ':''}الأطوال مقاسة من خريطة بلدي الرسمية، والمرجع النهائي الصك.${o.f?' شكل المبنى تصوّر، مو تصميم معتمد.':' المبنى تصوّر جمالي فقط.'}</p>`;
  el.classList.add('on');document.body.classList.add('op');$('#hint').style.opacity=0;el.querySelector('.x').onclick=close;if(!o.f){$('#cB').onclick=()=>build(n);$('#cS').onclick=()=>shot(true);btn();$('#cZ').onclick=()=>panel();$('#cD').onclick=()=>film.panel(true);pinBind(el,[n],()=>{const t=el.scrollTop;info(n);el.scrollTop=t;light(o)})}$('#cp').onclick=()=>copy(tx,'نسخت بيانات القطعة');history.replaceState(null,'',hn?location.pathname:'?p='+n);elev(o.c).then(v=>{const c=$('#ev');if(c&&sel===o.n)c.textContent=v==null?'غير متوفر':v+' م فوق سطح البحر'})}
-function open(n,fly=true,withB=false){const o=P[n];if(!o)return toast('ما فيه قطعة بهالرقم، الأرقام من 1 إلى 660');if(multi)setMulti(false);bld=withB;stop();sel=o.n;map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o))]));info(n);const el=$('#card');
+function open(n,fly=true,withB=false){const o=P[n];if(!o)return toast('ما فيه قطعة بهالرقم، الأرقام من 1 إلى 660');if(multi)setMulti(false);bld=withB;stop();sel=o.n;syncPins();map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o))]));info(n);const el=$('#card');
  clearTimeout(open.t);D3.select(null);
  const fire=()=>{if(sel===o.n){light(o);draw()}};
  let d=0;o.p.forEach(q=>d=Math.max(d,Math.abs(q[0]-o.c[0])*.913,Math.abs(q[1]-o.c[1])));const px=Math.min(VW*(mob()?.5:.3),VH*(mob()?.24:.34)),zz=Math.min(19.4,Math.log2(px*360/512/(d*2/.913))),pad=mob()?{top:170,bottom:VH*.4,left:0,right:0}:{left:290,top:150,bottom:0,right:0};
@@ -287,7 +287,7 @@ function build(n){const o=P[n];if(!o)return;if(multi)return pick(n,true);if(o.f)
 map.on('contextmenu',e=>{const f=map.queryRenderedFeatures(e.point,{layers:['pf']})[0];if(f&&Date.now()-build.t>700||f&&!build.t){build.t=Date.now();build(f.properties.n)}});
 {let t=0,p=null;const c=map.getCanvas();c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('touchstart',e=>{clearTimeout(t);if(e.touches.length!==1)return;const q=e.touches[0];p=[q.clientX,q.clientY];t=setTimeout(()=>{const f=map.queryRenderedFeatures(p,{layers:['pf']})[0];if(f&&!(Date.now()-build.t<900)){build.t=Date.now();navigator.vibrate&&navigator.vibrate(25);build(f.properties.n)}},560)},{passive:true});
  c.addEventListener('touchmove',e=>{const q=e.touches[0];if(p&&Math.hypot(q.clientX-p[0],q.clientY-p[1])>9)clearTimeout(t)},{passive:true});['touchend','touchcancel'].forEach(k=>c.addEventListener(k,()=>clearTimeout(t)))}
-function close(){if(multi)return setMulti(false);sel=null;bld=false;clearTimeout(open.t);D3.select(null);map.getSource('sel').setData(FC([]));$('#card').classList.remove('on');document.body.classList.remove('op');history.replaceState(null,'',location.pathname);draw()}
+function close(){if(multi)return setMulti(false);sel=null;syncPins();bld=false;clearTimeout(open.t);D3.select(null);map.getSource('sel').setData(FC([]));$('#card').classList.remove('on');document.body.classList.remove('op');history.replaceState(null,'',location.pathname);draw()}
 map.on('click','pf',e=>{if(Date.now()-build.t<900)return;const n=e.features[0].properties.n;if(!multi&&(e.originalEvent.ctrlKey||e.originalEvent.metaKey))setMulti(true);if(multi)return pick(n);if(n!==sel)open(n,true);else if(bld){bld=false;light(P[n]);btn()}});map.on('mouseenter','pf',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pf',()=>map.getCanvas().style.cursor='');
 $('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();$('#q').blur();if(!v)return;if(!multi)return open(+v,'orbit');let k=0;(v.match(/\d+(\s*-\s*\d+)?/g)||[]).forEach(t=>{let[a,b]=t.split('-').map(Number);b=b||a;if(a>b)[a,b]=[b,a];for(let n=a;n<=Math.min(b,660);n++)if(P[n]&&!P[n].f&&!ms.has(n)){ms.set(n,{});k++}});$('#q').value='';lightAll();mcard();k?$('#mV').click():toast('ما فيه أراضي جديدة بهالأرقام')};
 const tg=(b,on)=>$(b).setAttribute('aria-pressed',on);
@@ -314,7 +314,15 @@ let night=true,TOD=null;function mood(k){if(k!==undefined)TOD=k;const S=(l,k,v)=
  const nn=TOD?TOD==='n':night;S('nt','fill-color','#0A2145');S('sat','raster-brightness-max',nn?.74:1);S('sat','raster-saturation',nn?-.2:.04);S('sat','raster-contrast',nn?.16:.08);S('nt','fill-opacity',nn?.32:0);S('pf','fill-opacity',nn?['interpolate',['linear'],['zoom'],14,.62,17,.44,20,.34]:['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]);
  if(map.setSky)map.setSky(nn?{'sky-color':'#071a33','horizon-color':'#2a4468','fog-color':'#13294a','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75}:{'sky-color':'#7db4e0','horizon-color':'#e8eef2','fog-color':'#dfe6ea','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.8});D3.setNight(nn)}
 $('#bG').onclick=()=>{if(histOn)return toast('صور السنين تطلع بألوانها الأصلية');night=!night;mood()};
-map.on('style.load',()=>{map.addLayer(D3.layer);syncPins();mood()});
+map.on('style.load',()=>{map.addLayer(D3.layer);ofrLayer();syncPins();mood()});
+/* العروض اللي عليها دبوس: خط ذهبي خفيف يمشي على حدود الأرض، والدبوس يطلع بس لما تنضغط */
+function ofrLayer(){const F=L.filter(o=>!o.f&&ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n].st!=='s').map(o=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[...o.p,o.p[0]]}}));if(!F.length||map.getSource('ofr'))return;
+ map.addSource('ofr',{type:'geojson',data:{type:'FeatureCollection',features:F}});
+ map.addLayer({id:'ofg',type:'line',source:'ofr',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#F3D27A','line-opacity':.35,'line-blur':3,'line-width':['interpolate',['linear'],['zoom'],14,2,18,6]}});
+ map.addLayer({id:'ofl',type:'line',source:'ofr',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#FFE39A','line-opacity':.95,'line-width':['interpolate',['linear'],['zoom'],14,1,18,2.6],'line-dasharray':[0,4,3]}});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const seq=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];let k=-1,t0=0;
+ const step=t=>{if(t-t0>90){t0=t;const n=(k+1)%seq.length;if(n!==k&&map.getLayer('ofl')){map.setPaintProperty('ofl','line-dasharray',seq[n]);k=n}}requestAnimationFrame(step)};requestAnimationFrame(step)}
 map.addControl(new maplibregl.ScaleControl({maxWidth:110,unit:'metric'}),'bottom-left');
 /* ===== صور السنين: كل صورة مختلفة في أرشيف Esri بتاريخ تصويرها الحقيقي (من بيانات الأرشيف نفسه للموقع هذا، 27/12/2026) ===== */
 const YRS=[['2011-12-05',10,17],['2012-09-18',13770,17],['2014-09-27',1052,19],['2017-02-07',10768,19],['2017-09-09',12576,19],['2019-07-01',16062,19],['2020-05-23',29260,19],['2021-05-27',48624,19],['2022-06-16',7110,19],['2023-03-04',12457,19],['2024-01-20',0,19]];
