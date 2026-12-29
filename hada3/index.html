@@ -227,7 +227,7 @@ function reSt(){map.getSource('pl').setData(FC(L.map(o=>feat(o,ring(o.p)))));con
  map.getSource('so').setData(FC(L.filter(o=>o.st==='s').flatMap(o=>o.p.length>3?[[o.p[0],o.p[2]],[o.p[1],o.p[3]]].map(c=>feat(o,{type:'LineString',coordinates:c})):[])));cnt();syncPins();if(sel&&P[sel])light(P[sel]);draw()}
 function savePins(){syncPins()}
 /* وش يظهر على الخريطة */
-const V={no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1,bm:1,pn:1};let multi=false,FS=null,filming=false,histOn=false;const ms=new Map(),isS=n=>FS?FS.has(n):multi?ms.has(n):sel===n,picked=()=>multi?[...ms.keys()]:sel?[sel]:[],gotB=n=>multi?!!(ms.get(n)||{}).b:bld;
+const V={no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1,bm:1,pn:1,hb:1};let multi=false,FS=null,filming=false,histOn=false;const ms=new Map(),isS=n=>FS?FS.has(n):multi?ms.has(n):sel===n,picked=()=>multi?[...ms.keys()]:sel?[sel]:[],gotB=n=>multi?!!(ms.get(n)||{}).b:bld;
 let film=null,HL=false;let only=false,sel=null,focus=null,dpr=1,VW=innerWidth,VH=innerHeight;const D3=Hada3D.create(maplibregl,MID,L);if(G.built&&D3.houses){const BS=new Set(G.built.map(String));D3.houses(L.filter(o=>!o.f&&BS.has(String(o.n))))}for(const k in SKIND)D3.setKind(SKIND[k],STP[k][0],STP[k][1]);window.__d3=D3;
 const size=()=>{VW=innerWidth;VH=innerHeight;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};size();addEventListener('resize',()=>{size();draw()});
 const H=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -326,12 +326,12 @@ function mcard(){const el=$('#card'),l=[...ms];el.classList.add('on');document.b
 /* إطار يضم كل المحدد */
 function span(){const p=picked().flatMap(n=>P[n].p),k=Math.cos(MID[1]*Math.PI/180),x=p.map(v=>v[0]),y=p.map(v=>v[1]),c=[(Math.min(...x)+Math.max(...x))/2,(Math.min(...y)+Math.max(...y))/2];const d=2*Math.max(...p.map(v=>Math.hypot((v[0]-c[0])*k,v[1]-c[1])));return{c,z:px=>Math.log2(px*360/512/(d/k))}}
 /* ===== التسويق والفرز ===== */
-const OPT=[['no','أرقام الأراضي المحددة'],['ar','المساحات'],['on','أرقام الأراضي الثانية'],['od','أطوال الأراضي الثانية'],['st','أسماء الشوارع'],['fc','المرافق وأسماؤها'],['nm','اسم المخطط'],['bm','الشعاع'],['pn','الدبابيس']];
+const OPT=[['no','أرقام الأراضي المحددة'],['ar','المساحات'],['on','أرقام الأراضي الثانية'],['od','أطوال الأراضي الثانية'],['st','أسماء الشوارع'],['fc','المرافق وأسماؤها'],['nm','اسم المخطط'],['bm','الشعاع'],['pn','الدبابيس'],['hb','المباني']];
 const PRE={all:{no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1},one:{no:1,ar:1,on:0,od:0,st:1,fc:1,nm:1},mk:{no:0,ar:1,on:0,od:0,st:0,fc:0,nm:0}};
 function panel(on=!$('#fz').classList.contains('on')){const el=$('#fz');el.classList.toggle('on',on);tg('#bZ',on);const mv=$('#mV');if(on&&!panel.o&&mv)setTimeout(()=>$('#mV')&&$('#mV').click());panel.o=on;if(!on)return;film&&film.panel(false);const is=k=>Object.entries(PRE[k]).every(([a,b])=>V[a]===b);
  el.innerHTML=`<h2><span>وش يظهر على الخريطة</span><button aria-label="إغلاق">×</button></h2><div class="ps">${[['all','كل شي'],['one','المحدد فقط'],['mk','تسويق']].map(([k,t])=>`<button data-p="${k}" aria-pressed="${is(k)}">${t}</button>`).join('')}</div>${OPT.map(([k,t])=>`<button class="sw" role="switch" data-v="${k}" aria-checked="${!!V[k]}"><span>${t}</span><i></i></button>`).join('')}`;
  el.querySelector('h2 button').onclick=()=>panel(false);el.onclick=e=>{const b=e.target.closest('[data-p],[data-v]');if(!b)return;if(b.dataset.p)Object.assign(V,PRE[b.dataset.p]);else V[b.dataset.v]=V[b.dataset.v]?0:1;setV();if(b.dataset.p==='mk'&&!picked().length)toast('الحين اضغط الأرض اللي تبي تسوّقها')}}
-function setV(){syncPins();tg('#bL',!!V.od);document.body.classList.toggle('nn',!V.nm);D3.showFac(!!V.fc);if($('#fz').classList.contains('on')){const t=$('#fz').scrollTop;panel(true);$('#fz').scrollTop=t}if(multi){lightAll();mcard()}else if(sel){info(sel);if(!P[sel].f)light(P[sel])}if(!V.no&&!multi)$('#q').value='';draw()}
+let HB0=1;function setV(){if(V.hb!==HB0){HB0=V.hb;const BS=new Set((G.built||[]).map(String));D3.houses(V.hb?L.filter(o=>!o.f&&BS.has(String(o.n))):[])}syncPins();tg('#bL',!!V.od);document.body.classList.toggle('nn',!V.nm);D3.showFac(!!V.fc);if($('#fz').classList.contains('on')){const t=$('#fz').scrollTop;panel(true);$('#fz').scrollTop=t}if(multi){lightAll();mcard()}else if(sel){info(sel);if(!P[sel].f)light(P[sel])}if(!V.no&&!multi)$('#q').value='';draw()}
 $('#bM').onclick=()=>setMulti(!multi);$('#bZ').onclick=()=>panel();
 function info(n){const o=P[n];
  const D=ST[n]||{},kind=o.f?FAC[o.t][0]:o.t==='g'?'قطعة تجارية':'قطعة سكنية',url=`${location.origin}/hada3/?p=${n}`,hn=!V.no,area=(o.a).toLocaleString('en-US');
