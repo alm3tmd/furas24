@@ -270,6 +270,15 @@ export function create(maplibregl,mid,plots){
   if(LF.people&&folk){busy=true;let i=0;walks.forEach(w=>{w.s+=w.v*LF.sp*dt*w.d;if(w.s>w.h){w.s=w.h;w.d=-1}if(w.s<-w.h){w.s=-w.h;w.d=1}const x=w.o[0]+w.u[0]*w.s,y=w.o[1]+w.u[1]*w.s,b=Math.abs(Math.sin(t*6+w.ph))*.05;D0.position.set(x,y,.95+b);D0.rotation.set(0,0,0);D0.scale.set(1,1,1);D0.updateMatrix();folk.b.setMatrixAt(i,D0.matrix);D0.position.z=1.72+b;D0.updateMatrix();folk.h.setMatrixAt(i,D0.matrix);i++});folk.b.count=folk.h.count=i;folk.b.instanceMatrix.needsUpdate=folk.h.instanceMatrix.needsUpdate=true}else if(folk)folk.b.count=folk.h.count=0;
   return busy}
  /* المحلات على الأراضي التجارية: list = [[o,q,FL]] */
+ function houses(list){houseG.clear();if(!list.length)return;
+   const tex=canvas(128,128,g=>{g.fillStyle='#d9ccb4';g.fillRect(0,0,128,128);g.fillStyle='#bfae92';g.fillRect(0,60,128,6);for(let r=0;r<2;r++)for(let c=0;c<3;c++){const lit=(r+c)%3!==1;g.fillStyle=lit?'#ffcf7a':'#3a4350';g.fillRect(14+c*40,14+r*64,22,30)}});tex.wrapS=T.RepeatWrapping;
+   const side=new T.MeshBasicMaterial({map:tex,color:0xffffff}),top=new T.MeshBasicMaterial({color:0xe9e1d2}),bot=new T.MeshBasicMaterial({color:0x8a7f6c});
+   const geo=new T.BoxGeometry(1,1,1);const im=new T.InstancedMesh(geo,[side,side,side,side,top,bot],list.length);const M=new T.Matrix4(),Q=new T.Quaternion(),Z=new T.Vector3(0,0,1);let k=0;
+   const par=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshBasicMaterial({color:0xf3ecdf}),list.length);
+   list.forEach((o,i)=>{const F=frame(o);if(F.w<6||F.d<6)return;const w=Math.min(F.w*.78,28),d=Math.min(F.d*.66,26),h=((o.n*7919)%10)<2?4.2:7.4;
+    Q.setFromAxisAngle(Z,F.a);M.compose(new T.Vector3(F.ctr[0],F.ctr[1],.32+h/2),Q,new T.Vector3(w,d,h));im.setMatrixAt(k,M);
+    M.compose(new T.Vector3(F.ctr[0],F.ctr[1],.32+h+.45),Q,new T.Vector3(w*.98,d*.98,.9));par.setMatrixAt(k,M);k++});
+   im.count=k;par.count=k;im.instanceMatrix.needsUpdate=true;par.instanceMatrix.needsUpdate=true;im.frustumCulled=false;par.frustumCulled=false;houseG.add(im,par);map&&map.triggerRepaint()}
  function setShops(list,opt={}){shopG.clear();const P=[],W=[];list.forEach(([o,q,FL],k)=>{const F=frame(o),fw=q%2?F.d:F.w,fd=q%2?F.w:F.d;if(fw<8||fd<8)return;const g=new T.Group(),h=new T.Group();g.position.set(F.ctr[0],F.ctr[1],.32);g.rotation.z=F.a;h.rotation.z=q*Math.PI/2;g.add(h);
    const bw=Math.min(fw*.86,64),bd=Math.min(Math.max(10,fd*.5),24),off=Math.max(0,fd/2-bd/2-7.5);const b=shop(bw,bd,FL,k+(o.n|0));b.position.set(0,off,0);h.add(b);shopG.add(g);g.updateMatrixWorld(true);
    const n=Math.floor((bw-2)/2.9),y=off-bd/2-3.2;for(let i=0;i<n;i++)if(rnd()<.62){const v=new T.Vector3(-bw/2+1.6+i*2.9,y,0).applyMatrix4(h.matrixWorld),a=F.a+q*Math.PI/2+Math.PI/2+(rnd()<.5?0:Math.PI);P.push([v.x,v.y,a,CARC[Math.floor(rnd()*CARC.length)]])}
@@ -278,12 +287,14 @@ export function create(maplibregl,mid,plots){
   if(!parked)parked=carSet(400,false);P.slice(0,400).forEach(([x,y,a,c],i)=>putCar(parked,i,x,y,a,.32,c));parkedN=Math.min(400,P.length);setCount(parked,LF.park?parkedN:0);
   walks=W;if(!folk){folk={b:IM(bodyG,bodyM,200),h:IM(headG,headM,200)};lifeG.add(folk.b,folk.h)}walks.slice(0,200).forEach((w,i)=>{C0.setHex(w.c);folk.b.setColorAt(i,C0)});walks=walks.slice(0,200);folk.b.instanceColor&&(folk.b.instanceColor.needsUpdate=true);
   map&&map.triggerRepaint()}
+ /* البيوت القائمة: فلل بسيطة بإضاءة نوافذ دافية، كلها في رسمة وحدة عشان الأداء */
+ const houseG=new T.Group();scene.add(houseG);
  const api={
   layer:{id:'t3',type:'custom',renderingMode:'3d',
    onAdd(m,gl){map=m;R=new T.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});R.autoClear=false;R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NoToneMapping;api.setNight(night)},
    render(gl,a){const now=clk(),m=a&&a.defaultProjectionData?a.defaultProjectionData.mainMatrix:a;cam.projectionMatrix.fromArray(m).multiply(L0);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     size=[gl.drawingBufferWidth,gl.drawingBufferHeight];pxm=size[1]*1.35;const dp=size[0]/map.getContainer().clientWidth;const z=map.getZoom(),lw=Math.min(1.25,Math.max(.32,.32+(z-16.6)*.36));lineMats.forEach(l=>{l.resolution.set(size[0]/dp,size[1]/dp);l.linewidth=(l.userData.w||(l.userData.w=l.linewidth))*lw});
-    const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;lp.visible=night&&z>14.6&&!past;facG.visible=facOn&&!past&&!calmOn;shopG.visible=shopG.userData.on!==false&&!past&&!calmOn;lifeG.visible=!past;
+    const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;lp.visible=night&&z>14.6&&!past;facG.visible=facOn&&!past&&!calmOn;shopG.visible=shopG.userData.on!==false&&!past&&!calmOn;houseG.visible=!past&&!calmOn;lifeG.visible=!past;
     beams.forEach(b=>stepBeam(b,now));old=old.filter(b=>{if(stepBeam(b,now)){drop(b);return false}return true});
     const br=map.getBearing()*Math.PI/180;const ph=map.getPitch()*Math.PI/180,th=(Math.PI/2-ph)*.82,mpp=71456/Math.pow(2,z);vu.v.value.set(0,-Math.sin(ph+th),Math.cos(ph+th));pins.forEach((p,i)=>{const t=now/1000,k=p.s*Math.max(1,Math.min(7,46*mpp/(p.s*2.85))),B=beams.get(p.n);p.q.ring.uniforms.t.value=t;p.b.scale.setScalar(k);p.b.rotation.set(-th,0,-br);
      const up=B&&B.v;p.g.position.set(up?B.at[0]:p.c[0],up?B.at[1]:p.c[1],up?B.at[2]*B.v.scale.z:.3);p.b.position.z=k*(.05+.045*Math.sin(t*1.7+i));p.rg.visible=!up;p.rg.scale.setScalar(k*1.42)});
@@ -299,7 +310,7 @@ export function create(maplibregl,mid,plots){
   /* للمخرج: تحكم الشعاع والساعة */
   fx(o){Object.assign(FX,o);map&&map.triggerRepaint()},replay(){beams.forEach(b=>b.t0=clk());map&&map.triggerRepaint()},clock(t){CK=t},drive(o){DR=o},clear(){beams.forEach(drop);old.forEach(drop);beams.clear();old=[]},
   setNight(v){night=v;hemi.intensity=v?1.15:1.9;hemi.color.set(v?0xb4c2dc:0xffffff);sun.intensity=v?.9:2.1;sun.color.set(v?0xaec6ee:0xfff2dc);winMats.forEach(m=>m.emissiveIntensity=v?1.25:0);glows.forEach(g=>g.visible=v);if(scene.userData.lamps)scene.userData.lamps.visible=v;map&&map.triggerRepaint()},
-  shops:setShops,
+  shops:setShops,houses,
   life(o){const{streets,shops,...r}=o;Object.assign(LF,r);if(streets)roads(streets);if((LF.cars||LF.trails)&&!movers.length&&lanes.length)buildMovers();if(parked)setCount(parked,LF.park?parkedN:0);if(shops!==undefined)shopG.userData.on=!!shops;stepLife.t=0;map&&map.triggerRepaint()},
   lanesN(){return lanes.length},lifeInfo(){return{movers:movers.length,mc:moving&&moving.b.count,pc:parked&&parked.b.count,wk:walks.length}},
   past(v){past=v;map&&map.triggerRepaint()},showFac(v){facOn=v;map&&map.triggerRepaint()},calm(v){calmOn=!!v;map&&map.triggerRepaint()}
