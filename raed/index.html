@@ -256,7 +256,9 @@ function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,V
 map.on('movestart',()=>{MV=true});map.on('moveend',()=>{if(CAMV)return;MV=false;filming||requestAnimationFrame(draw)});map.on('move',()=>filming||draw());map.on('rotateend',()=>{if(!filming)setTimeout(()=>{if(!map.isMoving()){FX.clear();draw()}},420)});map.on('moveend',()=>{if(!filming&&!map.isRotating()&&FX.b!==map.getBearing()){FX.b=map.getBearing();setTimeout(()=>{if(!map.isMoving()){FX.clear();draw()}},420)}});map.on('resize',draw);map.on('load',draw);map.on('rotate',()=>$('#nd').style.transform=`rotate(${-map.getBearing()}deg)`);
 /* عدادات وفلترة */
 const cnt=()=>{const c={a:0,o:0,r:0,s:0,e:0};L.forEach(o=>{if(!o.st)return;if(ofr(o)&&o.st!=='o')c.o++;else c[o.st]++});$('#lg').innerHTML=Object.entries(STAT).filter(([k])=>k!=='e'||c.e).map(([k,v])=>`<button data-k="${k}" style="--c:${v[1]}" aria-pressed="${focus===k}"><b>${c[k]}</b><i></i>${v[0]}</button>`).join('')};cnt();
-const lg={dn:0};$('#lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;focus=focus===b.dataset.k?null:b.dataset.k;cnt();
+const lg={dn:0,pn:null};$('#lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;focus=focus===b.dataset.k?null:b.dataset.k;cnt();
+ /* معروضة = وضع ليلي تلقائي، ولما تطفيها يرجع الوضع اللي كنت عليه */
+ if(focus==='o'&&lg.pn===null&&!histOn){lg.pn=night;lg.pt=TOD;night=true;mood(null)}else if(focus!=='o'&&lg.pn!==null){night=lg.pn;mood(lg.pt===undefined?null:lg.pt);lg.pn=null}
  /* معروضة: مثل أول — الأراضي كلها تطفى، ويبقى إطار العروض الذهبي ولمعة خفيفة فوق الأرض الليلية وإنارة الشوارع */
  if(!map.getSource('ofr'))ofrLayer();const on=focus==='o';
  const fl=on?['==',['get','st'],'__']:focus?['==',['get','st'],focus]:null;PL.forEach(i=>map.setFilter(i,fl));
