@@ -161,7 +161,7 @@ const FAC={mq:['مسجد','#C6AF9B'],pk:['حديقة عامة','#2FA96B'],ed:['�
 /* لون التوهج لكل لون أرض */
 const GLOW={'#F4A259':'#FFD3A3','#9B7FE8':'#D9CCFF','#E5615A':'#FFB3AC','#4FC27A':'#B6F5CB','#19B4CB':'#6FF2FF','#DDA944':'#FFE0A0','#F0913A':'#FFC48A','#6A2320':'#C9695E','#3FA7E8':'#A6E2FF','#D0463A':'#FF9384','#C6AF9B':'#F0E2D4','#2FA96B':'#86F0B8','#3B8FD9':'#A3D4FF','#3E58C6':'#9FB2FF'};
 const COM='#D0463A',DIR={'ش':'الشمال','ج':'الجنوب','ق':'الشرق','غ':'الغرب'};
-const [G,ST]=await Promise.all([fetch('plots.json').then(r=>r.json()),fetch('status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
+const [G,ST]=await Promise.all([fetch('plots.json?v=20261229b').then(r=>r.json()),fetch('status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
 const P={};for(const n in G.plots){const[t,p,c,a,s,x]=G.plots[n];P[n]={n:isNaN(+n)?n:+n,t,p,c,a,s,x,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
 /* حالة ولون كل أرض تتغير من هنا، وتنحفظ في متصفحك */
 const SO=(()=>{try{return JSON.parse(localStorage.getItem('hada-st3')||'{}')}catch(e){return{}}})();for(const n in SO)if(P[n]&&!P[n].f&&STAT[SO[n]])P[n].st=SO[n];
