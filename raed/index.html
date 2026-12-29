@@ -97,6 +97,7 @@ body.nn .brand .bx{display:none}body.nn .brand{grid-template-columns:auto;justif
  .card{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:46vh;padding:12px}.hd strong{font-size:28px}.card table{margin-top:6px}td{padding:4px 2px}
  body.op .tb,body.op .hint,body.op .time{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.spot::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 55%,transparent 45%,rgba(2,7,14,.62) 100%),linear-gradient(180deg,rgba(211,177,110,.10),transparent 22%);animation:spIn 1.6s ease both}@keyframes spIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){body.spot::after{animation:none}}
 </style></head><body>
 <div class="ld" id="ld"><img src="/brand/furas-logo-600.png" alt="جاري التحميل"></div>
 <div id="map" aria-label="خريطة مخطط صفوة الهدا"></div><div id="cmp"></div><canvas id="lab"></canvas>
@@ -110,7 +111,7 @@ body.nn .brand .bx{display:none}body.nn .brand{grid-template-columns:auto;justif
  <button class="gl" id="bS" aria-pressed="true" aria-label="القمر الصناعي"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>القمر الصناعي</span></button>
  <button class="gl" id="b3" aria-pressed="false" aria-label="منظر مائل"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>منظر مائل</span></button>
  <button class="gl" id="bT" aria-pressed="false" aria-label="تصوير درون"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg><span>تصوير درون</span></button>
- <button class="gl" id="bG" aria-pressed="true" aria-label="ليل أو نهار"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>وضع الليل</span></button>
+ <button class="gl" id="bO" aria-pressed="false" aria-label="إبراز العروض"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 16.8 6.1 20.5l1.7-6.7L2.5 9.4l6.9-.5z"/></svg><span>العروض</span></button><button class="gl" id="bG" aria-pressed="true" aria-label="ليل أو نهار"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>وضع الليل</span></button>
  <button class="gl" id="bH" aria-pressed="false" aria-label="صور السنين"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg><span>صور السنين</span></button>
  <button class="gl" id="bK" aria-label="نزّل صورة 4K"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>صورة 4K</span></button>
  <button class="gl" id="bF" aria-label="المخطط كامل"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>المخطط كامل</span></button>
@@ -179,7 +180,7 @@ const fitCam=()=>{const b=BEAR(),c=map.cameraForBounds([[lo0,la0],[lo1,la1]],{be
 const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;/* الدبابيس: اللي يحطها المستخدم تنحفظ على جهازه، وحالات القطع لها دبابيسها */
 const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['g','معروضة'],r:['o','محجوزة'],s:['s','مباعة'],e:['b','إيجار']},U=new Map();try{JSON.parse(localStorage.getItem('hada-pins')||'[]').forEach(([n,q])=>P[n]&&PINS[q.c]&&U.set(n,q))}catch(e){}
 const pinOf=o=>!V.pn||filming&&(!filming.pin||!filming.all&&!FS.has(o.n))?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n].st!=='s'?(isS(o.n)?[ST[o.n].pc,ST[o.n].pw||'']:null):PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
-function syncPins(){D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
+function syncPins(){if(spot&&map.getSource('dim'))map.getSource('dim').setData(spotMask());D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
 function savePins(){try{localStorage.setItem('hada-pins',JSON.stringify([...U]))}catch(e){}syncPins()}
 /* وش يظهر على الخريطة */
 const V={no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1,bm:1,pn:1};let multi=false,FS=null,filming=false,histOn=false;const ms=new Map(),isS=n=>FS?FS.has(n):multi?ms.has(n):sel===n,picked=()=>multi?[...ms.keys()]:sel?[sel]:[],gotB=n=>multi?!!(ms.get(n)||{}).b:bld;
@@ -201,7 +202,7 @@ function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,V
  /* حارس المسافات: كل كتابة تحجز مكانها مع فراغ حولها، واللي بعدها ما تلمسها */
  const TK=RS.slice(),wide=(t,f)=>{cx.font=`800 ${f}px Tajawal,sans-serif`;return cx.measureText(t).width},free=(t,x,y,f,a=0,pad=.35)=>{const w=wide(t,f)+f*pad*2,h=f*(1+pad*2),c=Math.abs(Math.cos(a)),d=Math.abs(Math.sin(a)),ew=(w*c+h*d)/2,eh=(w*d+h*c)/2;const n=Math.max(1,Math.round(w/h)),ps=[];for(let i=0;i<n;i++){const u=(i+.5)/n*w-w/2;ps.push([x+Math.cos(a)*u,y+Math.sin(a)*u,h/2])}/* داخل الشاشة كاملة */if(EX&&(x-ew<14||x+ew>W-14||y-eh<10||y+eh>Hh-10))return false;for(const q of TK){if(q.length===4){if(ps.some(p=>p[0]+p[2]>q[0]&&p[0]-p[2]<q[2]&&p[1]+p[2]>q[1]&&p[1]-p[2]<q[3]))return false}else if(ps.some(p=>Math.abs(p[0]-q[0])<p[2]+q[2]&&Math.abs(p[1]-q[1])<p[2]+q[2]))return false}TK.push(...ps);return true};
  let nb=false;for(const o of LS()){if(!nb&&!isS(o.n)){nb=true;TK.push(...RN)}/* كتابات الجيران ما تدخل على شعار الحقوق */const c=pr(o.c);if(c[0]<-400||c[1]<-400||c[0]>W+400||c[1]>Hh+400)continue;const v=o.p.map(pr),k=v.length;let mn=1e9;for(let i=0;i<k;i++)mn=Math.min(mn,o.s[i][0]<13?1e9:H(v[i],v[(i+1)%k]));
-  const S=isS(o.n);if(only&&!S)continue;if(focus&&o.st!==focus&&!S)continue;if(c[1]<far)continue;if(mn<19&&!S)continue;if(!S&&!o.f&&hid(c[0],c[1]))continue;/* الأطوال مدهونة على الأرض بالمتر: مكانها واتجاهها من الأرض نفسها، ما تتحرك مع لفة الشاشة */
+  const S=isS(o.n);if(only&&!S)continue;if(focus&&o.st!==focus&&!S)continue;if(spot&&!S&&!isOff(o))continue;if(c[1]<far)continue;if(mn<19&&!S)continue;if(!S&&!o.f&&hid(c[0],c[1]))continue;/* الأطوال مدهونة على الأرض بالمتر: مكانها واتجاهها من الأرض نفسها، ما تتحرك مع لفة الشاشة */
   const kx=111320*Math.cos(o.c[1]*Math.PI/180),ky=110574,sd=o.s.filter(q=>q[0]>=13).map(q=>q[0]),ms0=Math.min(...(sd.length?sd:[13])),mpp=71456/Math.pow(2,z),ED=[];
   if((S||V.od)&&!(filming&&mn<40))for(let i=0;i<k;i++){const a=o.p[i],b=o.p[(i+1)%k],L0=o.s[i][0],t=L0+' م';let ex=(b[0]-a[0])*kx,ey=(b[1]-a[1])*ky;const el=Math.hypot(ex,ey);if(el<2)continue;ex/=el;ey/=el;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;let ix=-ey,iy=ex;if((o.c[0]-mx)*kx*ix+(o.c[1]-my)*ky*iy<0){ix=-ix;iy=-iy}const hf=Math.abs((o.c[0]-mx)*kx*ix+(o.c[1]-my)*ky*iy),fs=Math.min(ms0*(S?.1:.085),5.5,el/(t.length*.62),hf*.36),pxh=fs/mpp;if(pxh<(EX?6.4:8.5))continue;
    const io=S?hf*.175:o.s[i][2]?0:2.7,d=io+fs*1.12;ED.push({t,mx,my,ix,iy,fs,d,hf,in:d+fs*.72,i,nb:o.s[i][2]})}
@@ -334,6 +335,19 @@ function ofrLayer(){const F=L.filter(o=>!o.f&&ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n]
  if(reduce){map.setPaintProperty('ofl','line-gradient',grad(.5,'255,236,170',1));return}
  let last=0;const T=4200;
  const step=t=>{if(t-last>33&&map.getLayer('ofl')){last=t;const p=(t%T)/T;map.setPaintProperty('ofl','line-gradient',grad(p,'255,240,190',1));map.setPaintProperty('ofg','line-gradient',grad(p,'240,196,96',1));map.setPaintProperty('ofx','fill-opacity',.08+.08*(.5+.5*Math.sin(t/900)))}requestAnimationFrame(step)};requestAnimationFrame(step)}
+/* زر «العروض»: النور يطفي شوي، والعروض تتوضح بالذهبي، وتصوير سينمائي هادئ */
+let spot=false,spotT=0;const isOff=o=>!o.f&&ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n].st!=='s';
+function spotMask(){const holes=L.filter(o=>isOff(o)||isS(o.n)).map(o=>{const r=[...o.p,o.p[0]];return r});return {type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[46.8,23.7],[47.8,23.7],[47.8,24.5],[46.8,24.5],[46.8,23.7]],...holes]}}]}}
+function spotOn(on){on=!!on;if(on&&!L.some(isOff))return toast('ما فيه عروض عليها دبوس للحين');spot=on;tg('#bO',on);document.body.classList.toggle('spot',on);if(!map.getSource('ofr'))ofrLayer();
+ if(!map.getSource('dim')){map.addSource('dim',{type:'geojson',data:spotMask()});map.addLayer({id:'dim',type:'fill',source:'dim',paint:{'fill-color':'#030912','fill-opacity':0,'fill-opacity-transition':{duration:1600}}},map.getLayer('ofx')?'ofx':undefined)}else map.getSource('dim').setData(spotMask());
+ map.setPaintProperty('dim','fill-opacity',on?.8:0);
+ if(map.getLayer('sat')){map.setPaintProperty('sat','raster-brightness-max-transition',{duration:1600});map.setPaintProperty('sat','raster-brightness-max',on?.42:1)}
+ if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on?1:.8);map.setPaintProperty('ofb','line-width',['interpolate',['linear'],['zoom'],14,on?1.6:1,18,on?3.4:2.4])}
+ clearTimeout(spotT);draw();if(!on)return;
+ const fs=L.filter(isOff);let x0=180,y0=90,x1=-180,y1=-90;fs.forEach(o=>o.p.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}));
+ if(still)return;const b=BEAR();const cam=map.cameraForBounds([[x0,y0],[x1,y1]],{padding:mob()?{top:130,bottom:120,left:20,right:20}:{top:110,bottom:70,left:80,right:240},bearing:b-18})||{};map.flyTo({center:cam.center||map.getCenter(),zoom:Math.min(18.6,(cam.zoom||16)+.55),pitch:58,bearing:b-18,duration:3200,curve:1.4,essential:true});
+ map.once('moveend',()=>{if(!spot)return;spotT=setTimeout(()=>{if(spot)map.easeTo({bearing:map.getBearing()+26,duration:14000,easing:t=>t*(2-t)})},300)})}
+$('#bO').onclick=()=>spotOn(!spot);
 map.addControl(new maplibregl.ScaleControl({maxWidth:110,unit:'metric'}),'bottom-left');
 /* ===== صور السنين: كل صورة مختلفة في أرشيف Esri بتاريخ تصويرها الحقيقي (من بيانات الأرشيف نفسه للموقع هذا، 27/12/2026) ===== */
 const YRS=[['2011-12-05',10,17],['2012-09-18',13770,17],['2014-09-27',1052,19],['2017-02-07',10768,19],['2017-09-09',12576,19],['2019-07-01',16062,19],['2020-05-23',29260,19],['2021-05-27',48624,19],['2022-06-16',7110,19],['2023-03-04',12457,19],['2024-01-20',0,19]];
