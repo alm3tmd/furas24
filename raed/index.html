@@ -253,16 +253,15 @@ function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,V
    cx.save();cx.transform(ax,ay,bx,by,q[0],q[1]);const g=e.fs/100;cx.scale(g,g);cx.font='800 100px Tajawal,sans-serif';cx.lineWidth=19;cx.strokeStyle='rgba(6,20,34,.92)';cx.strokeText(e.t,0,0);cx.fillStyle=S?'#FFE9AE':'#fff';cx.fillText(e.t,0,0);cx.restore()}}
  if(z>15.3&&!only&&V.st&&!histOn&&!MV)for(const[t,a,b,w]of G.streets){const p=pr(a),q=pr(b),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(m[0]<-160||m[1]<-60||m[0]>W+160||m[1]>Hh+60)continue;const l=H(p,q),mpp=l/24,f=Math.min(19,w*mpp*.27),an=up(Math.atan2(q[1]-p[1],q[0]-p[0]));if(f<(tilt?11:8)||m[1]<far)continue;/* إذا طلع طرف الاسم برا الصورة ينزلق مع الشارع لداخلها */const hw=wide(t,f)/2+18,ux=(q[0]-p[0])/l,uy=(q[1]-p[1])/l;let k=0;if(Math.abs(ux)>.25){const e=hw*Math.abs(ux);if(m[0]<e)k=(e-m[0])/ux;else if(m[0]>W-e)k=(W-e-m[0])/ux}const x=m[0]+ux*k,y=m[1]+uy*k;if(Math.abs(k)>hw*2.2||hid(x,y)||!free(t,x,y,f,an))continue;txt(t,x,y,f,an,'#F3E3B5',.2)}
  frontTag(pr)}
-/* المبنى المختار: كتابة قدام العمارة — الواجهة على الشارع، العمق، المساحة */
-function frontTag(pr){const n=sel;if(n==null||multi||!gotB(n)||focus==='o')return;const o=P[n];if(!o||o.f||!o.s)return;const k=o.p.length;let b=-1;o.s.forEach((q,i)=>{if(q[3]>10&&(b<0||q[3]>o.s[b][3]||q[3]===o.s[b][3]&&q[0]>o.s[b][0]))b=i});if(b<0)b=0;
- const a=pr(o.p[b]),c=pr(o.p[(b+1)%k]),m=[(a[0]+c[0])/2,(a[1]+c[1])/2],ct=pr(o.c),fw=o.s[b][0],dp=o.s[(b+1)%k][0],fmt=v=>(+v).toLocaleString('en-US');
- let dx=m[0]-ct[0],dy=m[1]-ct[1];const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const x=m[0]+dx*34,y=m[1]+dy*34+10;if(x<-50||x>VW+50||y<-20||y>VH+20)return;
- const parts=[['الواجهة على الشارع',fmt(fw)+' م'],['العمق',fmt(dp)+' م'],['المساحة',fmt(o.a)+' م²']];
- cx.save();cx.direction='rtl';cx.textBaseline='middle';const f1=12.5,f2=15.5,pad=14,gap=18;cx.font=`700 ${f1}px Tajawal,sans-serif`;const w1=parts.map(p=>cx.measureText(p[0]).width);cx.font=`800 ${f2}px Tajawal,sans-serif`;const w2=parts.map(p=>cx.measureText(p[1]).width);
- const cw=parts.map((p,i)=>Math.max(w1[i],w2[i])),W=cw.reduce((s,v)=>s+v,0)+gap*2+pad*2,Hh=48,x0=x-W/2,y0=y-Hh/2,r=14;
- cx.beginPath();cx.roundRect?cx.roundRect(x0,y0,W,Hh,r):cx.rect(x0,y0,W,Hh);cx.fillStyle='rgba(8,22,40,.88)';cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=14;cx.fill();cx.shadowBlur=0;cx.lineWidth=1.2;cx.strokeStyle='rgba(243,227,181,.85)';cx.stroke();
- cx.beginPath();cx.moveTo(x,y0+Hh);cx.lineTo(m[0],m[1]);cx.strokeStyle='rgba(243,227,181,.6)';cx.setLineDash([3,3]);cx.stroke();cx.setLineDash([]);
- let xr=x0+W-pad;cx.textAlign='right';parts.forEach((p,i)=>{cx.font=`700 ${f1}px Tajawal,sans-serif`;cx.fillStyle='#AFC0D2';cx.fillText(p[0],xr,y0+16);cx.font=`800 ${f2}px Tajawal,sans-serif`;cx.fillStyle=i===2?'#F3E3B5':'#fff';cx.fillText(p[1],xr,y0+33);xr-=cw[i];if(i<2){cx.fillStyle='rgba(243,227,181,.35)';cx.fillRect(xr-gap/2,y0+10,1,Hh-20);xr-=gap}});cx.restore()}
+/* أي أرض عليها مبنى: كتابة قدام العمارة على الأرض جهة الشارع — على الشارع، العمق، المساحة */
+function frontTag(pr){if(focus==='o'||histOn)return;const z=map.getZoom();if(z<16.3)return;const fm=v=>(+v).toLocaleString('en-US');
+ const ids=new Set();if(window.__shopsOn&&!window.__calm)L.forEach(o=>{if(!o.f&&o.t==='g')ids.add(o.n)});picked().forEach(n=>{if(gotB(n))ids.add(n)});
+ ids.forEach(n=>{const o=P[n];if(!o||o.f||!o.s||!o.p)return;const k=o.p.length;let b=-1;o.s.forEach((q,i)=>{if(q[3]>10&&(b<0||q[3]>o.s[b][3]||q[3]===o.s[b][3]&&q[0]>o.s[b][0]))b=i});if(b<0)return;
+  const a=pr(o.p[b]),c=pr(o.p[(b+1)%k]),ct=pr(o.c),m=[(a[0]+c[0])/2,(a[1]+c[1])/2];if(m[0]<-80||m[0]>VW+80||m[1]<-40||m[1]>VH+40)return;
+  const el=H(a,c);if(el<70)return;const x=m[0]+(ct[0]-m[0])*.27,y=m[1]+(ct[1]-m[1])*.27,an=up(Math.atan2(c[1]-a[1],c[0]-a[0]));
+  const t1='على الشارع '+fm(o.s[b][0])+' م  ·  عمق '+fm(o.s[(b+1)%k][0])+' م',t2='المساحة '+fm(o.a)+' م²';let f=Math.min(17,el*.09);cx.font=`800 ${f}px Tajawal,sans-serif`;const w=Math.max(cx.measureText(t1).width,cx.measureText(t2).width);if(w>el*1.02)f=f*el*1.02/w;if(f<8.5)return;
+  let nx=ct[0]-m[0],ny=ct[1]-m[1];const nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;const g=f*.62,col=isS(n)?'#FFE9B0':'#FFFFFF';
+  txt(t1,x-nx*g,y-ny*g,f,an,col,.3);txt(t2,x+nx*g,y+ny*g,f*.95,an,'#F3E3B5',.3)})}
 map.on('movestart',()=>{MV=true});map.on('moveend',()=>{if(CAMV)return;MV=false;filming||requestAnimationFrame(draw)});map.on('move',()=>filming||draw());map.on('rotateend',()=>{if(!filming)setTimeout(()=>{if(!map.isMoving()){FX.clear();draw()}},420)});map.on('moveend',()=>{if(!filming&&!map.isRotating()&&FX.b!==map.getBearing()){FX.b=map.getBearing();setTimeout(()=>{if(!map.isMoving()){FX.clear();draw()}},420)}});map.on('resize',draw);map.on('load',draw);map.on('rotate',()=>$('#nd').style.transform=`rotate(${-map.getBearing()}deg)`);
 /* عدادات وفلترة */
 const cnt=()=>{const c={a:0,o:0,r:0,s:0,e:0};L.forEach(o=>{if(!o.st)return;if(ofr(o)&&o.st!=='o')c.o++;else c[o.st]++});$('#lg').innerHTML=Object.entries(STAT).filter(([k])=>k!=='e'||c.e).map(([k,v])=>`<button data-k="${k}" style="--c:${v[1]}" aria-pressed="${focus===k}"><b>${c[k]}</b><i></i>${v[0]}</button>`).join('')};cnt();
@@ -272,7 +271,7 @@ const lg={dn:0,pn:null};$('#lg').onclick=e=>{const b=e.target.closest('button');
  /* معروضة: مثل أول — الأراضي كلها تطفى، ويبقى إطار العروض الذهبي ولمعة خفيفة فوق الأرض الليلية وإنارة الشوارع */
  if(!map.getSource('ofr'))ofrLayer();const on=focus==='o';
  const fl=on?['==',['get','st'],'__']:focus?['==',['get','st'],focus]:null;PL.forEach(i=>map.setFilter(i,fl));
- if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.95:0);map.setPaintProperty('ofx','fill-opacity',on?.42:0);map.setPaintProperty('ofx','fill-color',on?'#F5C870':'#E9C46A')}D3.calm&&D3.calm(on);['so','sl'].forEach(i=>map.getLayer(i)&&i==='so'&&map.setLayoutProperty(i,'visibility',on?'none':'visible'));draw();
+ if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.95:0);map.setPaintProperty('ofx','fill-opacity',on?.42:0);map.setPaintProperty('ofx','fill-color',on?'#F5C870':'#E9C46A')}D3.calm&&D3.calm(on);window.__calm=on;['so','sl'].forEach(i=>map.getLayer(i)&&i==='so'&&map.setLayoutProperty(i,'visibility',on?'none':'visible'));draw();
  if(on){toast(L.filter(o=>!o.f&&ofr(o)).length+' أرض معروضة');
   /* سحبة فنية: من أي زاوية الكاميرا تطير وتلف بهدوء لمنظر المخطط كامل من فوق */
   try{const c=fitCam();map.stop();map.flyTo({center:c.center,zoom:c.zoom+.15,bearing:c.bearing,pitch:48,padding:c.padding,curve:1.25,speed:.45,maxDuration:4200,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,essential:true})}catch(_){}
@@ -484,7 +483,7 @@ body.fm #dock{display:none}`;document.head.appendChild(ks);
   if(rebuild&&(OS.shops||OS.park||OS.people))D3.shops(L.filter(o=>!o.f&&o.t==='g').map(o=>[o,front(o).q,flOf(o)]));
   D3.life({streets:G.streets,shops:OS.shops,park:OS.park,cars:OS.cars,people:OS.people,trails:OS.trails,sc:+OS.sc,sp:+OS.sp,st:+OS.st,low:(navigator.hardwareConcurrency||8)<=4||mob()});
   clearTimeout(durT);if(+OS.dur&&(OS.cars||OS.people||OS.trails))durT=setTimeout(()=>{D3.life({cars:false,people:false,trails:false})},+OS.dur*60000);
-  tg('.opsb',OS.shops||OS.park||OS.cars||OS.people||OS.trails)};
+  tg('.opsb',OS.shops||OS.park||OS.cars||OS.people||OS.trails);window.__shopsOn=!!OS.shops;draw()};
  let built=false;const ensure=()=>{const need=OS.shops||OS.park||OS.people;applyOps(need&&!built);if(need)built=true};
  OP.addEventListener('change',e=>{const k=e.target.dataset.k;if(k){OS[k]=e.target.checked;ensure()}});
  OP.addEventListener('input',e=>{const k=e.target.dataset.s;if(k){OS[k]=+e.target.value;e.target.nextElementSibling.textContent=(+OS[k]).toFixed(1)+'×';applyOps(false)}});
