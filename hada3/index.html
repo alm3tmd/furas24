@@ -162,7 +162,7 @@ const FAC={mq:['مسجد','#C6AF9B'],pk:['حديقة عامة','#2FA96B'],ed:['�
 const GLOW={'#F4A259':'#FFD3A3','#9B7FE8':'#D9CCFF','#E5615A':'#FFB3AC','#4FC27A':'#B6F5CB','#19B4CB':'#6FF2FF','#DDA944':'#FFE0A0','#F0913A':'#FFC48A','#6A2320':'#C9695E','#3FA7E8':'#A6E2FF','#D0463A':'#FF9384','#C6AF9B':'#F0E2D4','#2FA96B':'#86F0B8','#3B8FD9':'#A3D4FF','#3E58C6':'#9FB2FF'};
 const COM='#D0463A',DIR={'ش':'الشمال','ج':'الجنوب','ق':'الشرق','غ':'الغرب'};
 const [G,ST]=await Promise.all([fetch('plots.json').then(r=>r.json()),fetch('status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
-const P={};for(const n in G.plots){const[t,p,c,a,s,x]=G.plots[n];P[n]={n:+n,t,p,c,a,s,x,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
+const P={};for(const n in G.plots){const[t,p,c,a,s,x]=G.plots[n];P[n]={n:isNaN(+n)?n:+n,t,p,c,a,s,x,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
 /* حالة ولون كل أرض تتغير من هنا، وتنحفظ في متصفحك */
 const SO=(()=>{try{return JSON.parse(localStorage.getItem('hada-st3')||'{}')}catch(e){return{}}})();for(const n in SO)if(P[n]&&!P[n].f&&STAT[SO[n]])P[n].st=SO[n];
 const ofr=o=>!o.f&&o.st!=='s'&&!!(ST[o.n]&&ST[o.n].pc),inF=o=>o.st===focus||focus==='o'&&ofr(o);
@@ -346,7 +346,7 @@ function info(n){const o=P[n];
  ${o.f?"":`<div class="act two"><button id="cB">اعرض المبنى</button><button id="cS">احفظها للتصميم</button><button id="cD">تصوير درون</button><button id="cZ">تسويق وفرز</button></div>`+pinRow([n])+stRow(n)}
  <p class="src">${o.x?'هذي القطعة ظاهرة مجزأة نصفين في خريطة بلدي. ':''}الأطوال مقاسة من خريطة بلدي الرسمية، والمرجع النهائي الصك.${o.f?' شكل المبنى تصوّر، مو تصميم معتمد.':' المبنى تصوّر جمالي فقط.'}</p>`;
  el.classList.add('on');document.body.classList.add('op');$('#hint').style.opacity=0;el.querySelector('.x').onclick=exitDrop;if(!o.f){$('#cB').onclick=()=>build(n);$('#cS').onclick=()=>shot(true);btn();$('#cZ').onclick=()=>panel();$('#cD').onclick=()=>film.panel(true);stBind(el,n);pinBind(el,[n],()=>{const t=el.scrollTop;info(n);el.scrollTop=t;light(o)})}$('#cp').onclick=()=>copy(tx,'نسخت بيانات القطعة');history.replaceState(null,'',hn?location.pathname:'?p='+n);elev(o.c).then(v=>{const c=$('#ev');if(c&&sel===o.n)c.textContent=v==null?'غير متوفر':v+' م فوق سطح البحر'})}
-function open(n,fly=true,withB=false){const o=P[n];if(!o)return toast('ما فيه قطعة بهالرقم، الأرقام من 1 إلى 1334');if(multi)setMulti(false);bld=withB;stop();sel=o.n;syncPins();map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o))]));info(n);const el=$('#card');
+function open(n,fly=true,withB=false){const o=P[n];if(!o)return toast('ما فيه قطعة بهالرقم في مخطط 1031/3');if(multi)setMulti(false);bld=withB;stop();sel=o.n;syncPins();map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o))]));info(n);const el=$('#card');
  clearTimeout(open.t);D3.select(null);
  const fire=()=>{if(sel===o.n){light(o);draw()}};
  let d=0;o.p.forEach(q=>d=Math.max(d,Math.abs(q[0]-o.c[0])*.913,Math.abs(q[1]-o.c[1])));const px=Math.min(VW*(mob()?.5:.3),VH*(mob()?.24:.34)),zz=Math.min(19.4,Math.log2(px*360/512/(d*2/.913))),pad=mob()?{top:170,bottom:VH*.4,left:0,right:0}:{left:290,top:150,bottom:0,right:0};
@@ -368,7 +368,7 @@ function close(){if(multi)return setMulti(false);camTok++;home0=null;sel=null;sy
 map.on('click','pf',e=>{if(Date.now()-build.t<900)return;const n=e.features[0].properties.n;if(!multi&&(e.originalEvent.ctrlKey||e.originalEvent.metaKey))setMulti(true);if(multi)return pick(n);if(n!==sel)open(n,false);else if(bld){bld=false;light(P[n]);btn()}});
 /* ضغطتين: سقوط سينمائي على الأرض */
 map.doubleClickZoom.disable();map.on('dblclick','pf',e=>{e.preventDefault();if(multi)return;const n=e.features[0].properties.n;if(bld){bld=false;btn()}setTimeout(()=>open(n,true),60)});map.on('mouseenter','pf',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pf',()=>map.getCanvas().style.cursor='');
-$('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();$('#q').blur();if(!v)return;if(!multi)return open(+v,'orbit');let k=0;(v.match(/\d+(\s*-\s*\d+)?/g)||[]).forEach(t=>{let[a,b]=t.split('-').map(Number);b=b||a;if(a>b)[a,b]=[b,a];for(let n=a;n<=Math.min(b,1334);n++)if(P[n]&&!P[n].f&&!ms.has(n)){ms.set(n,{});k++}});$('#q').value='';lightAll();mcard();k?$('#mV').click():toast('ما فيه أراضي جديدة بهالأرقام')};
+$('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();$('#q').blur();if(!v)return;if(!multi)return open(P[v]&&isNaN(+v)?v:+v,'orbit');let k=0;(v.match(/\d+(\s*-\s*\d+)?/g)||[]).forEach(t=>{let[a,b]=t.split('-').map(Number);b=b||a;if(a>b)[a,b]=[b,a];for(let n=a;n<=Math.min(b,1400);n++)if(P[n]&&!P[n].f&&!ms.has(n)){ms.set(n,{});k++}});$('#q').value='';lightAll();mcard();k?$('#mV').click():toast('ما فيه أراضي جديدة بهالأرقام')};
 const tg=(b,on)=>$(b).setAttribute('aria-pressed',on);
 $('#bN').onclick=()=>map.easeTo({bearing:0,duration:700});
 $('#bL').onclick=()=>{V.od=V.od?0:1;setV()};
