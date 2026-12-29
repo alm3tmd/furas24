@@ -288,7 +288,7 @@ export function create(maplibregl,mid,plots){
   show(list){const w=new Map(list.map(([o,p])=>[o.n,[o,p,JSON.stringify(p)]]));beams.forEach((b,n)=>{const x=w.get(n);if(!x||x[2]!==b.key){b.out=clk();old.push(b);beams.delete(n)}});w.forEach(([o,p,k],n)=>{if(!beams.has(n)){const b=makeBeam(o,p);b.key=k;beams.set(n,b)}});map&&map.triggerRepaint()},
   setPins,frame,
   /* لون حالة: الدبوس واللوحة يتبعون لون الأرض */
-  setKind(k,hex,amt=1){const C=new T.Color(hex).convertSRGBToLinear?new T.Color(hex):new T.Color(hex),c=[C.r,C.g,C.b],W=[1,1,1],mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);const base=KIND[k]||{};KIND[k]={c:mix(c,W,.12*(1-amt)),d:c.map(v=>v*.45),h:mix(c,W,.62),ring:mix(c,W,.38),css:'#'+new T.Color(...mix(c,W,.45)).getHexString(),...(base.glass?{glass:1,hex:base.hex}:{})};delete kit[k];Object.keys(tags).forEach(id=>{if(id.endsWith(k))delete tags[id]})},
+  setKind(k,hex,amt=1){const C=new T.Color(hex).convertSRGBToLinear?new T.Color(hex):new T.Color(hex),c=[C.r,C.g,C.b],W=[1,1,1],mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);const base=KIND[k]||{};c.splice(0,3,...mix(c,W,.6*(1-amt)));KIND[k]={c,d:c.map(v=>v*.45),h:mix(c,W,.62),ring:mix(c,W,.38),css:'#'+new T.Color(...mix(c,W,.45)).getHexString(),...(base.glass?{glass:1,hex:base.hex}:{})};delete kit[k];Object.keys(tags).forEach(id=>{if(id.endsWith(k))delete tags[id]})},
 
   /* للمخرج: تحكم الشعاع والساعة */
   fx(o){Object.assign(FX,o);map&&map.triggerRepaint()},replay(){beams.forEach(b=>b.t0=clk());map&&map.triggerRepaint()},clock(t){CK=t},drive(o){DR=o},clear(){beams.forEach(drop);old.forEach(drop);beams.clear();old=[]},
