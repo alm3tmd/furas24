@@ -1,0 +1,32 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>دخول خاص</title>
+<style>
+@font-face{font-family:Tajawal;src:url(/fonts/tajawal-arabic-700-normal.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;margin:0}body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#16395C,#0A1C2E 70%);font-family:Tajawal,system-ui,sans-serif;color:#fff;padding:20px}
+.c{width:100%;max-width:360px;background:rgba(15,42,68,.85);border:1px solid #D3B16E66;border-radius:22px;padding:34px 26px;text-align:center;box-shadow:0 20px 60px #0008;animation:u .6s ease}
+@keyframes u{from{opacity:0;transform:translateY(16px)}}
+.l{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;border:2px solid #D3B16E;display:grid;place-items:center;font-size:24px;color:#D3B16E}
+h1{font-size:19px;margin-bottom:6px}p{font-size:13px;color:#c9d4e0;margin-bottom:20px}
+input{width:100%;direction:ltr;text-align:center;letter-spacing:10px;font-size:26px;padding:12px;border-radius:14px;border:1px solid #D3B16E88;background:#0A1C2E;color:#fff;outline:none}
+input:focus{border-color:#D3B16E;box-shadow:0 0 0 3px #D3B16E33}
+button{margin-top:16px;width:100%;padding:13px;border:0;border-radius:14px;font:700 16px Tajawal,sans-serif;color:#0A1C2E;background:linear-gradient(135deg,#F3E3B5,#D2AE62,#9C7428);cursor:pointer}
+button:disabled{opacity:.6}.e{min-height:20px;margin-top:12px;font-size:13px;color:#ffb4a8}.s{font-size:12px;color:#9fb0c2;margin-top:14px}
+.sh{animation:s .35s}@keyframes s{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+</style></head><body>
+<form class="c" id="f" autocomplete="off"><div class="l">🔒</div><h1>دخول خاص</h1><p>اكتب الرقم السري</p>
+<input id="p" type="password" inputmode="numeric" maxlength="12" autofocus>
+<button id="b">دخول</button><div class="e" id="e"></div><div class="s">بعدها يطلب منك دخول حسابك في Claude</div></form>
+<script>
+const C={"s": "GjiD8xECLLKgg58CbcY7bQ==", "i": "zr9c6FLvcpXi6Iml", "c": "Y8RDIgH869aJSZQmhtMzZD/Qj0W63rMvyUyT8SanLC4qpbYJqNLS4Efk/TRION/sNDU2TyK/ek2nTCJ8YHjAJGc=", "n": 900000},$=i=>document.getElementById(i),d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let n=+localStorage.getItem('vz-n')||0,t=+localStorage.getItem('vz-t')||0;
+$('f').onsubmit=async ev=>{ev.preventDefault();const w=t-Date.now();
+ if(w>0){$('e').textContent='انتظر '+Math.ceil(w/1000)+' ثانية';return}
+ $('b').disabled=true;$('b').textContent='...';$('e').textContent='';
+ try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode($('p').value),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(C.s),iterations:C.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const u=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d(C.i)},k,d(C.c)));
+  localStorage.removeItem('vz-n');location.replace(u)}
+ catch(_){n++;localStorage.setItem('vz-n',n);if(n>=3){t=Date.now()+Math.min(300,30*2**(n-3))*1000;localStorage.setItem('vz-t',t)}
+  $('e').textContent='الرقم غير صحيح';$('f').classList.remove('sh');void $('f').offsetWidth;$('f').classList.add('sh');
+  $('p').value='';$('b').disabled=false;$('b').textContent='دخول'}};
+</script></body></html>
