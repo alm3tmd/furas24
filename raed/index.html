@@ -105,6 +105,7 @@ body.spot::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1
 @keyframes cIn{from{opacity:0;transform:translateX(-14px)}}#card.on{animation:cdIn .45s cubic-bezier(.2,.8,.2,1) both}@keyframes cdIn{from{opacity:0;transform:translateX(-20px) scale(.98)}}
 #ops.on .or,#ops.on .seg,#ops.on .od,#ops.on .oa{animation:tIn .45s cubic-bezier(.2,.8,.2,1) both}#ops.on>*:nth-child(3){animation-delay:.05s}#ops.on>*:nth-child(4){animation-delay:.1s}#ops.on>*:nth-child(5){animation-delay:.15s}#ops.on>*:nth-child(6){animation-delay:.2s}#ops.on>*:nth-child(7){animation-delay:.25s}#ops.on>*:nth-child(8){animation-delay:.3s}#ops.on>*:nth-child(n+9){animation-delay:.35s}
 #rfb{position:fixed;z-index:8;width:46px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:4px;background:rgba(10,28,46,.9);border:1px solid rgba(211,177,110,.55);color:#F3E3B5;font:800 11px Tajawal,sans-serif;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.8);animation:tIn .6s .3s cubic-bezier(.2,.8,.2,1) both}#rfb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#rfb:hover{background:rgba(211,177,110,.18)}#rfb.go svg{animation:rfs .8s linear infinite}@keyframes rfs{to{transform:rotate(360deg)}}
+.stc{margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(211,177,110,.2)}.stc label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:#F3E3B5;margin:4px 0}.stc input[type=color]{width:46px;height:28px;border:1px solid rgba(211,177,110,.5);border-radius:8px;background:none;padding:1px;cursor:pointer}.stc input[type=range]{flex:1;accent-color:#D3B16E}.stc em{font-style:normal;min-width:38px;text-align:left;direction:ltr;font-size:12px}.stb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.stb button{height:32px;border-radius:10px;font:800 13px Tajawal,sans-serif;cursor:pointer;border:1px solid rgba(211,177,110,.5);background:none;color:#F3E3B5}.stb button[data-save]{background:linear-gradient(135deg,#F3E3B5,#D2AE62,#9C7428);color:#0A1C2E;border:0}
 </style></head><body>
 <div class="ld" id="ld"><img src="/brand/furas-logo-600.png" alt="جاري التحميل"></div>
 <div id="map" aria-label="خريطة مخطط صفوة الهدا"></div><div id="cmp"></div><canvas id="lab"></canvas>
@@ -134,7 +135,11 @@ body.spot::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),WA='966502809902',TEL='0555101212';
-const STAT={a:['متاحة','#19B4CB'],o:['معروضة','#F4A259'],r:['محجوزة','#9B7FE8'],s:['مباعة','#E5615A'],e:['للإيجار','#4FC27A']};
+const STAT={a:['متاحة','#19B4CB'],o:['معروضة','#F2B36B'],r:['محجوزة','#A891E8'],s:['مباعة','#E57373'],e:['للإيجار','#6CCB8F']};
+/* لون ودرجة كل حالة: تقدر تغيرها من بطاقة الأرض وتحفظها */
+const STDEF={o:['#F2B36B',.7],r:['#A891E8',.7],s:['#E57373',.7],e:['#6CCB8F',.7]},STK={o:.7,r:.7,s:.7,e:.7},SKIND={o:'so',r:'sv',s:'sr',e:'sg'};
+try{const q=JSON.parse(localStorage.getItem('hada-stc')||'{}');for(const k in q)if(STK[k]!=null&&/^#[0-9a-f]{6}$/i.test(q[k][0])){STAT[k][1]=q[k][0];STK[k]=Math.max(.2,Math.min(1,+q[k][1]||.7))}}catch(e){}
+const lighten=(h,t)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.round(v+(255-v)*t).toString(16).padStart(2,'0');return'#'+f(r)+f(g)+f(b)};
 const FAC={mq:['مسجد','#C6AF9B'],pk:['حديقة عامة','#2FA96B'],ed:['مرفق تعليمي','#3B8FD9'],mu:['مرفق بلدي','#3E58C6']};
 /* لون التوهج لكل لون أرض */
 const GLOW={'#F4A259':'#FFD3A3','#9B7FE8':'#D9CCFF','#E5615A':'#FFB3AC','#4FC27A':'#B6F5CB','#19B4CB':'#6FF2FF','#DDA944':'#FFE0A0','#F0913A':'#FFC48A','#6A2320':'#C9695E','#3FA7E8':'#A6E2FF','#D0463A':'#FF9384','#C6AF9B':'#F0E2D4','#2FA96B':'#86F0B8','#3B8FD9':'#A3D4FF','#3E58C6':'#9FB2FF'};
@@ -147,10 +152,10 @@ const ofr=o=>!o.f&&o.st!=='s'&&!!(ST[o.n]&&ST[o.n].pc),inF=o=>o.st===focus||focu
 const L=Object.values(P),colr=o=>o.f?FAC[o.t][1]:o.st==='a'&&o.t==='g'?COM:STAT[o.st][1];
 const ring=p=>({type:'Polygon',coordinates:[[...p,p[0]]]});
 const PL=['pf','pi','pw','k0','k3','k4'];
-const feat=(o,g,x={})=>({type:'Feature',id:o.n,properties:{n:o.n,c:colr(o),st:o.st||'f',of:ofr(o)?1:0,...x},geometry:g});
+const feat=(o,g,x={})=>({type:'Feature',id:o.n,properties:{n:o.n,c:colr(o),st:o.st||'f',of:ofr(o)?1:0,k:o.st&&STK[o.st]!=null?STK[o.st]:1,...x},geometry:g});
 /* حدود البلوك من جهة الشوارع: ضلوع القطع اللي ما لها جار، موصولة ببعض */
 const BLK=()=>{const E=[];L.forEach(o=>{const A=o.p.reduce((t,a,i)=>{const b=o.p[(i+1)%o.p.length];return t+(a[0]-o.c[0])*(b[1]-o.c[1])-(b[0]-o.c[0])*(a[1]-o.c[1])},0);/* كلها مع عقارب الساعة، عشان الإزاحة دايم لجوّا */o.p.forEach((a,i)=>{const b=o.p[(i+1)%o.p.length];if(!o.s[i][2]&&Math.hypot((a[0]-b[0])*101640,(a[1]-b[1])*110760)>.8)E.push(A>0?{a:b,b:a,o,c:colr(o)}:{a,b,o,c:colr(o)})})});const KX=101640,KY=110760,d=(p,q)=>Math.hypot((p[0]-q[0])*KX,(p[1]-q[1])*KY),out=[],bands=[],dash=[];E.forEach(e=>{e.n=null;let m=.8;E.forEach(f=>{if(f!==e&&!f.pv&&f.c===e.c&&f.o.st===e.o.st){const k=d(e.b,f.a);if(k<m){m=k;e.n=f}}});if(e.n)e.n.pv=e});
- const run=e=>{const c=[e.a],h=e;let closed=false;while(e){e.u=1;c.push(e.b);e=e.n;if(e===h){closed=true;break}if(e&&e.u)break}closed&&c.pop();const X={w:GLOW[h.c]};out.push(feat(h.o,closed?ring(c):{type:'LineString',coordinates:c},X));
+ const run=e=>{const c=[e.a],h=e;let closed=false;while(e){e.u=1;c.push(e.b);e=e.n;if(e===h){closed=true;break}if(e&&e.u)break}closed&&c.pop();const X={w:GLOW[h.c]||lighten(h.c,.55)};out.push(feat(h.o,closed?ring(c):{type:'LineString',coordinates:c},X));
   /* إزاحة هندسية لجوّا بالمتر، بزاوية صحيحة عند كل ركن */
   const m=c.length,N=c.map((a,i)=>{const b=c[(i+1)%m],x=(b[0]-a[0])*KX,y=(b[1]-a[1])*KY,l=Math.hypot(x,y)||1;return[y/l,-x/l]}),ins=w=>c.map((a,i)=>{let n;const p=N[(i-1+m)%m],q=N[i];if(!closed&&i===0)n=q;else if(!closed&&i===m-1)n=N[m-2];else{const k=Math.max(.3,1+p[0]*q[0]+p[1]*q[1]);n=[(p[0]+q[0])/k,(p[1]+q[1])/k]}return[a[0]+n[0]*w/KX,a[1]+n[1]*w/KY]});
   [[.45,.92],[.8,.26],[1.4,.20],[2.2,.15],[3.1,.12],[4.1,.09],[5.2,.065],[6.4,.045]].forEach(([w,op])=>{const q=ins(w);bands.push(feat(h.o,closed?{type:'Polygon',coordinates:[[...c,c[0]],[...q,q[0]].reverse()]}:ring([...c,...q.reverse()]),{...X,op}))});const q=ins(2.7);dash.push(feat(h.o,closed?ring(q):{type:'LineString',coordinates:q},X))};E.filter(e=>!e.pv).forEach(run);E.forEach(e=>e.u||run(e));const inn=L.flatMap(o=>o.p.map((a,i)=>o.s[i][2]?feat(o,{type:'LineString',coordinates:[a,o.p[(i+1)%o.p.length]]}):0).filter(Boolean));return{out,bands,dash,inn}},BK=BLK();
@@ -167,7 +172,7 @@ const map=new maplibregl.Map({container:'map',center:MID,zoom:still?14:4.2,beari
   sp:{type:'geojson',data:FC(L.filter(o=>o.x).map(o=>feat(o,{type:'LineString',coordinates:o.x}))),...geo},so:{type:'geojson',data:FC(L.filter(o=>o.st==='s').flatMap(o=>o.p.length>3?[[o.p[0],o.p[2]],[o.p[1],o.p[3]]].map(c=>feat(o,{type:'LineString',coordinates:c})):[])),...geo},bk:{type:'geojson',data:FC(BK.out),...geo},bb:{type:'geojson',data:FC(BK.bands),...geo},bd:{type:'geojson',data:FC(BK.dash),...geo},bi:{type:'geojson',data:FC(BK.inn),...geo},sel:{type:'geojson',data:FC([]),...geo}},
  layers:[{id:'bg',type:'background',paint:{'background-color':'#10233A'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-saturation':-.12,'raster-contrast':.06}},
   {id:'nt',type:'fill',source:'nt',paint:{'fill-color':'#0A2145','fill-opacity':.36,'fill-antialias':false}},{id:'gr',type:'fill',source:'gr',paint:{'fill-color':'#0A1C2E','fill-opacity':['interpolate',['linear'],['zoom'],14,.38,18,.2],'fill-antialias':false}},
-  {id:'pf',type:'fill',source:'pl',paint:{'fill-color':['get','c'],'fill-antialias':false,'fill-opacity':['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]}},
+  {id:'pf',type:'fill',source:'pl',paint:{'fill-color':['get','c'],'fill-antialias':false,'fill-opacity':['interpolate',['linear'],['zoom'],14,['*',.62,['get','k']],17,['*',.46,['get','k']],20,['*',.32,['get','k']]]}},
   {id:'so',type:'line',source:'so',paint:{'line-color':'#fff','line-opacity':.55,'line-width':LW(1)}},{id:'sp',type:'line',source:'sp',minzoom:16.5,paint:{'line-color':'#fff','line-opacity':.55,'line-width':1,'line-dasharray':[4,4]}},
   {id:'pi',type:'line',source:'bi',paint:{'line-color':['get','c'],'line-width':LW(2.6),'line-opacity':.5}},
   {id:'pw',type:'line',source:'bi',paint:{'line-color':'#E9FBFF','line-width':LW(1),'line-opacity':.6}},
@@ -175,7 +180,7 @@ const map=new maplibregl.Map({container:'map',center:MID,zoom:still?14:4.2,beari
   {id:'k0',type:'fill',source:'bb',paint:{'fill-color':['get','w'],'fill-opacity':['get','op'],'fill-antialias':false}},
   {id:'k3',type:'line',source:'bk',maxzoom:17.5,layout:{'line-join':'miter'},paint:{'line-color':['get','w'],'line-width':MW(.36,1,1),'line-offset':MW(.36,.5,1)}},
   {id:'k4',type:'line',source:'bd',minzoom:17,paint:{'line-color':['get','w'],'line-width':1.1,'line-opacity':['interpolate',['linear'],['zoom'],17,0,17.8,.7],'line-dasharray':[7,4]}},
-  {id:'sf',type:'fill',source:'sel',paint:{'fill-color':['get','g'],'fill-opacity':.5,'fill-antialias':false}},
+  {id:'sf',type:'fill',source:'sel',paint:{'fill-color':['get','g'],'fill-opacity':['*',.42,['coalesce',['get','k'],1]],'fill-antialias':false}},
   {id:'sg',type:'line',source:'sel',layout:{'line-join':'round'},paint:{'line-color':['get','h'],'line-width':['interpolate',['linear'],['zoom'],15,6,19,22],'line-blur':['interpolate',['linear'],['zoom'],15,4,19,14],'line-opacity':.55,'line-offset':['interpolate',['linear'],['zoom'],15,3,19,11]}},
   {id:'sl',type:'line',source:'sel',layout:{'line-join':'round'},paint:{'line-color':['get','e'],'line-width':['interpolate',['linear'],['zoom'],15,2,19,4.5],'line-offset':['interpolate',['linear'],['zoom'],15,1,19,2.3]}},
   {id:'sd',type:'line',source:'sel',minzoom:16,paint:{'line-color':['get','e'],'line-width':1.2,'line-opacity':.85,'line-dasharray':[5,4],'line-offset':['interpolate',['linear'],['zoom'],16,7,19,26]}}]}});
@@ -193,14 +198,18 @@ const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;/* الدبابيس: ال�
 const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['so','معروضة'],r:['sv','محجوزة'],s:['sr','مباعة'],e:['sg','إيجار']},U=new Map();/* الدبابيس اللي تحطها من البطاقة مؤقتة: تروح مع التحديث، والدائم يجي من القاعدة */try{localStorage.removeItem('hada-pins')}catch(e){}
 const pinOf=o=>!V.pn||filming&&(!filming.pin||!filming.all&&!FS.has(o.n))?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
 function syncPins(){selBeam(sel);if(spot&&map.getSource('dim'))map.getSource('dim').setData(spotMask());D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
-const stRow=n=>{const o=P[n],org=(ST[n]&&ST[n].st)||'a';return`<div class="pn sr"><span>حالة الأرض ولونها</span><div>${Object.entries(STAT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${o.st===k}" style="--c:${k==='a'&&o.t==='g'?COM:v[1]}"><i style="background:${k==='a'&&o.t==='g'?COM:v[1]}"></i>${v[0]}</button>`).join('')}</div>${o.st!==org?`<small class="sw2">غيّرتها من «${STAT[org][0]}». محفوظة تلقائي في جهازك، وتقدر تغيرها متى ما بغيت. وللكل من «قاعدة صفوة الهدا». <button data-s="${org}">رجّع الأصل</button></small>`:''}</div>`};
-function stBind(el,n){const r=el.querySelector('.sr');if(!r)return;r.onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;const o=P[n],k=b.dataset.s,org=(ST[n]&&ST[n].st)||'a';o.st=k;if(k===org)delete SO[n];else SO[n]=k;try{localStorage.setItem('hada-st',JSON.stringify(SO))}catch(_){}reSt();const t=el.scrollTop;info(n);el.scrollTop=t}}
+const stRow=n=>{const o=P[n],org=(ST[n]&&ST[n].st)||'a';return`<div class="pn sr"><span>حالة الأرض ولونها</span><div>${Object.entries(STAT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${o.st===k}" style="--c:${k==='a'&&o.t==='g'?COM:v[1]}"><i style="background:${k==='a'&&o.t==='g'?COM:v[1]}"></i>${v[0]}</button>`).join('')}</div>${o.st&&STK[o.st]!=null?`<div class="stc"><label>لون «${STAT[o.st][0]}»<input type="color" data-c value="${STAT[o.st][1]}"></label><label>درجة اللون<input type="range" min=".2" max="1" step=".05" data-a value="${STK[o.st]}"><em>${Math.round(STK[o.st]*100)}%</em></label><div class="stb"><button data-save>حفظ</button><button data-def>الافتراضي</button></div></div>`:''}${o.st!==org?`<small class="sw2">غيّرتها من «${STAT[org][0]}». محفوظة تلقائي في جهازك، وتقدر تغيرها متى ما بغيت. وللكل من «قاعدة صفوة الهدا». <button data-s="${org}">رجّع الأصل</button></small>`:''}</div>`};
+function stApply(st,c,a){STAT[st][1]=c;STK[st]=a;D3.setKind(SKIND[st],c,a);reSt()}
+function stBind(el,n){const r=el.querySelector('.sr');if(!r)return;const st=()=>P[n].st;
+ r.addEventListener('input',e=>{const t=e.target;if(t.dataset.c!==undefined)stApply(st(),t.value,STK[st()]);else if(t.dataset.a!==undefined){stApply(st(),STAT[st()][1],+t.value);t.nextElementSibling.textContent=Math.round(t.value*100)+'%'}});
+ r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.save!==undefined){const q={};for(const k in STK)q[k]=[STAT[k][1],STK[k]];try{localStorage.setItem('hada-stc',JSON.stringify(q))}catch(_){}toast('انحفظ لون «'+STAT[st()][0]+'»');return}
+  if(b.dataset.def!==undefined){const d=STDEF[st()];stApply(st(),d[0],d[1]);const t=el.scrollTop;info(n);el.scrollTop=t;return}});r.onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;const o=P[n],k=b.dataset.s,org=(ST[n]&&ST[n].st)||'a';o.st=k;if(k===org)delete SO[n];else SO[n]=k;try{localStorage.setItem('hada-st',JSON.stringify(SO))}catch(_){}reSt();const t=el.scrollTop;info(n);el.scrollTop=t}}
 function reSt(){map.getSource('pl').setData(FC(L.map(o=>feat(o,ring(o.p)))));const b=BLK();map.getSource('bk').setData(FC(b.out));map.getSource('bb').setData(FC(b.bands));map.getSource('bd').setData(FC(b.dash));map.getSource('bi').setData(FC(b.inn));
  map.getSource('so').setData(FC(L.filter(o=>o.st==='s').flatMap(o=>o.p.length>3?[[o.p[0],o.p[2]],[o.p[1],o.p[3]]].map(c=>feat(o,{type:'LineString',coordinates:c})):[])));cnt();syncPins();if(sel&&P[sel])light(P[sel]);draw()}
 function savePins(){syncPins()}
 /* وش يظهر على الخريطة */
 const V={no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1,bm:1,pn:1};let multi=false,FS=null,filming=false,histOn=false;const ms=new Map(),isS=n=>FS?FS.has(n):multi?ms.has(n):sel===n,picked=()=>multi?[...ms.keys()]:sel?[sel]:[],gotB=n=>multi?!!(ms.get(n)||{}).b:bld;
-let film=null,HL=false;let only=false,sel=null,focus=null,dpr=1,VW=innerWidth,VH=innerHeight;const D3=Hada3D.create(maplibregl,MID,L);window.__d3=D3;
+let film=null,HL=false;let only=false,sel=null,focus=null,dpr=1,VW=innerWidth,VH=innerHeight;const D3=Hada3D.create(maplibregl,MID,L);for(const k in SKIND)D3.setKind(SKIND[k],STAT[k][1],STK[k]);window.__d3=D3;
 const size=()=>{VW=innerWidth;VH=innerHeight;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};size();addEventListener('resize',()=>{size();draw()});
 const H=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function txt(s,x,y,f,ang,fill,st=.26,w=800){if(MV)f=Math.round(f*2)/2;cx.save();cx.translate(x,y);if(ang)cx.rotate(ang);cx.font=`800 ${f}px Tajawal,sans-serif`;cx.lineWidth=f*st;cx.strokeStyle='rgba(6,20,34,.92)';cx.strokeText(s,0,0);cx.fillStyle=fill;cx.fillText(s,0,0);cx.restore()}
@@ -251,11 +260,11 @@ const lg={dn:0};$('#lg').onclick=e=>{const b=e.target.closest('button');if(!b)re
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2300)};
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast(t)}};
 /* لون النور: لون الأرض على الخريطة. السكني أزرق والتجاري أحمر، والمعروض والمحجوز بلون حالته */
-const beamCol=o=>o.st==='o'?0xF4A259:o.st==='r'?0x9B7FE8:o.st==='s'?0xE5615A:o.st==='e'?0x4FC27A:o.t==='g'?0xFF4B38:0x2FC8F0;
+const beamCol=o=>o.st&&STK[o.st]!=null?parseInt(lighten(STAT[o.st][1],.15).slice(1),16):o.t==='g'?0xFF4B38:0x2FC8F0;
 const isRed=o=>o.t==='g'||o.st==='s';let bld=false;
 /* جهة الواجهة: أعرض شارع على القطعة */
 function front(o){const F=D3.frame(o);let b=null;o.s.forEach((s,i)=>{if(s[3]>10&&(!b||s[3]>b[0]))b=[s[3],i]});const i=b?b[1]:0,a=F.L[i],c=F.L[(i+1)%F.L.length],m=[(a[0]+c[0])/2,(a[1]+c[1])/2],q=Math.abs(m[0])/F.w>Math.abs(m[1])/F.d?(m[0]>0?1:3):(m[1]>0?2:0),az=90-(F.a+(q-1)*Math.PI/2)*180/Math.PI;return{q,az}}
-const paint=(o,b,g)=>{if(b||g)return{g:'#7A4E16',e:'#F3D79C',h:'#F5B54A'};if(o.st&&o.st!=='a'){const c=STAT[o.st][1];return{g:c,e:GLOW[c]||'#fff',h:c}}return o.t==='g'?{g:'#6A1A13',e:'#FF9A8C',h:'#FF6A55'}:{g:'#0B5A78',e:'#A9ECFF',h:'#5FE3FF'}};
+const paint=(o,b,g)=>{if(b||g)return{g:'#7A4E16',e:'#F3D79C',h:'#F5B54A'};if(o.st&&o.st!=='a'){const c=STAT[o.st][1];return{g:c,e:lighten(c,.55),h:c,k:STK[o.st]}}return o.t==='g'?{g:'#6A1A13',e:'#FF9A8C',h:'#FF6A55'}:{g:'#0B5A78',e:'#A9ECFF',h:'#5FE3FF'}};
 function light(o){if(o.f)return D3.select(null);requestAnimationFrame(draw);D3.select(o,{color:film?film.color(o):beamCol(o),building:bld,front:front(o).q,beam:!!V.bm});map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o,bld))]))}
 /* ===== تحديد عدة أراضي ===== */
 const cntAr=n=>n===1?'أرض وحدة':n===2?'أرضين':n<11?n+' أراضي':n+' أرض',sumA=()=>Math.round([...ms.keys()].reduce((a,n)=>a+P[n].a,0)*10)/10;
