@@ -186,7 +186,13 @@ export function create(maplibregl,mid,plots){
   r:{c:[.90,.09,.12],d:[.42,.02,.05],h:[1,.66,.62],ring:[1,.66,.45],css:'#FF8478'},
   g:{c:[.93,.68,.24],d:[.47,.28,.06],h:[1,.93,.70],ring:[1,.82,.46],css:'#F3D79C'},
   s:{c:[.50,.10,.09],d:[.20,.03,.03],h:[.86,.52,.48],ring:[.80,.36,.30],css:'#D98A80'},
-  o:{c:[.96,.52,.14],d:[.50,.20,.03],h:[1,.84,.62],ring:[1,.68,.34],css:'#FFC58A'}};
+  o:{c:[.96,.52,.14],d:[.50,.20,.03],h:[1,.84,.62],ring:[1,.68,.34],css:'#FFC58A'},
+  /* ألوان الحالات: الأرض والدبوس والشعاع بنفس اللون */
+  so:{c:[.98,.60,.26],d:[.52,.26,.06],h:[1,.87,.68],ring:[1,.72,.42],css:'#FFC48A'},
+  sv:{c:[.58,.46,.94],d:[.25,.17,.50],h:[.88,.83,1],ring:[.74,.64,1],css:'#C9B8FF'},
+  sr:{c:[.94,.32,.29],d:[.48,.09,.08],h:[1,.74,.70],ring:[1,.58,.52],css:'#FF9E96'},
+  sg:{c:[.26,.78,.45],d:[.07,.36,.17],h:[.76,1,.84],ring:[.48,1,.64],css:'#A2F2BC'},
+  sa:{glass:1,c:[.16,.62,.86],h:[.74,.97,1],ring:[.36,.90,1],hex:0xC9F8FF,css:'#7FEBFF'}};
  const kit={};function kitOf(k){if(kit[k])return kit[k];const K=KIND[k],o={ring:sh(`uniform vec3 c;float arc(float d,float r,float w,float an,float n,float duty,float sp){return smoothstep(w,0.,abs(d-r))*smoothstep(0.,.03,duty-fract(an*n/6.28318+t*sp));}
    void main(){float d=length(p.xy);float an=atan(p.y,p.x);float w=exp(-d*d*9.)*.95+exp(-d*d*2.6)*.20;w+=smoothstep(.022,0.,abs(d-.50))*.95+smoothstep(.10,0.,abs(d-.50))*.22;w+=smoothstep(.011,0.,abs(d-.60))*.5;
    w+=arc(d,.73,.017,an,3.,.62,.10)*.85+arc(d,.86,.022,an,4.,.34,-.07)*.95+smoothstep(.008,0.,abs(d-.86))*.22+arc(d,.97,.012,an,3.,.5,.05)*.6;float k=fract(t*.32);w+=smoothstep(.035,0.,abs(d-k))*(1.-k)*.55;gl_FragColor=vec4(c*w*smoothstep(1.,.96,d),1.);}`,{c:{value:new T.Vector3(...K.ring)}})};o.ring.uniforms.a.value=1;
