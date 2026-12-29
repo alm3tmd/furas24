@@ -121,7 +121,7 @@ export function create(maplibregl,mid,plots){
   sp(-.02,-.42,z0+1.2,W*.62,0xFFB55A,.62);sp(0,-.55,1,W*1.1,0xFFA23C,.28);
   g.userData={lines:[back,sharp,halo],mats,top};return g}
  /* ساعة المشهد: عادية في التصفح، ومضبوطة إطار بإطار وقت تصوير الفيديو */
- let CK=null,past=false,facOn=true;function clk(){return CK===null?performance.now():CK}
+ let CK=null,past=false,facOn=true,calmOn=false;function clk(){return CK===null?performance.now():CK}
  /* تحكم الشعاع: القوة وإضاءة الأرض والارتفاع والعرض، وطريقة الدخول والثبات والخروج */
  const FX={beam:1,floor:1,h:1,w:1,enter:'grow',loop:'steady',exit:'fade'};let DR=null;
  let beams=new Map(),old=[];const beamG=new T.Group();scene.add(beamG);
@@ -283,7 +283,7 @@ export function create(maplibregl,mid,plots){
    onAdd(m,gl){map=m;R=new T.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});R.autoClear=false;R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NoToneMapping;api.setNight(night)},
    render(gl,a){const now=clk(),m=a&&a.defaultProjectionData?a.defaultProjectionData.mainMatrix:a;cam.projectionMatrix.fromArray(m).multiply(L0);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     size=[gl.drawingBufferWidth,gl.drawingBufferHeight];pxm=size[1]*1.35;const dp=size[0]/map.getContainer().clientWidth;const z=map.getZoom(),lw=Math.min(1.25,Math.max(.32,.32+(z-16.6)*.36));lineMats.forEach(l=>{l.resolution.set(size[0]/dp,size[1]/dp);l.linewidth=(l.userData.w||(l.userData.w=l.linewidth))*lw});
-    const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;lp.visible=night&&z>14.6&&!past;facG.visible=facOn&&!past;shopG.visible=shopG.userData.on!==false&&!past;lifeG.visible=!past;
+    const lp=scene.userData.lamps;lp.userData.m.uniforms.px.value=pxm;lp.visible=night&&z>14.6&&!past;facG.visible=facOn&&!past&&!calmOn;shopG.visible=shopG.userData.on!==false&&!past&&!calmOn;lifeG.visible=!past;
     beams.forEach(b=>stepBeam(b,now));old=old.filter(b=>{if(stepBeam(b,now)){drop(b);return false}return true});
     const br=map.getBearing()*Math.PI/180;const ph=map.getPitch()*Math.PI/180,th=(Math.PI/2-ph)*.82,mpp=71456/Math.pow(2,z);vu.v.value.set(0,-Math.sin(ph+th),Math.cos(ph+th));pins.forEach((p,i)=>{const t=now/1000,k=p.s*Math.max(1,Math.min(7,46*mpp/(p.s*2.85))),B=beams.get(p.n);p.q.ring.uniforms.t.value=t;p.b.scale.setScalar(k);p.b.rotation.set(-th,0,-br);
      const up=B&&B.v;p.g.position.set(up?B.at[0]:p.c[0],up?B.at[1]:p.c[1],up?B.at[2]*B.v.scale.z:.3);p.b.position.z=k*(.05+.045*Math.sin(t*1.7+i));p.rg.visible=!up;p.rg.scale.setScalar(k*1.42)});
@@ -302,5 +302,5 @@ export function create(maplibregl,mid,plots){
   shops:setShops,
   life(o){const{streets,shops,...r}=o;Object.assign(LF,r);if(streets)roads(streets);if((LF.cars||LF.trails)&&!movers.length&&lanes.length)buildMovers();if(parked)setCount(parked,LF.park?parkedN:0);if(shops!==undefined)shopG.userData.on=!!shops;stepLife.t=0;map&&map.triggerRepaint()},
   lanesN(){return lanes.length},lifeInfo(){return{movers:movers.length,mc:moving&&moving.b.count,pc:parked&&parked.b.count,wk:walks.length}},
-  past(v){past=v;map&&map.triggerRepaint()},showFac(v){facOn=v;map&&map.triggerRepaint()}
+  past(v){past=v;map&&map.triggerRepaint()},showFac(v){facOn=v;map&&map.triggerRepaint()},calm(v){calmOn=!!v;map&&map.triggerRepaint()}
  };return api}

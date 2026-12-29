@@ -133,7 +133,7 @@ body.spot::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1
 <section class="dz gl" id="dz" aria-label="تصوير درون"></section><div id="fv"></div><button class="gl" id="fs">إيقاف</button><div id="cmh"><i></i><span></span><span></span></div>
 <section class="fz gl" id="fz" aria-label="التسويق والفرز"></section><div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
 <script src="maplibre-gl.js"></script>
-<script src="scene.js?v=26"></script>
+<script src="scene.js?v=27"></script>
 <script src="film.js?v=22"></script>
 <script src="qr.js"></script>
 <script>
@@ -254,7 +254,7 @@ function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx===cx0&&cx.clearRect(0,0,VW,V
  if(z>15.3&&!only&&V.st&&!histOn&&!MV)for(const[t,a,b,w]of G.streets){const p=pr(a),q=pr(b),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(m[0]<-160||m[1]<-60||m[0]>W+160||m[1]>Hh+60)continue;const l=H(p,q),mpp=l/24,f=Math.min(19,w*mpp*.27),an=up(Math.atan2(q[1]-p[1],q[0]-p[0]));if(f<(tilt?11:8)||m[1]<far)continue;/* إذا طلع طرف الاسم برا الصورة ينزلق مع الشارع لداخلها */const hw=wide(t,f)/2+18,ux=(q[0]-p[0])/l,uy=(q[1]-p[1])/l;let k=0;if(Math.abs(ux)>.25){const e=hw*Math.abs(ux);if(m[0]<e)k=(e-m[0])/ux;else if(m[0]>W-e)k=(W-e-m[0])/ux}const x=m[0]+ux*k,y=m[1]+uy*k;if(Math.abs(k)>hw*2.2||hid(x,y)||!free(t,x,y,f,an))continue;txt(t,x,y,f,an,'#F3E3B5',.2)}
  frontTag(pr)}
 /* المبنى المختار: كتابة قدام العمارة — الواجهة على الشارع، العمق، المساحة */
-function frontTag(pr){const n=sel;if(n==null||multi||!gotB(n))return;const o=P[n];if(!o||o.f||!o.s)return;const k=o.p.length;let b=-1;o.s.forEach((q,i)=>{if(q[3]>10&&(b<0||q[3]>o.s[b][3]||q[3]===o.s[b][3]&&q[0]>o.s[b][0]))b=i});if(b<0)b=0;
+function frontTag(pr){const n=sel;if(n==null||multi||!gotB(n)||focus==='o')return;const o=P[n];if(!o||o.f||!o.s)return;const k=o.p.length;let b=-1;o.s.forEach((q,i)=>{if(q[3]>10&&(b<0||q[3]>o.s[b][3]||q[3]===o.s[b][3]&&q[0]>o.s[b][0]))b=i});if(b<0)b=0;
  const a=pr(o.p[b]),c=pr(o.p[(b+1)%k]),m=[(a[0]+c[0])/2,(a[1]+c[1])/2],ct=pr(o.c),fw=o.s[b][0],dp=o.s[(b+1)%k][0],fmt=v=>(+v).toLocaleString('en-US');
  let dx=m[0]-ct[0],dy=m[1]-ct[1];const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const x=m[0]+dx*34,y=m[1]+dy*34+10;if(x<-50||x>VW+50||y<-20||y>VH+20)return;
  const parts=[['الواجهة على الشارع',fmt(fw)+' م'],['العمق',fmt(dp)+' م'],['المساحة',fmt(o.a)+' م²']];
@@ -272,11 +272,10 @@ const lg={dn:0,pn:null};$('#lg').onclick=e=>{const b=e.target.closest('button');
  /* معروضة: مثل أول — الأراضي كلها تطفى، ويبقى إطار العروض الذهبي ولمعة خفيفة فوق الأرض الليلية وإنارة الشوارع */
  if(!map.getSource('ofr'))ofrLayer();const on=focus==='o';
  const fl=on?['==',['get','st'],'__']:focus?['==',['get','st'],focus]:null;PL.forEach(i=>map.setFilter(i,fl));
- if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.92:0);map.setPaintProperty('ofx','fill-opacity',on?.08:0)}draw();
+ if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.95:0);map.setPaintProperty('ofx','fill-opacity',on?.42:0);map.setPaintProperty('ofx','fill-color',on?'#F5C870':'#E9C46A')}D3.calm&&D3.calm(on);['so','sl'].forEach(i=>map.getLayer(i)&&i==='so'&&map.setLayoutProperty(i,'visibility',on?'none':'visible'));draw();
  if(on){toast(L.filter(o=>!o.f&&ofr(o)).length+' أرض معروضة');
-  /* الكاميرا ترجع لورا بهدوء لين يبان المخطط كامل من فوق، بدون دوران */
-  try{const xs=[],ys=[];L.forEach(o=>o.p.forEach(q=>{xs.push(q[0]);ys.push(q[1])}));const c=map.cameraForBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:{top:VH*.18,bottom:VH*.18,left:VW*.14,right:VW*.14},bearing:map.getBearing()});
-   map.stop();map.easeTo({center:c.center,zoom:c.zoom+.25,pitch:58,bearing:map.getBearing(),duration:3200,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,essential:true})}catch(_){}
+  /* سحبة فنية: من أي زاوية الكاميرا تطير وتلف بهدوء لمنظر المخطط كامل من فوق */
+  try{const c=fitCam();map.stop();map.flyTo({center:c.center,zoom:c.zoom+.15,bearing:c.bearing,pitch:48,padding:c.padding,curve:1.25,speed:.45,maxDuration:4200,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,essential:true})}catch(_){}
   return}
  if(focus){const fs=L.filter(o=>!o.f&&inF(o));if(!fs.length)return toast('ما فيه أراضي بهالحالة');toast(fs.length+' أرض '+STAT[focus][0])}};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2300)};
