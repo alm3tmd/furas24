@@ -99,6 +99,7 @@ body.nn .brand .bx{display:none}body.nn .brand{grid-template-columns:auto;justif
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body.spot::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 55%,transparent 45%,rgba(2,7,14,.62) 100%),linear-gradient(180deg,rgba(211,177,110,.10),transparent 22%);animation:spIn 1.6s ease both}@keyframes spIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){body.spot::after{animation:none}}
 .brand .un span{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff;font-size:12.5px}
+.pn.sr{display:block!important}.pn.sr>span{display:block}.pn.sr>div{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}.pn.sr>div button{color:#fff}.pn.sr>div button[aria-pressed=true]{color:var(--deep)}.sr .sw2 button{display:inline-flex!important}#card{overflow-x:hidden}.sr i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}.sr .sw2{display:block;margin-top:6px;font-size:11.5px;line-height:1.6;color:rgba(243,227,181,.8)}.sr .sw2 button{margin-inline-start:6px;padding:2px 10px;border-radius:99px;border:1px solid rgba(211,177,110,.6);background:none;color:#F3E3B5;font:700 11.5px Tajawal,sans-serif;cursor:pointer}
 </style></head><body>
 <div class="ld" id="ld"><img src="/brand/furas-logo-600.png" alt="جاري التحميل"></div>
 <div id="map" aria-label="خريطة مخطط صفوة الهدا"></div><div id="cmp"></div><canvas id="lab"></canvas>
@@ -135,6 +136,8 @@ const GLOW={'#19B4CB':'#6FF2FF','#DDA944':'#FFE0A0','#F0913A':'#FFC48A','#6A2320
 const COM='#D0463A',DIR={'ش':'الشمال','ج':'الجنوب','ق':'الشرق','غ':'الغرب'};
 const [G,ST]=await Promise.all([fetch('plots.json').then(r=>r.json()),fetch('status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
 const P={};for(const n in G.plots){const[t,p,c,a,s,x]=G.plots[n];P[n]={n:+n,t,p,c,a,s,x,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
+/* حالة ولون كل أرض تتغير من هنا، وتنحفظ في متصفحك */
+const SO=(()=>{try{return JSON.parse(localStorage.getItem('hada-st')||'{}')}catch(e){return{}}})();for(const n in SO)if(P[n]&&!P[n].f&&STAT[SO[n]])P[n].st=SO[n];
 const L=Object.values(P),colr=o=>o.f?FAC[o.t][1]:o.st==='a'&&o.t==='g'?COM:STAT[o.st][1];
 const ring=p=>({type:'Polygon',coordinates:[[...p,p[0]]]});
 const PL=['pf','pi','pw','k0','k3','k4'];
@@ -166,10 +169,10 @@ const map=new maplibregl.Map({container:'map',center:MID,zoom:still?14:4.2,beari
   {id:'k0',type:'fill',source:'bb',paint:{'fill-color':['get','w'],'fill-opacity':['get','op'],'fill-antialias':false}},
   {id:'k3',type:'line',source:'bk',maxzoom:17.5,layout:{'line-join':'miter'},paint:{'line-color':['get','w'],'line-width':MW(.36,1,1),'line-offset':MW(.36,.5,1)}},
   {id:'k4',type:'line',source:'bd',minzoom:17,paint:{'line-color':['get','w'],'line-width':1.1,'line-opacity':['interpolate',['linear'],['zoom'],17,0,17.8,.7],'line-dasharray':[7,4]}},
-  {id:'sf',type:'fill',source:'sel',paint:{'fill-color':['get','g'],'fill-opacity':.62,'fill-antialias':false}},
-  {id:'sg',type:'line',source:'sel',layout:{'line-join':'round'},paint:{'line-color':['get','h'],'line-width':['interpolate',['linear'],['zoom'],15,6,19,22],'line-blur':['interpolate',['linear'],['zoom'],15,4,19,14],'line-opacity':.95,'line-offset':['interpolate',['linear'],['zoom'],15,3,19,11]}},
+  {id:'sf',type:'fill',source:'sel',paint:{'fill-color':['get','g'],'fill-opacity':.5,'fill-antialias':false}},
+  {id:'sg',type:'line',source:'sel',layout:{'line-join':'round'},paint:{'line-color':['get','h'],'line-width':['interpolate',['linear'],['zoom'],15,6,19,22],'line-blur':['interpolate',['linear'],['zoom'],15,4,19,14],'line-opacity':.55,'line-offset':['interpolate',['linear'],['zoom'],15,3,19,11]}},
   {id:'sl',type:'line',source:'sel',layout:{'line-join':'round'},paint:{'line-color':['get','e'],'line-width':['interpolate',['linear'],['zoom'],15,2,19,4.5],'line-offset':['interpolate',['linear'],['zoom'],15,1,19,2.3]}},
-  {id:'sd',type:'line',source:'sel',minzoom:16,paint:{'line-color':'#FFE7B0','line-width':1.2,'line-opacity':.85,'line-dasharray':[5,4],'line-offset':['interpolate',['linear'],['zoom'],16,7,19,26]}}]}});
+  {id:'sd',type:'line',source:'sel',minzoom:16,paint:{'line-color':['get','e'],'line-width':1.2,'line-opacity':.85,'line-dasharray':[5,4],'line-offset':['interpolate',['linear'],['zoom'],16,7,19,26]}}]}});
 /* الخط دايماً لجوّا القطعة: الإزاحة = نص العرض، فما يطلع شي على الشارع */
 function LW(k,f=1){const e=f===.5?.9:0;return['interpolate',['exponential',1.4],['zoom'],14,.35*k*f+e,16,.7*k*f+e,18,1.3*k*f+e,21,2.2*k*f+e]}
 function SATMAX(){return 19}
@@ -184,6 +187,10 @@ const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;/* الدبابيس: ال�
 const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['g','معروضة'],r:['o','محجوزة'],s:['s','مباعة'],e:['b','إيجار']},U=new Map();try{JSON.parse(localStorage.getItem('hada-pins')||'[]').forEach(([n,q])=>P[n]&&PINS[q.c]&&U.set(n,q))}catch(e){}
 const pinOf=o=>!V.pn||filming&&(!filming.pin||!filming.all&&!FS.has(o.n))?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n].st!=='s'?(isS(o.n)?[ST[o.n].pc,ST[o.n].pw||'']:null):PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
 function syncPins(){selBeam(sel);if(spot&&map.getSource('dim'))map.getSource('dim').setData(spotMask());D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
+const stRow=n=>{const o=P[n],org=(ST[n]&&ST[n].st)||'a';return`<div class="pn sr"><span>حالة الأرض ولونها</span><div>${Object.entries(STAT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${o.st===k}" style="--c:${k==='a'&&o.t==='g'?COM:v[1]}"><i style="background:${k==='a'&&o.t==='g'?COM:v[1]}"></i>${v[0]}</button>`).join('')}</div>${o.st!==org?`<small class="sw2">غيّرتها من «${STAT[org][0]}». تنحفظ في هذا الجهاز، وللكل من «قاعدة صفوة الهدا». <button data-s="${org}">رجّع الأصل</button></small>`:''}</div>`};
+function stBind(el,n){const r=el.querySelector('.sr');if(!r)return;r.onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;const o=P[n],k=b.dataset.s,org=(ST[n]&&ST[n].st)||'a';o.st=k;if(k===org)delete SO[n];else SO[n]=k;try{localStorage.setItem('hada-st',JSON.stringify(SO))}catch(_){}reSt();const t=el.scrollTop;info(n);el.scrollTop=t}}
+function reSt(){map.getSource('pl').setData(FC(L.map(o=>feat(o,ring(o.p)))));const b=BLK();map.getSource('bk').setData(FC(b.out));map.getSource('bb').setData(FC(b.bands));map.getSource('bd').setData(FC(b.dash));map.getSource('bi').setData(FC(b.inn));
+ map.getSource('so').setData(FC(L.filter(o=>o.st==='s').flatMap(o=>o.p.length>3?[[o.p[0],o.p[2]],[o.p[1],o.p[3]]].map(c=>feat(o,{type:'LineString',coordinates:c})):[])));cnt();syncPins();if(sel&&P[sel])light(P[sel]);draw()}
 function savePins(){try{localStorage.setItem('hada-pins',JSON.stringify([...U]))}catch(e){}syncPins()}
 /* وش يظهر على الخريطة */
 const V={no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1,bm:1,pn:1};let multi=false,FS=null,filming=false,histOn=false;const ms=new Map(),isS=n=>FS?FS.has(n):multi?ms.has(n):sel===n,picked=()=>multi?[...ms.keys()]:sel?[sel]:[],gotB=n=>multi?!!(ms.get(n)||{}).b:bld;
@@ -235,7 +242,7 @@ const beamCol=o=>o.st==='o'?0xE9B44C:o.st==='r'?0xF0913A:o.t==='g'||o.st==='s'?0
 const isRed=o=>o.t==='g'||o.st==='s';let bld=false;
 /* جهة الواجهة: أعرض شارع على القطعة */
 function front(o){const F=D3.frame(o);let b=null;o.s.forEach((s,i)=>{if(s[3]>10&&(!b||s[3]>b[0]))b=[s[3],i]});const i=b?b[1]:0,a=F.L[i],c=F.L[(i+1)%F.L.length],m=[(a[0]+c[0])/2,(a[1]+c[1])/2],q=Math.abs(m[0])/F.w>Math.abs(m[1])/F.d?(m[0]>0?1:3):(m[1]>0?2:0),az=90-(F.a+(q-1)*Math.PI/2)*180/Math.PI;return{q,az}}
-const paint=(o,b,g)=>({g:isRed(o)&&!b&&!g?'#6A1A13':'#C9862F',e:isRed(o)&&!b&&!g?'#FF9A8C':'#FFD98A',h:isRed(o)&&!b&&!g?'#FF6A55':'#F5B54A'});/* المختارة: أرض ذهبية وحد متوهج وخط متقطع مثل المثال */
+const paint=(o,b,g)=>({g:b||g||o.st==='o'||o.st==='r'?'#7A4E16':isRed(o)?'#6A1A13':'#0B5A78',e:b||g?'#F3D79C':isRed(o)?'#FF9A8C':'#A9ECFF',h:b||g?'#F5B54A':isRed(o)?'#FF6A55':'#5FE3FF'});
 function light(o){if(o.f)return D3.select(null);requestAnimationFrame(draw);D3.select(o,{color:film?film.color(o):beamCol(o),building:bld,front:front(o).q,beam:!!V.bm&&!pinOf(o)});map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o,bld))]))}
 /* ===== تحديد عدة أراضي ===== */
 const cntAr=n=>n===1?'أرض وحدة':n===2?'أرضين':n<11?n+' أراضي':n+' أرض',sumA=()=>Math.round([...ms.keys()].reduce((a,n)=>a+P[n].a,0)*10)/10;
@@ -273,9 +280,9 @@ function info(n){const o=P[n];
  <div class="fx"><span>الواجهة</span><b>${rows.filter(s=>s[3]>10).map(s=>DIR[s[1]]+' '+s[3]+' م').join('، ')||'غير متوفر'}</b></div><div class="fx"><span>المنسوب التقريبي</span><b id="ev">...</b></div>
  <table>${rows.map(s=>`<tr><td>${DIR[s[1]]}</td><td>${s[0]} م</td><td>${face(s)}</td></tr>`).join('')}</table>
  <div class="act"${hn?' style="grid-template-columns:repeat(3,1fr)"':''}><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أبي أستفسر عن '+tx)}">واتساب</a><a href="tel:${TEL}">اتصال</a>${hn?'':`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${o.c[1]},${o.c[0]}">الموقع</a>`}<button id="cp">نسخ</button></div>
- ${o.f?"":`<div class="act two"><button id="cB">اعرض المبنى</button><button id="cS">احفظها للتصميم</button><button id="cD">تصوير درون</button><button id="cZ">تسويق وفرز</button></div>`+pinRow([n])}
+ ${o.f?"":`<div class="act two"><button id="cB">اعرض المبنى</button><button id="cS">احفظها للتصميم</button><button id="cD">تصوير درون</button><button id="cZ">تسويق وفرز</button></div>`+pinRow([n])+stRow(n)}
  <p class="src">${o.x?'هذي القطعة ظاهرة مجزأة نصفين في خريطة بلدي. ':''}الأطوال مقاسة من خريطة بلدي الرسمية، والمرجع النهائي الصك.${o.f?' شكل المبنى تصوّر، مو تصميم معتمد.':' المبنى تصوّر جمالي فقط.'}</p>`;
- el.classList.add('on');document.body.classList.add('op');$('#hint').style.opacity=0;el.querySelector('.x').onclick=exitDrop;if(!o.f){$('#cB').onclick=()=>build(n);$('#cS').onclick=()=>shot(true);btn();$('#cZ').onclick=()=>panel();$('#cD').onclick=()=>film.panel(true);pinBind(el,[n],()=>{const t=el.scrollTop;info(n);el.scrollTop=t;light(o)})}$('#cp').onclick=()=>copy(tx,'نسخت بيانات القطعة');history.replaceState(null,'',hn?location.pathname:'?p='+n);elev(o.c).then(v=>{const c=$('#ev');if(c&&sel===o.n)c.textContent=v==null?'غير متوفر':v+' م فوق سطح البحر'})}
+ el.classList.add('on');document.body.classList.add('op');$('#hint').style.opacity=0;el.querySelector('.x').onclick=exitDrop;if(!o.f){$('#cB').onclick=()=>build(n);$('#cS').onclick=()=>shot(true);btn();$('#cZ').onclick=()=>panel();$('#cD').onclick=()=>film.panel(true);stBind(el,n);pinBind(el,[n],()=>{const t=el.scrollTop;info(n);el.scrollTop=t;light(o)})}$('#cp').onclick=()=>copy(tx,'نسخت بيانات القطعة');history.replaceState(null,'',hn?location.pathname:'?p='+n);elev(o.c).then(v=>{const c=$('#ev');if(c&&sel===o.n)c.textContent=v==null?'غير متوفر':v+' م فوق سطح البحر'})}
 function open(n,fly=true,withB=false){const o=P[n];if(!o)return toast('ما فيه قطعة بهالرقم، الأرقام من 1 إلى 660');if(multi)setMulti(false);bld=withB;stop();sel=o.n;syncPins();map.getSource('sel').setData(FC([feat(o,ring(o.p),paint(o))]));info(n);const el=$('#card');
  clearTimeout(open.t);D3.select(null);
  const fire=()=>{if(sel===o.n){light(o);draw()}};
@@ -460,9 +467,9 @@ function ofrLayer(){const F=L.filter(o=>!o.f&&ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n]
  map.addSource('ofr',{type:'geojson',lineMetrics:true,data:{type:'FeatureCollection',features:ln}});
  map.addSource('ofp',{type:'geojson',data:{type:'FeatureCollection',features:F.map(o=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[...o.p,o.p[0]]]}}))}});
  /* لمعة ذهبية هادئة على أرض العرض */
- map.addLayer({id:'ofx',type:'fill',source:'ofp',paint:{'fill-color':'#E9C46A','fill-opacity':['interpolate',['linear'],['zoom'],14,.34,18,.24]}});
+ map.addLayer({id:'ofx',type:'fill',source:'ofp',paint:{'fill-color':'#E9C46A','fill-opacity':0}});
  /* إطار ذهبي ثابت ناعم */
- map.addLayer({id:'ofb',type:'line',source:'ofr',layout:{'line-join':'round'},paint:{'line-color':'#F2D894','line-opacity':.92,'line-width':['interpolate',['linear'],['zoom'],14,1,18,2.2]}});
+ map.addLayer({id:'ofb',type:'line',source:'ofr',layout:{'line-join':'round'},paint:{'line-color':'#F2D894','line-opacity':0,'line-width':['interpolate',['linear'],['zoom'],14,1,18,2.2]}});
 }
 /* شعاع القطعة المختارة: ضوءين يلفون على حدودها */
 function selBeam(n){const o=n!=null&&P[n];CMT.sel=o&&!o.f?o.p:null}
@@ -478,7 +485,7 @@ function spotOn(on){on=!!on;if(on&&!L.some(isOff))return toast('ما فيه عر
  if(!map.getSource('dim')){map.addSource('dim',{type:'geojson',data:spotMask()});map.addLayer({id:'dim',type:'fill',source:'dim',paint:{'fill-color':'#030912','fill-opacity':0,'fill-opacity-transition':{duration:1600}}},map.getLayer('ofx')?'ofx':undefined)}else map.getSource('dim').setData(spotMask());
  map.setPaintProperty('dim','fill-opacity',on?.8:0);
  if(map.getLayer('sat')){map.setPaintProperty('sat','raster-brightness-max-transition',{duration:1600});map.setPaintProperty('sat','raster-brightness-max',on?.42:1)}
- if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on?1:.8);map.setPaintProperty('ofb','line-width',['interpolate',['linear'],['zoom'],14,on?1.6:1,18,on?3.4:2.4])}
+ if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on?1:0);map.setPaintProperty('ofb','line-width',['interpolate',['linear'],['zoom'],14,on?1.6:1,18,on?3.4:2.4])}
  clearTimeout(spotT);draw();if(!on)return;
  const fs=L.filter(isOff);let x0=180,y0=90,x1=-180,y1=-90;fs.forEach(o=>o.p.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}));
  if(still)return;const b=BEAR();const cam=map.cameraForBounds([[x0,y0],[x1,y1]],{padding:mob()?{top:130,bottom:120,left:20,right:20}:{top:110,bottom:70,left:80,right:240},bearing:b-18})||{};map.flyTo({center:cam.center||map.getCenter(),zoom:Math.min(18.6,(cam.zoom||16)+.55),pitch:58,bearing:b-18,duration:3200,curve:1.4,essential:true});
