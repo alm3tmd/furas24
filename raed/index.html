@@ -263,7 +263,11 @@ const lg={dn:0,pn:null};$('#lg').onclick=e=>{const b=e.target.closest('button');
  if(!map.getSource('ofr'))ofrLayer();const on=focus==='o';
  const fl=on?['==',['get','st'],'__']:focus?['==',['get','st'],focus]:null;PL.forEach(i=>map.setFilter(i,fl));
  if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.92:0);map.setPaintProperty('ofx','fill-opacity',on?.08:0)}draw();
- if(on){toast(L.filter(o=>!o.f&&ofr(o)).length+' أرض معروضة');return}
+ if(on){toast(L.filter(o=>!o.f&&ofr(o)).length+' أرض معروضة');
+  /* الكاميرا ترجع لورا بهدوء لين يبان المخطط كامل من فوق، بدون دوران */
+  try{const xs=[],ys=[];L.forEach(o=>o.p.forEach(q=>{xs.push(q[0]);ys.push(q[1])}));const c=map.cameraForBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:{top:VH*.3,bottom:VH*.3,left:VW*.22,right:VW*.22},bearing:map.getBearing()});
+   map.stop();map.easeTo({center:c.center,zoom:c.zoom-.35,pitch:58,bearing:map.getBearing(),duration:3200,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,essential:true})}catch(_){}
+  return}
  if(focus){const fs=L.filter(o=>!o.f&&inF(o));if(!fs.length)return toast('ما فيه أراضي بهالحالة');toast(fs.length+' أرض '+STAT[focus][0])}};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2300)};
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast(t)}};
@@ -500,7 +504,7 @@ let night=true,TOD=null;function mood(k){if(k!==undefined)TOD=k;const S=(l,k,v)=
  /* e: صور السنين بألوانها الأصلية، s: غروب */
  if(TOD==='e'||TOD==='s'){const w=TOD==='s';S('sat','raster-brightness-max',w?.86:1);S('sat','raster-saturation',w?.12:0);S('sat','raster-contrast',w?.14:0);S('nt','fill-color',w?'#5A2C12':'#0A2145');S('nt','fill-opacity',w?.24:0);S('pf','fill-opacity',['interpolate',['linear'],['zoom'],14,.58,17,.44,20,.32]);if(map.setSky)map.setSky(w?{'sky-color':'#27406e','horizon-color':'#f0a35e','fog-color':'#a8694a','sky-horizon-blend':.85,'horizon-fog-blend':.7,'fog-ground-blend':.7}:{'sky-color':'#7db4e0','horizon-color':'#e8eef2','fog-color':'#dfe6ea','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.9});D3.setNight(w);return}
  /* m: آخر المغرب — أرض أغمق، وسما زرقا غامقة وخيط برتقالي خفيف في الأفق، والإنارة شغالة */
- if(TOD==='m'){S('sat','raster-brightness-max',.42);S('sat','raster-saturation',-.3);S('sat','raster-contrast',.22);S('nt','fill-color','#0A1A3C');S('nt','fill-opacity',.55);S('pf','fill-opacity',['interpolate',['linear'],['zoom'],14,.6,17,.44,20,.34]);if(map.setSky)map.setSky({'sky-color':'#0a1a38','horizon-color':'#d08a44','fog-color':'#1f2c4a','sky-horizon-blend':.9,'horizon-fog-blend':.45,'fog-ground-blend':.6});D3.setNight(true);return}
+ if(TOD==='m'){S('sat','raster-brightness-max',.34);S('sat','raster-saturation',-.32);S('sat','raster-contrast',.2);S('nt','fill-color','#081733');S('nt','fill-opacity',.62);S('pf','fill-opacity',['interpolate',['linear'],['zoom'],14,.6,17,.44,20,.34]);if(map.setSky)map.setSky({'sky-color':'#0a1a38','horizon-color':'#d08a44','fog-color':'#1f2c4a','sky-horizon-blend':.9,'horizon-fog-blend':.45,'fog-ground-blend':.6});D3.setNight(true);return}
  const nn=TOD?TOD==='n':night;S('nt','fill-color','#0A2145');S('sat','raster-brightness-max',nn?.74:1);S('sat','raster-saturation',nn?-.2:.04);S('sat','raster-contrast',nn?.16:.08);S('nt','fill-opacity',nn?.32:0);S('pf','fill-opacity',nn?['interpolate',['linear'],['zoom'],14,.62,17,.44,20,.34]:['interpolate',['linear'],['zoom'],14,.62,17,.46,20,.32]);
  if(map.setSky)map.setSky(nn?{'sky-color':'#071a33','horizon-color':'#2a4468','fog-color':'#13294a','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75}:{'sky-color':'#7db4e0','horizon-color':'#e8eef2','fog-color':'#dfe6ea','sky-horizon-blend':.7,'horizon-fog-blend':.6,'fog-ground-blend':.8});D3.setNight(nn)}
 $('#bG').onclick=()=>{if(histOn)return toast('صور السنين تطلع بألوانها الأصلية');night=!night;mood()};
