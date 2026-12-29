@@ -151,7 +151,7 @@ body.spot::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),WA='966502809902',TEL='0555101212';
-const STAT={a:['متاحة','#19B4CB'],o:['معروضة','#F2B36B'],r:['محجوزة','#A891E8'],s:['مباعة','#E57373'],e:['للإيجار','#6CCB8F']};
+const STAT={a:['متاحة','#19B4CB'],o:['عرض بيع','#F2B36B'],r:['محجوزة','#A891E8'],s:['مباعة','#E57373'],e:['للإيجار','#6CCB8F']};
 /* لون ودرجة كل حالة: تقدر تغيرها من بطاقة الأرض وتحفظها */
 const SWC=['#F2B36B','#E9C46A','#E57373','#A891E8','#6CCB8F','#4FC3F7','#4DB6AC','#90A4AE'];
 const STDEF={o:['#F2B36B',.7],r:['#A891E8',.7],s:['#E57373',.7],e:['#6CCB8F',.7]},STK={o:.7,r:.7,s:.7,e:.7},SKIND={o:'so',r:'sv',s:'sr',e:'sg'},STP={o:['#F2B36B',.85],r:['#A891E8',.85],s:['#E57373',.85],e:['#6CCB8F',.85]};
@@ -212,7 +212,7 @@ const fitCam=()=>{const b=BEAR(),c=map.cameraForBounds([[lo0,la0],[lo1,la1]],{be
  return{center:[MID[0]+e/k,MID[1]+n],zoom:Math.log2(360/512/deg),bearing:b,pitch:0,padding:m?{top:220,bottom:20,left:0,right:0}:{top:60,bottom:0,left:0,right:120}}};
 /* الأسماء والأطوال */
 const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;/* الدبابيس: اللي يحطها المستخدم تنحفظ على جهازه، وحالات القطع لها دبابيسها */
-const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['so','معروضة'],r:['sv','محجوزة'],s:['sr','مباعة'],e:['sg','إيجار']},U=new Map();/* الدبابيس اللي تحطها من البطاقة مؤقتة: تروح مع التحديث، والدائم يجي من القاعدة */try{localStorage.removeItem('hada-pins3')}catch(e){}
+const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['so','عرض بيع'],r:['sv','محجوزة'],s:['sr','مباعة'],e:['sg','إيجار']},U=new Map();/* الدبابيس اللي تحطها من البطاقة مؤقتة: تروح مع التحديث، والدائم يجي من القاعدة */try{localStorage.removeItem('hada-pins3')}catch(e){}
 const pinOf=o=>!V.pn||filming&&(!filming.pin||!filming.all&&!FS.has(o.n))?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
 function syncPins(){selBeam(sel);if(spot&&map.getSource('dim'))map.getSource('dim').setData(spotMask());D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
 const stRow=n=>{const o=P[n],org=(ST[n]&&ST[n].st)||'a';return`<div class="pn sr"><span>حالة الأرض ولونها</span><div>${Object.entries(STAT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${o.st===k}" style="--c:${k==='a'&&o.t==='g'?COM:v[1]}"><i style="background:${k==='a'&&o.t==='g'?COM:v[1]}"></i>${v[0]}</button>`).join('')}<button data-none class="nb" aria-pressed="${o.st==='a'&&!U.has(n)&&(ST[n]&&ST[n].st&&ST[n].st!=='a')?'true':'false'}" title="تشيل اللون والدبوس المحفوظ عن هذي الأرض"><i></i>بلا</button></div>${o.st&&STK[o.st]!=null?`<div class="stc" style="--c:${STAT[o.st][1]}"><b>ألوان «${STAT[o.st][0]}»</b>${[['l','الأرض',STAT[o.st][1],STK[o.st]],['p','الدبوس والشعاع',STP[o.st][0],STP[o.st][1]]].map(([w,t,c,a])=>`<div class="cg" data-w="${w}"><span>${t}</span><div class="sw3">${SWC.map(x=>`<button data-sw="${x}" style="--c:${x}" aria-pressed="${x.toLowerCase()===c.toLowerCase()}" aria-label="${x}"></button>`).join('')}<label class="cu" style="--c:${c}" title="لون من اختيارك"><input type="color" value="${c}"></label></div><div class="dg"><span>درجة اللون</span><input type="range" min=".2" max="1" step=".05" value="${a}"><em>${Math.round(a*100)}%</em></div></div>`).join('')}<div class="stb"><button data-save>حفظ</button><button data-def>الافتراضي</button></div></div>`:''}${o.st!==org?`<small class="sw2">غيّرتها من «${STAT[org][0]}». محفوظة تلقائي في جهازك، وتقدر تغيرها متى ما بغيت. وللكل من «قاعدة الهدا الثالث». <button data-s="${org}">رجّع الأصل</button></small>`:''}</div>`};
@@ -286,7 +286,7 @@ const lg={dn:0,pn:null};$('#lg').onclick=e=>{const b=e.target.closest('button');
  if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.95:0);map.setPaintProperty('ofx','fill-opacity',on?.1:0)}window.__calm=false;
  /* المعروضة: بدون تحديد القطعة المختارة والمباع، والمباني تبقى */
  ['sf','sg','sl','sd'].forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',on?'none':'visible'));if(on)D3.select(null);else if(sel&&P[sel])light(P[sel]);['so','sl'].forEach(i=>map.getLayer(i)&&i==='so'&&map.setLayoutProperty(i,'visibility',on?'none':'visible'));draw();
- if(on){toast(L.filter(o=>!o.f&&ofr(o)).length+' أرض معروضة');
+ if(on){toast(L.filter(o=>!o.f&&ofr(o)).length+' عرض بيع');
   /* سحبة فنية: من أي زاوية الكاميرا تطير وتلف بهدوء لمنظر المخطط كامل من فوق */
   try{const c=fitCam();map.stop();map.flyTo({center:c.center,zoom:c.zoom+.15,bearing:c.bearing,pitch:48,padding:c.padding,curve:1.25,speed:.45,maxDuration:4200,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,essential:true})}catch(_){}
   return}
