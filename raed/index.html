@@ -142,7 +142,7 @@ const COM='#D0463A',DIR={'ش':'الشمال','ج':'الجنوب','ق':'الشر�
 const [G,ST]=await Promise.all([fetch('plots.json').then(r=>r.json()),fetch('status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
 const P={};for(const n in G.plots){const[t,p,c,a,s,x]=G.plots[n];P[n]={n:+n,t,p,c,a,s,x,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
 /* حالة ولون كل أرض تتغير من هنا، وتنحفظ في متصفحك */
-const SO=(()=>{try{return JSON.parse(localStorage.getItem('hada-st')||'{}')}catch(e){return{}}})();for(const n in SO)if(P[n]&&!P[n].f&&STAT[SO[n]])P[n].st=SO[n];
+const SO={};try{localStorage.removeItem('hada-st')}catch(e){}for(const n in SO)if(P[n]&&!P[n].f&&STAT[SO[n]])P[n].st=SO[n];
 const ofr=o=>!o.f&&o.st!=='s'&&!!(ST[o.n]&&ST[o.n].pc),inF=o=>o.st===focus||focus==='o'&&ofr(o);
 const L=Object.values(P),colr=o=>o.f?FAC[o.t][1]:o.st==='a'&&o.t==='g'?COM:STAT[o.st][1];
 const ring=p=>({type:'Polygon',coordinates:[[...p,p[0]]]});
@@ -190,14 +190,14 @@ const fitCam=()=>{const b=BEAR(),c=map.cameraForBounds([[lo0,la0],[lo1,la1]],{be
  return{center:[MID[0]+e/k,MID[1]+n],zoom:Math.log2(360/512/deg),bearing:b,pitch:0,padding:m?{top:220,bottom:20,left:0,right:0}:{top:60,bottom:0,left:0,right:120}}};
 /* الأسماء والأطوال */
 const cv=$('#lab'),cx0=cv.getContext('2d');let cx=cx0;/* الدبابيس: اللي يحطها المستخدم تنحفظ على جهازه، وحالات القطع لها دبابيسها */
-const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['g','معروضة'],r:['o','محجوزة'],s:['s','مباعة'],e:['b','إيجار']},U=new Map();try{JSON.parse(localStorage.getItem('hada-pins')||'[]').forEach(([n,q])=>P[n]&&PINS[q.c]&&U.set(n,q))}catch(e){}
+const PINS={b:['أزرق','#4CCBEE'],r:['أحمر','#E5202A'],g:['ذهبي','#E0A83E']},PST={o:['g','معروضة'],r:['o','محجوزة'],s:['s','مباعة'],e:['b','إيجار']},U=new Map();/* الدبابيس اللي تحطها من البطاقة مؤقتة: تروح مع التحديث، والدائم يجي من القاعدة */try{localStorage.removeItem('hada-pins')}catch(e){}
 const pinOf=o=>!V.pn||filming&&(!filming.pin||!filming.all&&!FS.has(o.n))?null:U.has(o.n)?[U.get(o.n).c,U.get(o.n).w]:ST[o.n]&&PINS[ST[o.n].pc]&&ST[o.n].st!=='s'?(isS(o.n)?[ST[o.n].pc,ST[o.n].pw||'']:null):PST[o.st]&&(V.on||isS(o.n))?PST[o.st]:null;
 function syncPins(){selBeam(sel);if(spot&&map.getSource('dim'))map.getSource('dim').setData(spotMask());D3.setPins(L.map(o=>[o,pinOf(o)]).filter(q=>q[1]).map(([o,q])=>[o,...q]))}
-const stRow=n=>{const o=P[n],org=(ST[n]&&ST[n].st)||'a';return`<div class="pn sr"><span>حالة الأرض ولونها</span><div>${Object.entries(STAT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${o.st===k}" style="--c:${k==='a'&&o.t==='g'?COM:v[1]}"><i style="background:${k==='a'&&o.t==='g'?COM:v[1]}"></i>${v[0]}</button>`).join('')}</div>${o.st!==org?`<small class="sw2">غيّرتها من «${STAT[org][0]}». تنحفظ في هذا الجهاز، وللكل من «قاعدة صفوة الهدا». <button data-s="${org}">رجّع الأصل</button></small>`:''}</div>`};
-function stBind(el,n){const r=el.querySelector('.sr');if(!r)return;r.onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;const o=P[n],k=b.dataset.s,org=(ST[n]&&ST[n].st)||'a';o.st=k;if(k===org)delete SO[n];else SO[n]=k;try{localStorage.setItem('hada-st',JSON.stringify(SO))}catch(_){}reSt();const t=el.scrollTop;info(n);el.scrollTop=t}}
+const stRow=n=>{const o=P[n],org=(ST[n]&&ST[n].st)||'a';return`<div class="pn sr"><span>حالة الأرض ولونها</span><div>${Object.entries(STAT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${o.st===k}" style="--c:${k==='a'&&o.t==='g'?COM:v[1]}"><i style="background:${k==='a'&&o.t==='g'?COM:v[1]}"></i>${v[0]}</button>`).join('')}</div>${o.st!==org?`<small class="sw2">غيّرتها من «${STAT[org][0]}». مؤقت ويروح مع التحديث. الدائم من «قاعدة صفوة الهدا». <button data-s="${org}">رجّع الأصل</button></small>`:''}</div>`};
+function stBind(el,n){const r=el.querySelector('.sr');if(!r)return;r.onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;const o=P[n],k=b.dataset.s,org=(ST[n]&&ST[n].st)||'a';o.st=k;if(k===org)delete SO[n];else SO[n]=k;reSt();const t=el.scrollTop;info(n);el.scrollTop=t}}
 function reSt(){map.getSource('pl').setData(FC(L.map(o=>feat(o,ring(o.p)))));const b=BLK();map.getSource('bk').setData(FC(b.out));map.getSource('bb').setData(FC(b.bands));map.getSource('bd').setData(FC(b.dash));map.getSource('bi').setData(FC(b.inn));
  map.getSource('so').setData(FC(L.filter(o=>o.st==='s').flatMap(o=>o.p.length>3?[[o.p[0],o.p[2]],[o.p[1],o.p[3]]].map(c=>feat(o,{type:'LineString',coordinates:c})):[])));cnt();syncPins();if(sel&&P[sel])light(P[sel]);draw()}
-function savePins(){try{localStorage.setItem('hada-pins',JSON.stringify([...U]))}catch(e){}syncPins()}
+function savePins(){syncPins()}
 /* وش يظهر على الخريطة */
 const V={no:1,ar:1,on:1,od:1,st:1,fc:1,nm:1,bm:1,pn:1};let multi=false,FS=null,filming=false,histOn=false;const ms=new Map(),isS=n=>FS?FS.has(n):multi?ms.has(n):sel===n,picked=()=>multi?[...ms.keys()]:sel?[sel]:[],gotB=n=>multi?!!(ms.get(n)||{}).b:bld;
 let film=null,HL=false;let only=false,sel=null,focus=null,dpr=1,VW=innerWidth,VH=innerHeight;const D3=Hada3D.create(maplibregl,MID,L);window.__d3=D3;
