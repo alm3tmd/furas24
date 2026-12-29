@@ -154,7 +154,7 @@ const $=s=>document.querySelector(s),WA='966502809902',TEL='0555101212';
 const STAT={a:['متاحة','#19B4CB'],o:['عرض بيع','#F2B36B'],r:['محجوزة','#A891E8'],s:['مباعة','#E57373'],e:['للإيجار','#6CCB8F']};
 /* لون ودرجة كل حالة: تقدر تغيرها من بطاقة الأرض وتحفظها */
 const SWC=['#F2B36B','#E9C46A','#E57373','#A891E8','#6CCB8F','#4FC3F7','#4DB6AC','#90A4AE'];
-const STDEF={o:['#F2B36B',.7],r:['#A891E8',.7],s:['#E57373',.7],e:['#6CCB8F',.7]},STK={o:.7,r:.7,s:.7,e:.7},SKIND={o:'so',r:'sv',s:'sr',e:'sg'},STP={o:['#F2B36B',.85],r:['#A891E8',.85],s:['#E57373',.85],e:['#6CCB8F',.85]};
+const STDEF={o:['#F2B36B',.7],r:['#A891E8',.7],s:['#E57373',.7],e:['#6CCB8F',.7]},STK={o:.7,r:.7,s:.7,e:.7},SKIND={o:'so',r:'sv',s:'sr',e:'sg'},STP={o:['#D7262B',.85],r:['#A891E8',.85],s:['#E57373',.85],e:['#6CCB8F',.85]};
 try{const q=JSON.parse(localStorage.getItem('hada-stc3')||'{}'),ok=v=>Array.isArray(v)&&/^#[0-9a-f]{6}$/i.test(v[0]),cl=v=>Math.max(.2,Math.min(1,+v||.7));for(const k in q){if(STK[k]==null)continue;const l=Array.isArray(q[k])?q[k]:q[k].l,pn=Array.isArray(q[k])?q[k]:q[k].p;if(ok(l)){STAT[k][1]=l[0];STK[k]=cl(l[1])}if(ok(pn))STP[k]=[pn[0],cl(pn[1])]}}catch(e){}
 const lighten=(h,t)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.round(v+(255-v)*t).toString(16).padStart(2,'0');return'#'+f(r)+f(g)+f(b)};
 const FAC={mq:['مسجد','#C6AF9B'],pk:['حديقة عامة','#2FA96B'],ed:['مرفق تعليمي','#3B8FD9'],mu:['مرفق بلدي','#3E58C6']};
