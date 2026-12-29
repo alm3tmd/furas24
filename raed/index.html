@@ -265,8 +265,8 @@ const lg={dn:0,pn:null};$('#lg').onclick=e=>{const b=e.target.closest('button');
  if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.92:0);map.setPaintProperty('ofx','fill-opacity',on?.08:0)}draw();
  if(on){toast(L.filter(o=>!o.f&&ofr(o)).length+' أرض معروضة');
   /* الكاميرا ترجع لورا بهدوء لين يبان المخطط كامل من فوق، بدون دوران */
-  try{const xs=[],ys=[];L.forEach(o=>o.p.forEach(q=>{xs.push(q[0]);ys.push(q[1])}));const c=map.cameraForBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:{top:VH*.3,bottom:VH*.3,left:VW*.22,right:VW*.22},bearing:map.getBearing()});
-   map.stop();map.easeTo({center:c.center,zoom:c.zoom-.35,pitch:58,bearing:map.getBearing(),duration:3200,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,essential:true})}catch(_){}
+  try{const xs=[],ys=[];L.forEach(o=>o.p.forEach(q=>{xs.push(q[0]);ys.push(q[1])}));const c=map.cameraForBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:{top:VH*.18,bottom:VH*.18,left:VW*.14,right:VW*.14},bearing:map.getBearing()});
+   map.stop();map.easeTo({center:c.center,zoom:c.zoom+.25,pitch:58,bearing:map.getBearing(),duration:3200,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,essential:true})}catch(_){}
   return}
  if(focus){const fs=L.filter(o=>!o.f&&inF(o));if(!fs.length)return toast('ما فيه أراضي بهالحالة');toast(fs.length+' أرض '+STAT[focus][0])}};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2300)};
