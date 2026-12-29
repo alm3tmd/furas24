@@ -271,7 +271,9 @@ const lg={dn:0,pn:null};$('#lg').onclick=e=>{const b=e.target.closest('button');
  /* معروضة: مثل أول — الأراضي كلها تطفى، ويبقى إطار العروض الذهبي ولمعة خفيفة فوق الأرض الليلية وإنارة الشوارع */
  if(!map.getSource('ofr'))ofrLayer();const on=focus==='o';
  const fl=on?['==',['get','st'],'__']:focus?['==',['get','st'],focus]:null;PL.forEach(i=>map.setFilter(i,fl));
- if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.95:0);map.setPaintProperty('ofx','fill-opacity',on?.42:0);map.setPaintProperty('ofx','fill-color',on?'#F5C870':'#E9C46A')}D3.calm&&D3.calm(on);window.__calm=on;['so','sl'].forEach(i=>map.getLayer(i)&&i==='so'&&map.setLayoutProperty(i,'visibility',on?'none':'visible'));draw();
+ if(map.getLayer('ofb')){map.setPaintProperty('ofb','line-opacity',on||spot?.95:0);map.setPaintProperty('ofx','fill-opacity',on?.1:0)}window.__calm=false;
+ /* المعروضة: بدون تحديد القطعة المختارة والمباع، والمباني تبقى */
+ ['sf','sg','sl','sd'].forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',on?'none':'visible'));if(on)D3.select(null);else if(sel&&P[sel])light(P[sel]);['so','sl'].forEach(i=>map.getLayer(i)&&i==='so'&&map.setLayoutProperty(i,'visibility',on?'none':'visible'));draw();
  if(on){toast(L.filter(o=>!o.f&&ofr(o)).length+' أرض معروضة');
   /* سحبة فنية: من أي زاوية الكاميرا تطير وتلف بهدوء لمنظر المخطط كامل من فوق */
   try{const c=fitCam();map.stop();map.flyTo({center:c.center,zoom:c.zoom+.15,bearing:c.bearing,pitch:48,padding:c.padding,curve:1.25,speed:.45,maxDuration:4200,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,essential:true})}catch(_){}
