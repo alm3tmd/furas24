@@ -145,7 +145,7 @@ body.spot::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1
 <section class="dz gl" id="dz" aria-label="تصوير درون"></section><div id="fv"></div><button class="gl" id="fs">إيقاف</button><div id="cmh"><i></i><span></span><span></span></div>
 <section class="fz gl" id="fz" aria-label="التسويق والفرز"></section><div class="veil" id="veil">نجهّز صورة 4K</div><section class="card gl" id="card" aria-live="polite"></section><div class="toast gl" id="toast"></div>
 <script src="maplibre-gl.js"></script>
-<script src="scene.js?v=28"></script>
+<script src="scene.js?v=29"></script>
 <script src="film.js?v=22"></script>
 <script src="qr.js"></script>
 <script>
@@ -161,8 +161,8 @@ const FAC={mq:['مسجد','#C6AF9B'],pk:['حديقة عامة','#2FA96B'],ed:['�
 /* لون التوهج لكل لون أرض */
 const GLOW={'#F4A259':'#FFD3A3','#9B7FE8':'#D9CCFF','#E5615A':'#FFB3AC','#4FC27A':'#B6F5CB','#19B4CB':'#6FF2FF','#DDA944':'#FFE0A0','#F0913A':'#FFC48A','#6A2320':'#C9695E','#3FA7E8':'#A6E2FF','#D0463A':'#FF9384','#C6AF9B':'#F0E2D4','#2FA96B':'#86F0B8','#3B8FD9':'#A3D4FF','#3E58C6':'#9FB2FF'};
 const COM='#D0463A',DIR={'ش':'الشمال','ج':'الجنوب','ق':'الشرق','غ':'الغرب'};
-const [G,ST]=await Promise.all([fetch('plots.json?v=20261229b').then(r=>r.json()),fetch('status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
-const P={};for(const n in G.plots){const[t,p,c,a,s,x]=G.plots[n];P[n]={n:isNaN(+n)?n:+n,t,p,c,a,s,x,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
+const [G,ST]=await Promise.all([fetch('plots.json?v=20261229c').then(r=>r.json()),fetch('status.json',{cache:'reload'}).then(r=>r.json()).catch(()=>({}))]);
+const P={};for(const n in G.plots){const[t,p,c,a,s,x,bx]=G.plots[n];P[n]={n:isNaN(+n)?n:+n,t,p,c,a,s,x,bx,f:t in FAC,st:t in FAC?null:(ST[n]&&ST[n].st)||'a'}}
 /* حالة ولون كل أرض تتغير من هنا، وتنحفظ في متصفحك */
 const SO=(()=>{try{return JSON.parse(localStorage.getItem('hada-st3')||'{}')}catch(e){return{}}})();for(const n in SO)if(P[n]&&!P[n].f&&STAT[SO[n]])P[n].st=SO[n];
 const ofr=o=>!o.f&&o.st!=='s'&&!!(ST[o.n]&&ST[o.n].pc),inF=o=>o.st===focus||focus==='o'&&ofr(o);
@@ -335,7 +335,7 @@ function setV(){syncPins();tg('#bL',!!V.od);document.body.classList.toggle('nn',
 $('#bM').onclick=()=>setMulti(!multi);$('#bZ').onclick=()=>panel();
 function info(n){const o=P[n];
  const D=ST[n]||{},kind=o.f?FAC[o.t][0]:o.t==='g'?'قطعة تجارية':'قطعة سكنية',url=`${location.origin}/hada3/?p=${n}`,hn=!V.no,area=(o.a).toLocaleString('en-US');
- const face=s=>s[2]&&hn?(s[2].some(x=>P[x].f)?'مرفق':'جار'):s[2]?(s[2].length>1?'القطعتين ':P[s[2][0]].f?'':'القطعة ')+s[2].map(x=>P[x].f?FAC[P[x].t][0]:x).join(' و'):s[3]<=10?`ممر ${s[3]} م`:`شارع ${s[3]} م`;
+ const face=s=>s[2]&&hn?(s[2].some(x=>P[x].f)?'مرفق':'جار'):s[2]?(s[2].length>1?'القطعتين ':P[s[2][0]].f?'':'القطعة ')+s[2].map(x=>P[x].f?FAC[P[x].t][0]:x).join(' و'):!s[3]?'غير متوفر':s[3]<=10?`ممر ${s[3]} م`:`شارع ${s[4]?s[4]+' ':''}${s[3]} م`;
  const ord='شجقغ',rows=[...o.s].sort((a,b)=>ord.indexOf(a[1])-ord.indexOf(b[1]));
  const tx=hn?`${kind.replace('قطعة','أرض')} بالخرج\nالمساحة: ${area} م²\n${rows.map(s=>`${DIR[s[1]]}: ${s[0]} م على ${face(s)}`).join('\n')}`:`${kind} رقم ${n}، حي الهدا الثالث مخطط 1031/3 بالخرج\nالمساحة: ${area} م²\n${rows.map(s=>`${DIR[s[1]]}: ${s[0]} م على ${face(s)}`).join('\n')}\n${url}`;
  const el=$('#card');el.innerHTML=`<div class="hd"><div><small>${kind}</small><strong>${hn?'<span style="font-size:20px">بدون رقم</span>':n}</strong>${o.st?`<span class="pill" style="--c:${STAT[o.st][1]}">${STAT[o.st][0]}</span>`:''}</div><button class="x xo" aria-label="خروج">خروج</button></div>
@@ -681,7 +681,7 @@ async function frame(g,W,H,pin){await kit.load();const K=kit,l=picked().sort((a,
  K.text(g,one?'حدود وأطوال '+(V.no?'القطعة '+o.n:'الأرض'):'تفاصيل القطع',W-cx-32,cy+44,25,{al:'right',sh:0});if(one){const d=plotDim(o.n);if(d)K.text(g,d+' م',cx+32,cy+44,20,{al:'left',sh:0,c:pale})}
  K.line(g,cx+32,W-cx-32,cy+68,1.4);
  const gw=(cw-56)/cols,cell=(i,A)=>{/* A: [يمين، وسط، يسار] بمسافات محسوبة */const c=i%cols,r=Math.floor(i/cols),N=one?o.s.filter(v=>+v[0]>2).length:q.show,rest=r===Math.floor((N-1)/cols)?(cols-(N-r*cols))*gw/2:0/* الصف الناقص يتوسّط */,X=W-cx-28-rest-c*gw,Y=cy+86+r*rh,w=gw-12,h=rh-10,x=X-6-w;g.fillStyle='rgba(255,255,255,.055)';g.beginPath();g.roundRect(x,Y,w,h,13);g.fill();let f=Math.min(21,h*.42);const T=A.filter(Boolean),sum=T.reduce((a,t)=>a+K.width(g,t,f),0),gap=20*(T.length-1);if(sum+gap>w-36)f*=(w-36-gap)/sum;const W2=T.map(t=>K.width(g,t,f)),sp=T.length>1?(w-36-W2.reduce((a,b)=>a+b,0))/(T.length-1):0;let p=x+w-18;T.forEach((t,j)=>{K.text(g,t,p,Y+h/2+f*.34,f,{al:'right',sh:0,c:j===1?null:j?'rgba(241,226,190,.78)':'#fff'});p-=W2[j]+sp})};
- if(one)o.s.filter(v=>+v[0]>2).forEach((v,i)=>cell(i,[DIR[v[1]]||v[1],nf(v[0])+' م',v[3]?'شارع '+v[3]+' م':'جار']));
+ if(one)o.s.filter(v=>+v[0]>2).forEach((v,i)=>cell(i,[DIR[v[1]]||v[1],nf(v[0])+' م',v[3]?'شارع '+v[3]+' م':v[2]?'جار':'غير متوفر']));
  else{const more=l.length>18;l.slice(0,more?17:18).forEach((n,i)=>cell(i,[V.no?'قطعة '+n:'أرض '+(i+1),V.ar?nf(P[n].a)+' م²':'',plotDim(n)]));if(more){const R=l.slice(17);cell(17,['+ '+R.length+' غيرها',V.ar?nf(R.reduce((a,n)=>a+P[n].a,0))+' م²':''])}}
  /* التواصل: الباركود يسار والرقم يمين */
  K.mine(()=>{K.line(g,90,W-90,fy,2);const Q=174;K.qr(g,104,fy+28,Q);K.text(g,'للتواصل والاستفسار',W-60,fy+82,24,{al:'right',sh:0,c:'#FFFFFF'});K.text(g,'0555101212',W-60,fy+146,54,{al:'right',dir:'ltr',sh:0});K.text(g,'© 2026 جميع الحقوق محفوظة لشركة فرص المعتمد للعقارات',W-60,fy+192,14,{al:'right',sh:0,c:'rgba(241,226,190,.6)'})})}
