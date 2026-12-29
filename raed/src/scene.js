@@ -146,7 +146,11 @@ export function create(maplibregl,mid,plots){
   if(N){const pt=add(new T.Points(pg,pm));pt.position.set(bx,by,base);pt.frustumCulled=false;pt.renderOrder=8;u.push(pm)}
   if(!B&&beamOn){const rr=side*.24,rg=sh('uniform float r;uniform vec3 c,li;void main(){float d=length(p.xy)/r;float w=0.;for(int i=0;i<3;i++){float k=fract(t*.2+float(i)/3.);w+=smoothstep(.02,0.,abs(d-k))*(1.-k);}float an=atan(p.y,p.x);w+=smoothstep(.014,0.,abs(d-.62))*step(.35,fract(an*9.))*.7+smoothstep(.014,0.,abs(d-.96))*step(.35,fract(an*13.))*.6;gl_FragColor=vec4(mix(c,li,.5)*w*.6*g*a,1.);}',{r:{value:rr},...un});const q=add(new T.Mesh(new T.CircleGeometry(rr*1.04,80),rg));q.position.z=.2;u.push(rg)}
   const src=new T.Sprite(new T.SpriteMaterial({map:spot,color:Li,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));src.position.set(bx,by,base+.4);src.userData.s=beamOn?Math.max(4.5,cw*.75)*(opt.multi?.85:1):.001;src.renderOrder=9;add(src);
-  if(opt.bare){ln.forEach(l=>l.visible=false)}beamG.add(g);return{g,u,ln,v,src,bb,un,base,bare:opt.bare,pts:N?g.children.find(q=>q.type==='Points'):null,col:C,R:Math.max(34,Math.min(130,side*2.1)),at:[F.ctr[0]+bx*Math.cos(F.a)-by*Math.sin(F.a),F.ctr[1]+bx*Math.sin(F.a)+by*Math.cos(F.a),base],Fa:F.a,t0:clk(),out:0,n:o.n}}
+  /* المبنى: ضوءين يدورون على حدود الأرض بلون ذهبي دافي */
+  let run=null;if(B){const P=F.L.map(v=>[v[0]*.992,v[1]*.992]),seg=[];let tot=0;P.forEach((a,i)=>{const c=P[(i+1)%P.length],l=Math.hypot(c[0]-a[0],c[1]-a[1]);seg.push([a,c,tot,l]);tot+=l});
+   const RC=new T.Color(opt.runColor||0xFFF1C8),sp=[];for(let k=0;k<2;k++)for(let i=0;i<14;i++){const m=new T.Sprite(new T.SpriteMaterial({map:spot,color:RC,transparent:true,blending:T.AdditiveBlending,depthWrite:false,depthTest:false}));m.renderOrder=10;m.userData={k,i};add(m);sp.push(m)}
+   const core=Math.max(3,Math.min(8,side*.12));run={seg,tot,sp,core}}
+  if(opt.bare){ln.forEach(l=>l.visible=false)}beamG.add(g);return{g,u,ln,v,src,bb,un,base,bare:opt.bare,run,pts:N?g.children.find(q=>q.type==='Points'):null,col:C,R:Math.max(34,Math.min(130,side*2.1)),at:[F.ctr[0]+bx*Math.cos(F.a)-by*Math.sin(F.a),F.ctr[1]+bx*Math.sin(F.a)+by*Math.cos(F.a),base],Fa:F.a,t0:clk(),out:0,n:o.n}}
  function drop(b){beamG.remove(b.g);b.g.traverse(q=>{q.geometry&&q.type!=='Sprite'&&q.geometry.dispose();q.material&&q.material.dispose();const i=lineMats.indexOf(q.material);i>=0&&lineMats.splice(i,1)})}
  /* انفجار النور: موجة على الأرض وشرار يتناثر ووميض */
  const boomV='attribute vec3 d;attribute float k;uniform float q,R,px;varying float f;void main(){float e=1.-pow(1.-q,2.6);vec3 p=d*R*(.35+.65*k)*e;p.z=d.z*R*(.3+.7*k)*e-R*.42*q*q*k;p.z=max(p.z,.2);f=pow(1.-q,1.5)*smoothstep(0.,.04,q)*(.55+.45*sin(k*90.+q*34.));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);gl_PointSize=clamp(px*(.5+1.5*k*k)/gl_Position.w,1.5,20.);}';
@@ -167,6 +171,8 @@ export function create(maplibregl,mid,plots){
   const fade=b.out&&FX.exit==='fade'?o.a:1;if(b.v){const U=b.v.userData;b.v.scale.set(1,1,Math.max(.001,o.v));U.lines.forEach(l=>l.material.opacity=l.userData.o*fade);U.mats.forEach(m=>m.opacity=m.userData.o*fade*o.v)}
   const z=b.v?.5+(b.base-.5)*o.v:b.base,p=1+.12*Math.sin(t*3),br=map.getBearing()*Math.PI/180;b.src.position.z=z+.4;b.src.scale.setScalar(b.src.userData.s*p*o.src*o.s*Math.sqrt(FX.w)+.001);b.src.material.opacity=Math.min(1,o.a*.7*FX.beam);
   b.bb.forEach(m=>{m.rotation.z=-br-b.Fa;m.position.z=z;m.scale.set(FX.w*o.s,1,FX.h*o.s)});if(b.pts){b.pts.position.z=z;b.pts.scale.set(FX.w,FX.w,FX.h)}
+  if(b.run){const R=b.run,sp=.11,at=d=>{d=((d%R.tot)+R.tot)%R.tot;for(const q of R.seg)if(d<=q[2]+q[3]){const f=(d-q[2])/q[3];return[q[0][0]+(q[1][0]-q[0][0])*f,q[0][1]+(q[1][1]-q[0][1])*f]}return R.seg[0][0]};
+   R.sp.forEach(m=>{const {k,i}=m.userData,h=(t*sp+k*.5)%1,p=at(h*R.tot-i*R.core*.55),w=1-i/14;m.position.set(p[0],p[1],.9);m.scale.setScalar(R.core*(i?1.6*w+.4:2.6));m.material.opacity=Math.min(1,o.f)*(i?.55*w*w:1)*fade})}
   if(o.boom>0||b.bm)boomOf(b).set(o.boom);return !!o.done}
  /* ===== دبابيس العروض والمباع: ارتداد ونبض وحلقات ===== */
  /* ===== الدبابيس: زجاج مضيء (أزرق) وأكريليك لامع (أحمر، ذهبي) ===== */
