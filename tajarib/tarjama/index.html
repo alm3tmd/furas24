@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>كلام اليوتيوب · فرص المعتمد</title>
+<style>
+@font-face{font-family:T;font-weight:500;src:url(../gsap/TMedium.woff2)}@font-face{font-family:T;font-weight:700;src:url(../gsap/TBold.woff2)}
+*{box-sizing:border-box;margin:0}body{background:#0a1624;color:#e9eef4;font:500 14px/1.6 T,sans-serif;max-width:620px;margin:auto;padding-bottom:24px}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px 6px}header img{height:44px}h1{font-size:17px;font-weight:700;color:#d3b16e;line-height:1.3}h2{font-size:15px;font-weight:700;color:#d3b16e}header p,.n{font-size:12.5px;color:#b9c5d1}
+.p{margin:8px 12px;padding:12px;border:1px solid #d3b16e66;border-radius:18px;background:#0f2133}
+.b{display:flex;gap:7px;margin-top:8px}input{flex:1;min-width:0;font:500 16px/1.9 T;color:#fff;background:#142638;border:1px solid #d3b16e66;border-radius:11px;min-height:44px;padding:0 12px}
+button{font:700 13.5px/1.3 T;color:#d3b16e;background:#142638;border:1px solid #d3b16e66;border-radius:11px;min-height:44px;padding:0 12px;cursor:pointer}.b.f>*{flex:1}.g,[aria-pressed=true]{background:#d3b16e;color:#0a1624}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.w{display:grid;grid-template-columns:150px 1fr;gap:10px;margin-top:10px;align-items:start}video{width:100%;border-radius:12px;display:block;background:#0a1c2e}
+#r{display:grid;gap:5px;align-content:start}#r button{display:flex;gap:9px;align-items:center;text-align:right;width:100%;font-weight:500;font-size:14px;color:#e9eef4;min-height:44px;padding:5px 10px}#r span,.n,header p{text-wrap:balance}#r time{color:#d3b16e;font-size:12.5px;min-width:32px}#r .on{background:#d3b16e;color:#0a1624;font-weight:700}#r .on time{color:#0a1624}mark{background:#f3e3b5;color:#0a1624;border-radius:4px}#r.nt time{display:none}
+@media(max-width:400px){.w{grid-template-columns:112px 1fr}}
+</style></head><body>
+<header><img src="../gsap/logo.png" alt="شركة فرص المعتمد للعقارات"><div><h1>كلام اليوتيوب مكتوب</h1><p>تعطيني رابط الفديو، وأجيب لك كلامه مكتوب بالوقت</p></div></header>
+<section class="p"><h2>جرّب على إعلانك</h2><p class="n">اضغط أي سطر ويروح له الفديو.</p>
+<div class="b"><input id="q" type="search" placeholder="ابحث في الكلام" aria-label="ابحث في الكلام"><button id="k" aria-pressed="true">الوقت</button></div>
+<div class="w"><video id="v" src="../vid/hyper-1.mp4" poster="../img/hyper-1.webp" controls muted playsinline></video><div id="r"></div></div>
+<div class="b f"><button id="c" class="g">انسخ الكلام</button><button id="d">حمّله ملف ترجمة</button></div></section>
+<section class="p"><h2>اطلبه لأي فديو</h2><p class="n">الصق رابط اليوتيوب، وانسخ الطلب، وأرسله في الدردشة.</p>
+<div class="b"><input id="u" dir="ltr" inputmode="url" placeholder="https://youtu.be/..." aria-label="رابط اليوتيوب"><button id="o" class="g">انسخ الطلب</button></div><p class="n" id="m" role="status" style="margin-top:8px">الفديو لازم يكون فيه ترجمة على يوتيوب.</p></section>
+<script>
+const L=[[0,1,'تدوّر أرض؟'],[1,1.5,'وين موقعها بالضبط؟'],[1.5,2,'كم آخر سعر؟'],[2,2.25,'على كم شارع؟'],[2.25,2.5,'مين المالك؟'],[2.5,4,'أرسلت لك من أمس!'],[4.5,6.4,'خلّها على فرص المعتمد'],[6.4,7,'الموقع قدامك على الخريطة'],[7,7.5,'المساحة والشارع والواجهة'],[7.5,9.4,'وفريقنا يرد على سؤالك'],[9.5,13,'حيث تُصنع الفرص']];
+const $=i=>document.getElementById(i),v=$('v'),r=$('r');let tm=1;
+const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),st=s=>'00:00:'+String(Math.floor(s)).padStart(2,'0')+','+String(Math.round(s%1*1000)).padStart(3,'0');
+const B=L.map(l=>{const b=document.createElement('button'),t=document.createElement('time'),x=document.createElement('span');t.textContent=mm(l[0]);b.append(t,x);b.onclick=()=>{v.currentTime=l[0]+.02;v.play().catch(()=>{})};r.append(b);return{b,x,l}});
+const find=()=>{const q=$('q').value.trim();B.forEach(({b,x,l})=>{const i=q?l[2].indexOf(q):-1;b.hidden=!!q&&i<0;b.style.display=b.hidden?'none':'';x.replaceChildren();if(i<0)x.textContent=l[2];else{const m=document.createElement('mark');m.textContent=q;x.append(l[2].slice(0,i),m,l[2].slice(i+q.length))}})};$('q').oninput=find;find();
+const hi=()=>{const t=v.currentTime;B.forEach(({b,l})=>b.classList.toggle('on',t>0&&t>=l[0]&&t<l[1]))};v.ontimeupdate=v.onseeked=hi;
+$('k').onclick=()=>{tm=!tm;$('k').setAttribute('aria-pressed',!!tm);r.classList.toggle('nt',!tm)};
+const copy=async x=>{try{await navigator.clipboard.writeText(x);return 1}catch{const a=document.createElement('textarea');a.value=x;document.body.append(a);a.select();const k=document.execCommand('copy');a.remove();return k}};
+const done=(b,t,k)=>{b.textContent=k?'انتسخ':'ما انتسخ';setTimeout(()=>b.textContent=t,1800)};
+$('c').onclick=async()=>done($('c'),'انسخ الكلام',await copy(L.map(l=>tm?l[2]+' ('+mm(l[0])+')':l[2]).join('\n')));
+$('d').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.map((l,i)=>`${i+1}\n${st(l[0])} --> ${st(l[1])}\n${l[2]}\n`).join('\n')],{type:'text/plain'}));a.download='furas-almutamad.srt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+const id=s=>{try{const u=new URL(s.trim()),h=u.hostname.replace(/^(www|m)\./,''),x=h==='youtu.be'?u.pathname.slice(1):h==='youtube.com'?(u.searchParams.get('v')||(u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]+)/)||[])[1]):'';return /^[\w-]{11}$/.test(x||'')?x:''}catch{return''}};
+$('o').onclick=async()=>{const x=id($('u').value);if(!x){$('m').textContent='الرابط مو رابط يوتيوب صحيح، تأكد منه.';$('u').focus();return}const k=await copy('كلام اليوتيوب: https://youtu.be/'+x+' مع الوقت');done($('o'),'انسخ الطلب',k);$('m').textContent=k?'انتسخ، الصقه في الدردشة وأجيب لك الكلام.':'ما انتسخ، أرسل الرابط في الدردشة مباشرة.'};
+</script></body></html>
